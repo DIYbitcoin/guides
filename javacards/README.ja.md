@@ -1,6 +1,6 @@
 # 💳 javacard への書き込み：Satochip、Satodime、SeedKeeper、Keycard
 
-javacard には **セキュアエレメント** があります。カードが誰かの手に渡っても、ビットコインの鍵などの秘密情報を安全に守るために作られたチップです。カードには **アプレット** と呼ばれる小さなアプリを入れられます。このガイドでは、オープンソースのビットコイン用アプレット4つのうち1つを、空の J3H145 javacard にインストールします。
+javacard には **セキュアエレメント** があります。カードが誰かの手に渡っても、ビットコインの鍵などの秘密情報を安全に守るために作られたチップです。カードには **アプレット** と呼ばれる小さなアプリを入れられます。このガイドでは、オープンソースのビットコイン用アプレット4つのうち1つを、空の J3H145 または J3R180 javacard にインストールします。
 
 - **Satochip:** Sparrow Wallet と一緒に使う DIY のビットコインウォレット
 - **Satodime:** 無記名カード。現金のように、カードを持っている人がそこに入っているビットコインの持ち主になります
@@ -15,7 +15,7 @@ javacard には **セキュアエレメント** があります。カードが�
 
 ## 🧰 必要なもの
 
-- 💳 **J3H145** の javacard。買う場合は、このガイドで使ったものがこちらです：[Alibaba の J3H145](https://www.alibaba.com/x/B2cDpJ?ck=pdp) **J3R180** も使えますが、このガイドではまだ試していません。
+- 💳 **J3H145** の javacard。買う場合は、このガイドで使ったものがこちらです：[Alibaba の J3H145](https://www.alibaba.com/x/B2cDpJ?ck=pdp) **J3R180** も使えます。SeedKeeper は試しましたが、ほかのアプレットはまだ試していません。
 - 🔌 **USB スマートカードリーダー**：パソコンにつないで、カードをチップ側から差し込む小さな箱です。カードをかざして使う NFC リーダーの **ACS ACR122U** は使わないでください。[Satochip-DIY のガイド](https://github.com/3rdIteration/Satochip-DIY#smartcard-readers)では、アプレットをインストールするときは動作が不安定で、カードを壊すおそれがあると注意しています。アプレットをインストールした後にカードを使うだけなら問題ありません。
 - 🛡️ [ShieldSigner](https://github.com/3rdIteration/seedsigner) を持っていますか？パソコンとリーダーの代わりに、ShieldSigner でもこれらのアプレットをカードにインストールできます。
 - 💻 **Mac**、**Linux**（Debian、Ubuntu、Raspberry Pi OS）または **Windows** のパソコン

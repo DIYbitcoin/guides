@@ -2,7 +2,7 @@
 
 javacard 里有一个**安全芯片**：这是一种专门用来保护机密信息（比如你的比特币密钥）的芯片，即使别人拿到了这张卡，也能保证这些信息的安全。你可以在卡上安装叫作
 **applet** 的小型应用。本指南会把四个开源比特币 applet
-中的一个安装到一张空白的 J3H145 javacard 上：
+中的一个安装到一张空白的 J3H145 或 J3R180 javacard 上：
 
 - **Satochip**：配合 Sparrow Wallet 使用的 DIY 比特币钱包
 - **Satodime**：一张不记名卡，谁拿着这张卡，卡里的比特币就归谁，就像现金一样
@@ -17,7 +17,7 @@ javacard 里有一个**安全芯片**：这是一种专门用来保护机密信�
 
 ## 🧰 需要准备的东西
 
-- 💳 一张 **J3H145** javacard。如果想买，本指南用的就是这款：[阿里巴巴上的 J3H145](https://www.alibaba.com/x/B2cDpJ?ck=pdp) **J3R180** 也可以用，但本指南还没有在它上面测试过。
+- 💳 一张 **J3H145** javacard。如果想买，本指南用的就是这款：[阿里巴巴上的 J3H145](https://www.alibaba.com/x/B2cDpJ?ck=pdp) **J3R180** 也可以用：SeedKeeper 已在它上面测试过，其他小程序还没有。
 - 🔌 一个 **USB 智能卡读卡器**：插在电脑上的小盒子，卡要芯片朝前插进去。不要用
   **ACS ACR122U**，它是一种把卡贴上去读取的 NFC
   读卡器：[Satochip-DIY 指南](https://github.com/3rdIteration/Satochip-DIY#smartcard-readers)提醒，用它安装

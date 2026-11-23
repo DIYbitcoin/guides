@@ -3,7 +3,7 @@
 Javacard'da bir **güvenli eleman** bulunur: bitcoin anahtarların gibi
 sırları, kart başkasının eline geçse bile güvende tutmak için yapılmış bir
 çip. Üzerine **applet** denen küçük uygulamalar kurabilirsin. Bu rehber,
-dört açık kaynak bitcoin applet'inden birini boş bir J3H145 javacard'a
+dört açık kaynak bitcoin applet'inden birini boş bir J3H145 veya J3R180 javacard'a
 kurar:
 
 - **Satochip:** Sparrow Wallet ile kullandığın DIY bir bitcoin cüzdanı
@@ -23,7 +23,8 @@ Applet'ler [Satochip](https://satochip.io) ve
 
 - 💳 Bir **J3H145** javacard. Satın almak istersen, bu rehberde kullanılanlar
   şunlar: [Alibaba'da J3H145](https://www.alibaba.com/x/B2cDpJ?ck=pdp)
-  Bir **J3R180** de çalışır, ancak bu rehber henüz onunla denenmedi.
+  Bir **J3R180** de çalışır: SeedKeeper onunla denendi, diğer applet'ler
+  henüz denenmedi.
 - 🔌 Bir **USB akıllı kart okuyucu**: bilgisayarına taktığın ve kartı çip
   önde olacak şekilde içine sürdüğün küçük bir kutu. Kartı üzerine
   dokundurduğun bir NFC okuyucu olan **ACS ACR122U**'yu kullanma:

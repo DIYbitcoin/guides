@@ -4,7 +4,7 @@ Una javacard tiene un **elemento seguro**: un chip hecho para guardar
 secretos como tus claves de bitcoin, aunque alguien se haga con la
 tarjeta. Puedes instalarle pequeñas apps, llamadas **applets**. Esta guía
 instala uno de cuatro applets de bitcoin de código abierto en una javacard
-J3H145 vacía:
+J3H145 o J3R180 vacía:
 
 - **Satochip:** una cartera de bitcoin DIY que usas con Sparrow Wallet
 - **Satodime:** una tarjeta al portador: quien tiene la tarjeta es dueño
@@ -24,7 +24,8 @@ Los applets son de [Satochip](https://satochip.io) y
 
 - 💳 Una javacard **J3H145**. Si quieres comprar, estas son las que se
   usaron para esta guía: [J3H145 en Alibaba](https://www.alibaba.com/x/B2cDpJ?ck=pdp)
-  Una **J3R180** también sirve, pero esta guía aún no se ha probado con una.
+  Una **J3R180** también sirve: SeedKeeper se ha probado en una, los demás
+  applets todavía no.
 - 🔌 Un **lector de tarjetas inteligentes USB**: una cajita que conectas
   al ordenador y en la que metes la tarjeta, con el chip por delante. No
   uses el **ACS ACR122U**, un lector NFC en el que apoyas la tarjeta: la

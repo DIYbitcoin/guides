@@ -4,7 +4,7 @@ Javacard mempunyai **elemen selamat**: cip yang dibina untuk menyimpan
 rahsia seperti kunci bitcoin anda dengan selamat, walaupun kad itu jatuh
 ke tangan orang lain. Anda boleh memasang aplikasi kecil padanya, yang dipanggil
 **applet**. Panduan ini memasang salah satu daripada empat applet bitcoin
-sumber terbuka pada javacard J3H145 yang kosong:
+sumber terbuka pada javacard J3H145 atau J3R180 yang kosong:
 
 - **Satochip:** dompet bitcoin DIY yang anda gunakan dengan Sparrow Wallet
 - **Satodime:** kad pembawa, jadi sesiapa yang memegang kad itu memiliki
@@ -25,7 +25,8 @@ Applet ini datang daripada [Satochip](https://satochip.io) dan
 
 - 💳 Javacard **J3H145**. Jika anda mahu membelinya, inilah kad yang
   digunakan untuk panduan ini: [J3H145 di Alibaba](https://www.alibaba.com/x/B2cDpJ?ck=pdp)
-  Javacard **J3R180** juga boleh digunakan, tetapi panduan ini belum diuji padanya.
+  Javacard **J3R180** juga boleh digunakan: SeedKeeper telah diuji padanya,
+  applet lain belum.
 - 🔌 **Pembaca kad pintar USB**: kotak kecil yang anda sambungkan ke
   komputer, lalu masukkan kad ke dalamnya, bahagian cip dahulu. Jangan
   guna **ACS ACR122U**, pembaca NFC yang anda sentuhkan kad padanya:
