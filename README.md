@@ -11,6 +11,7 @@ Step by step guides to do bitcoin yourself.
   Waveshare 3.5 inch touchscreen board
 - 🗂️ [All DIY signers](signers-list/): every signer with its boards,
   code, Telegram chat, simulator and where to buy
+- 🧰 [Useful tools](tools/): free tools for your node and signer, explained simply
 
 Website icon: 🦾 from [Twemoji](https://github.com/jdecked/twemoji),
 licensed [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/).
