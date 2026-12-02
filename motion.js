@@ -27,7 +27,7 @@
       const s = document.createElementNS(NS, 'svg');
       s.setAttribute('class', 'trace');
       s.setAttribute('aria-hidden', 'true');
-      s.innerHTML = '<rect x="1" y="1" rx="1" pathLength="100"/>';
+      s.innerHTML = '<rect x="1" y="1" rx="13" pathLength="100"/>';
       c.appendChild(s);
     });
     if (still.matches) return;

@@ -97,18 +97,24 @@ summary{cursor:pointer;padding:6px 0}
 .navdrop-menu a:hover,.navdrop-menu a:focus{background:#132013;outline:none}
 .t nav .navdrop-menu a.on{padding:6px 14px}
 
-/* Blocks on the board (board.js), like the slides' modules: a solid
-   panel with a double ring edge, so the board shows around the blocks and
-   never under text. */
-.t main:not(.docs),.t .docs-rail,.t .docs-body,.t .docs-toc{background:#0b120c;border-radius:16px;
-  box-shadow:0 0 0 1px #1f3a26,0 0 0 7px #080c08,0 0 0 8px #1b4428,0 24px 60px rgba(0,0,0,.6)}
-.t main:not(.docs){margin:40px auto 80px;padding:24px 32px 32px}
-.t .card{background:#0d150e}
+/* Blocks on the board (board.js): a solid panel with one thin edge and
+   a soft shadow, so the board shows around the blocks and never under
+   text. The home page has no wrapping block: its title sits on the
+   board, and the workbench and cards are the blocks. */
+.t .docs-rail,.t .docs-body,.t .docs-toc,.t .card,.t .scene.hero{background:#0b120c;border:1px solid #1f3a26;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.t main:not(.docs){margin:24px auto 80px}
 .t .docs-body{padding:28px 36px 36px}
 .t .docs-rail,.t .docs-toc{padding:16px 14px}
 .docs-body{--gap:56px;--pad:36px}
+/* The joints between the blocks: one thin line with a via at each end. */
+.joint{position:sticky;top:70px;display:block;height:0;z-index:1}
+.joint::before,.joint::after{content:'';position:absolute;top:0;width:var(--gap);height:8px;
+  background:radial-gradient(circle at 4px 50%,#0b120c 2px,#3a8550 2.5px,transparent 3.5px),radial-gradient(circle at calc(100% - 4px) 50%,#0b120c 2px,#3a8550 2.5px,transparent 3.5px),linear-gradient(#1f4a2b,#1f4a2b) center/100% 2px no-repeat}
+.joint::before{right:calc(100% + var(--pad))}
+.joint::after{left:calc(100% + var(--pad))}
 .docs-body:has(+ .docs-toc[hidden]) .joint::after{display:none}
-@media (max-width:900px){main.docs{padding:20px 14px 60px}.t main:not(.docs){margin:20px 12px 60px;padding:16px 16px 24px}.t .docs-body{padding:20px 18px 28px}}
+@media (max-width:1080px){.joint::after{display:none}}
+@media (max-width:900px){.joint{display:none}main.docs{padding:20px 14px 60px}.t main:not(.docs){margin:16px auto 60px}.t .docs-body{padding:20px 18px 28px}}
 main.docs{max-width:1480px;padding:40px 28px 80px}
 .docs{--ink:#e6fff0;--muted:#b9e5c3;--dim:#6f9a7a;--line:#1f3a26;--control:#2e5a38;--key:#0f1a10;--accent:#7dff9b;--accent-bg:#132013}
 .docs-layout{display:grid;grid-template-columns:230px minmax(0,1fr) auto;gap:56px;align-items:start}
@@ -162,7 +168,7 @@ main.docs{padding-top:20px}
 </style></head>
 <body><nav id="nav"></nav><main id="out"></main>
 <script src="board.js?v=3"></script>
-<script src="motion.js?v=3"></script>
+<script src="motion.js?v=4"></script>
 <script src="scenes.js?v=4"></script>
 <script>
 const q = new URLSearchParams(location.search);
