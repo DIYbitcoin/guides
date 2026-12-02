@@ -146,8 +146,8 @@ MiniBolt'un kendi [donanım gereksinimleri](https://github.com/minibolt-guide/mi
     diski seç.
 12. **Bölümler:** her şeyi tek bölümde tut: **All files in one partition
     (recommended for new users)**.
-13. Debian boot, root ve swap bölümleri olan bir tablo yapar; swap
-    istemiyoruz. Swap satırına git, **Enter**'a bas, **Delete the
+13. Debian boot, root ve swap bölümleri olan bir tablo yapar, swap
+    gerekmez. Swap satırına git, **Enter**'a bas, **Delete the
     partition**'ı seç ve **Enter**'a bas.
 14. **Finish partitioning and write changes to disk**'i seç.
 15. Debian swap bölümü olmadığını hatırlatır. Bölüm menüsüne dönmemek
@@ -155,7 +155,7 @@ MiniBolt'un kendi [donanım gereksinimleri](https://github.com/minibolt-guide/mi
 16. Kurulumu başlatmak için iki bölümü (boot ve root) **Yes** ile onayla.
 17. **Popularity contest** (kullandığın Debian paketleri hakkında anonim
     istatistik): **No**'yu seç.
-18. **Yazılım:** grafik masaüstü istemiyoruz, bu yüzden yalnızca **SSH
+18. **Yazılım:** grafik masaüstü gerekmez, bu yüzden yalnızca **SSH
     server** ve **standard system utilities** işaretli kalsın ve
     **Enter**'a bas.
 19. **Kurulum tamamlandı:** yeniden başlatmak için **Continue**'yu seç.

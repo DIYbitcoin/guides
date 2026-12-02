@@ -143,7 +143,7 @@ ask for:
 12. **Partitions:** keep everything in one partition: **All files in one
     partition (recommended for new users)**.
 13. Debian makes a table with a boot partition, a root partition and a
-    swap partition, which we don't want. Go to the swap line, press
+    swap partition, which isn't needed. Go to the swap line, press
     **Enter**, choose **Delete the partition** and press **Enter**.
 14. Choose **Finish partitioning and write changes to disk**.
 15. Debian reminds you there is no swap partition. Choose **No** so you
@@ -152,7 +152,7 @@ ask for:
     install.
 17. **Popularity contest** (anonymous statistics on the Debian packages
     you use): choose **No**.
-18. **Software:** we don't want a graphical desktop, so leave only
+18. **Software:** no graphical desktop is needed, so leave only
     **SSH server** and **standard system utilities** ticked, and press
     **Enter**.
 19. **Installation complete:** choose **Continue** to restart.

@@ -100,94 +100,94 @@ di MiniBolt chiedono:
 
 ## 🔩 Passo 1: montaggio
 
-1. Montiamo la memoria SSD NVMe nell'ODROID-M1.
-2. Colleghiamo tutti i cavi: mouse e tastiera, monitor, cavo ethernet.
-3. Colleghiamo il cavo di alimentazione per accendere l'ODROID-M1.
+1. Monta la memoria SSD NVMe nell'ODROID-M1.
+2. Collega tutti i cavi: mouse e tastiera, monitor, cavo ethernet.
+3. Collega il cavo di alimentazione per accendere l'ODROID-M1.
 
-## 🐧 Passo 2: scarichiamo Debian 12
+## 🐧 Passo 2: scarica Debian 12
 
-1. Dopo aver avviato l'ODROID-M1, in Petitboot andiamo sopra **Exit to
-   shell** e premiamo **Invio**.
-2. Digitiamo `udhcpc` e premiamo **Invio** (può aiutare a risolvere
+1. Dopo aver avviato l'ODROID-M1, in Petitboot vai su **Exit to
+   shell** e premi **Invio**.
+2. Digita `udhcpc` e premi **Invio** (può aiutare a risolvere
    eventuali problemi di connettività).
-3. Digitiamo `netboot_default` e premiamo **Invio**.
+3. Digita `netboot_default` e premi **Invio**.
 
-   ⌨️ Petitboot usa la tastiera americana, qualunque tastiera abbiate:
+   ⌨️ Petitboot usa la tastiera americana, qualunque tastiera tu abbia:
    per ottenere `_` bisogna tenere premuto **Shift** e premere il tasto a
    fianco dello **0**.
 
-4. Digitiamo `exit` e premiamo **Invio**.
-5. Ora nella schermata iniziale di Petitboot vedremo la lista delle
-   immagini disponibili. Andiamo sopra **Debian 12 (Bookworm) Netboot
-   installer** e premiamo **Invio**.
+4. Digita `exit` e premi **Invio**.
+5. Ora la schermata iniziale di Petitboot mostra la lista delle
+   immagini disponibili. Vai su **Debian 12 (Bookworm) Netboot
+   installer** e premi **Invio**.
 
 ## 💿 Passo 3: installazione di Debian 12
 
-1. **Lingua:** scegliamo **English** per una migliore comprensione (le
+1. **Lingua:** scegli **English** per una migliore comprensione (le
    traduzioni potrebbero non essere fatte bene).
-2. **Posizione geografica:** scegliamo il paese in cui viviamo, che
-   imposta il fuso orario. Se non è nel primo elenco, scegliamo
+2. **Posizione geografica:** scegli il paese in cui vivi, che
+   imposta il fuso orario. Se non è nel primo elenco, scegli
    **other**, poi il continente, poi il paese.
-3. **Localizzazione:** se Debian lo chiede, possiamo continuare in
+3. **Localizzazione:** se Debian lo chiede, puoi continuare in
    inglese selezionando **United States** o **United Kingdom**.
-4. **Tastiera:** scegliamo la disposizione della tastiera collegata.
-5. **Hostname:** scegliamo un hostname. Il dominio può rimanere vuoto.
+4. **Tastiera:** scegli la disposizione della tastiera collegata.
+5. **Hostname:** scegli un hostname. Il dominio può rimanere vuoto.
 6. **Paese del mirror:** il paese da cui Debian scarica i pacchetti: il
-   nostro, o il più vicino nell'elenco.
-7. **Mirror:** scegliamo `deb.debian.org` se è nell'elenco, perché ci
-   manda a un server veloce vicino a noi. Altrimenti va bene qualsiasi
+   tuo, o il più vicino nell'elenco.
+7. **Mirror:** scegli `deb.debian.org` se è nell'elenco, perché ti
+   manda a un server veloce vicino a te. Altrimenti va bene qualsiasi
    mirror dell'elenco.
-8. **Proxy:** se non abbiamo un proxy lasciamo vuoto il campo e premiamo
+8. **Proxy:** se non hai un proxy lascia vuoto il campo e premi
    **Invio**.
-9. **Password di root:** impostiamo la password per il superuser e
-   premiamo **Invio**.
-10. **Utente:** inventiamo un nome per l'utente non admin (non serve
-    inserire nome e cognome in full name) e impostiamo la password.
-11. **Disco:** selezioniamo **Guided: use entire disk**, poi il disco
+9. **Password di root:** imposta la password per il superuser e
+   premi **Invio**.
+10. **Utente:** inventa un nome per l'utente non admin (non serve
+    inserire nome e cognome in full name) e imposta la password.
+11. **Disco:** seleziona **Guided: use entire disk**, poi il disco
     NVMe montato nell'ODROID.
-12. **Partizioni:** lasciamo tutto in una singola partizione: **All files
+12. **Partizioni:** lascia tutto in una singola partizione: **All files
     in one partition (recommended for new users)**.
 13. Debian crea una tabella con la partizione di boot, la partizione di
-    root e anche la partizione di swap, che non vogliamo. Andiamo sulla
-    riga di swap, premiamo **Invio**, poi **Delete the partition** e
+    root e anche la partizione di swap, che non serve. Vai sulla
+    riga di swap, premi **Invio**, poi **Delete the partition** e
     **Invio**.
-14. Salviamo con **Finish partitioning and write changes to disk**.
-15. Debian ci ricorda che non abbiamo creato una partizione di swap.
-    Andiamo su **No** per non tornare al menu delle partizioni.
-16. Confermiamo le due partizioni (boot e root) con **Yes** per far
+14. Salva con **Finish partitioning and write changes to disk**.
+15. Debian ti ricorda che non c'è una partizione di swap.
+    Scegli **No** per non tornare al menu delle partizioni.
+16. Conferma le due partizioni (boot e root) con **Yes** per far
     partire l'installazione.
 17. **Popularity contest** (statistiche anonime sui pacchetti Debian
-    installati): andiamo su **No**.
-18. **Programmi da installare:** non ci interessano ambienti grafici,
-    quindi lasciamo spuntati solo **SSH server** e **standard system
-    utilities** e premiamo **Invio**.
-19. **Installazione completata:** andiamo su **Continue** per riavviare.
+    installati): scegli **No**.
+18. **Programmi da installare:** non serve un ambiente grafico,
+    quindi lascia spuntati solo **SSH server** e **standard system
+    utilities** e premi **Invio**.
+19. **Installazione completata:** scegli **Continue** per riavviare.
 
 ## 🔁 Passo 4: avvio automatico
 
-1. In Petitboot andiamo su **System configuration** e premiamo **Invio**.
+1. In Petitboot vai su **System configuration** e premi **Invio**.
 2. **Autoboot** deve essere **Enabled**.
 3. In **Boot order** deve esserci il disco montato nell'ODROID oppure
-   **Any device**. Per aggiungere il disco andiamo su **Add Device**,
-   selezioniamo il disco e **OK**. In alternativa **Clear & Boot Any**
+   **Any device**. Per aggiungere il disco vai su **Add Device**,
+   seleziona il disco e **OK**. In alternativa **Clear & Boot Any**
    imposta **Any device**.
 4. **Timeout:** Debian parte dopo x secondi dall'accensione (10 secondi
    di default, non serve cambiarlo).
-5. Andiamo su **OK**, premiamo **Invio** e riavviamo l'ODROID. Dopo il
+5. Vai su **OK**, premi **Invio** e riavvia l'ODROID. Dopo il
    riavvio, in basso a sinistra parte il conto alla rovescia per
    l'avvio di Debian 12.
 
 <details>
 <summary><b>📵 Manca la connettività?</b></summary>
 
-1. Accediamo come superuser `root` e facciamo `ping 8.8.8.8`. Se
-   otteniamo **Network is unreachable**, il dispositivo non è connesso.
-2. Eseguiamo `dhclient -v` per chiedere un indirizzo IP via DHCP. Così
-   vediamo anche il nome dell'interfaccia di rete, per esempio `eth0`.
-3. Rifacciamo `ping 8.8.8.8`: ora funziona, ma al primo riavvio il
+1. Accedi come superuser `root` e fai `ping 8.8.8.8`. Se
+   ottieni **Network is unreachable**, il dispositivo non è connesso.
+2. Esegui `dhclient -v` per chiedere un indirizzo IP via DHCP. Così
+   vedi anche il nome dell'interfaccia di rete, per esempio `eth0`.
+3. Rifai `ping 8.8.8.8`: ora funziona, ma al primo riavvio il
    problema si ripresenta.
-4. Perché `eth0` usi DHCP a ogni avvio, eseguiamo
-   `nano /etc/network/interfaces` e aggiungiamo o modifichiamo così:
+4. Perché `eth0` usi DHCP a ogni avvio, esegui
+   `nano /etc/network/interfaces` e aggiungi o modifica così:
 
    ```
    auto eth0
@@ -197,14 +197,14 @@ di MiniBolt chiedono:
    **Ctrl + X** per uscire, **y** per salvare e **Invio** per
    sovrascrivere.
 
-5. Riavviamo e verifichiamo di nuovo la connettività. Ora l'ODROID si
+5. Riavvia e verifica di nuovo la connettività. Ora l'ODROID si
    connette da solo a ogni riavvio.
 
 </details>
 
 ## 💻 Passo 5: collegamento ssh
 
-1. Apriamo il terminale del nostro computer e colleghiamoci via ssh con
+1. Apri il terminale del tuo computer e collegati via ssh con
    l'utente creato durante l'installazione e l'IP che il router ha dato
    all'ODROID:
 
@@ -215,18 +215,18 @@ di MiniBolt chiedono:
    Debian non permette di collegarsi via ssh con le credenziali del
    superuser (`root`).
 
-2. Dopo l'accesso digitiamo `su` e inseriamo la password del superuser
+2. Dopo l'accesso digita `su` e inserisci la password del superuser
    per ottenerne i privilegi.
 
 ## 📥 Passo 6: aggiornare repository e sistema
 
-1. Apriamo la lista dei repository:
+1. Apri la lista dei repository:
 
    ```bash
    nano /etc/apt/sources.list
    ```
 
-2. Cancelliamo tutte le righe e aggiungiamo queste:
+2. Cancella tutte le righe e aggiungi queste:
 
    ```
    deb http://deb.debian.org/debian/ bookworm contrib main non-free non-free-firmware
@@ -248,7 +248,7 @@ di MiniBolt chiedono:
    **Ctrl + X** per uscire, poi **y** per salvare e **Invio** per
    sovrascrivere il file.
 
-3. Aggiorniamo l'elenco dei pacchetti e i pacchetti installati:
+3. Aggiorna l'elenco dei pacchetti e i pacchetti installati:
 
    ```bash
    apt update
@@ -263,14 +263,14 @@ di MiniBolt chiedono:
 
 ## 🧅 Passo 7: installare Tor e ssh via Tor
 
-1. Installiamo tor:
+1. Installa tor:
 
    ```bash
    apt install tor
    ```
 
-2. Apriamo la configurazione con `nano /etc/tor/torrc` e in fondo
-   aggiungiamo:
+2. Apri la configurazione con `nano /etc/tor/torrc` e in fondo
+   aggiungi:
 
    ```
    HiddenServiceDir /var/lib/tor/hidden_service/
@@ -279,7 +279,7 @@ di MiniBolt chiedono:
 
    **Ctrl + X**, **y** e **Invio**.
 
-3. Riavviamo tor e vediamone lo stato (parte a ogni riavvio
+3. Riavvia tor e controllane lo stato (parte a ogni riavvio
    dell'ODROID):
 
    ```bash
@@ -290,13 +290,13 @@ di MiniBolt chiedono:
    systemctl status tor
    ```
 
-4. Vediamo il nostro indirizzo onion:
+4. Mostra il tuo indirizzo onion:
 
    ```bash
    cat /var/lib/tor/hidden_service/hostname
    ```
 
-5. Ora possiamo collegarci all'ODROID da ogni parte del mondo:
+5. Ora puoi collegarti all'ODROID da ogni parte del mondo:
 
    ```bash
    torify ssh USERNAME@YOUR_ADDRESS.onion
@@ -307,7 +307,7 @@ di MiniBolt chiedono:
 L'ultima versione di Bitcoin Core, l'hash e le firme si trovano su
 <https://bitcoincore.org/en/download/>.
 
-1. Scarichiamo il pacchetto di installazione, la checksum e le firme:
+1. Scarica il pacchetto di installazione, la checksum e le firme:
 
    ```bash
    wget https://bitcoincore.org/bin/bitcoin-core-28.0/bitcoin-28.0-aarch64-linux-gnu.tar.gz
@@ -321,7 +321,7 @@ L'ultima versione di Bitcoin Core, l'hash e le firme si trovano su
    wget https://bitcoincore.org/bin/bitcoin-core-28.0/SHA256SUMS.asc
    ```
 
-2. Verifichiamo che la checksum del file scaricato corrisponda a quella
+2. Verifica che la checksum del file scaricato corrisponda a quella
    in `SHA256SUMS`:
 
    ```bash
@@ -332,8 +332,8 @@ L'ultima versione di Bitcoin Core, l'hash e le firme si trovano su
    `bitcoin-28.0-aarch64-linux-gnu.tar.gz: OK`
 
 3. Le chiavi pubbliche degli sviluppatori di Bitcoin Core sono nel
-   repository `bitcoin-core/guix.sigs`. Probabilmente non abbiamo git,
-   quindi prima installiamolo:
+   repository `bitcoin-core/guix.sigs`. Probabilmente git non è
+   installato, quindi prima installalo:
 
    ```bash
    apt-get install git
@@ -343,20 +343,20 @@ L'ultima versione di Bitcoin Core, l'hash e le firme si trovano su
    git clone https://github.com/bitcoin-core/guix.sigs
    ```
 
-4. Importiamo le chiavi pubbliche degli sviluppatori:
+4. Importa le chiavi pubbliche degli sviluppatori:
 
    ```bash
    gpg --import guix.sigs/builder-keys/*
    ```
 
-5. Verifichiamo le firme del file `SHA256SUMS.asc`:
+5. Verifica le firme del file `SHA256SUMS.asc`:
 
    ```bash
    gpg --verify SHA256SUMS.asc
    ```
 
    ✅ Per ogni sviluppatore dovrebbe comparire `gpg: Good signature from "...."`,
-   cioè la firma è valida. Possiamo ignorare eventuali warning.
+   cioè la firma è valida. Puoi ignorare eventuali warning.
 
 🔒 Perché è importante:
 
@@ -367,26 +367,26 @@ L'ultima versione di Bitcoin Core, l'hash e le firme si trovano su
 
 ## ⚙️ Passo 9: installare Bitcoin Core e avviare la sincronizzazione
 
-1. Scompattiamo il pacchetto:
+1. Scompatta il pacchetto:
 
    ```bash
    tar xzvf bitcoin-28.0-aarch64-linux-gnu.tar.gz
    ```
 
-2. Installiamo Bitcoin Core:
+2. Installa Bitcoin Core:
 
    ```bash
    install -m 0755 -o root -g root -t /usr/local/bin bitcoin-28.0/bin/*
    ```
 
-3. Avviamo la sincronizzazione:
+3. Avvia la sincronizzazione:
 
    ```bash
    bitcoind
    ```
 
-4. Configurazione casalinga: apriamo `bitcoin.conf` con
-   `nano ~/.bitcoin/bitcoin.conf` e aggiungiamo:
+4. Configurazione casalinga: apri `bitcoin.conf` con
+   `nano ~/.bitcoin/bitcoin.conf` e aggiungi:
 
    ```ini
    daemon=1
@@ -434,11 +434,11 @@ systemctl status bitcoind
 
 ## 🧅 Passo 10: Bitcoin Core solo su Tor
 
-Configuriamo Bitcoin Core per connettersi ed essere raggiungibile solo
+Configura Bitcoin Core per connettersi ed essere raggiungibile solo
 sotto rete Tor.
 
-1. Apriamo la configurazione di tor con `nano /etc/tor/torrc` e alla fine
-   aggiungiamo:
+1. Apri la configurazione di tor con `nano /etc/tor/torrc` e alla fine
+   aggiungi:
 
    ```
    HiddenServiceDir /var/lib/tor/bitcoin-service/
@@ -447,20 +447,20 @@ sotto rete Tor.
 
    **Ctrl + X**, **y** e **Invio**.
 
-2. Riavviamo tor:
+2. Riavvia tor:
 
    ```bash
    systemctl restart tor
    ```
 
-3. Vediamo l'indirizzo onion di Bitcoin Core:
+3. Mostra l'indirizzo onion di Bitcoin Core:
 
    ```bash
    cat /var/lib/tor/bitcoin-service/hostname
    ```
 
-4. Apriamo `bitcoin.conf` con `nano ~/.bitcoin/bitcoin.conf` e
-   aggiungiamo:
+4. Apri `bitcoin.conf` con `nano ~/.bitcoin/bitcoin.conf` e
+   aggiungi:
 
    ```ini
    proxy=127.0.0.1:9050
@@ -477,10 +477,10 @@ sotto rete Tor.
 | `proxy=127.0.0.1:9050` | Bitcoin Core usa il proxy Tor |
 | `listen=1` | Il nodo accetta connessioni in entrata |
 | `bind=127.0.0.1:8333=onion` | Connessioni in entrata solo attraverso Tor |
-| `externalip=ADDRESS.onion` | Sostituiamo `ADDRESS.onion` con l'indirizzo onion ottenuto prima |
+| `externalip=ADDRESS.onion` | Sostituisci `ADDRESS.onion` con l'indirizzo onion ottenuto prima |
 | `onlynet=onion` | Connessioni in uscita solo sulla rete Tor |
 
-5. Riavviamo Bitcoin Core: lo arrestiamo e lo riavviamo in modalità
+5. Riavvia Bitcoin Core: arrestalo e riavvialo in modalità
    demone (processo in background):
 
    ```bash
@@ -491,17 +491,17 @@ sotto rete Tor.
    bitcoind -daemon
    ```
 
-6. Verifichiamo le reti:
+6. Verifica le reti:
 
    ```bash
    bitcoin-cli getnetworkinfo
    ```
 
-   ✅ Sotto `networks` vediamo `ipv4`, `ipv6`, `onion`, `i2p` e `cjdns`.
+   ✅ Sotto `networks` compaiono `ipv4`, `ipv6`, `onion`, `i2p` e `cjdns`.
    Solo `onion` ha `reachable` a `true`, tutte le altre sono `false`.
-   Sotto `localaddresses` vediamo solo il nostro indirizzo onion.
+   Sotto `localaddresses` c'è solo il tuo indirizzo onion.
 
-7. Verifichiamo i peer a cui ci colleghiamo o che si collegano a noi:
+7. Verifica i peer a cui il nodo si collega o che si collegano al nodo:
 
    ```bash
    bitcoin-cli getpeerinfo
@@ -515,27 +515,27 @@ sotto rete Tor.
 <details>
 <summary><b>🔄 Cambiare l'indirizzo onion di Bitcoin Core</b></summary>
 
-1. Rimuoviamo la cartella `bitcoin-service`, che contiene la chiave
+1. Rimuovi la cartella `bitcoin-service`, che contiene la chiave
    privata che genera l'indirizzo onion:
 
    ```bash
    rm -r /var/lib/tor/bitcoin-service/
    ```
 
-2. Riavviamo tor, che rigenera la cartella con una nuova chiave pubblica
+2. Riavvia tor, che rigenera la cartella con una nuova chiave pubblica
    e privata:
 
    ```bash
    systemctl restart tor
    ```
 
-3. Verifichiamo il nuovo indirizzo onion:
+3. Verifica il nuovo indirizzo onion:
 
    ```bash
    cat /var/lib/tor/bitcoin-service/hostname
    ```
 
-4. Riavviamo Bitcoin Core:
+4. Riavvia Bitcoin Core:
 
    ```bash
    bitcoin-cli stop
@@ -552,25 +552,25 @@ sotto rete Tor.
 electrs è un electrum server scritto nel linguaggio di programmazione
 Rust, quindi serve Rust sul dispositivo.
 
-1. Prima installiamo `curl`:
+1. Prima installa `curl`:
 
    ```bash
    apt install curl
    ```
 
-2. Installiamo Rust:
+2. Installa Rust:
 
    ```bash
    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
    ```
 
-   Quando chiede un'opzione di installazione, digitiamo **1** e premiamo
+   Quando chiede un'opzione di installazione, digita **1** e premi
    **Invio** per l'installazione predefinita.
 
 3. Alla fine consiglia di riavviare la shell. Basta fare logout e
    rientrare (o tornare superuser con `su`) per usare i comandi di Rust.
 
-4. Installiamo `clang`, `cmake` e `build-essential`:
+4. Installa `clang`, `cmake` e `build-essential`:
 
    ```bash
    apt install clang cmake build-essential -y
@@ -578,7 +578,7 @@ Rust, quindi serve Rust sul dispositivo.
 
 ## 🔎 Passo 12: download di electrs
 
-1. Verifichiamo l'ultima versione di electrs su
+1. Verifica l'ultima versione di electrs su
    <https://github.com/romanz/electrs>. In questo caso è la 0.10.7:
 
    ```bash
@@ -588,13 +588,13 @@ Rust, quindi serve Rust sul dispositivo.
    (Se l'ultima versione è per esempio 0.10.9, il valore tra virgolette
    va cambiato.)
 
-2. Scarichiamo quella versione:
+2. Scarica quella versione:
 
    ```bash
    git clone --branch v$VERSION https://github.com/romanz/electrs.git
    ```
 
-3. Entriamo nella cartella `electrs` appena creata e importiamo la chiave
+3. Entra nella cartella `electrs` appena creata e importa la chiave
    dello sviluppatore:
 
    ```bash
@@ -605,7 +605,7 @@ Rust, quindi serve Rust sul dispositivo.
    curl https://romanzey.de/pgp.txt | gpg --import
    ```
 
-4. Verifichiamo la firma dello sviluppatore:
+4. Verifica la firma dello sviluppatore:
 
    ```bash
    git verify-tag v$VERSION
@@ -615,20 +615,20 @@ Rust, quindi serve Rust sul dispositivo.
 
 ## 🏗️ Passo 13: compilare e installare electrs
 
-1. Sempre dentro la cartella `electrs` avviamo la compilazione. Richiede
-   parecchio tempo, quindi armarsi di pazienza 😄
+1. Sempre dentro la cartella `electrs` avvia la compilazione. Richiede
+   parecchio tempo, quindi armati di pazienza 😄
 
    ```bash
    cargo build --locked --release
    ```
 
-2. Installiamo electrs:
+2. Installa electrs:
 
    ```bash
    install -m 0755 -o root -g root -t /usr/local/bin ./target/release/electrs
    ```
 
-3. Verifichiamo l'installazione controllando la versione:
+3. Verifica l'installazione controllando la versione:
 
    ```bash
    electrs --version
@@ -636,14 +636,14 @@ Rust, quindi serve Rust sul dispositivo.
 
 ## 📝 Passo 14: impostazioni bitcoin.conf per electrs
 
-1. Arrestiamo Bitcoin Core:
+1. Arresta Bitcoin Core:
 
    ```bash
    bitcoin-cli stop
    ```
 
-2. Apriamo `bitcoin.conf` con `nano ~/.bitcoin/bitcoin.conf` e
-   aggiungiamo:
+2. Apri `bitcoin.conf` con `nano ~/.bitcoin/bitcoin.conf` e
+   aggiungi:
 
    ```ini
    server=1
@@ -663,7 +663,7 @@ Rust, quindi serve Rust sul dispositivo.
 | `rpcallowip=127.0.0.1` | Quali indirizzi IP possono usare l'RPC del nodo: qui solo i programmi sulla stessa macchina |
 | `whitelist=download@127.0.0.1` | I programmi sulla stessa macchina possono scaricare blocchi e transazioni senza restrizioni, anche se altre regole del nodo li limiterebbero (es: `maxuploadtarget=500`). In sostanza electrs accede liberamente ai dati del nodo |
 
-3. Riavviamo Bitcoin Core:
+3. Riavvia Bitcoin Core:
 
    ```bash
    bitcoind -daemon
@@ -671,14 +671,14 @@ Rust, quindi serve Rust sul dispositivo.
 
 ## 📝 Passo 15: config.toml di electrs
 
-1. Dentro la cartella dove è stato installato electrs creiamo il file di
+1. Dentro la cartella dove è stato installato electrs crea il file di
    configurazione:
 
    ```bash
    nano config.toml
    ```
 
-2. Aggiungiamo queste righe:
+2. Aggiungi queste righe:
 
    ```toml
    # bitcoin core configuration
@@ -697,7 +697,7 @@ Rust, quindi serve Rust sul dispositivo.
 
 | Impostazione | Cosa fa |
 |---|---|
-| `auth = "USER:PASSWORD"` | Sostituiamo `USER` e `PASSWORD` con le stesse credenziali di `bitcoin.conf`, per autenticarci via RPC |
+| `auth = "USER:PASSWORD"` | Sostituisci `USER` e `PASSWORD` con le stesse credenziali di `bitcoin.conf`, per autenticarti via RPC |
 | `daemon_rpc_addr = "127.0.0.1:8332"` | Indirizzo e porta RPC del nodo: `127.0.0.1` è la stessa macchina, `8332` la porta RPC predefinita di Bitcoin Core |
 | `daemon_p2p_addr = "127.0.0.1:8333"` | Indirizzo e porta P2P del nodo: `8333` è la porta P2P predefinita di Bitcoin Core |
 | `db_dir = ".electrum"` | La cartella dove electrs salva il suo database |
@@ -707,20 +707,20 @@ Rust, quindi serve Rust sul dispositivo.
 
 ## ⏳ Passo 16: indicizzazione di electrs
 
-1. Dentro la cartella di electrs avviamo l'indicizzazione dei blocchi:
+1. Dentro la cartella di electrs avvia l'indicizzazione dei blocchi:
 
    ```bash
    electrs --conf config.toml
    ```
 
-2. Lasciamo il terminale aperto finché tutta la rete è indicizzata. Ci
+2. Lascia il terminale aperto finché tutta la rete è indicizzata. Ci
    può impiegare molte ore: nella presentazione è partita il 5 dicembre
    alle 6:21 ed è finita il 6 dicembre all'1:24, dopo 19 ore e 3 minuti.
 
 ## 🧅 Passo 17: electrs su Tor
 
-1. Apriamo la configurazione di tor con `nano /etc/tor/torrc` e alla fine
-   aggiungiamo:
+1. Apri la configurazione di tor con `nano /etc/tor/torrc` e alla fine
+   aggiungi:
 
    ```
    HiddenServiceDir /var/lib/tor/electrs_hidden_service/
@@ -730,13 +730,13 @@ Rust, quindi serve Rust sul dispositivo.
 
    **Ctrl + X**, **y** e **Invio**.
 
-2. Riavviamo tor:
+2. Riavvia tor:
 
    ```bash
    systemctl restart tor
    ```
 
-3. Vediamo l'indirizzo onion di electrs:
+3. Mostra l'indirizzo onion di electrs:
 
    ```bash
    cat /var/lib/tor/electrs_hidden_service/hostname
@@ -745,21 +745,21 @@ Rust, quindi serve Rust sul dispositivo.
 <details>
 <summary><b>🔄 Cambiare l'indirizzo onion di electrs</b></summary>
 
-1. Rimuoviamo la cartella `electrs_hidden_service`, che contiene la
+1. Rimuovi la cartella `electrs_hidden_service`, che contiene la
    chiave privata che genera l'indirizzo onion:
 
    ```bash
    rm -r /var/lib/tor/electrs_hidden_service/
    ```
 
-2. Riavviamo tor, che rigenera la cartella con una nuova chiave pubblica
+2. Riavvia tor, che rigenera la cartella con una nuova chiave pubblica
    e privata:
 
    ```bash
    systemctl restart tor
    ```
 
-3. Verifichiamo il nuovo indirizzo onion:
+3. Verifica il nuovo indirizzo onion:
 
    ```bash
    cat /var/lib/tor/electrs_hidden_service/hostname

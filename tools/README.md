@@ -1,6 +1,6 @@
 # 🧰 Useful tools
 
-Free tools made by other bitcoin people that help with what our guides
+Free tools made by other bitcoin people that help with what these guides
 set up. Each entry says what it does, how to use it and why it helps.
 
 ## 🖥️ Node tools
@@ -38,8 +38,8 @@ connected, with a tick or a cross for each check and charts below.
 3. When you are done, delete the copy in Downloads.
 
 🔒 **Privacy:** `peers.dat` holds no keys, coins or wallet, only
-addresses of other nodes. We read the page's code: it opens the file
-inside your browser and sends nothing anywhere. Still, don't post the
+addresses of other nodes. The page's code opens the file inside
+your browser and sends nothing anywhere. Still, don't post the
 file or screenshots of it, since the list can help someone pick out
 your node.
 

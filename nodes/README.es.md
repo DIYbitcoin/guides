@@ -149,7 +149,7 @@ de MiniBolt piden:
 12. **Particiones:** deja todo en una sola partición: **All files in one
     partition (recommended for new users)**.
 13. Debian crea una tabla con una partición de arranque, una de root y
-    una de swap, que no queremos. Ve a la línea de swap, pulsa
+    una de swap, que no hace falta. Ve a la línea de swap, pulsa
     **Enter**, elige **Delete the partition** y pulsa **Enter**.
 14. Elige **Finish partitioning and write changes to disk**.
 15. Debian te recuerda que no hay partición de swap. Elige **No** para no
@@ -158,7 +158,7 @@ de MiniBolt piden:
     empezar la instalación.
 17. **Popularity contest** (estadísticas anónimas de los paquetes Debian
     que usas): elige **No**.
-18. **Software:** no queremos escritorio gráfico, así que deja marcados
+18. **Software:** no hace falta escritorio gráfico, así que deja marcados
     solo **SSH server** y **standard system utilities** y pulsa
     **Enter**.
 19. **Instalación terminada:** elige **Continue** para reiniciar.

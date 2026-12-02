@@ -148,7 +148,7 @@ menyenaraikan:
 12. **Partisi:** simpan semuanya dalam satu partisi: **All files in one
     partition (recommended for new users)**.
 13. Debian membuat jadual dengan partisi boot, partisi root dan partisi
-    swap, yang kita tidak mahu. Pergi ke baris swap, tekan **Enter**,
+    swap, yang tidak diperlukan. Pergi ke baris swap, tekan **Enter**,
     pilih **Delete the partition** dan tekan **Enter**.
 14. Pilih **Finish partitioning and write changes to disk**.
 15. Debian mengingatkan bahawa tiada partisi swap. Pilih **No** supaya
@@ -157,7 +157,7 @@ menyenaraikan:
     memasang.
 17. **Popularity contest** (statistik tanpa nama tentang pakej Debian
     yang anda guna): pilih **No**.
-18. **Perisian:** kita tidak mahu desktop grafik, jadi tandakan hanya
+18. **Perisian:** desktop grafik tidak diperlukan, jadi tandakan hanya
     **SSH server** dan **standard system utilities**, kemudian tekan
     **Enter**.
 19. **Pemasangan selesai:** pilih **Continue** untuk mula semula.

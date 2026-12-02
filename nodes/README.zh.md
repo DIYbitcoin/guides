@@ -114,12 +114,12 @@ MiniBolt 自己的[硬件要求](https://github.com/minibolt-guide/minibolt/blob
 10. **用户：** 给普通（非管理员）用户起个名字（不用填全名），再设置密码。
 11. **硬盘：** 选 **Guided: use entire disk**，然后选你装上的 NVMe 硬盘。
 12. **分区：** 全部放在一个分区里：**All files in one partition (recommended for new users)**。
-13. Debian 会生成一张表，里面有 boot 分区、root 分区和 swap 分区，我们不要 swap。移到 swap 那一行，按 **Enter**，选 **Delete the partition**，按 **Enter**。
+13. Debian 会生成一张表，里面有 boot 分区、root 分区和 swap 分区，swap 分区用不上。移到 swap 那一行，按 **Enter**，选 **Delete the partition**，按 **Enter**。
 14. 选 **Finish partitioning and write changes to disk**。
 15. Debian 会提醒你没有 swap 分区。选 **No**，不要回到分区菜单。
 16. 用 **Yes** 确认两个分区（boot 和 root），开始安装。
 17. **Popularity contest**（关于你使用的 Debian 软件包的匿名统计）：选 **No**。
-18. **软件：** 我们不要图形桌面，所以只勾选 **SSH server** 和 **standard system utilities**，按 **Enter**。
+18. **软件：** 不需要图形桌面，所以只勾选 **SSH server** 和 **standard system utilities**，按 **Enter**。
 19. **安装完成：** 选 **Continue** 重启。
 
 ## 🔁 第 4 步：让 Debian 自动启动
