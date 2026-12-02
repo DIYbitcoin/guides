@@ -4,8 +4,7 @@ FOSS projects to contribute to: code, tests, translations, docs, bug reports.
 
 ## 🧭 How to contribute
 
-Every project has its own rules for issues and pull requests (PRs).
-Before you start:
+Every project has its own rules for issues and PRs. Before you start:
 
 1. **Read the project's own rules first.** Its CONTRIBUTING.md, linked
    in the tables, says how it wants issues, PRs, commit messages and
