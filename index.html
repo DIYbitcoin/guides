@@ -150,6 +150,7 @@ main.docs{padding-top:20px}
 </style></head>
 <body><nav id="nav"></nav><main id="out"></main>
 <script src="motion.js"></script>
+<script src="scenes.js"></script>
 <script>
 const q = new URLSearchParams(location.search);
 /* The signers list is now the start of the DIY signers guide. */
@@ -220,7 +221,8 @@ function render() {
   if (page === 'home') {
     out.className = '';
     out.innerHTML = `<h1>${L.title}</h1><p>${L.sub}</p><div class="cards">` +
-      L.guides.map(g => `<a class="card" href="${href(g[0])}"><h3>${g[1]}</h3><p>${g[2]}</p></a>`).join('') + `</div>`;
+      L.guides.map(g => `<a class="card" data-g="${g[0]}" href="${href(g[0])}"><h3>${g[1]}</h3><p>${g[2]}</p></a>`).join('') + `</div>`;
+    if (window.Scenes) Scenes.home(out);
     if (window.Motion) Motion.home(out);
     return Promise.resolve();
   }
@@ -364,6 +366,19 @@ function showTopic(hash, opened) {
   const el = hash && document.getElementById(hash);
   const target = (el && el.closest('.topic')) || sections[0];
   sections.forEach(s => { s.hidden = s !== target; });
+  /* Each sidebar section opens with a picture of what it is about; pages
+     without sections get one per topic. */
+  if (window.Scenes && !target.querySelector(':scope > .scene')) {
+    const grp = GROUPS[page] && GROUPS[page].find(g => g[0] === +target.id.slice(1));
+    const key = GROUPS[page] ? grp && `${page}-${grp[2]}` : `${page}-${target.id}`;
+    if (key && Scenes.has(key)) {
+      const box = document.createElement('div');
+      box.className = 'scene';
+      const top = target.querySelector(':scope > h1, :scope > h2');
+      if (top) top.after(box); else target.prepend(box);
+      Scenes.mount(box, key);
+    }
+  }
   if (window.Motion) Motion.topic(target, page);
   const head = target.querySelector('h1, h2');
   if (head && !head.dataset.clean) { head.dataset.clean = 1; const n = head.firstChild; if (n && n.nodeType === 3) n.textContent = noEmoji(n.textContent); }

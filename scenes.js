@@ -1,0 +1,612 @@
+/* Animated line drawings of the hardware and software each part of the
+   guides is about, in the style of the slides: parts draw themselves in
+   with glowing traces, boards stack in layers, packets run along traces,
+   screens flicker on. Generic devices only and no words, so every
+   language shows the same pictures. A scene only moves while it is on
+   screen; with reduced motion it shows as a finished still picture. */
+(() => {
+  const NS = 'http://www.w3.org/2000/svg';
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const S = window.Scenes = {};
+
+  /* ---------- shared filters, pattern and styles ---------- */
+  const defs = document.createElement('div');
+  defs.innerHTML = `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<!-- Straight lines have no height or width, so the glow regions are set in page units, not by the line's own box. -->
+<filter id="sg-glow" filterUnits="userSpaceOnUse" x="-500" y="-500" width="2400" height="1400"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="sg-bloom" filterUnits="userSpaceOnUse" x="-500" y="-500" width="2400" height="1400"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="sg-blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+<pattern id="sg-grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#11221a" stroke-width="1"/><circle cx="0" cy="0" r="1.3" fill="#1c3a25"/></pattern>
+<radialGradient id="sg-fade-g" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<mask id="sg-fade" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#sg-fade-g)"/></mask>
+<linearGradient id="sg-scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14402a"/><stop offset="1" stop-color="#081a0e"/></linearGradient>
+<linearGradient id="sg-shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7dff9b" stop-opacity="0"/><stop offset=".5" stop-color="#e6fff0" stop-opacity=".55"/><stop offset="1" stop-color="#7dff9b" stop-opacity="0"/></linearGradient>
+</defs></svg>`;
+  document.addEventListener('DOMContentLoaded', () => document.body.appendChild(defs.firstChild));
+  const css = document.createElement('style');
+  css.textContent = `
+.scene{position:relative;margin:4px 0 28px;border:1px solid #1f3a26;border-radius:12px;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 35%,#102014 0%,#0b120c 60%,#0a0f0a 100%);box-shadow:inset 0 0 40px rgba(0,0,0,.5)}
+.scene::after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px);opacity:.5}
+.scene.hero{margin:26px 0 6px}
+.scene.mini{margin:-18px -18px 16px;border:0;border-bottom:1px solid #1f3a26;border-radius:0;box-shadow:none}
+.scene svg{display:block;width:100%;height:auto;transition:transform .5s ease-out;transform-origin:50% 50%}
+.sg .grid{fill:url(#sg-grid)}
+.sg .ln{fill:none;stroke:#3a8550;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sg .fl{fill:#0e1a10;stroke:#3a8550;stroke-width:2;stroke-linejoin:round;transition:stroke .4s}
+.sg .hi{fill:none;stroke:#7dff9b;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;filter:url(#sg-glow)}
+.sg .tr{fill:none;stroke:#173322;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.sg .tl{fill:none;stroke:#7dff9b;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.45;filter:url(#sg-glow)}
+.sg .gold{fill:none;stroke:#d8b35c;stroke-width:1.6;stroke-linecap:round}
+.sg .gfill{fill:#2b2310;stroke:#d8b35c;stroke-width:1.8;transition:fill .4s}
+.sg .gfill.on{fill:#6b5520;filter:url(#sg-glow)}
+.sg .wr{fill:none;stroke:#e0605a;stroke-width:2.4;stroke-linecap:round}
+.sg .wb{fill:none;stroke:#7a8a80;stroke-width:2.4;stroke-linecap:round}
+.sg .dash{stroke-dasharray:4 6}
+.sg .scr{fill:#050d07;stroke:#3a8550;stroke-width:1.6;transition:fill .5s}
+.sg .scr.on{fill:url(#sg-scr)}
+.sg .ui{fill:#4fb36a;opacity:0;transition:opacity .35s}
+.sg .uih{fill:#7dff9b;filter:url(#sg-glow)}
+.sg .ring{fill:none;stroke:#7dff9b;stroke-width:3}
+.sg .chk{fill:none;stroke:#7dff9b;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.sg .sui.on .ui,.sg .ui.on{opacity:1}
+.sg .led{fill:#16301f;transition:fill .25s}
+.sg .led.on{fill:#7dff9b;filter:url(#sg-bloom)}
+.sg .pk{fill:#eafff0;filter:url(#sg-bloom)}
+.sg .px{fill:#7dff9b;opacity:0;transition:opacity .25s}
+.sg .qrg.on .px,.sg .px.on{opacity:1}
+.sg .qf{fill:none;stroke:#7dff9b;stroke-width:2.4;opacity:0;transition:opacity .3s}
+.sg .qrg.on .qf,.sg .qrg.fix .qf{opacity:1}
+.sg .bar{fill:#7dff9b;transform-box:fill-box;transform-origin:0 50%;transform:scaleX(0);filter:url(#sg-glow)}
+.sg .shd{fill:#000;opacity:.5;filter:url(#sg-blur)}
+.sg .beam{fill:#7dff9b;opacity:0;transition:opacity .4s}
+.sg .beam.on{opacity:.09}
+.sg .blk{transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .5s}
+.sg .blk.new .fl{stroke:#7dff9b}
+.sg .lay{transition:transform .9s cubic-bezier(.3,1.25,.5,1),opacity .5s}
+.sg .dim{opacity:.28;transition:opacity .8s}
+.sg [data-dev]{transition:opacity .35s}
+.sg.focusing [data-dev]:not(.focus){opacity:.25}
+.sg .focus .fl,.sg .focus .ln{stroke:#7dff9b}
+.sg .fl.focus{stroke:#7dff9b;fill:#1d4a2a;filter:url(#sg-glow)}
+.sg .cur{animation:sg-blink 1s steps(1) infinite}
+@keyframes sg-blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.scene svg,.sg .blk,.sg .lay{transition:none}.sg .cur{animation:none}}`;
+  document.head.appendChild(css);
+
+  /* ---------- drawing helpers ---------- */
+  const R = (x, y, w, h, c, rx = 0, more = '') => `<rect x="${+x.toFixed(1)}" y="${+y.toFixed(1)}" width="${+w.toFixed(1)}" height="${+h.toFixed(1)}" rx="${rx}" class="${c}" ${more}/>`;
+  const C = (cx, cy, r, c, more = '') => `<circle cx="${+cx.toFixed(1)}" cy="${+cy.toFixed(1)}" r="${r}" class="${c}" ${more}/>`;
+  const P = (d, c, more = '') => `<path d="${d}" class="${c}" ${more}/>`;
+  const L = (x1, y1, x2, y2, c, more = '') => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${c}" ${more}/>`;
+  const trace = (d, k) => P(d, 'tr') + P(d, 'tl', `data-k="${k}"`);
+  const rnd = seed => () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+
+  const chip = (x, y, w, h) => {
+    let s = R(x, y, w, h, 'fl', 2);
+    const n = Math.max(2, Math.round(h / 8));
+    for (let i = 0; i < n; i++) { const py = y + 4 + i * (h - 8) / (n - 1); s += L(x - 4, py, x, py, 'ln') + L(x + w, py, x + w + 4, py, 'ln'); }
+    return s;
+  };
+  const screenUI = (sx, sy, sw, sh, kind) => {
+    let u = '';
+    if (kind === 'menu' || kind === 'menu2') for (let i = 0; i < 4; i++) {
+      const rh = Math.max(4, (sh - 16) / 4 - 6);
+      u += R(sx + 9, sy + 9 + i * (sh - 12) / 4, (sw - 18) * [.78, .56, .66, .46][i], rh, 'ui' + (i === (kind === 'menu2' ? 1 : 0) ? ' uih' : ''), 2);
+    }
+    if (kind === 'grid') { const cw = (sw - 30) / 3, ch = (sh - 24) / 2; for (let r = 0; r < 2; r++) for (let c = 0; c < 3; c++) u += R(sx + 8 + c * (cw + 7), sy + 8 + r * (ch + 8), cw, ch, 'ui' + (r + c === 0 ? ' uih' : ''), 3); }
+    if (kind === 'ring') { const cx = sx + sw / 2, cy = sy + sh / 2, r = Math.min(sw, sh) * .3; u += `<circle cx="${cx}" cy="${cy}" r="${r}" class="ui ring"/>` + C(cx, cy, r * .32, 'ui uih'); }
+    if (kind === 'qrs') { const q = Math.min(sw, sh) - 14, p = q / 9, r2 = rnd(11); for (let i = 0; i < 9; i++) for (let j = 0; j < 9; j++) if (r2() < .5 || (i < 2 && j < 2) || (i > 6 && j < 2) || (i < 2 && j > 6)) u += R(sx + (sw - q) / 2 + i * p, sy + 7 + j * p, p - .8, p - .8, 'ui uih'); }
+    if (kind === 'tick') { const cx = sx + sw / 2, cy = sy + sh / 2; u += P(`M${cx - 22} ${cy} l14 14 l30 -30`, 'ui chk'); }
+    return u;
+  };
+  /* A signer board seen from the front: screen, buttons, LED, chip,
+     camera and a USB port at the bottom. */
+  const signer = (x, y, w, h, kind = 'menu', id = 's') => {
+    const sx = x + 12, sy = y + 12, sw = w - 24, sh = Math.round(h * .55);
+    return `<g data-k="${id}">` + R(x, y, w, h, 'fl', 10) +
+      [[x + 7, y + 7], [x + w - 7, y + 7], [x + 7, y + h - 7], [x + w - 7, y + h - 7]].map(([a, b]) => C(a, b, 2.4, 'ln')).join('') +
+      R(sx, sy, sw, sh, 'scr', 4, `data-k="${id}scr"`) + `<g class="sui" data-k="${id}ui">${screenUI(sx, sy, sw, sh, kind)}</g>` +
+      R(x + w / 2 - 32, sy + sh + 9, 22, 7, 'ln', 3) + R(x + w / 2 + 10, sy + sh + 9, 22, 7, 'ln', 3) +
+      C(x + w / 2, y + 6, 3, 'led', `data-k="${id}led"`) +
+      chip(x + 15, y + h - 28, 22, 16) + C(x + w - 24, y + h - 21, 8, 'ln') + C(x + w - 24, y + h - 21, 3.2, 'hi') +
+      R(x + w / 2 - 11, y + h - 2, 22, 7, 'fl', 2) + '</g>';
+  };
+  const laptop = (x, y, w, id = 'l', extra = '') => {
+    const h = Math.round(w * .62), sx = x + 8, sy = y + 8, sw = w - 16, sh = h - 16;
+    return `<g data-k="${id}">` + R(x, y, w, h, 'fl', 8) + R(sx, sy, sw, sh, 'scr', 3, `data-k="${id}scr"`) +
+      `<g class="sui" data-k="${id}ui">` + R(sx + 8, sy + 8, sw - 16, 5, 'ui', 2) + R(sx + 8, sy + 20, (sw - 16) * .45, 11, 'ui uih', 2) +
+      [0, 1, 2].map(i => R(sx + 8, sy + 40 + i * 11, (sw - 16) * [.55, .42, .5][i], 5, 'ui', 2)).join('') + '</g>' + extra +
+      P(`M${x - 14} ${y + h + 2}H${x + w + 14}l-10 12H${x - 4}z`, 'fl') + L(x + w / 2 - 22, y + h + 8, x + w / 2 + 22, y + h + 8, 'ln') + '</g>';
+  };
+  const phone = (x, y, w, h, id = 'p') => `<g data-k="${id}">` + R(x, y, w, h, 'fl', 13) + R(x + 6, y + 16, w - 12, h - 30, 'scr', 4, `data-k="${id}scr"`) +
+    L(x + w / 2 - 10, y + 8, x + w / 2 + 10, y + 8, 'ln') + `<g class="sui" data-k="${id}ui">` + R(x + 12, y + 24, w - 24, 10, 'ui uih', 2) +
+    [0, 1, 2, 3].map(i => R(x + 12, y + 44 + i * 12, (w - 24) * [.8, .6, .7, .5][i], 5, 'ui', 2)).join('') + '</g>' + '</g>';
+  /* A mini PC: vents, power and activity LEDs, a drive bay. */
+  const minipc = (x, y, w, h, id = 'n') => {
+    let v = '';
+    for (let i = 0; i < 8; i++) v += L(x + w - 66 + i * 7, y + 18, x + w - 66 + i * 7, y + h - 18, 'ln');
+    return `<g data-k="${id}">` + R(x + 8, y + h, 16, 5, 'fl', 2) + R(x + w - 24, y + h, 16, 5, 'fl', 2) + R(x, y, w, h, 'fl', 9) + L(x + 6, y + 8, x + w - 6, y + 8, 'ln') + v +
+      C(x + 22, y + 26, 7, 'ln') + L(x + 22, y + 21, x + 22, y + 26, 'ln') +
+      C(x + 40, y + 26, 3.4, 'led', `data-k="${id}led"`) + C(x + 52, y + 26, 3.4, 'led', `data-k="${id}act"`) +
+      R(x + 14, y + h - 30, w * .42, 14, 'ln', 3) + L(x + 22, y + h - 23, x + 14 + w * .42 - 10, y + h - 23, 'ln') + '</g>';
+  };
+  const card = (x, y, w, h, id = 'c') => {
+    const cx = x + w * .14, cy = y + h * .36, cw = w * .22, ch = h * .34;
+    return `<g data-k="${id}">` + R(x, y, w, h, 'fl', 9) + R(cx, cy, cw, ch, 'gfill', 4, `data-k="${id}chip"`) +
+      L(cx + cw / 2, cy, cx + cw / 2, cy + ch, 'gold') + L(cx, cy + ch / 3, cx + cw, cy + ch / 3, 'gold') + L(cx, cy + ch * 2 / 3, cx + cw, cy + ch * 2 / 3, 'gold') +
+      L(x + w * .5, y + h * .72, x + w - 14, y + h * .72, 'ln') + L(x + w * .5, y + h * .84, x + w - 30, y + h * .84, 'ln') +
+      C(x + w - 20, y + 18, 7, 'ln') + C(x + w - 30, y + 18, 7, 'ln') + '</g>';
+  };
+  const reader = (x, y, w, h, id = 'r') => `<g data-k="${id}">` + R(x, y, w, h, 'fl', 9) + R(x + 12, y - 4, w - 24, 8, 'fl', 3) +
+    L(x + 16, y + h - 14, x + 50, y + h - 14, 'ln') + C(x + w - 16, y + h - 15, 4, 'led', `data-k="${id}led"`) + '</g>';
+  const server = (x, y, w, h, id = 'sv') => `<g data-k="${id}">` + [0, 1, 2].map(i => R(x, y + i * h / 3, w, h / 3 - 3, 'fl', 3) + C(x + w - 10, y + i * h / 3 + h / 6 - 1, 2.6, 'led on') + L(x + 8, y + i * h / 3 + h / 6 - 1, x + w / 2, y + i * h / 3 + h / 6 - 1, 'ln')).join('') + '</g>';
+  const terminal = (x, y, w, h, id = 't', n = 6) => {
+    const r2 = rnd(5);
+    let s = `<g data-k="${id}">` + R(x, y, w, h, 'fl', 9) + L(x, y + 20, x + w, y + 20, 'ln') + [0, 1, 2].map(i => C(x + 13 + i * 11, y + 10, 3, 'ln')).join('');
+    for (let i = 0; i < n; i++) { const ly = y + 32 + i * ((h - 44) / (n - 1 || 1)); s += `<g class="sui" data-k="${id}l${i}">` + R(x + 14, ly, 7, 6, 'ui uih', 1) + R(x + 27, ly, (w - 50) * (.35 + r2() * .55), 6, 'ui', 2) + '</g>'; }
+    return s + R(x + 14, y + h - 16, 8, 10, 'uih cur', 1, `data-k="${id}cur"`) + '</g>';
+  };
+  const qr = (x, y, s, id = 'q', mod = 17, cls = 'qrg', seed = 7) => {
+    const p = s / mod, r2 = rnd(seed); let o = '';
+    const inF = (i, j) => (i < 6 && j < 6) || (i > mod - 7 && j < 6) || (i < 6 && j > mod - 7);
+    for (let i = 0; i < mod; i++) for (let j = 0; j < mod; j++) if (!inF(i, j) && r2() < .48) o += R(x + i * p + .6, y + j * p + .6, p - 1.2, p - 1.2, 'px');
+    [[0, 0], [mod - 5, 0], [0, mod - 5]].forEach(([i, j]) => { o += R(x + i * p + 1, y + j * p + 1, 5 * p - 2, 5 * p - 2, 'qf', 1.5) + R(x + (i + 1.6) * p, y + (j + 1.6) * p, 1.8 * p, 1.8 * p, 'px fp'); });
+    return `<g class="${cls}" data-k="${id}">${o}</g>`;
+  };
+  const gauge = (cx, cy, r, id = 'g') => {
+    const pt = a => [cx + r * Math.cos(a), cy + r * Math.sin(a)].map(v => +v.toFixed(1));
+    const a0 = Math.PI * .8, a1 = Math.PI * 2.2, [x0, y0] = pt(a0), [x1, y1] = pt(a1);
+    const arc = `M${x0} ${y0}A${r} ${r} 0 1 1 ${x1} ${y1}`;
+    let ticks = '';
+    for (let i = 0; i <= 8; i++) { const a = a0 + (a1 - a0) * i / 8, [ax, ay] = pt(a), [bx, by] = [cx + (r - 9) * Math.cos(a), cy + (r - 9) * Math.sin(a)]; ticks += L(ax.toFixed(1), ay.toFixed(1), bx.toFixed(1), by.toFixed(1), 'ln'); }
+    return `<g data-k="${id}">` + P(arc, 'tr') + ticks + P(arc, 'hi', `data-k="${id}v" data-late="1" pathLength="1" style="stroke-dasharray:0 1"`) +
+      `<g data-k="${id}n" style="transform-origin:${cx}px ${cy}px;transform:rotate(-120deg);transition:transform 1s cubic-bezier(.3,1.4,.5,1)">` + L(cx, cy, cx, cy - r + 14, 'hi') + '</g>' + C(cx, cy, 6, 'fl') + '</g>';
+  };
+  const iso = (tx, ty) => `matrix(.866 .5 -.866 .5 ${tx} ${ty})`;
+  const layer = (id, tx, ty, inner) => `<g class="lay" data-k="${id}"><g transform="${iso(tx, ty)}">${inner}</g></g>`;
+  const lock = (x, y, id = 'lk') => `<g data-k="${id}">` + `<g data-k="${id}s" style="transition:transform .4s cubic-bezier(.3,1.6,.5,1);transform:translateY(-8px)">` + P(`M${x + 6} ${y + 14}V${y + 7}a8 8 0 0 1 16 0V${y + 14}`, 'ln') + '</g>' + R(x, y + 14, 28, 22, 'fl', 4) + C(x + 14, y + 25, 3, 'led', `data-k="${id}led"`) + '</g>';
+
+  /* ---------- stage: timing and moves for one scene ---------- */
+  function stage(box, svg) {
+    const s = {svg, still: still.matches, vis: false};
+    s.k = n => svg.querySelector(`[data-k="${n}"]`);
+    s.ks = pre => [...svg.querySelectorAll(`[data-k^="${pre}"]`)];
+    s.at = (ms, f) => { if (s.still) return f(); setTimeout(() => { if (box.isConnected) f(); }, ms); };
+    s.loop = (period, f, first = 0) => {
+      if (s.still) return f();
+      const tick = () => { if (!box.isConnected) return; if (s.vis && !document.hidden) f(); setTimeout(tick, period); };
+      setTimeout(tick, first);
+    };
+    s.on = (el, c = 'on', ms) => { [].concat(el).forEach(e => e && e.classList.add(c)); if (ms && !s.still) s.at(ms, () => s.off(el, c)); };
+    s.off = (el, c = 'on') => [].concat(el).forEach(e => e && e.classList.remove(c));
+    s.anim = (el, kf, o = {}) => el && el.animate(kf, Object.assign({duration: 600, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards'}, o, s.still ? {duration: 0, delay: 0} : {}));
+    s.flick = el => { s.on(el); if (!s.still) s.anim(el, [{opacity: 0}, {opacity: 1}, {opacity: .25}, {opacity: 1}, {opacity: .6}, {opacity: 1}], {duration: 520, fill: 'none'}); };
+    /* A glowing packet runs along a path. */
+    s.run = (path, dur = 1000, back = false) => new Promise(done => {
+      if (s.still || !path) return done();
+      const len = path.getTotalLength(), dot = document.createElementNS(NS, 'circle');
+      dot.setAttribute('r', 4.6); dot.setAttribute('class', 'pk');
+      path.parentNode.appendChild(dot);
+      const t0 = performance.now();
+      const step = now => {
+        let p = Math.min(1, (now - t0) / dur); const e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+        const pt = path.getPointAtLength((back ? 1 - e : e) * len);
+        dot.setAttribute('cx', pt.x); dot.setAttribute('cy', pt.y);
+        if (p < 1 && box.isConnected) requestAnimationFrame(step); else { dot.remove(); done(); }
+      };
+      requestAnimationFrame(step);
+    });
+    s.path = d => { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); p.setAttribute('fill', 'none'); svg.appendChild(p); return p; };
+    /* Draw a single late element in, like a pen stroke. */
+    s.pen = (el, dur = 500) => {
+      if (!el) return;
+      el.setAttribute('pathLength', 1); el.style.strokeDasharray = '1 1';
+      if (s.still) { el.style.strokeDashoffset = 0; return; }
+      s.anim(el, [{strokeDashoffset: 1}, {strokeDashoffset: 0}], {duration: dur});
+    };
+    /* A chain of blocks; new ones come out on the left and push the rest. */
+    s.chain = (g, {x0, y, size = 34, gap = 16, max = 4, n = 3}) => {
+      const blocks = [];
+      const make = () => { const b = document.createElementNS(NS, 'g'); b.setAttribute('class', 'blk');
+        b.innerHTML = R(0, 0, size, size, 'fl', 5) + L(7, 9, size - 7, 9, 'ln') + L(7, size / 2, size - 13, size / 2, 'ln') + L(7, size - 9, size - 10, size - 9, 'ln') + L(-gap + 2, size / 2, -2, size / 2, 'hi');
+        g.appendChild(b); return b; };
+      const place = () => blocks.forEach((b, i) => { b.style.transform = `translate(${x0 + i * (size + gap)}px,${y}px)`; b.style.opacity = i >= max ? 0 : 1; });
+      for (let i = 0; i < n; i++) blocks.push(make());
+      place();
+      return {push() {
+        const b = make(); b.style.transition = 'none'; b.style.transform = `translate(${x0 - size * .6}px,${y}px) scale(.4)`; b.style.opacity = 0;
+        blocks.unshift(b); b.getBoundingClientRect(); b.style.transition = ''; b.classList.add('new'); place();
+        s.at(900, () => b.classList.remove('new'));
+        if (blocks.length > max + 1) { const old = blocks.pop(); s.at(700, () => old.remove()); }
+      }};
+    };
+    return s;
+  }
+
+  /* Draw every line of a scene in, in order, like the slides' traces. */
+  function drawIn(s) {
+    const els = [...s.svg.querySelectorAll('.ln,.hi,.fl,.tr,.tl,.gold,.gfill,.wr,.wb')].filter(e => !e.closest('[data-late]') && !e.classList.contains('dash'));
+    if (s.still) return;
+    const step = Math.min(16, 1000 / els.length);
+    els.forEach((e, i) => {
+      e.setAttribute('pathLength', 1);
+      e.style.strokeDasharray = '1 1';
+      const a = e.animate([{strokeDashoffset: 1}, {strokeDashoffset: 0}], {duration: 700, delay: i * step, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'backwards'});
+      a.onfinish = () => { e.style.strokeDasharray = ''; e.removeAttribute('pathLength'); };
+      if (e.classList.contains('fl') || e.classList.contains('gfill')) e.animate([{fillOpacity: 0}, {fillOpacity: 1}], {duration: 500, delay: i * step + 300, fill: 'backwards'});
+    });
+  }
+
+  /* ---------- the scenes ---------- */
+  const W = 760, H = 220;
+  const flash = (kind) => ({
+    svg: laptop(70, 42, 190, 'l', R(96, 136, 138, 8, 'ln', 4) + R(98, 138, 134, 4, 'bar', 2, 'data-k="prog"')) +
+      trace('M282 166C350 166 360 204 440 206S566 206 570 194', 'cab') + signer(470, 30, 200, 150, kind, 's'),
+    play(s) {
+      s.on(s.k('lui'));
+      s.loop(7800, () => {
+        s.off([s.k('sscr'), s.k('sui'), s.k('sled')]);
+        s.anim(s.k('prog'), [{transform: 'scaleX(0)'}, {transform: 'scaleX(1)'}], {duration: 2600, easing: 'linear'});
+        for (let i = 0; i < 11; i++) s.at(i * 230, () => s.run(s.k('cab'), 800));
+        s.at(2900, () => { s.flick(s.k('sscr')); s.on(s.k('sled')); s.at(250, () => s.on(s.k('sui'))); });
+      }, 300);
+    },
+  });
+  const SC = {};
+
+  SC.home = {
+    w: 1200, h: 330,
+    svg:
+      `<ellipse cx="520" cy="272" rx="130" ry="20" class="shd"/>` +
+      trace('M296 182H340Q350 182 350 192V194Q350 204 360 204H430', 'ta') +
+      trace('M175 270V294Q175 306 187 306H1098Q1110 306 1110 294V170Q1110 158 1098 158H1080', 'tb') +
+      trace('M240 270V280Q240 290 250 290H668Q680 290 680 278V263H690', 'tc') +
+      `<g data-dev="tools">` + laptop(60, 110, 232, 'l', qr(198, 126, 78, 'lqr', 15)) + '</g>' +
+      `<g data-dev="signers">` +
+      layer('L0', 520, 150, R(0, 0, 150, 100, 'fl', 9) + C(118, 28, 14, 'ln') + C(118, 28, 5, 'hi') + chip(22, 58, 32, 24) + R(74, 70, 44, 14, 'ln', 3)) +
+      layer('L1', 520, 150, R(0, 0, 150, 100, 'fl', 9) + chip(58, 30, 36, 36) + [...Array(10)].map((_, i) => C(12 + i * 13.5, 9, 2.3, 'gfill')).join('') +
+        P('M76 66V84H136M40 48H58M94 48H128V20', 'ln') + C(136, 86, 3.6, 'led', 'data-k="sled"')) +
+      layer('L2', 520, 150, R(0, 0, 150, 100, 'fl', 9) + R(12, 10, 126, 70, 'scr', 4, 'data-k="sscr"') +
+        `<g class="sui" data-k="sui">${screenUI(12, 10, 126, 70, 'menu')}</g>` + L(44, 90, 64, 90, 'ln') + L(86, 90, 106, 90, 'ln')) + '</g>' +
+      `<g data-dev="javacards">` + card(712, 176, 98, 62, 'c') + reader(690, 236, 142, 52, 'r') + '</g>' +
+      `<g data-dev="nodes">` + minipc(900, 112, 180, 92, 'n') + `<g data-k="chain"></g>` + '</g>' +
+      `<g data-dev="contribute">` + P('M690 70H880', 'hi') + P('M712 70Q730 40 752 40H812Q836 40 848 70', 'ln') +
+        C(700, 70, 5, 'fl') + C(752, 40, 5, 'fl', 'data-k="g1"') + C(782, 40, 5, 'fl', 'data-k="g2"') + C(812, 40, 5, 'fl', 'data-k="g3"') + C(848, 70, 6.5, 'fl', 'data-k="gm"') + C(876, 70, 5, 'fl') + '</g>',
+    init(s) {
+      this.ch = s.chain(s.k('chain'), {x0: 905, y: 238, size: 32, gap: 14, max: 5, n: 3});
+      ['L0', 'L1', 'L2'].forEach((k, i) => { const l = s.k(k); l.style.transition = 'none'; l.style.transform = `translateY(${-i * 14 - (s.still ? 0 : 70 + i * 50)}px)`; l.style.opacity = s.still ? 1 : 0; });
+    },
+    play(s) {
+      ['L0', 'L1', 'L2'].forEach((k, i) => s.at(250 + i * 260, () => { const l = s.k(k); l.style.transition = ''; l.style.transform = `translateY(${-i * 14}px)`; l.style.opacity = 1; }));
+      s.at(1300, () => { s.flick(s.k('sscr')); s.at(200, () => s.on(s.k('sui'))); s.on(s.k('lscr')); s.on(s.k('lui')); s.on(s.k('nled')); });
+      s.loop(10500, () => {
+        s.on(s.k('lqr'));
+        s.at(300, () => s.run(s.k('ta'), 1200));
+        s.at(1500, () => { s.flick(s.k('sscr')); s.on(s.k('sled'), 'on', 1600); ['g1', 'g2', 'g3'].forEach((g, i) => s.on(s.k(g), 'focus', 2000 + i * 200)); });
+        s.at(2300, () => s.run(s.k('ta'), 1200, true));
+        s.at(3500, () => { s.off(s.k('lqr')); s.run(s.k('tb'), 1900); });
+        s.at(5400, () => { s.on(s.k('nact'), 'on', 600); this.ch.push(); s.on(s.k('gm'), 'focus', 1200); });
+        s.at(6000, () => s.run(s.k('tc'), 1300));
+        s.at(7300, () => { s.on(s.k('cchip'), 'on', 1400); s.on(s.k('rled'), 'on', 1400); });
+      }, 1800);
+    },
+  };
+
+  SC['signers-start'] = {
+    svg: signer(40, 40, 112, 158, 'menu', 'a') + signer(188, 60, 150, 118, 'ring', 'b') + signer(372, 74, 196, 100, 'grid', 'c') + signer(602, 34, 124, 164, 'menu2', 'd'),
+    play(s) {
+      ['a', 'b', 'c', 'd'].forEach((b, i) => s.at(700 + i * 380, () => { s.on(s.k(b + 'led')); s.flick(s.k(b + 'scr')); s.at(220, () => s.on(s.k(b + 'ui'))); }));
+      let n = 0;
+      s.loop(2600, () => { const b = 'abcd'[n++ % 4]; s.off(s.k(b + 'ui')); s.flick(s.k(b + 'scr')); s.at(260, () => s.on(s.k(b + 'ui'))); }, 3000);
+    },
+  };
+  SC['signers-flash'] = flash('menu');
+  SC['signers-kern'] = flash('grid');
+  SC['signers-kiss'] = flash('ring');
+  SC['signers-seedsigner'] = flash('qrs');
+  SC['signers-more'] = {
+    svg: signer(440, 26, 240, 168, 'menu', 's') + R(428, 118, 16, 22, 'fl', 3) +
+      `<g data-k="bat">` + R(110, 128, 116, 50, 'fl', 8) + R(226, 143, 8, 20, 'fl', 2) + [0, 1, 2, 3].map(i => R(119 + i * 26, 137, 20, 32, 'ui uih', 3, `data-k="lv${i}"`)).join('') + '</g>' +
+      P('M234 149C330 149 350 125 430 125', 'wr') + P('M234 157C334 157 354 133 430 133', 'wb'),
+    init(s) { if (!s.still) { s.k('bat').style.transform = 'translateX(-60px)'; s.k('bat').style.opacity = 0; } },
+    play(s) {
+      s.anim(s.k('bat'), [{transform: 'translateX(-60px)', opacity: 0}, {transform: 'none', opacity: 1}], {duration: 900, delay: 300});
+      s.at(1300, () => { s.on(s.k('sled')); s.flick(s.k('sscr')); s.at(200, () => s.on(s.k('sui'))); });
+      let lv = 0;
+      s.loop(650, () => { const segs = s.ks('lv'); segs.forEach((e, i) => e.classList.toggle('on', i <= lv % 5 - 1 || lv % 5 === 4 && i < 4)); lv++; }, 1400);
+    },
+  };
+
+  SC['nodes-understand'] = {
+    svg: [[48, 44], [36, 118], [82, 186], [150, 30]].map(([x, y], i) => trace(`M${x + 11} ${y}C${x + 90} ${y} 200 112 288 112`, 'in' + i) + C(x, y, 11, 'fl') + C(x, y, 3.4, 'led on')).join('') +
+      minipc(290, 70, 170, 84, 'n') + `<g data-k="chain"></g>` + P('M352 54l9 9l18 -20', 'chk', 'data-late="1" data-k="tick" style="stroke-dasharray:1 1;stroke-dashoffset:1"') +
+      `<g data-k="far">` + server(648, 16, 78, 54, 'sv') + P('M646 50C560 44 470 52 420 70', 'ln dash') + '</g>' +
+      `<g data-late="1" data-k="x">` + L(522, 40, 546, 64, 'hi', 'data-k="x1"') + L(546, 40, 522, 64, 'hi', 'data-k="x2"') + '</g>',
+    init(s) { this.ch = s.chain(s.k('chain'), {x0: 506, y: 95, size: 34, gap: 16, max: 4, n: 3}); },
+    play(s) {
+      s.at(1500, () => { s.on(s.k('far'), 'dim'); s.pen(s.k('x1')); s.at(200, () => s.pen(s.k('x2'))); s.on(s.k('nled')); });
+      let i = 0;
+      s.loop(2300, () => {
+        const p = s.k('in' + (i++ % 4));
+        s.run(p, 900).then(() => { s.on(s.k('nact'), 'on', 500); const t = s.k('tick'); s.pen(t, 350); s.at(900, () => t.style.strokeDashoffset = 1); this.ch.push(); });
+      }, 1800);
+    },
+  };
+  SC['nodes-odroid'] = {
+    svg: `<ellipse cx="380" cy="198" rx="150" ry="20" class="shd"/>` +
+      trace('M40 200H236Q248 200 258 194L326 154', 'pw') +
+      layer('M0', 380, 64, R(0, 0, 170, 110, 'fl', 10) + R(8, 8, 154, 94, 'ln', 7) + C(150, 96, 3.8, 'led', 'data-k="pled"')) +
+      layer('M1', 380, 64, R(10, 10, 150, 90, 'fl', 6) + chip(56, 30, 40, 40) + [...Array(7)].map((_, i) => L(60 + i * 5, 34, 60 + i * 5, 66, 'hi')).join('') +
+        [...Array(9)].map((_, i) => C(18 + i * 15, 18, 2.2, 'gfill')).join('') + R(16, 70, 30, 20, 'ln', 2) + R(112, 72, 34, 18, 'ln', 2)) +
+      layer('M2', 380, 64, R(30, 22, 100, 60, 'fl', 5) + L(42, 36, 110, 36, 'ln') + L(42, 46, 92, 46, 'ln') + R(98, 60, 22, 14, 'gfill', 2) + C(44, 68, 3, 'led', 'data-k="dled"')) +
+      layer('M3', 380, 64, R(0, 0, 170, 110, 'fl', 10) + [...Array(9)].map((_, i) => L(40 + i * 10, 30, 40 + i * 10, 80, 'ln')).join('') + C(150, 96, 3.8, 'led', 'data-k="lled"')),
+    init(s) { ['M0', 'M1', 'M2', 'M3'].forEach((k, i) => { const l = s.k(k); l.style.transition = 'none'; l.style.transform = `translateY(${-i * 14 - (s.still ? 0 : 40 + i * 45)}px)`; l.style.opacity = s.still ? 1 : 0; }); },
+    play(s) {
+      ['M0', 'M1', 'M2', 'M3'].forEach((k, i) => s.at(200 + i * 300, () => { const l = s.k(k); l.style.transition = ''; l.style.transform = `translateY(${-i * 14}px)`; l.style.opacity = 1; }));
+      s.at(1700, () => { s.run(s.k('pw'), 700).then(() => { s.on(s.k('lled')); s.on(s.k('pled')); }); });
+      s.loop(1500, () => { s.run(s.k('pw'), 1100); s.on(s.k('dled'), 'on', 300); s.at(500, () => s.on(s.k('dled'), 'on', 200)); }, 2600);
+    },
+  };
+  SC['nodes-core'] = {
+    svg: [[52, 36], [34, 104], [62, 176], [140, 26], [150, 196]].map(([x, y], i) => trace(`M${x + 11} ${y}C${x + 80} ${y} 170 112 248 112`, 'in' + i) + C(x, y, 11, 'fl') + C(x, y, 3.4, 'led on')).join('') +
+      minipc(250, 70, 160, 84, 'n') + `<g data-k="chain"></g>` + R(450, 152, 280, 10, 'ln', 5) + R(453, 155, 274, 4, 'bar', 2, 'data-k="sync"'),
+    init(s) { this.ch = s.chain(s.k('chain'), {x0: 452, y: 95, size: 34, gap: 16, max: 5, n: 3}); this.v = .15; },
+    play(s) {
+      s.at(1000, () => { s.on(s.k('nled')); s.anim(s.k('sync'), [{transform: 'scaleX(0)'}, {transform: `scaleX(${this.v})`}]); });
+      let i = 0;
+      s.loop(1600, () => {
+        s.run(s.k('in' + (i++ % 5)), 800).then(() => {
+          s.on(s.k('nact'), 'on', 400); this.ch.push();
+          const from = this.v; this.v = this.v >= .98 ? .12 : Math.min(1, this.v + .11);
+          s.anim(s.k('sync'), [{transform: `scaleX(${from})`}, {transform: `scaleX(${this.v})`}], {duration: from > this.v ? 0 : 600});
+        });
+      }, 1400);
+    },
+  };
+  SC['nodes-electrs'] = {
+    svg: (() => {
+      let t = '';
+      const leaf = i => 87 + i * 70, mid = [122, 262, 402];
+      for (let i = 0; i < 6; i++) t += P(`M${leaf(i)} 160V122`, 'ln') + P(`M${leaf(i)} 112L${mid[i >> 1]} 80`, 'ln') + C(leaf(i), 116, 5.5, 'fl') + C(leaf(i), 116, 2.6, 'led', `data-k="lf${i}"`);
+      mid.forEach((m, j) => { t += P(`M${m} 70L262 38`, 'ln') + C(m, 75, 6.5, 'fl') + C(m, 75, 3, 'led', `data-k="md${j}"`); });
+      t += C(262, 32, 8, 'fl') + C(262, 32, 3.6, 'led', 'data-k="root"');
+      for (let i = 0; i < 6; i++) t += R(leaf(i) - 17, 162, 34, 34, 'fl', 5) + L(leaf(i) - 10, 172, leaf(i) + 10, 172, 'ln') + L(leaf(i) - 10, 180, leaf(i) + 4, 180, 'ln') + (i ? L(leaf(i) - 51, 179, leaf(i) - 19, 179, 'hi') : '');
+      return t + trace('M272 32H540Q552 32 552 44V84Q552 96 564 96H572', 'q') + laptop(572, 40, 160, 'l');
+    })(),
+    play(s) {
+      s.on(s.k('lscr')); s.on(s.k('lui'));
+      for (let i = 0; i < 6; i++) s.at(900 + i * 140, () => s.on(s.k('lf' + i)));
+      [0, 1, 2].forEach(j => s.at(1800 + j * 150, () => s.on(s.k('md' + j))));
+      s.at(2300, () => s.on(s.k('root')));
+      s.loop(3800, () => {
+        const i = Math.floor(Math.random() * 6), m = [122, 262, 402][i >> 1];
+        s.run(s.k('q'), 900, true).then(() => {
+          const p = s.path(`M262 32L${m} 75L${87 + i * 70} 116`);
+          s.run(p, 700).then(() => { s.on(s.k('lf' + i), 'focus'); s.run(p, 700, true).then(() => { p.remove(); s.run(s.k('q'), 900); }); });
+        });
+      }, 2700);
+    },
+  };
+  SC['nodes-understand'].w = W;
+  SC['nodes-more'] = {
+    svg: terminal(46, 28, 300, 164, 't', 7) + trace('M346 112C410 112 430 122 498 122', 'q') + minipc(500, 78, 190, 90, 'n'),
+    play(s) {
+      s.on(s.k('nled'));
+      s.loop(5600, () => {
+        for (let i = 0; i < 7; i++) s.off(s.k('tl' + i));
+        s.on(s.k('tl0'));
+        s.at(400, () => s.run(s.k('q'), 800).then(() => { s.on(s.k('nact'), 'on', 400); s.run(s.k('q'), 800, true).then(() => { for (let i = 1; i < 7; i++) s.at(i * 120, () => s.on(s.k('tl' + i))); }); }));
+      }, 900);
+    },
+  };
+
+  SC['javacards-start'] = {
+    svg: laptop(70, 48, 190, 'l') + trace('M282 168C330 168 330 150 370 150', 'cab') + reader(370, 122, 150, 58, 'r') +
+      `<g data-k="cw"><clipPath id="sg-cc"><rect x="560" y="44" width="170" height="108" rx="9"/></clipPath>` + card(560, 44, 170, 108, 'c') +
+      `<rect x="520" y="40" width="40" height="120" fill="url(#sg-shine)" clip-path="url(#sg-cc)" data-k="shine" data-late="1"/></g>`,
+    play(s) {
+      s.on(s.k('lscr')); s.on(s.k('lui'));
+      s.loop(3200, () => { s.anim(s.k('shine'), [{transform: 'translateX(0)'}, {transform: 'translateX(220px)'}], {duration: 1100, easing: 'ease-in-out', fill: 'none'}); s.on(s.k('rled'), 'on', 600); s.on(s.k('cchip'), 'on', 900); }, 1500);
+    },
+  };
+  SC['javacards-install'] = {
+    svg: laptop(46, 46, 190, 'l') + trace('M258 166C310 166 330 160 372 160', 'cab') +
+      `<g data-k="cw">` + card(398, 14, 116, 74, 'c') + R(420, -4, 22, 16, 'ui uih', 3, 'data-k="app"') + '</g>' + reader(372, 130, 170, 60, 'r') + lock(620, 96, 'lk'),
+    init(s) { s.k('cw').style.transform = 'translateY(-10px)'; s.k('app').style.opacity = 0; },
+    play(s) {
+      s.on(s.k('lscr')); s.on(s.k('lui'));
+      s.loop(7000, () => {
+        const cw = s.k('cw'), app = s.k('app');
+        s.k('lks').style.transform = 'translateY(-8px)'; s.off(s.k('lkled')); s.off(s.k('rled'));
+        s.anim(cw, [{transform: 'translateY(-14px)'}, {transform: 'translateY(64px)'}], {duration: 900, delay: 200});
+        s.at(1100, () => { s.on(s.k('rled')); s.on(s.k('cchip'), 'on', 2400); for (let i = 0; i < 6; i++) s.at(i * 260, () => s.run(s.k('cab'), 700)); });
+        s.at(2700, () => s.anim(app, [{opacity: 0, transform: 'translate(-3px,-20px)'}, {opacity: 1, transform: 'translate(-3px,45px)'}], {duration: 700}));
+        s.at(3500, () => { s.k('lks').style.transform = 'translateY(0)'; s.on(s.k('lkled')); });
+        if (!s.still) s.at(6300, () => { s.anim(app, [{opacity: 1}, {opacity: 0}], {duration: 300}); s.anim(cw, [{transform: 'translateY(64px)'}, {transform: 'translateY(-14px)'}], {duration: 600}); });
+      }, 500);
+    },
+  };
+  SC['javacards-setup'] = {
+    svg: `<g data-k="cw">` + card(214, 70, 120, 76, 'c') + '</g>' + reader(196, 130, 158, 58, 'r') + trace('M354 158C420 158 430 120 506 120', 'cab') +
+      laptop(508, 40, 200, 'l', P('M608 72l22 8v18c0 16-10 26-22 32c-12-6-22-16-22-32v-18z', 'hi', 'data-k="shield" data-late="1"') + P('M598 98l7 7l13 -14', 'chk', 'data-k="ok" data-late="1"')),
+    play(s) {
+      s.on(s.k('lscr')); s.on(s.k('rled'));
+      s.loop(5200, () => {
+        s.k('shield').style.opacity = 0; s.k('ok').style.opacity = 0;
+        s.on(s.k('cchip'), 'on', 2000);
+        for (let i = 0; i < 4; i++) s.at(i * 300, () => s.run(s.k('cab'), 800, i % 2 === 1));
+        s.at(1700, () => { s.k('shield').style.opacity = 1; s.pen(s.k('shield'), 700); s.at(600, () => { s.k('ok').style.opacity = 1; s.pen(s.k('ok'), 350); }); });
+      }, 900);
+    },
+  };
+  SC['javacards-more'] = {
+    svg: card(240, 36, 280, 160, 'c') + R(290, 14, 40, 26, 'ui uih', 4, 'data-k="old"') + R(290, 14, 40, 26, 'ui', 4, 'data-k="nw" style="fill:#e6fff0"') +
+      P('M560 80h80m-20 -16l20 16l-20 16', 'ln') + P('M640 140h-80m20 -16l-20 16l20 16', 'ln'),
+    play(s) {
+      let a = s.k('old'), b = s.k('nw');
+      a.style.opacity = 1; a.style.transform = 'translateY(94px)'; b.style.opacity = 0;
+      s.loop(3600, () => {
+        s.anim(a, [{transform: 'translateY(94px)', opacity: 1}, {transform: 'translateY(-10px)', opacity: 0}], {duration: 800});
+        s.at(700, () => { s.anim(b, [{transform: 'translateY(-20px)', opacity: 0}, {transform: 'translateY(94px)', opacity: 1}], {duration: 800}); s.on(s.k('cchip'), 'on', 1200); });
+        s.at(1600, () => { [a, b] = [b, a]; });
+      }, 1200);
+    },
+  };
+
+  SC['tools-t1'] = {
+    svg: terminal(36, 26, 250, 168, 't', 7) + gauge(420, 124, 64, 'g') + qr(560, 36, 150, 'q', 17, 'qrg fix', 9),
+    play(s) {
+      s.loop(4200, () => {
+        for (let i = 0; i < 7; i++) { s.off(s.k('tl' + i)); s.at(i * 140, () => s.on(s.k('tl' + i))); }
+        const v = .35 + Math.random() * .55;
+        s.k('gn').style.transform = `rotate(${-126 + 252 * v}deg)`; s.k('gv').style.strokeDasharray = `${v} 1`;
+        const px = [...s.k('q').querySelectorAll('.px')]; px.forEach(p => p.classList.remove('on')); px.forEach((p, i) => s.at(Math.random() * 1000, () => p.classList.add('on')));
+      }, 1200);
+    },
+  };
+  SC['tools-t2'] = {
+    svg: R(30, 26, 340, 168, 'fl', 12) + L(30, 52, 370, 52, 'ln') + [0, 1, 2].map(i => C(46 + i * 12, 39, 3, 'ln')).join('') + gauge(118, 134, 54, 'g') + gauge(282, 134, 54, 'h') +
+      [0, 1, 2].map(i => R(410, 46 + i * 46, 40, 34, 'fl', 5) + R(416, 52 + i * 46, 28 * [.9, .6, .4][i], 22, 'ui uih', 3, `style="opacity:.55"`)).join('') + P('M458 112H500', 'ln dash') + `<g data-k="chain"></g>`,
+    init(s) { this.ch = s.chain(s.k('chain'), {x0: 524, y: 95, size: 34, gap: 14, max: 4, n: 3}); },
+    play(s) {
+      s.loop(2600, () => {
+        ['g', 'h'].forEach(k => { const v = .25 + Math.random() * .65; s.k(k + 'n').style.transform = `rotate(${-126 + 252 * v}deg)`; s.k(k + 'v').style.strokeDasharray = `${v} 1`; });
+        s.at(900, () => this.ch.push());
+      }, 1000);
+    },
+  };
+  SC['tools-t3'] = {
+    svg: R(40, 20, 196, 180, 'fl', 10) + qr(58, 34, 160, 'q', 17, 'qrg fix', 3) + `<polygon points="652,170 236,24 236,196" class="beam" data-k="beam"/>` +
+      L(56, 34, 220, 34, 'hi', 'data-k="scan" data-late="1" style="opacity:0"') + signer(460, 22, 230, 170, 'tick', 's'),
+    play(s) {
+      const px = [...s.k('q').querySelectorAll('.px')];
+      s.loop(6400, () => {
+        s.off([s.k('sscr'), s.k('sui'), s.k('sled'), s.k('beam')]); px.forEach(p => p.classList.remove('on'));
+        px.forEach(p => s.at(200 + Math.random() * 1100, () => p.classList.add('on')));
+        s.at(1500, () => { s.on(s.k('beam')); s.anim(s.k('scan'), [{transform: 'translateY(0)', opacity: 1}, {transform: 'translateY(160px)', opacity: 1}], {duration: 1200, easing: 'ease-in-out', fill: 'none'}); });
+        s.at(2800, () => { s.off(s.k('beam')); s.flick(s.k('sscr')); s.on(s.k('sled')); s.on(s.k('sui')); s.pen(s.k('sui').querySelector('.chk'), 400); });
+      }, 900);
+    },
+  };
+
+  const commit = (x, y, k) => C(x, y, 6, 'fl', k ? `data-k="${k}"` : '');
+  SC['contribute-t1'] = {
+    svg: P('M40 150H720', 'hi') + P('M150 150Q170 80 220 80H500Q550 80 570 150', 'ln') + P('M300 150Q320 200 360 200H470', 'ln dash') +
+      [70, 120, 600, 660, 700].map(x => commit(x, 150)).join('') + [250, 330, 410, 470].map((x, i) => commit(x, 80, 'b' + i)).join('') + C(570, 150, 8, 'fl', 'data-k="m"') +
+      commit(360, 200, 'p0') + commit(430, 200, 'p1'),
+    play(s) {
+      s.loop(4400, () => {
+        [0, 1, 2, 3].forEach(i => s.at(i * 320, () => s.on(s.k('b' + i), 'focus', 3000)));
+        s.at(1500, () => s.run(s.path('M470 80H500Q550 80 570 150'), 700).then(() => s.on(s.k('m'), 'focus', 1800)));
+        s.at(500, () => { s.on(s.k('p0'), 'focus', 2600); s.at(400, () => s.on(s.k('p1'), 'focus', 2200)); });
+      }, 900);
+    },
+  };
+  SC['contribute-t2'] = {
+    svg: C(80, 110, 9, 'fl') + C(80, 110, 3.5, 'led on') +
+      trace('M89 110C160 110 170 46 250 46H372', 'a') + trace('M89 110H372', 'b') + trace('M89 110C160 110 170 176 250 176H372', 'c') +
+      C(392, 46, 18, 'hi') + C(392, 46, 4, 'uih ui on') +
+      C(382, 98, 5, 'hi') + C(382, 124, 5, 'hi') + C(404, 98, 5, 'hi') + P('M382 103V119M404 103V112Q404 120 396 122', 'hi') +
+      R(372, 160, 42, 30, 'fl', 3) + P('M372 162l21 15l21 -15', 'ln') + lock(420, 150, 'lk') +
+      trace('M412 46C470 46 480 70 548 70', 'a2') + trace('M412 110H548', 'b2') + trace('M452 180C500 180 510 150 548 150', 'c2') +
+      `<g data-k="repo">` + R(548, 30, 172, 160, 'fl', 10) + L(548, 54, 720, 54, 'ln') + [0, 1, 2, 3, 4, 5].map(i => R(564, 68 + i * 19, 138 * [.8, .5, .7, .6, .4, .65][i], 7, 'ui on', 2)).join('') + '</g>',
+    play(s) {
+      s.loop(5600, () => {
+        s.k('lks').style.transform = 'translateY(-8px)'; s.off(s.k('lkled'));
+        s.run(s.k('a'), 900).then(() => s.run(s.k('a2'), 700));
+        s.at(1300, () => s.run(s.k('b'), 900).then(() => s.run(s.k('b2'), 700)));
+        s.at(2600, () => s.run(s.k('c'), 900).then(() => { s.k('lks').style.transform = 'translateY(0)'; s.on(s.k('lkled')); s.run(s.k('c2'), 700); }));
+      }, 900);
+    },
+  };
+  SC['contribute-t3'] = {
+    svg: signer(40, 34, 190, 152, 'menu', 's') + P('M262 150H730', 'hi') + P('M300 150Q320 80 360 80H600Q640 80 660 150', 'ln') +
+      [280, 700].map(x => commit(x, 150)).join('') + [400, 480, 560].map((x, i) => commit(x, 80, 'b' + i)).join('') + C(660, 150, 8, 'fl', 'data-k="m"'),
+    play(s) {
+      s.on(s.k('sled')); s.on(s.k('sscr')); s.on(s.k('sui'));
+      s.loop(4600, () => {
+        [0, 1, 2].forEach(i => s.at(i * 350, () => s.on(s.k('b' + i), 'focus', 3200)));
+        s.at(1200, () => s.run(s.path('M560 80H600Q640 80 660 150'), 700).then(() => { s.on(s.k('m'), 'focus', 1800); s.flick(s.k('sscr')); }));
+      }, 900);
+    },
+  };
+  SC['contribute-t4'] = {
+    svg: R(40, 52, 170, 116, 'fl', 10) + P('M66 76c-10 0-10 10-10 18s-4 14-10 14c6 0 10 6 10 14s0 18 10 18M184 76c10 0 10 10 10 18s4 14 10 14c-6 0-10 6-10 14s0 18-10 18', 'hi') +
+      [0, 1, 2, 3].map(i => R(80, 82 + i * 16, 90 * [.9, .6, .75, .5][i], 6, 'ui on', 2)).join('') +
+      [0, 1, 2].map(i => trace(`M210 ${84 + i * 26}H290`, 'i' + i)).join('') +
+      R(300, 40, 160, 140, 'fl', 10) + R(322, 62, 116, 96, 'ln', 5) + R(352, 92, 56, 36, 'gfill', 4, 'data-k="core"') +
+      [0, 1, 2, 3, 4].map(i => L(290, 60 + i * 25, 300, 60 + i * 25, 'gold') + L(460, 60 + i * 25, 470, 60 + i * 25, 'gold')).join('') +
+      [0, 1, 2].map(i => trace(`M470 ${72 + i * 38}C520 ${72 + i * 38} 520 ${44 + i * 66} 560 ${44 + i * 66}`, 'o' + i) +
+        R(560, 22 + i * 66, 150, 48, 'fl', 7) + R(570, 30 + i * 66, 74, 32, 'scr', 3, `data-k="b${i}scr"`) + C(690, 46 + i * 66, 3.4, 'led', `data-k="b${i}led"`)).join(''),
+    play(s) {
+      s.loop(3800, () => {
+        [0, 1, 2].forEach(i => s.at(i * 150, () => s.run(s.k('i' + i), 700)));
+        s.at(800, () => s.on(s.k('core'), 'on', 1200));
+        [0, 1, 2].forEach(i => s.at(1300 + i * 200, () => s.run(s.k('o' + i), 800).then(() => { s.flick(s.k('b' + i + 'scr')); s.on(s.k('b' + i + 'led'), 'on', 1400); })));
+      }, 900);
+    },
+  };
+  SC['contribute-t5'] = {
+    svg: phone(44, 36, 80, 150, 'p') + laptop(150, 66, 170, 'l') + trace('M124 76C220 40 340 40 410 96', 'a') + trace('M300 180C350 180 370 130 410 124', 'b') +
+      minipc(410, 70, 160, 84, 'n') + `<g data-k="chain"></g>`,
+    init(s) { this.ch = s.chain(s.k('chain'), {x0: 604, y: 95, size: 30, gap: 12, max: 3, n: 3}); },
+    play(s) {
+      s.on(s.k('pscr')); s.on(s.k('pui')); s.on(s.k('lscr')); s.on(s.k('lui')); s.on(s.k('nled'));
+      let i = 0;
+      s.loop(2400, () => s.run(s.k(i++ % 2 ? 'b' : 'a'), 900).then(() => { s.on(s.k('nact'), 'on', 400); this.ch.push(); }), 1200);
+    },
+  };
+
+  /* ---------- mounting ---------- */
+  S.has = key => !!SC[key];
+  S.mount = (box, key) => {
+    const sc = SC[key];
+    if (!sc) return;
+    const w = sc.w || W, h = sc.h || H;
+    box.innerHTML = `<svg class="sg" viewBox="0 0 ${w} ${h}" aria-hidden="true" focusable="false"><rect class="grid" width="${w}" height="${h}" mask="url(#sg-fade)"/>${sc.svg}</svg>`;
+    const svg = box.firstChild, s = stage(box, svg), self = Object.create(sc);
+    if (self.init) self.init(s);
+    let started = false;
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      s.vis = e.isIntersecting;
+      if (s.vis && !started) { started = true; drawIn(s); self.play(s); }
+    }), {threshold: .15});
+    io.observe(box);
+    /* A slight tilt that follows the pointer, like a board in the hand. */
+    if (!s.still && matchMedia('(pointer:fine)').matches && !box.classList.contains('mini')) {
+      box.addEventListener('pointermove', e => { const r = box.getBoundingClientRect(), dx = (e.clientX - r.left) / r.width - .5, dy = (e.clientY - r.top) / r.height - .5; svg.style.transform = `perspective(1000px) rotateX(${-dy * 4}deg) rotateY(${dx * 5}deg)`; });
+      box.addEventListener('pointerleave', () => { svg.style.transform = ''; });
+    }
+    box.scene = svg;
+  };
+  /* Light one device in the home scene, dim the others. */
+  S.focus = (box, dev) => {
+    const svg = box && box.scene;
+    if (!svg) return;
+    svg.classList.toggle('focusing', !!dev);
+    svg.querySelectorAll('[data-dev]').forEach(g => g.classList.toggle('focus', g.dataset.dev === dev));
+  };
+  S.cardScene = {signers: 'signers-start', nodes: 'nodes-core', javacards: 'javacards-install', tools: 'tools-t2', contribute: 'contribute-t4'};
+  /* Home: the workbench above the cards, a small picture on each card,
+     and hovering a card lights its device on the workbench. */
+  S.home = out => {
+    const cards = out.querySelector('.cards');
+    if (!cards) return;
+    const hero = document.createElement('div');
+    hero.className = 'scene hero';
+    cards.before(hero);
+    S.mount(hero, 'home');
+    cards.querySelectorAll('.card').forEach(c => {
+      const g = c.dataset.g, key = S.cardScene[g];
+      if (!key) return;
+      const m = document.createElement('div');
+      m.className = 'scene mini';
+      c.prepend(m);
+      S.mount(m, key);
+      const on = () => S.focus(hero, g), off = () => S.focus(hero, null);
+      c.addEventListener('pointerenter', on); c.addEventListener('pointerleave', off);
+      c.addEventListener('focus', on); c.addEventListener('blur', off);
+    });
+  };
+})();
