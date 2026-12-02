@@ -1,6 +1,6 @@
 # 📚 DIYbitcoin guides
 
-Step by step guides to do bitcoin yourself.
+Step by step guides
 
 🌐 Read them as a website: <https://diybitcoin.github.io/guides/>
 
