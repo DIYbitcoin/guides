@@ -146,8 +146,8 @@ Yalnızca seçtiğini takip et.
    🔒 Bilgisayarının parolasını sorar. Yazarken hiçbir şey görünmez; bu
    normal, yaz ve **Enter**'a bas.
 
-3. **Bilgisayarından çıkış yap ve yeniden giriş yap**, sonra yukarıdaki
-   2. adıma dön.
+3. **Bilgisayarından çıkış yap ve yeniden giriş yap**, sonra yukarıdaki 2. adıma
+    dön.
 
 </details>
 
@@ -208,8 +208,8 @@ Sonraki: [🔋 pili tak](#battery), ya da bir şey ters gittiyse
    🔒 Bilgisayarının parolasını sorar. Yazarken hiçbir şey görünmez; bu
    normal, yaz ve **Enter**'a bas.
 
-3. **Bilgisayarından çıkış yap ve yeniden giriş yap**, sonra yukarıdaki
-   2. adıma dön.
+3. **Bilgisayarından çıkış yap ve yeniden giriş yap**, sonra yukarıdaki 2. adıma
+    dön.
 
 </details>
 
