@@ -37,6 +37,15 @@
 .sg .hi{fill:none;stroke:#7dff9b;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;filter:url(#sg-glow)}
 .sg .tr{fill:none;stroke:#173322;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
 .sg .tl{fill:none;stroke:#7dff9b;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.45;filter:url(#sg-glow)}
+.sg .pcb{fill:#0b1c11;stroke:#3a8550;stroke-width:2;stroke-linejoin:round}
+.sg .soc{fill:#090b0a;stroke:#56625c;stroke-width:1.6}
+.sg .pin{fill:none;stroke:#c9a24f;stroke-width:1.6}
+.sg .cu{fill:none;stroke:#9a6a36;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;opacity:.6}
+.sg .metal{fill:#1a2120;stroke:#a7b2ad;stroke-width:1.5}
+.sg .pad{fill:#c9a24f}
+.sg .rib{fill:#5a4518;stroke:#c9a24f;stroke-width:1}
+.sg .gl{fill:none;stroke:#3a8550;stroke-width:1.4;stroke-dasharray:3 5}
+.sg [data-k="guides"]{transition:opacity .6s}
 .sg .gold{fill:none;stroke:#d8b35c;stroke-width:1.6;stroke-linecap:round}
 .sg .gfill{fill:#2b2310;stroke:#d8b35c;stroke-width:1.8;transition:fill .4s}
 .sg .gfill.on{fill:#6b5520;filter:url(#sg-glow)}
@@ -83,10 +92,19 @@
   const rnd = seed => () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
 
   const chip = (x, y, w, h) => {
-    let s = R(x, y, w, h, 'fl', 2);
+    let s = '';
     const n = Math.max(2, Math.round(h / 8));
-    for (let i = 0; i < n; i++) { const py = y + 4 + i * (h - 8) / (n - 1); s += L(x - 4, py, x, py, 'ln') + L(x + w, py, x + w + 4, py, 'ln'); }
-    return s;
+    for (let i = 0; i < n; i++) { const py = y + 4 + i * (h - 8) / (n - 1); s += L(x - 4, py, x, py, 'pin') + L(x + w, py, x + w + 4, py, 'pin'); }
+    return s + R(x, y, w, h, 'soc', 2);
+  };
+  const chip4 = (x, y, w) => {
+    let s = '';
+    const n = Math.max(3, Math.round(w / 6));
+    for (let i = 0; i < n; i++) {
+      const o = 4 + i * (w - 8) / (n - 1);
+      s += L(x - 4, y + o, x, y + o, 'pin') + L(x + w, y + o, x + w + 4, y + o, 'pin') + L(x + o, y - 4, x + o, y, 'pin') + L(x + o, y + w, x + o, y + w + 4, 'pin');
+    }
+    return s + R(x, y, w, w, 'soc', 2) + C(x + 5, y + 5, 1.6, 'ln');
   };
   const screenUI = (sx, sy, sw, sh, kind) => {
     let u = '';
@@ -104,13 +122,35 @@
      camera and a USB port at the bottom. */
   const signer = (x, y, w, h, kind = 'menu', id = 's') => {
     const sx = x + 12, sy = y + 12, sw = w - 24, sh = Math.round(h * .55);
-    return `<g data-k="${id}">` + R(x, y, w, h, 'fl', 10) +
+    return `<g data-k="${id}">` + R(x, y, w, h, 'pcb', 10) +
+      P(`M${x + 40} ${y + h - 20}H${x + w / 2 - 6}l6 -6H${x + w - 40}M${x + 40} ${y + h - 14}H${x + w / 2}`, 'cu') +
       [[x + 7, y + 7], [x + w - 7, y + 7], [x + 7, y + h - 7], [x + w - 7, y + h - 7]].map(([a, b]) => C(a, b, 2.4, 'ln')).join('') +
       R(sx, sy, sw, sh, 'scr', 4, `data-k="${id}scr"`) + `<g class="sui" data-k="${id}ui">${screenUI(sx, sy, sw, sh, kind)}</g>` +
       R(x + w / 2 - 32, sy + sh + 9, 22, 7, 'ln', 3) + R(x + w / 2 + 10, sy + sh + 9, 22, 7, 'ln', 3) +
       C(x + w / 2, y + 6, 3, 'led', `data-k="${id}led"`) +
       chip(x + 15, y + h - 28, 22, 16) + C(x + w - 24, y + h - 21, 8, 'ln') + C(x + w - 24, y + h - 21, 3.2, 'hi') +
-      R(x + w / 2 - 11, y + h - 2, 22, 7, 'fl', 2) + '</g>';
+      R(x + w / 2 - 11, y + h - 2, 22, 7, 'metal', 3) + '</g>';
+  };
+  /* A signer in its three real parts, each drawn where it sits once put
+     together: the main board, the screen module on top of it and the
+     camera module at the corner. */
+  const sigParts = (x, y, w, h) => {
+    const sh = Math.round(h * .58), cx = x + w - 34, cy = y + h - 34;
+    const board = `<g class="lay" data-k="pb">` + R(x, y, w, h, 'pcb', 10) +
+      [[x + 7, y + 7], [x + w - 7, y + 7], [x + 7, y + h - 7], [x + w - 7, y + h - 7]].map(([a, b]) => C(a, b, 2.6, 'ln')).join('') +
+      P(`M${x + 44} ${y + h - 26}H${x + 70}l8 -8V${y + 40}H${x + w - 40}M${x + 44} ${y + h - 18}H${x + 78}l10 -10H${x + w - 44}M${x + 30} ${y + 30}H${x + w - 30}M${x + 30} ${y + 52}l14 14H${x + 100}`, 'cu') +
+      chip4(x + 14, y + h - 42, 26) + chip(x + 60, y + 18, 26, 14) + chip(x + 96, y + 18, 26, 14) +
+      [...Array(8)].map((_, i) => R(x + 22 + i * 9, y + 6, 5, 5, 'pad')).join('') +
+      R(x - 3, y + 44, 9, 26, 'metal', 2) + R(x + w / 2 - 12, y + h - 3, 24, 8, 'metal', 3) +
+      R(x + w / 2 - 34, y + sh + 16, 22, 7, 'ln', 3) + R(x + w / 2 + 12, y + sh + 16, 22, 7, 'ln', 3) +
+      C(x + w / 2, y + 6, 3, 'led', 'data-k="sled"') + '</g>';
+    const sx = x + 10, sy = y + 12, sw = w - 20;
+    const screen = `<g class="lay" data-k="ps">` + R(sx - 2, sy - 2, sw + 4, sh + 4, 'soc', 5) + R(sx + w / 2 - 30, sy + sh + 2, 30, 9, 'rib', 1) +
+      R(sx + 4, sy + 4, sw - 8, sh - 8, 'scr', 3, 'data-k="sscr"') + `<g class="sui" data-k="sui">${screenUI(sx + 4, sy + 4, sw - 50, sh - 8, 'menu')}</g>` +
+      qr(sx + sw - 42, sy + sh - 42, 34, 'sq', 11, 'qrg on', 5) + '</g>';
+    const cam = `<g class="lay" data-k="pc">` + R(cx - 15, cy - 15, 30, 30, 'pcb', 4) + R(cx - 4, cy - 26, 8, 12, 'rib', 1) +
+      C(cx, cy, 11, 'soc') + C(cx, cy, 7.5, 'ln') + C(cx, cy, 3.4, 'hi') + '</g>';
+    return board + screen + cam;
   };
   const laptop = (x, y, w, id = 'l', extra = '') => {
     const h = Math.round(w * .62), sx = x + 8, sy = y + 8, sw = w - 16, sh = h - 16;
@@ -163,8 +203,6 @@
     return `<g data-k="${id}">` + P(arc, 'tr') + ticks + P(arc, 'hi', `data-k="${id}v" data-late="1" pathLength="1" style="stroke-dasharray:0 1"`) +
       `<g data-k="${id}n" style="transform-origin:${cx}px ${cy}px;transform:rotate(-120deg);transition:transform 1s cubic-bezier(.3,1.4,.5,1)">` + L(cx, cy, cx, cy - r + 14, 'hi') + '</g>' + C(cx, cy, 6, 'fl') + '</g>';
   };
-  const iso = (tx, ty) => `matrix(.866 .5 -.866 .5 ${tx} ${ty})`;
-  const layer = (id, tx, ty, inner) => `<g class="lay" data-k="${id}"><g transform="${iso(tx, ty)}">${inner}</g></g>`;
   const lock = (x, y, id = 'lk') => `<g data-k="${id}">` + `<g data-k="${id}s" style="transition:transform .4s cubic-bezier(.3,1.6,.5,1);transform:translateY(-8px)">` + P(`M${x + 6} ${y + 14}V${y + 7}a8 8 0 0 1 16 0V${y + 14}`, 'ln') + '</g>' + R(x, y + 14, 28, 22, 'fl', 4) + C(x + 14, y + 25, 3, 'led', `data-k="${id}led"`) + '</g>';
 
   /* ---------- stage: timing and moves for one scene ---------- */
@@ -226,7 +264,7 @@
 
   /* Draw every line of a scene in, in order, like the slides' traces. */
   function drawIn(s) {
-    const els = [...s.svg.querySelectorAll('.ln,.hi,.fl,.tr,.tl,.gold,.gfill,.wr,.wb')].filter(e => !e.closest('[data-late]') && !e.classList.contains('dash'));
+    const els = [...s.svg.querySelectorAll('.ln,.hi,.fl,.tr,.tl,.gold,.gfill,.wr,.wb,.pcb,.soc,.pin,.cu,.metal')].filter(e => !e.closest('[data-late]') && !e.classList.contains('dash'));
     if (s.still) return;
     const step = Math.min(16, 1000 / els.length);
     els.forEach((e, i) => {
@@ -258,38 +296,37 @@
   SC.home = {
     w: 1200, h: 330,
     svg:
-      `<ellipse cx="520" cy="272" rx="130" ry="20" class="shd"/>` +
-      trace('M296 182H340Q350 182 350 192V194Q350 204 360 204H430', 'ta') +
+      trace('M296 182H340Q350 182 350 192V194Q350 204 360 204H454', 'ta') +
       trace('M175 270V294Q175 306 187 306H1098Q1110 306 1110 294V170Q1110 158 1098 158H1080', 'tb') +
       trace('M240 270V280Q240 290 250 290H668Q680 290 680 278V263H690', 'tc') +
       `<g data-dev="tools">` + laptop(60, 110, 232, 'l', qr(198, 126, 78, 'lqr', 15)) + '</g>' +
       `<g data-dev="signers">` +
-      layer('L0', 520, 150, R(0, 0, 150, 100, 'fl', 9) + C(118, 28, 14, 'ln') + C(118, 28, 5, 'hi') + chip(22, 58, 32, 24) + R(74, 70, 44, 14, 'ln', 3)) +
-      layer('L1', 520, 150, R(0, 0, 150, 100, 'fl', 9) + chip(58, 30, 36, 36) + [...Array(10)].map((_, i) => C(12 + i * 13.5, 9, 2.3, 'gfill')).join('') +
-        P('M76 66V84H136M40 48H58M94 48H128V20', 'ln') + C(136, 86, 3.6, 'led', 'data-k="sled"')) +
-      layer('L2', 520, 150, R(0, 0, 150, 100, 'fl', 9) + R(12, 10, 126, 70, 'scr', 4, 'data-k="sscr"') +
-        `<g class="sui" data-k="sui">${screenUI(12, 10, 126, 70, 'menu')}</g>` + L(44, 90, 64, 90, 'ln') + L(86, 90, 106, 90, 'ln')) + '</g>' +
+        `<g data-k="guides">` + P('M455 34V112M625 34V112M455 34H625', 'gl') + P('M640 112H690V160M670 222H640', 'gl') + '</g>' +
+        sigParts(455, 112, 170, 150) + '</g>' +
       `<g data-dev="javacards">` + card(712, 176, 98, 62, 'c') + reader(690, 236, 142, 52, 'r') + '</g>' +
-      `<g data-dev="nodes">` + minipc(900, 112, 180, 92, 'n') + `<g data-k="chain"></g>` + '</g>' +
-      `<g data-dev="contribute">` + P('M690 70H880', 'hi') + P('M712 70Q730 40 752 40H812Q836 40 848 70', 'ln') +
-        C(700, 70, 5, 'fl') + C(752, 40, 5, 'fl', 'data-k="g1"') + C(782, 40, 5, 'fl', 'data-k="g2"') + C(812, 40, 5, 'fl', 'data-k="g3"') + C(848, 70, 6.5, 'fl', 'data-k="gm"') + C(876, 70, 5, 'fl') + '</g>',
+      `<g data-dev="nodes">` + minipc(900, 112, 180, 92, 'n') + `<g data-k="chain"></g>` + '</g>',
     init(s) {
       this.ch = s.chain(s.k('chain'), {x0: 905, y: 238, size: 32, gap: 14, max: 5, n: 3});
-      ['L0', 'L1', 'L2'].forEach((k, i) => { const l = s.k(k); l.style.transition = 'none'; l.style.transform = `translateY(${-i * 14 - (s.still ? 0 : 70 + i * 50)}px)`; l.style.opacity = s.still ? 1 : 0; });
+      /* The signer starts in parts: the screen module lifted off the
+         board and the camera module set aside, with guide lines. */
+      if (s.still) { s.k('guides').style.opacity = 0; return; }
+      s.k('ps').style.transform = 'translate(0px,-96px)';
+      s.k('pc').style.transform = 'translate(62px,-62px)';
     },
     play(s) {
-      ['L0', 'L1', 'L2'].forEach((k, i) => s.at(250 + i * 260, () => { const l = s.k(k); l.style.transition = ''; l.style.transform = `translateY(${-i * 14}px)`; l.style.opacity = 1; }));
-      s.at(1300, () => { s.flick(s.k('sscr')); s.at(200, () => s.on(s.k('sui'))); s.on(s.k('lscr')); s.on(s.k('lui')); s.on(s.k('nled')); });
+      s.at(1200, () => { s.k('ps').style.transform = 'none'; });
+      s.at(1700, () => { s.k('pc').style.transform = 'none'; });
+      s.at(2400, () => { s.k('guides').style.opacity = 0; s.flick(s.k('sscr')); s.at(200, () => s.on(s.k('sui'))); s.on(s.k('sled')); s.on(s.k('lscr')); s.on(s.k('lui')); s.on(s.k('nled')); });
       s.loop(10500, () => {
         s.on(s.k('lqr'));
         s.at(300, () => s.run(s.k('ta'), 1200));
-        s.at(1500, () => { s.flick(s.k('sscr')); s.on(s.k('sled'), 'on', 1600); ['g1', 'g2', 'g3'].forEach((g, i) => s.on(s.k(g), 'focus', 2000 + i * 200)); });
+        s.at(1500, () => { s.flick(s.k('sscr')); s.on(s.k('sled'), 'on', 1600); });
         s.at(2300, () => s.run(s.k('ta'), 1200, true));
         s.at(3500, () => { s.off(s.k('lqr')); s.run(s.k('tb'), 1900); });
-        s.at(5400, () => { s.on(s.k('nact'), 'on', 600); this.ch.push(); s.on(s.k('gm'), 'focus', 1200); });
+        s.at(5400, () => { s.on(s.k('nact'), 'on', 600); this.ch.push(); });
         s.at(6000, () => s.run(s.k('tc'), 1300));
         s.at(7300, () => { s.on(s.k('cchip'), 'on', 1400); s.on(s.k('rled'), 'on', 1400); });
-      }, 1800);
+      }, 3200);
     },
   };
 
@@ -584,6 +621,7 @@
   S.focus = (box, dev) => {
     const svg = box && box.scene;
     if (!svg) return;
+    if (dev && !svg.querySelector(`[data-dev="${dev}"]`)) dev = null;
     svg.classList.toggle('focusing', !!dev);
     svg.querySelectorAll('[data-dev]').forEach(g => g.classList.toggle('focus', g.dataset.dev === dev));
   };
