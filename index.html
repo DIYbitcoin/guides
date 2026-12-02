@@ -434,6 +434,8 @@ function showTopic(hash, opened) {
   if (spy) spy();
 }
 addEventListener('hashchange', () => showTopic(location.hash.slice(1), true));
+/* The sidebar has no Topics button on wide screens, so it is always open there. */
+addEventListener('resize', () => { const r = out.querySelector('.docs-rail'); if (r && !matchMedia('(max-width:900px)').matches) r.open = true; });
 function setLang(l) {
   if (l === lang || !known(l)) return;
   lang = l;
