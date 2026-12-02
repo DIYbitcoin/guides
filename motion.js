@@ -53,22 +53,17 @@
 
   /* A topic fades in when it opens. The first time it opens, its parts
      rise in one after another: what is on screen right away, the rest as
-     it scrolls into view. Numbered steps get an LED that lights as the
-     reader reaches them, and photos get one pass of a scan line. */
+     it scrolls into view. Numbered steps get an LED, which blinks while
+     On this page is on that step, and photos get one pass of a scan line. */
   const opened = new Set();
-  let watch = null, leds = null;
+  let watch = null;
   M.topic = (target, page) => {
     if (watch) watch.disconnect();
-    if (leds) leds.disconnect();
     /* Anything left waiting in the topic the reader just left shows now,
        so it is never hidden on a later visit. */
     document.querySelectorAll('.rv:not(.on)').forEach(el => el.classList.add('on'));
     const steps = [...target.querySelectorAll(':scope > ol > li')];
     steps.forEach(li => li.classList.add('led'));
-    leds = new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('lit'); leds.unobserve(e.target); }
-    }), {rootMargin: '0px 0px -35% 0px'});
-    steps.forEach(li => leds.observe(li));
     if (still.matches) return;
     target.animate([{opacity: 0}, {opacity: 1}], {duration: 260, easing: 'ease-out'});
     const key = page + '#' + target.id;

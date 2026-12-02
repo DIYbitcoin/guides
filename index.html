@@ -73,13 +73,16 @@ summary{cursor:pointer;padding:6px 0}
 .rv.on{opacity:1;transform:none}
 .rv.pop.on{transition:opacity .35s ease,transform .5s cubic-bezier(.3,1.6,.5,1)}
 .docs-body li.led{position:relative}
-.docs-body li.led::before{content:'';position:absolute;left:-46px;top:.62em;width:7px;height:7px;border-radius:2px;background:#1f3a26;transition:background .35s ease,box-shadow .35s ease}
-.docs-body li.led.lit::before{background:#7dff9b;box-shadow:0 0 10px rgba(125,255,155,.85)}
+/* Each numbered step has an LED like the ones on the board: off, and
+   blinking while On this page is on that step. */
+.docs-body li.led::before{content:'';position:absolute;left:-47px;top:.72em;width:9px;height:5px;border-radius:1.5px;background:#12261a}
+.docs-body li.led.here::before{animation:step-led 1s steps(1) infinite}
+@keyframes step-led{0%{background:#7dff9b;box-shadow:0 0 8px rgba(125,255,155,.85)}50%{background:#12261a;box-shadow:none}}
 .shot{position:relative;display:inline-block;max-width:100%;line-height:0;vertical-align:top}
 .shot::after{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:#7dff9b;box-shadow:0 0 16px #7dff9b;opacity:0;pointer-events:none}
 .shot.scan::after{animation:scanline 1.3s ease-in-out 1}
 @keyframes scanline{0%{top:0;opacity:1}90%{opacity:1}100%{top:100%;opacity:0}}
-@media (prefers-reduced-motion:reduce){.rv,.rv.pop{opacity:1;transform:none;transition:none}.t .card,.card .trace rect,.docs-body li.led::before{transition:none}.shot.scan::after{animation:none}}
+@media (prefers-reduced-motion:reduce){.rv,.rv.pop{opacity:1;transform:none;transition:none}.t .card,.card .trace rect{transition:none}.docs-body li.led.here::before{animation:none;background:#7dff9b;box-shadow:0 0 8px rgba(125,255,155,.85)}.shot.scan::after{animation:none}}
 
 .lang{margin-left:auto;position:relative}
 .lang-btn{display:flex;align-items:center;gap:8px;background:#0a0f0a;color:#7dff9b;border:1px solid #2e5a38;font:inherit;padding:2px 10px;cursor:pointer}
@@ -174,7 +177,7 @@ main.docs{padding-top:20px}
 </style></head>
 <body><nav id="nav"></nav><main id="out"></main>
 <script src="board.js?v=6"></script>
-<script src="motion.js?v=4"></script>
+<script src="motion.js?v=5"></script>
 <script src="scenes.js?v=7"></script>
 <script>
 const q = new URLSearchParams(location.search);
@@ -440,6 +443,7 @@ function showTopic(hash, opened) {
       items.forEach(([e], i) => { if (e.getBoundingClientRect().top < line) here = i; });
       if (pick >= 0) here = pick;
       links.forEach((a, i) => a.classList.toggle('is-here', i === here));
+      items.forEach(([e], i) => e.classList.toggle('here', i === here));
     };
     spy.free = () => { pick = -1; };
     addEventListener('scroll', spy, {passive: true});
