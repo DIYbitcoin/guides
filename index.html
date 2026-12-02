@@ -53,9 +53,27 @@ summary{cursor:pointer;padding:6px 0}
 .t summary::marker{content:'[+] '}
 .t details[open]>summary::marker{content:'[-] '}
 .t blockquote{border-left:3px solid #7dff9b;margin:0;padding-left:14px;color:#8fcf9f}
-.t .card{border:1px solid #2e5a38;color:#b9e5c3}
-.t .card:hover{border-color:#7dff9b}
+.t .card{position:relative;border:1px solid #2e5a38;color:#b9e5c3;transition:transform .25s ease,box-shadow .25s ease}
+.t .card:hover,.t .card:focus-visible{transform:translateY(-3px);box-shadow:0 0 24px rgba(125,255,155,.12)}
+.card .trace{position:absolute;left:-1px;top:-1px;width:calc(100% + 2px);height:calc(100% + 2px);overflow:visible;pointer-events:none}
+.card .trace rect{width:calc(100% - 2px);height:calc(100% - 2px);fill:none;stroke:#7dff9b;stroke-width:1.5;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .7s cubic-bezier(.4,0,.2,1);filter:drop-shadow(0 0 4px rgba(125,255,155,.8))}
+.card:hover .trace rect,.card:focus-visible .trace rect{stroke-dashoffset:0}
 .t .card h3::before{content:'$ ';color:#3f7f4f}
+
+/* Motion (motion.js): parts rise in like the slides, steps get an LED,
+   photos get one pass of a scan line. */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+.rv.pop{transform:translateY(18px) scale(.96)}
+.rv.on{opacity:1;transform:none}
+.rv.pop.on{transition:opacity .35s ease,transform .5s cubic-bezier(.3,1.6,.5,1)}
+.docs-body li.led{position:relative}
+.docs-body li.led::before{content:'';position:absolute;left:-46px;top:.62em;width:7px;height:7px;border-radius:2px;background:#1f3a26;transition:background .35s ease,box-shadow .35s ease}
+.docs-body li.led.lit::before{background:#7dff9b;box-shadow:0 0 10px rgba(125,255,155,.85)}
+.shot{position:relative;display:inline-block;max-width:100%;line-height:0;vertical-align:top}
+.shot::after{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:#7dff9b;box-shadow:0 0 16px #7dff9b;opacity:0;pointer-events:none}
+.shot.scan::after{animation:scanline 1.3s ease-in-out 1}
+@keyframes scanline{0%{top:0;opacity:1}90%{opacity:1}100%{top:100%;opacity:0}}
+@media (prefers-reduced-motion:reduce){.rv,.rv.pop{opacity:1;transform:none;transition:none}.t .card,.card .trace rect,.docs-body li.led::before{transition:none}.shot.scan::after{animation:none}}
 
 .lang{margin-left:auto;position:relative}
 .lang-btn{display:flex;align-items:center;gap:8px;background:#0a0f0a;color:#7dff9b;border:1px solid #2e5a38;font:inherit;padding:2px 10px;cursor:pointer}
@@ -131,6 +149,7 @@ main.docs{padding-top:20px}
 @media (prefers-reduced-motion:reduce){.rail-chev{transition:none}}
 </style></head>
 <body><nav id="nav"></nav><main id="out"></main>
+<script src="motion.js"></script>
 <script>
 const q = new URLSearchParams(location.search);
 /* The signers list is now the start of the DIY signers guide. */
@@ -202,6 +221,7 @@ function render() {
     out.className = '';
     out.innerHTML = `<h1>${L.title}</h1><p>${L.sub}</p><div class="cards">` +
       L.guides.map(g => `<a class="card" href="${href(g[0])}"><h3>${g[1]}</h3><p>${g[2]}</p></a>`).join('') + `</div>`;
+    if (window.Motion) Motion.home(out);
     return Promise.resolve();
   }
   const get = f => fetch(`${page}/${f}`, {cache: 'no-cache'}).then(r => { if (!r.ok) throw r.status; return r.text(); });
@@ -344,6 +364,7 @@ function showTopic(hash, opened) {
   const el = hash && document.getElementById(hash);
   const target = (el && el.closest('.topic')) || sections[0];
   sections.forEach(s => { s.hidden = s !== target; });
+  if (window.Motion) Motion.topic(target, page);
   const head = target.querySelector('h1, h2');
   if (head && !head.dataset.clean) { head.dataset.clean = 1; const n = head.firstChild; if (n && n.nodeType === 3) n.textContent = noEmoji(n.textContent); }
   const marks = seen();
