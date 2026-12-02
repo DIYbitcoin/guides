@@ -167,7 +167,7 @@ main.docs{padding-top:20px}
 @media (prefers-reduced-motion:reduce){.rail-chev{transition:none}}
 </style></head>
 <body><nav id="nav"></nav><main id="out"></main>
-<script src="board.js?v=3"></script>
+<script src="board.js?v=4"></script>
 <script src="motion.js?v=4"></script>
 <script src="scenes.js?v=4"></script>
 <script>
@@ -465,6 +465,6 @@ function setLang(l) {
   render();
 }
 drawNav();
-if (window.Board) { Board.start(page); const tabs = () => Board.tabs(nav); (document.fonts ? document.fonts.ready : Promise.resolve()).then(tabs); addEventListener('resize', tabs); }
+if (window.Board) Board.start(nav);
 render();
 </script></body></html>
