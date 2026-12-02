@@ -18,7 +18,13 @@ pre{position:relative;overflow-x:auto;padding:14px 16px}
 pre button.copy{position:absolute;top:8px;right:8px;cursor:pointer}
 nav{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:12px 16px}
 nav a{text-decoration:none}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:24px 0}
+.cards{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin:24px 0}
+/* Three cards a row, the last row centered under the gaps of the row
+   above; two a row on tablets; one on phones. */
+.cards>.card{grid-column:span 2}
+@media (min-width:701px){.cards>.card:nth-child(3n+1):nth-last-child(2){grid-column:2/span 2}.cards>.card:nth-child(3n+1):last-child{grid-column:3/span 2}}
+@media (max-width:700px) and (min-width:521px){.cards{grid-template-columns:repeat(4,1fr)}.cards>.card:nth-child(odd):last-child{grid-column:2/span 2}}
+@media (max-width:520px){.cards{grid-template-columns:1fr}.cards>.card{grid-column:auto}}
 .card{display:block;padding:18px;text-decoration:none}
 .card h3{margin:0 0 8px}
 .card p{margin:0}
@@ -167,7 +173,7 @@ main.docs{padding-top:20px}
 @media (prefers-reduced-motion:reduce){.rail-chev{transition:none}}
 </style></head>
 <body><nav id="nav"></nav><main id="out"></main>
-<script src="board.js?v=4"></script>
+<script src="board.js?v=6"></script>
 <script src="motion.js?v=4"></script>
 <script src="scenes.js?v=4"></script>
 <script>

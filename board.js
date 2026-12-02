@@ -58,8 +58,12 @@ body.t>nav,body.t>main{position:relative;z-index:1}
     const hero = main.querySelector('.scene.hero');
     if (hero) {
       ys.push(top(hero) + hero.offsetHeight / 2);
-      const seen = new Set();
-      main.querySelectorAll('.card').forEach(c => { const t = Math.round(top(c)); if (!seen.has(t)) { seen.add(t); ys.push(t + c.offsetHeight / 2); } });
+      /* Only rows that reach both edges of the column, so every bus on
+         the left has a twin on the right that ends on a card. */
+      const rows = new Map();
+      main.querySelectorAll('.card').forEach(c => { const t = Math.round(top(c)); const r = rows.get(t) || {n: 0, h: c.offsetHeight}; r.n++; rows.set(t, r); });
+      const full = Math.max(...[...rows.values()].map(r => r.n));
+      rows.forEach((r, t) => { if (r.n === full) ys.push(t + r.h / 2); });
     } else {
       const end = document.documentElement.scrollHeight - 160;
       for (let y = top(main) + 120; y < end; y += 640) ys.push(y);
@@ -183,16 +187,27 @@ body.t>nav,body.t>main{position:relative;z-index:1}
         const rs = w.items.map(i => rects[i]);
         const above = n ? Math.max(...rows[n - 1].items.map(i => rects[i].b)) : hr ? hr.b : w.t - 24;
         const y = Math.round((above + w.t) / 2), xs = rs.map(r => r.cx);
+        const up = n ? rows[n - 1].items.map(i => rects[i]) : [];
+        const gaps = up.slice(1).map((r, k) => Math.round((up[k].r + r.l) / 2));
         let feed, start;
         if (!n) {
           start = hr ? hr.cx : xs[0];
           line(`M${start} ${above}V${y}`);
           if (hr) via(start, above);
           feed = `M${start} ${above}V${y}`;
+        } else if (w.items.every(i => gaps.some(g => Math.abs(g - rects[i].cx) < 3))) {
+          /* A centered row: each card sits under a gap of the row above,
+             so one straight line drops through the gap into it. */
+          w.items.forEach(i => {
+            const r = rects[i];
+            line(`M${r.cx} ${prev.y}V${r.t}`);
+            vias[i] = via(r.cx, r.t);
+            ways[i] = prev.way(r.cx) + `V${r.t}`;
+          });
+          return;
         } else {
           /* Down from the bus above through the gap after the first card. */
-          const a = rects[rows[n - 1].items[0]], b = rects[rows[n - 1].items[1]];
-          start = Math.round((a.r + b.l) / 2);
+          start = gaps.length ? gaps[0] : up[0].cx;
           line(`M${start} ${prev.y}V${y}`);
           feed = prev.way(start) + `V${y}`;
         }
