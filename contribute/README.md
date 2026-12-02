@@ -10,16 +10,20 @@ Every project has its own rules for issues and PRs. Before you start:
    in the tables, says how it wants issues, PRs, commit messages and
    tests. If it has none, read its README and a few recently merged PRs
    to see what the maintainers accept.
+
 2. **Issue or PR?** It depends on the project, so check its rules from
    point 1. Most take a PR for a bug you have fixed and tested, and want
    an issue first for a new feature or a big change.
+
 3. **Security bugs stay private.** If a bug could lose someone's funds
    or leak their seed words, never post it in an issue, a PR or a chat.
    Report it the way the project's SECURITY.md says. If it has none,
    contact a maintainer privately first.
+
 4. **Make a good PR.** Search the open issues and PRs first so you
    don't repeat someone's work, keep the change small, say what it fixes
    and how you tested it, and answer review comments in the PR.
+
 5. **Don't share your issue or PR in Telegram chats.** The maintainers
    already see every new issue and PR on GitHub.
 
