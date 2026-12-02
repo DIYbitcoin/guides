@@ -29,7 +29,6 @@
   background:radial-gradient(ellipse at 50% 35%,#102014 0%,#0b120c 60%,#0a0f0a 100%);box-shadow:inset 0 0 40px rgba(0,0,0,.5)}
 .scene::after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px);opacity:.5}
 .scene.hero{margin:26px 0 6px}
-.scene.mini{margin:-18px -18px 16px;border:0;border-bottom:1px solid #1f3a26;border-radius:0;box-shadow:none}
 .scene svg{display:block;width:100%;height:auto;transition:transform .5s ease-out;transform-origin:50% 50%}
 .sg .grid{fill:url(#sg-grid)}
 .sg .ln{fill:none;stroke:#3a8550;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -629,7 +628,7 @@
     }), {threshold: .15});
     io.observe(box);
     /* A slight tilt that follows the pointer, like a board in the hand. */
-    if (!s.still && matchMedia('(pointer:fine)').matches && !box.classList.contains('mini')) {
+    if (!s.still && matchMedia('(pointer:fine)').matches) {
       box.addEventListener('pointermove', e => { const r = box.getBoundingClientRect(), dx = (e.clientX - r.left) / r.width - .5, dy = (e.clientY - r.top) / r.height - .5; svg.style.transform = `perspective(1000px) rotateX(${-dy * 4}deg) rotateY(${dx * 5}deg)`; });
       box.addEventListener('pointerleave', () => { svg.style.transform = ''; });
     }
@@ -643,9 +642,8 @@
     svg.classList.toggle('focusing', !!dev);
     svg.querySelectorAll('[data-dev]').forEach(g => g.classList.toggle('focus', g.dataset.dev === dev));
   };
-  S.cardScene = {signers: 'signers-start', nodes: 'nodes-core', javacards: 'javacards-install', tools: 'tools-t2', contribute: 'contribute-t4'};
-  /* Home: the workbench above the cards, a small picture on each card,
-     and hovering a card lights its device on the workbench. */
+  /* Home: the workbench above the cards, and hovering a card lights its
+     device on the workbench. */
   S.home = out => {
     const cards = out.querySelector('.cards');
     if (!cards) return;
@@ -654,12 +652,7 @@
     cards.before(hero);
     S.mount(hero, 'home');
     cards.querySelectorAll('.card').forEach(c => {
-      const g = c.dataset.g, key = S.cardScene[g];
-      if (!key) return;
-      const m = document.createElement('div');
-      m.className = 'scene mini';
-      c.prepend(m);
-      S.mount(m, key);
+      const g = c.dataset.g;
       const on = () => S.focus(hero, g), off = () => S.focus(hero, null);
       c.addEventListener('pointerenter', on); c.addEventListener('pointerleave', off);
       c.addEventListener('focus', on); c.addEventListener('blur', off);
