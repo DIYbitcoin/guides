@@ -370,19 +370,37 @@
       }, 1800);
     },
   };
-  SC['nodes-odroid'] = {
-    svg: `<ellipse cx="380" cy="198" rx="150" ry="20" class="shd"/>` +
-      trace('M40 200H236Q248 200 258 194L326 154', 'pw') +
-      layer('M0', 380, 64, R(0, 0, 170, 110, 'fl', 10) + R(8, 8, 154, 94, 'ln', 7) + C(150, 96, 3.8, 'led', 'data-k="pled"')) +
-      layer('M1', 380, 64, R(10, 10, 150, 90, 'fl', 6) + chip(56, 30, 40, 40) + [...Array(7)].map((_, i) => L(60 + i * 5, 34, 60 + i * 5, 66, 'hi')).join('') +
-        [...Array(9)].map((_, i) => C(18 + i * 15, 18, 2.2, 'gfill')).join('') + R(16, 70, 30, 20, 'ln', 2) + R(112, 72, 34, 18, 'ln', 2)) +
-      layer('M2', 380, 64, R(30, 22, 100, 60, 'fl', 5) + L(42, 36, 110, 36, 'ln') + L(42, 46, 92, 46, 'ln') + R(98, 60, 22, 14, 'gfill', 2) + C(44, 68, 3, 'led', 'data-k="dled"')) +
-      layer('M3', 380, 64, R(0, 0, 170, 110, 'fl', 10) + [...Array(9)].map((_, i) => L(40 + i * 10, 30, 40 + i * 10, 80, 'ln')).join('') + C(150, 96, 3.8, 'led', 'data-k="lled"')),
-    init(s) { ['M0', 'M1', 'M2', 'M3'].forEach((k, i) => { const l = s.k(k); l.style.transition = 'none'; l.style.transform = `translateY(${-i * 14 - (s.still ? 0 : 40 + i * 45)}px)`; l.style.opacity = s.still ? 1 : 0; }); },
+  /* A node on a small board computer, seen from above: the board, an SSD
+     stick that docks onto it, the case and the lid. Generic, no real
+     board, since many boards and mini PCs run a node. */
+  SC['nodes-hardware'] = {
+    svg: trace('M40 150H252', 'pw') +
+      `<g data-k="case">` + R(270, 34, 220, 156, 'fl', 12) + [[284, 48], [476, 48], [284, 176], [476, 176]].map(([a, b]) => C(a, b, 5, 'ln')).join('') +
+        R(262, 120, 10, 20, 'fl', 2) + R(262, 70, 10, 30, 'fl', 2) + '</g>' +
+      `<g class="lay" data-k="mb">` + R(286, 50, 188, 124, 'pcb', 6) +
+        P('M300 140H330l10 -10H380M300 148H336l10 -10H380M420 80V120l10 10H460', 'cu') +
+        R(338, 68, 46, 46, 'soc', 4) + [...Array(8)].map((_, i) => L(343 + i * 5.2, 72, 343 + i * 5.2, 110, 'ln')).join('') +
+        chip(396, 70, 20, 14) + chip(396, 96, 20, 14) +
+        [...Array(10)].map((_, i) => R(300 + i * 9, 55, 5, 5, 'pad') + R(300 + i * 9, 62, 5, 5, 'pad')).join('') +
+        R(276, 74, 24, 22, 'metal', 2) + R(276, 116, 24, 28, 'metal', 2) + L(281, 128, 295, 128, 'ln') +
+        R(300, 154, 16, 12, 'metal', 2) + C(462, 62, 3.2, 'led', 'data-k="pled"') + '</g>' +
+      `<g class="lay" data-k="ssd">` + R(318, 152, 112, 18, 'pcb', 3) + [...Array(6)].map((_, i) => R(320 + i * 3, 155, 1.6, 12, 'pad')).join('') +
+        chip(342, 155, 26, 12) + chip(378, 155, 26, 12) + C(424, 161, 2.6, 'ln') + '</g>' +
+      `<g class="lay" data-k="lid">` + R(270, 34, 220, 156, 'fl', 12) + [...Array(10)].map((_, i) => L(318 + i * 12, 70, 318 + i * 12, 154, 'ln')).join('') +
+        C(458, 168, 3.6, 'led', 'data-k="lled"') + C(470, 168, 3.6, 'led', 'data-k="aled"') + '</g>',
+    init(s) {
+      if (s.still) return;
+      s.k('mb').style.transform = 'translate(-226px,0px)';
+      s.k('ssd').style.transform = 'translate(-226px,46px)';
+      s.k('lid').style.transform = 'translate(250px,0px)';
+      s.k('lid').style.opacity = .9;
+    },
     play(s) {
-      ['M0', 'M1', 'M2', 'M3'].forEach((k, i) => s.at(200 + i * 300, () => { const l = s.k(k); l.style.transition = ''; l.style.transform = `translateY(${-i * 14}px)`; l.style.opacity = 1; }));
-      s.at(1700, () => { s.run(s.k('pw'), 700).then(() => { s.on(s.k('lled')); s.on(s.k('pled')); }); });
-      s.loop(1500, () => { s.run(s.k('pw'), 1100); s.on(s.k('dled'), 'on', 300); s.at(500, () => s.on(s.k('dled'), 'on', 200)); }, 2600);
+      s.at(1000, () => { s.k('ssd').style.transform = 'translate(-226px,0px)'; });
+      s.at(1800, () => { s.k('mb').style.transform = 'none'; s.k('ssd').style.transform = 'none'; });
+      s.at(2800, () => { s.k('lid').style.transform = 'none'; s.k('lid').style.opacity = 1; });
+      s.at(3700, () => s.run(s.k('pw'), 700).then(() => { s.on(s.k('lled')); s.on(s.k('pled')); }));
+      s.loop(1600, () => { s.run(s.k('pw'), 1100); s.on(s.k('aled'), 'on', 250); s.at(450, () => s.on(s.k('aled'), 'on', 200)); }, 4600);
     },
   };
   SC['nodes-core'] = {

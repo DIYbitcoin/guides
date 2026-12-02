@@ -384,7 +384,8 @@ function showTopic(hash, opened) {
      without sections get one per topic. */
   if (window.Scenes && !target.querySelector(':scope > .scene')) {
     const grp = GROUPS[page] && GROUPS[page].find(g => g[0] === +target.id.slice(1));
-    const key = GROUPS[page] ? grp && `${page}-${grp[2]}` : `${page}-${target.id}`;
+    /* The node hardware section shows a generic board, not the one the guide uses. */
+    const key = GROUPS[page] ? grp && `${page}-${grp[2] === 'odroid' ? 'hardware' : grp[2]}` : `${page}-${target.id}`;
     if (key && Scenes.has(key)) {
       const box = document.createElement('div');
       box.className = 'scene';
