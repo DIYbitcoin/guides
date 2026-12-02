@@ -365,8 +365,20 @@ function showTopic(hash, opened) {
     toc.hidden = false;
     const links = [...toc.querySelectorAll('a')];
     spy = () => {
+      /* Each item lights up once it scrolls past 140px from the top. Items
+         near the end can never get that high, so they share out whatever
+         scrolling is left evenly, and the last one lights at the bottom. */
+      const max = Math.max(0, document.documentElement.scrollHeight - innerHeight);
+      const at = items.map(([e]) => e.getBoundingClientRect().top + scrollY - 140);
+      let late = at.findIndex(a => a > max);
+      if (late === 0) { at[0] = 0; late = 1; }
+      if (late > 0 && late < at.length) {
+        const from = Math.max(0, at[late - 1]), n = at.length - late + 1;
+        for (let i = late; i < at.length; i++) at[i] = from + (max - from) * (i - late + 1) / n;
+        at[at.length - 1] = max;
+      }
       let here = 0;
-      items.forEach(([e], i) => { if (e.getBoundingClientRect().top < 140) here = i; });
+      at.forEach((a, i) => { if (scrollY >= a - 1) here = i; });
       links.forEach((a, i) => a.classList.toggle('is-here', i === here));
     };
     addEventListener('scroll', spy, {passive: true});
