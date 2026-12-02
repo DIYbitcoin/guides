@@ -357,31 +357,30 @@ function showTopic(hash, opened) {
   if (opened && rail && matchMedia('(max-width:900px)').matches) rail.open = false;
   const toc = out.querySelector('.docs-toc');
   const items = tocEntries(target);
-  if (spy) { removeEventListener('scroll', spy); spy = null; }
+  if (spy) { removeEventListener('scroll', spy); ['wheel', 'touchmove', 'keydown'].forEach(t => removeEventListener(t, spy.free)); spy = null; }
   if (items.length < 2) { toc.hidden = true; toc.innerHTML = ''; }
   else {
     items.forEach(([e], i) => { if (!e.id) e.id = `${target.id}-${i + 1}`; e.style.scrollMarginTop = '24px'; });
     toc.innerHTML = `<p>${label('onpage', T[lang] || T.en)}</p>` + items.map(([e, text]) => `<a href="#${e.id}">${text}</a>`).join('');
     toc.hidden = false;
     const links = [...toc.querySelectorAll('a')];
+    /* An item opened from the panel stays lit until the reader scrolls. */
+    let pick = items.findIndex(([e]) => e === el);
     spy = () => {
-      /* Each item lights up once it scrolls past 140px from the top. Items
-         near the end can never get that high, so they share out whatever
-         scrolling is left evenly, and the last one lights at the bottom. */
-      const max = Math.max(0, document.documentElement.scrollHeight - innerHeight);
-      const at = items.map(([e]) => e.getBoundingClientRect().top + scrollY - 140);
-      let late = at.findIndex(a => a > max);
-      if (late === 0) { at[0] = 0; late = 1; }
-      if (late > 0 && late < at.length) {
-        const from = Math.max(0, at[late - 1]), n = at.length - late + 1;
-        for (let i = late; i < at.length; i++) at[i] = from + (max - from) * (i - late + 1) / n;
-        at[at.length - 1] = max;
-      }
+      /* An item lights once its top passes a reading line. The line
+         slides from near the top of the screen down to the bottom as the
+         page scrolls from top to bottom, so items light in even steps,
+         only once they are on screen, and the last one by the bottom. */
+      const max = document.documentElement.scrollHeight - innerHeight;
+      const line = 140 + (max > 0 ? (innerHeight - 140) * Math.min(1, scrollY / max) : 0);
       let here = 0;
-      at.forEach((a, i) => { if (scrollY >= a - 1) here = i; });
+      items.forEach(([e], i) => { if (e.getBoundingClientRect().top < line) here = i; });
+      if (pick >= 0) here = pick;
       links.forEach((a, i) => a.classList.toggle('is-here', i === here));
     };
+    spy.free = () => { pick = -1; };
     addEventListener('scroll', spy, {passive: true});
+    ['wheel', 'touchmove', 'keydown'].forEach(t => addEventListener(t, spy.free, {passive: true}));
   }
   if (el && el !== target) {
     const box = el.closest('details');
