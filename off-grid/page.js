@@ -130,13 +130,6 @@ main.og{max-width:1120px}
   <p class="lead" style="margin:0">${X.trust}</p>
 </section>
 <section>
-  <h2>${X.testH}</h2>
-  <ul class="og-check">
-    <li class="done">${ico('radio').replace('<svg', '<svg style="stroke:#7dff9b"')}<span>${X.testYes}</span></li>
-    <li class="todo"><svg viewBox="0 0 24 24" aria-hidden="true">${BOX}</svg><span>${X.testNo}</span></li>
-  </ul>
-</section>
-<section>
   <h2>${X.roadH}</h2>
   <ul class="og-check">${X.todo.map(t => `<li class="todo"><svg viewBox="0 0 24 24" aria-hidden="true">${BOX}</svg><span>${t}</span></li>`).join('')}</ul>
 </section>
