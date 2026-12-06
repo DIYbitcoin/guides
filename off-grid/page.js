@@ -19,7 +19,6 @@ main.og{max-width:1120px}
 .og-pill{display:inline-flex;align-items:center;gap:9px;margin:0 0 16px;padding:3px 12px;border:1px solid #2e5a38;border-radius:99px;font-size:13px;text-decoration:none;background:#0b120c}
 .og-pill i{width:8px;height:8px;border-radius:50%;background:#d8b35c;box-shadow:0 0 8px #d8b35c;animation:og-pulse 2s ease-in-out infinite}
 @keyframes og-pulse{50%{opacity:.35}}
-.og .eyebrow{margin:0 0 8px;color:#6f9a7a;font-size:13px;letter-spacing:.16em;text-transform:uppercase}
 .t .og h1{margin:0 0 14px;font-size:clamp(30px,5vw,52px);line-height:1.12}
 .og h1 .acc{color:#e6fff0;text-shadow:0 0 18px rgba(125,255,155,.35)}
 .og-lead{max-width:62ch;margin:0 0 22px;font-size:16px}
@@ -43,10 +42,6 @@ main.og{max-width:1120px}
 .og-steps h3{margin:0 0 6px;font-size:17px}
 .t .og-steps h3::before,.t .og-grid h3::before{content:none}
 .og-steps p{margin:0;font-size:14px;color:#a9d8b6}
-.og-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:28px 0}
-.og-stats .og-panel{padding:20px 18px}
-.og-stats b{display:block;color:#7dff9b;font-size:34px;line-height:1.1;font-weight:600;text-shadow:0 0 16px rgba(125,255,155,.35);font-variant-numeric:tabular-nums}
-.og-stats span{display:block;margin-top:6px;font-size:13px;color:#a9d8b6}
 .og-shots{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:0}
 .og-shots figure{margin:0;text-align:center}
 .og-phone{position:relative;display:block;padding:9px;border:2px solid #2e5a38;border-radius:26px;background:#050805;box-shadow:0 14px 30px rgba(0,0,0,.5);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
@@ -88,11 +83,10 @@ main.og{max-width:1120px}
 .og-check path.ck{stroke-dasharray:1;stroke-dashoffset:0}
 .og-check.draw path.ck{animation:og-ck .5s cubic-bezier(.4,0,.2,1) both}
 @keyframes og-ck{from{stroke-dashoffset:1}}
-.og-req{margin:18px 0 0;padding-left:20px;font-size:14px;color:#a9d8b6}
 .og-credit p{margin:0 0 10px}
 @media (max-width:700px) and (prefers-reduced-motion:no-preference){.og .scene.hero svg{width:190%;transition:transform 1.4s cubic-bezier(.45,0,.2,1)}}
-@media (max-width:900px){.og-steps,.og-stats,.og-radios{grid-template-columns:repeat(2,1fr)}.og-shots{grid-template-columns:repeat(2,1fr)}.og-grid{grid-template-columns:1fr}.og section{padding:22px 18px 24px}}
-@media (max-width:520px){.og-steps,.og-radios,.og-cols{grid-template-columns:1fr}.og-stats b{font-size:28px}}
+@media (max-width:900px){.og-steps,.og-radios{grid-template-columns:repeat(2,1fr)}.og-shots{grid-template-columns:repeat(2,1fr)}.og-grid{grid-template-columns:1fr}.og section{padding:22px 18px 24px}}
+@media (max-width:520px){.og-steps,.og-radios,.og-cols{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.og-pill i{animation:none}.og-btn,.og-steps li,.og-phone,.og-radios a{transition:none}.og-check.draw path.ck{animation:none}}`;
   document.head.appendChild(css);
 
@@ -115,7 +109,6 @@ main.og{max-width:1120px}
   /* What is the same in every language: icons, links, numbers. The words
      are in text.js, in the same order. */
   const STEP_ICONS = ['qr', 'bt', 'radio', 'globe'];
-  const STATS = [[0, '', 0], [2, '', 0], [8, '', 0], [10.9, 'US$', 2]];
   const SHOTS = ['sender-radio', 'send-by-radio', 'exit-says-sent', 'exit-radio'];
   const NEED_ICONS = ['phone', 'radio', 'sign'];
   const RADIOS = [
@@ -133,7 +126,6 @@ main.og{max-width:1120px}
   const page = X => `
 <div class="og-top">
   <a class="og-pill" href="${REL}"><i aria-hidden="true"></i><span data-ver>${X.pill}</span></a>
-  <p class="eyebrow">Android · Meshtastic · LoRa</p>
   <h1>${X.h1a}<br><span class="acc">${X.h1b}</span></h1>
   <p class="og-lead">${X.lead}</p>
   <div class="og-btns">
@@ -145,10 +137,8 @@ main.og{max-width:1120px}
 </div>
 <div class="scene hero" role="img" aria-label="${X.scene}"></div>
 <ol class="og-steps" id="how">${X.steps.map(([h, p], k) => `<li data-step="${k + 1}" tabindex="0"><p class="n">${ico(STEP_ICONS[k])}0${k + 1}</p><h3>${h}</h3><p>${p}</p></li>`).join('')}</ol>
-<div class="og-stats">${STATS.map(([v, pre, d], k) => `<div class="og-panel"><b data-n="${v}" data-d="${d}" data-pre="${pre}">${pre}${v.toFixed(d)}</b><span>${X.stats[k]}</span></div>`).join('')}</div>
 <section>
   <h2>${X.appH}</h2>
-  <p class="lead">${X.appLead}</p>
   <div class="og-shots">${SHOTS.map((f, k) => `<figure><span class="og-phone"><span class="shot"><img src="off-grid/images/${f}.webp" alt="${X.shots[k][1]}" width="524" height="1267" loading="lazy"></span></span><figcaption>${X.shots[k][0]}</figcaption></figure>`).join('')}</div>
   <p class="og-small">${X.shotsNote}</p>
 </section>
@@ -185,29 +175,12 @@ main.og{max-width:1120px}
 <section id="get">
   <h2>${X.getH}</h2>
   <div class="og-grid">${GET.map(([i, u], k) => `<a href="${u}"><h3>${ico(i)}${X.get[k][0]}</h3><p>${X.get[k][1]}</p><p style="margin-top:12px;color:#7dff9b">${X.get[k][2]} →</p></a>`).join('')}</div>
-  <ul class="og-req">${X.req.map(t => `<li>${t}</li>`).join('')}</ul>
 </section>
 <section class="og-credit">
   <h2>${X.creditH}</h2>
   <p>${X.credit}</p>
   <p class="og-small" style="margin:0">${X.license}</p>
 </section>`;
-
-  /* Numbers count up once they come into view. */
-  function counters(out) {
-    const els = [...out.querySelectorAll('.og-stats b')];
-    const show = (b, f) => { const n = +b.dataset.n, d = +b.dataset.d; b.textContent = b.dataset.pre + (n * f).toFixed(d); };
-    if (still.matches) return;
-    els.forEach(b => show(b, 0));
-    const io = new IntersectionObserver(es => es.forEach(e => {
-      if (!e.isIntersecting) return;
-      io.unobserve(e.target);
-      const t0 = performance.now(), b = e.target;
-      const tick = now => { const p = Math.min(1, (now - t0) / 1100); show(b, 1 - Math.pow(1 - p, 3)); if (p < 1) requestAnimationFrame(tick); };
-      requestAnimationFrame(tick);
-    }), {threshold: .6});
-    els.forEach(b => io.observe(b));
-  }
 
   /* The steps follow the scene, and pointing at a step lights its part. */
   function steps(out, hero) {
@@ -241,7 +214,7 @@ main.og{max-width:1120px}
   /* Blocks rise in as they come into view, the setup steps light their
      LED, the roadmap ticks draw in, and the screens get a scan line. */
   function reveal(out) {
-    const parts = [...out.querySelectorAll('.og-top>*,.og-steps li,.og-stats .og-panel,.og section')];
+    const parts = [...out.querySelectorAll('.og-top>*,.og-steps li,.og section')];
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (!e.isIntersecting) return;
       io.unobserve(e.target);
@@ -252,7 +225,7 @@ main.og{max-width:1120px}
     }), {rootMargin: '0px 0px -10% 0px'});
     parts.forEach((el, i) => {
       el.classList.add('rv');
-      if (el.closest('.og-top') || el.closest('.og-steps') || el.closest('.og-stats')) el.style.transitionDelay = (Math.min(i, 8) * .06) + 's';
+      if (el.closest('.og-top') || el.closest('.og-steps')) el.style.transitionDelay = (Math.min(i, 8) * .06) + 's';
       io.observe(el);
     });
     if (still.matches) parts.forEach(el => { el.classList.add('on'); el.querySelectorAll('.og-ol li').forEach(li => li.classList.add('lit')); });
@@ -279,7 +252,6 @@ main.og{max-width:1120px}
       const hero = out.querySelector('.scene.hero');
       if (window.Scenes) Scenes.mount(hero, 'off-grid-hero');
       steps(out, hero);
-      counters(out);
       reveal(out);
       version(out, X);
     },
