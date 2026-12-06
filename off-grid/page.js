@@ -56,14 +56,6 @@ main.og{max-width:1120px}
 .og-grid h3{display:flex;align-items:center;gap:10px;margin:0 0 6px;font-size:16px}
 .og-grid h3 svg{flex:none;width:22px;height:22px;fill:none;stroke:#7dff9b;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .og-grid p{margin:0;font-size:14px;color:#a9d8b6}
-.og-radios{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0 0}
-.og-radios a{position:relative;display:flex;flex-direction:column;padding:14px 14px 16px;border:1px solid #1f3a26;border-radius:12px;background:#0d150e;text-decoration:none;color:#b9e5c3;transition:border-color .25s,transform .25s}
-.og-radios a:hover,.og-radios a:focus-visible{border-color:#7dff9b;transform:translateY(-3px)}
-.og-radios strong{font-size:14px;line-height:1.3}
-.og-radios .p{margin:6px 0 8px;color:#7dff9b;font-weight:600}
-.og-radios small{font-size:12.5px;line-height:1.45;color:#a9d8b6}
-.og-tag{align-self:flex-start;margin:0 0 8px;padding:1px 8px;border:1px solid #2e5a38;border-radius:99px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#6f9a7a}
-.og-tag.yes{border-color:#7dff9b;color:#0a0f0a;background:#7dff9b}
 .og-box{margin:18px 0 0;padding:12px 16px;border:1px solid #2e5a38;border-radius:10px;background:#0d150e;font-size:14px}
 .og-ol{margin:0;padding:0;list-style:none;counter-reset:s}
 .og-ol li{position:relative;margin:0 0 14px;padding:14px 16px 14px 62px;border:1px solid #1f3a26;border-radius:12px;background:#0d150e;counter-increment:s}
@@ -80,9 +72,9 @@ main.og{max-width:1120px}
 .og-check .todo{color:#a9d8b6}
 .og-credit p{margin:0 0 10px}
 @media (max-width:700px) and (prefers-reduced-motion:no-preference){.og .scene.hero svg{width:190%;transition:transform 1.4s cubic-bezier(.45,0,.2,1)}}
-@media (max-width:900px){.og-steps,.og-radios{grid-template-columns:repeat(2,1fr)}.og-shots{grid-template-columns:repeat(2,1fr)}.og-grid{grid-template-columns:1fr}.og section{padding:22px 18px 24px}}
-@media (max-width:520px){.og-steps,.og-radios{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){.og-pill i{animation:none}.og-btn,.og-steps li,.og-phone,.og-radios a{transition:none}}`;
+@media (max-width:900px){.og-steps{grid-template-columns:repeat(2,1fr)}.og-shots{grid-template-columns:repeat(2,1fr)}.og-grid{grid-template-columns:1fr}.og section{padding:22px 18px 24px}}
+@media (max-width:520px){.og-steps{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.og-pill i{animation:none}.og-btn,.og-steps li,.og-phone{transition:none}}`;
   document.head.appendChild(css);
 
   const ICON = {
@@ -103,16 +95,6 @@ main.og{max-width:1120px}
   const STEP_ICONS = ['qr', 'bt', 'radio', 'globe'];
   const SHOTS = ['sender-radio', 'send-by-radio', 'exit-says-sent', 'exit-radio'];
   const NEED_ICONS = ['phone', 'radio', 'sign'];
-  const RADIOS = [
-    ['LILYGO T-Echo', 'https://lilygo.cc/products/t-echo-meshtastic', true],
-    ['Seeed XIAO ESP32S3 & Wio-SX1262 kit', 'https://www.seeedstudio.com/Wio-SX1262-with-XIAO-ESP32S3-p-5982.html'],
-    ['Heltec Mesh Node T114', 'https://heltec.org/project/mesh-node-t114/'],
-    ['Heltec WiFi LoRa 32 V3', 'https://heltec.org/project/wifi-lora-32-v3/'],
-    ['Heltec WiFi LoRa 32 V4', 'https://heltec.org/project/wifi-lora-32-v4/'],
-    ['LILYGO T-Beam', 'https://lilygo.cc/products/t-beam-meshtastic'],
-    ['Seeed SenseCAP T1000-E', 'https://www.seeedstudio.com/SenseCAP-Card-Tracker-T1000-E-for-Meshtastic-p-5913.html'],
-    ['LILYGO T-Deck Plus', 'https://lilygo.cc/products/t-deck-plus'],
-  ];
 
   const page = X => `
 <div class="og-top">
@@ -136,8 +118,6 @@ main.og{max-width:1120px}
 <section>
   <h2>${X.needH}</h2>
   <div class="og-grid">${X.need.map(([h, p], k) => `<div><h3>${ico(NEED_ICONS[k])}${h}</h3><p>${p}</p></div>`).join('')}</div>
-  <div class="og-radios">${RADIOS.map(([n, u, ok], k) => `<a href="${u}"><span class="og-tag${ok ? ' yes' : ''}">${ok ? X.tested : X.untested}</span><strong>${n}</strong><span class="p">${X.radios[k][0]}</span><small>${X.radios[k][1]}</small></a>`).join('')}</div>
-  <p class="og-small">${X.radiosNote}</p>
   <div class="og-box">${X.band}</div>
 </section>
 <section>
@@ -228,7 +208,8 @@ main.og{max-width:1120px}
 
   window.Offgrid = {
     render(out, lang) {
-      const TX = window.OffgridText, X = TX[lang] || TX.en;
+      /* A line not translated yet shows in English. */
+      const TX = window.OffgridText, X = Object.assign({}, TX.en, TX[lang]);
       out.className = 'og';
       document.documentElement.lang = TX[lang] ? lang : 'en';
       out.innerHTML = page(X);

@@ -6,6 +6,7 @@
 (() => {
   const REL = 'https://github.com/kkdao/btc-offgrid/releases';
   const LIST = 'https://meshtastic.org/docs/hardware/devices/';
+  const TECHO = 'https://lilygo.cc/products/t-echo-meshtastic';
   const FLASH = 'https://flasher.meshtastic.org', REPO = 'https://github.com/kkdao/btc-offgrid';
   const a = (u, t) => `<a href="${u}">${t}</a>`;
   const M = a('https://github.com/jvsena42/mandacaru', 'Mandacaru'), F = a('https://github.com/vinteumorg/Floresta', 'Floresta'),
@@ -37,26 +38,14 @@
     needH: `What you need`,
     need: [
       [`Two Android phones`, `Android 10 or newer, 64 bit. One of them needs internet: that one is the exit.`],
-      [`Two Meshtastic radios`, `With Bluetooth, one for each phone.`],
+      [`Two LILYGO T-Echo radios`, `About US$50 each from ${a(TECHO, 'LILYGO')}, with screen, battery and Meshtastic built in. The only radio tested so far.`],
       [`A signing device`, `One that shows the signed transaction as a QR code.`],
     ],
-    tested: `tested`, untested: `not yet tested`,
-    radios: [
-      [`about US$50`, `Screen and battery built in. Meshtastic already on it.`],
-      [`US$10.90`, `Cheapest. Bare boards: no screen, battery or case.`],
-      [`US$17.90 to 33.70`, `Screen and case are options. No battery.`],
-      [`US$17.90 to 19.90`, `Small screen. No battery or case.`],
-      [`US$19.90 to 26.90`, `Screen is an option. No battery or case.`],
-      [`from about US$31`, `No screen or case. Needs one 18650 cell, sold without it. Meshtastic lists it as community supported.`],
-      [`US$39.90`, `Card sized, IP65, battery built in. No screen.`],
-      [`about US$70`, `Screen, keyboard and battery. Its own screen app holds the radio’s only phone link: start it in Bluetooth mode to pair.`],
-    ],
-    radiosNote: `Prices from each maker’s store, December 2026. Some come without Meshtastic: install it with ${a(FLASH, 'Meshtastic’s web flasher')} first. Any radio on ${a(LIST, 'Meshtastic’s device list')} that has Bluetooth should work the same way.`,
     band: `Buy the radio for the band your country uses, and set the region on the Radio tab to the country you are in. In Japan, use a radio with the 技適 mark.`,
     startH: `Get started`,
     start: [
       `<b>Install the app on both phones.</b> Download the APK from ${a(REL, 'Releases')} and open it.`,
-      `<b>Connect each phone to its radio.</b> Radio tab, <b>scan for radios</b>, tap yours. When Android asks for a pairing code, type the one on the radio’s screen, or the one you set for it. A radio with no screen uses <code>123456</code> unless someone changed it.`,
+      `<b>Connect each phone to its radio.</b> Radio tab, <b>scan for radios</b>, tap yours. When Android asks for a pairing code, type the one on the radio’s screen, or the one you set for it.`,
       `<b>Pick a role for each phone.</b> On the phone with internet, turn on <b>This phone is an exit</b>. On the phone with no internet, turn on <b>Sender only</b> if you like (no bitcoin node runs on it then). If the Radio tab shows <b>restart the app now</b>, tap it.`,
       `<b>Let the radios meet.</b> Leave both on near each other for a minute. On the sender, pick the exit under <b>exit to send to</b>. Wait until each phone shows <b>key known</b> for the other radio: the exit needs it too, to answer.`,
       `<b>Send.</b> Transactions tab, <b>Scan to broadcast</b>, scan the signed QR from your signing device, tap <b>send by radio</b>. Wait for <b>The exit says it sent it.</b>`,
@@ -68,7 +57,7 @@
     testYes: `<b>On real radios, December 2026:</b> two LILYGO T-Echo 920 MHz radios, a Huawei P20 as the exit on Wi-Fi and a Huawei P40 with no internet. A real, already confirmed transaction went across in two radio messages, and the P40 showed <b>The exit says it sent it.</b>`,
     testNo: `<b>Not tried yet:</b> a new, unconfirmed transaction, distance between the radios, and any radio other than the T-Echo.`,
     roadH: `Roadmap`,
-    todo: [`Find exits by radio, without picking one by hand`, `Pair with a private exit by scanning a QR`, `Direct mode: two radios only, no mesh`, `A range check button`, `Connect the radio by USB cable instead of Bluetooth`, `Waits that follow the radio’s speed setting`, `Keep an exit running past Android 15’s six hour limit`, `Proof, sent back by radio, that the transaction confirmed`, `Build transactions offline inside the app`, `Test more radios from the list above`],
+    todo: [`Find exits by radio, without picking one by hand`, `Pair with a private exit by scanning a QR`, `Direct mode: two radios only, no mesh`, `A range check button`, `Connect the radio by USB cable instead of Bluetooth`, `Waits that follow the radio’s speed setting`, `Keep an exit running past Android 15’s six hour limit`, `Proof, sent back by radio, that the transaction confirmed`, `Build transactions offline inside the app`, `Test other Meshtastic radios`],
     creditH: `Built on`,
     credit: `btc-offgrid is a fork of ${M}, a bitcoin node for Android powered by ${F} and ${U}. The exit phone runs that node. The radios run ${MESH}. To build it yourself you need JDK 17 and the Android SDK: ${a(REPO, `source on GitHub`)}.`,
     license: `btc-offgrid is free software under the GNU General Public License, version 3. Code from Mandacaru stays under its MIT license.`,
