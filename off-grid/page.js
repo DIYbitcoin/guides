@@ -52,7 +52,7 @@ main.og{max-width:1120px}
 .og-shots figcaption{margin-top:12px;font-size:13px;color:#a9d8b6}
 .og-small{margin:16px 0 0;font-size:12px;color:#6f9a7a}
 .og-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.og-grid>div,.og-grid>a{display:block;padding:18px;border:1px solid #1f3a26;border-radius:12px;background:#0d150e;text-decoration:none;color:#b9e5c3}
+.og-grid>div{display:block;padding:18px;border:1px solid #1f3a26;border-radius:12px;background:#0d150e;text-decoration:none;color:#b9e5c3}
 .og-grid h3{display:flex;align-items:center;gap:10px;margin:0 0 6px;font-size:16px}
 .og-grid h3 svg{flex:none;width:22px;height:22px;fill:none;stroke:#7dff9b;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .og-grid p{margin:0;font-size:14px;color:#a9d8b6}
@@ -72,22 +72,17 @@ main.og{max-width:1120px}
 .og-ol li.lit::after{background:#7dff9b;box-shadow:0 0 8px rgba(125,255,155,.85);transition:background .3s .2s,box-shadow .3s .2s}
 .og-ol p{margin:0}
 .og-trust{border-color:#2e5a38}
-.og-cols{display:grid;grid-template-columns:1fr 1fr;gap:26px}
-.og-cols h3{margin:0 0 10px;font-size:15px}
 .og-check{margin:0;padding:0;list-style:none}
 .og-check li{display:flex;gap:10px;align-items:flex-start;margin:0 0 9px;font-size:14px}
 .og-check svg{flex:none;width:18px;height:18px;margin-top:2px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .og-check .done svg{stroke:#7dff9b}
 .og-check .todo svg{stroke:#3a8550}
 .og-check .todo{color:#a9d8b6}
-.og-check path.ck{stroke-dasharray:1;stroke-dashoffset:0}
-.og-check.draw path.ck{animation:og-ck .5s cubic-bezier(.4,0,.2,1) both}
-@keyframes og-ck{from{stroke-dashoffset:1}}
 .og-credit p{margin:0 0 10px}
 @media (max-width:700px) and (prefers-reduced-motion:no-preference){.og .scene.hero svg{width:190%;transition:transform 1.4s cubic-bezier(.45,0,.2,1)}}
 @media (max-width:900px){.og-steps,.og-radios{grid-template-columns:repeat(2,1fr)}.og-shots{grid-template-columns:repeat(2,1fr)}.og-grid{grid-template-columns:1fr}.og section{padding:22px 18px 24px}}
-@media (max-width:520px){.og-steps,.og-radios,.og-cols{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){.og-pill i{animation:none}.og-btn,.og-steps li,.og-phone,.og-radios a{transition:none}.og-check.draw path.ck{animation:none}}`;
+@media (max-width:520px){.og-steps,.og-radios{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.og-pill i{animation:none}.og-btn,.og-steps li,.og-phone,.og-radios a{transition:none}}`;
   document.head.appendChild(css);
 
   const ICON = {
@@ -98,13 +93,10 @@ main.og{max-width:1120px}
     phone: '<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 5h3M11 18.5h2"/>',
     sign: '<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M7 15l2.5-2.5 2 2L17 9"/>',
     download: '<path d="M12 3v11"/><path d="M8 10.5 12 14.5l4-4"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17"/>',
-    chip: '<rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/>',
-    code: '<path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>',
     gh: '<path d="M9 19c-4 1.3-4-2-5.5-2.5M14.5 21v-3.4a3 3 0 0 0-.8-2.3c2.7-.3 5.5-1.3 5.5-6a4.7 4.7 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1-.3-3.3 1.3a11.4 11.4 0 0 0-6 0C6.2 2.6 5.2 2.9 5.2 2.9a4.3 4.3 0 0 0-.1 3.2A4.7 4.7 0 0 0 3.8 9.3c0 4.6 2.8 5.7 5.5 6a3 3 0 0 0-.8 2.3V21"/>',
   };
   const ico = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
   const BOX = '<rect x="3.5" y="3.5" width="17" height="17" rx="3"/>';
-  const TICK = '<path class="ck" pathLength="1" d="M7.5 12.5l3 3 6-6.5"/>';
 
   /* What is the same in every language: icons, links, numbers. The words
      are in text.js, in the same order. */
@@ -121,7 +113,6 @@ main.og{max-width:1120px}
     ['Seeed SenseCAP T1000-E', 'https://www.seeedstudio.com/SenseCAP-Card-Tracker-T1000-E-for-Meshtastic-p-5913.html'],
     ['LILYGO T-Deck Plus', 'https://lilygo.cc/products/t-deck-plus'],
   ];
-  const GET = [['download', REL], ['chip', 'https://flasher.meshtastic.org'], ['code', REPO]];
 
   const page = X => `
 <div class="og-top">
@@ -167,14 +158,7 @@ main.og{max-width:1120px}
 </section>
 <section>
   <h2>${X.roadH}</h2>
-  <div class="og-cols">
-    <div><h3>${X.builtH}</h3><ul class="og-check" data-draw>${X.built.map(t => `<li class="done"><svg viewBox="0 0 24 24" aria-hidden="true">${BOX}${TICK}</svg><span>${t}</span></li>`).join('')}</ul></div>
-    <div><h3>${X.todoH}</h3><ul class="og-check">${X.todo.map(t => `<li class="todo"><svg viewBox="0 0 24 24" aria-hidden="true">${BOX}</svg><span>${t}</span></li>`).join('')}</ul></div>
-  </div>
-</section>
-<section id="get">
-  <h2>${X.getH}</h2>
-  <div class="og-grid">${GET.map(([i, u], k) => `<a href="${u}"><h3>${ico(i)}${X.get[k][0]}</h3><p>${X.get[k][1]}</p><p style="margin-top:12px;color:#7dff9b">${X.get[k][2]} →</p></a>`).join('')}</div>
+  <ul class="og-check">${X.todo.map(t => `<li class="todo"><svg viewBox="0 0 24 24" aria-hidden="true">${BOX}</svg><span>${t}</span></li>`).join('')}</ul>
 </section>
 <section class="og-credit">
   <h2>${X.creditH}</h2>
@@ -220,7 +204,6 @@ main.og{max-width:1120px}
       io.unobserve(e.target);
       e.target.classList.add('on');
       e.target.querySelectorAll('.og-ol li').forEach((li, i) => setTimeout(() => li.classList.add('lit'), 250 + i * 180));
-      e.target.querySelectorAll('[data-draw]').forEach(ul => { ul.classList.add('draw'); [...ul.querySelectorAll('path.ck')].forEach((p, i) => { p.style.animationDelay = (.2 + i * .12) + 's'; }); });
       e.target.querySelectorAll('.shot').forEach((s, i) => setTimeout(() => s.classList.add('scan'), i * 180));
     }), {rootMargin: '0px 0px -10% 0px'});
     parts.forEach((el, i) => {

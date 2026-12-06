@@ -6,6 +6,7 @@
 (() => {
   const REL = 'https://github.com/kkdao/btc-offgrid/releases';
   const LIST = 'https://meshtastic.org/docs/hardware/devices/';
+  const FLASH = 'https://flasher.meshtastic.org', REPO = 'https://github.com/kkdao/btc-offgrid';
   const a = (u, t) => `<a href="${u}">${t}</a>`;
   const M = a('https://github.com/jvsena42/mandacaru', 'Mandacaru'), F = a('https://github.com/vinteumorg/Floresta', 'Floresta'),
     U = a('https://dci.mit.edu/utreexo', 'Utreexo'), MESH = a('https://meshtastic.org', 'Meshtastic');
@@ -50,7 +51,7 @@
       [`US$39.90`, `Card sized, IP65, battery built in. No screen.`],
       [`about US$70`, `Screen, keyboard and battery. Its own screen app holds the radio’s only phone link: start it in Bluetooth mode to pair.`],
     ],
-    radiosNote: `Prices from each maker’s store, December 2026. Some come without Meshtastic: install it with Meshtastic’s web flasher first. Any radio on ${a(LIST, 'Meshtastic’s device list')} that has Bluetooth should work the same way.`,
+    radiosNote: `Prices from each maker’s store, December 2026. Some come without Meshtastic: install it with ${a(FLASH, 'Meshtastic’s web flasher')} first. Any radio on ${a(LIST, 'Meshtastic’s device list')} that has Bluetooth should work the same way.`,
     band: `Buy the radio for the band your country uses, and set the region on the Radio tab to the country you are in. In Japan, use a radio with the 技適 mark.`,
     startH: `Get started`,
     start: [
@@ -66,17 +67,10 @@
     testH: `Tested so far`,
     testYes: `<b>On real radios, December 2026:</b> two LILYGO T-Echo 920 MHz radios, a Huawei P20 as the exit on Wi-Fi and a Huawei P40 with no internet. A real, already confirmed transaction went across in two radio messages, and the P40 showed <b>The exit says it sent it.</b>`,
     testNo: `<b>Not tried yet:</b> a new, unconfirmed transaction, distance between the radios, and any radio other than the T-Echo.`,
-    roadH: `Roadmap`, builtH: `Built`, todoH: `Not built yet`,
-    built: [`Send a signed transaction by radio to an exit phone`, `The exit answers with the transaction id, and the sender checks it`, `Sender only: no bitcoin node on the phone with no internet`, `Reconnect to the last radio when the app opens`, `Radio battery, region and pairing code on the Radio tab`, `A test release APK`],
+    roadH: `Roadmap`,
     todo: [`Find exits by radio, without picking one by hand`, `Pair with a private exit by scanning a QR`, `Direct mode: two radios only, no mesh`, `A range check button`, `Connect the radio by USB cable instead of Bluetooth`, `Waits that follow the radio’s speed setting`, `Keep an exit running past Android 15’s six hour limit`, `Proof, sent back by radio, that the transaction confirmed`, `Build transactions offline inside the app`, `Test more radios from the list above`],
-    getH: `Get it`,
-    get: [
-      [`Test APK`, `The signed test release for 64 bit Android phones, from GitHub.`, `Download from GitHub`],
-      [`Radio firmware`, `A radio that came without Meshtastic gets it from Meshtastic’s web flasher, on a computer.`, `Open the web flasher`],
-      [`Build from source`, `You need JDK 17 and the Android SDK.`, `Read the code`],
-    ],
     creditH: `Built on`,
-    credit: `btc-offgrid is a fork of ${M}, a bitcoin node for Android powered by ${F} and ${U}. The exit phone runs that node. The radios run ${MESH}.`,
+    credit: `btc-offgrid is a fork of ${M}, a bitcoin node for Android powered by ${F} and ${U}. The exit phone runs that node. The radios run ${MESH}. To build it yourself you need JDK 17 and the Android SDK: ${a(REPO, `source on GitHub`)}.`,
     license: `btc-offgrid is free software under the GNU General Public License, version 3. Code from Mandacaru stays under its MIT license.`,
   };
 
@@ -119,7 +113,7 @@
       [`US$39.90`, `Tamaño tarjeta, IP65, batería integrada. Sin pantalla.`],
       [`unos US$70`, `Pantalla, teclado y batería. Su propia app de pantalla ocupa el único enlace de la radio con un teléfono: arráncala en modo Bluetooth para emparejar.`],
     ],
-    radiosNote: `Precios de la tienda de cada fabricante, diciembre de 2026. Algunas vienen sin Meshtastic: instálalo antes con el flasheador web de Meshtastic. Cualquier radio de la ${a(LIST, 'lista de dispositivos de Meshtastic')} con Bluetooth debería funcionar igual.`,
+    radiosNote: `Precios de la tienda de cada fabricante, diciembre de 2026. Algunas vienen sin Meshtastic: instálalo antes con ${a(FLASH, 'el flasheador web de Meshtastic')}. Cualquier radio de la ${a(LIST, 'lista de dispositivos de Meshtastic')} con Bluetooth debería funcionar igual.`,
     band: `Compra la radio para la banda que usa tu país y elige la región en la pestaña Radio según el país donde estés. En Japón, usa una radio con la marca 技適.`,
     startH: `Primeros pasos`,
     start: [
@@ -135,17 +129,10 @@
     testH: `Probado hasta ahora`,
     testYes: `<b>Con radios reales, diciembre de 2026:</b> dos radios LILYGO T-Echo de 920 MHz, un Huawei P20 como salida por Wi-Fi y un Huawei P40 sin internet. Una transacción real, ya confirmada, pasó en dos mensajes de radio, y el P40 mostró <b>The exit says it sent it.</b>`,
     testNo: `<b>Aún sin probar:</b> una transacción nueva sin confirmar, distancia entre las radios y cualquier radio que no sea la T-Echo.`,
-    roadH: `Hoja de ruta`, builtH: `Hecho`, todoH: `Aún no hecho`,
-    built: [`Enviar una transacción firmada por radio a un teléfono de salida`, `La salida responde con el id de la transacción y el emisor lo comprueba`, `Sender only: sin nodo de bitcoin en el teléfono sin internet`, `Volver a conectar con la última radio al abrir la app`, `Batería, región y código de emparejamiento de la radio en la pestaña Radio`, `Un APK de prueba publicado`],
+    roadH: `Hoja de ruta`,
     todo: [`Encontrar salidas por radio, sin elegir una a mano`, `Emparejar con una salida privada escaneando un QR`, `Modo directo: solo dos radios, sin malla`, `Un botón para comprobar el alcance`, `Conectar la radio por cable USB en lugar de Bluetooth`, `Esperas que sigan la velocidad configurada en la radio`, `Mantener una salida en marcha más allá del límite de seis horas de Android 15`, `Prueba, devuelta por radio, de que la transacción se confirmó`, `Crear transacciones sin conexión dentro de la app`, `Probar más radios de la lista de arriba`],
-    getH: `Consíguela`,
-    get: [
-      [`APK de prueba`, `La versión de prueba firmada para teléfonos Android de 64 bits, desde GitHub.`, `Descargar desde GitHub`],
-      [`Firmware de la radio`, `Una radio que vino sin Meshtastic lo obtiene del flasheador web de Meshtastic, desde un ordenador.`, `Abrir el flasheador web`],
-      [`Compilar desde el código`, `Necesitas JDK 17 y el Android SDK.`, `Leer el código`],
-    ],
     creditH: `Basada en`,
-    credit: `btc-offgrid es un fork de ${M}, un nodo de bitcoin para Android basado en ${F} y ${U}. El teléfono de salida ejecuta ese nodo. Las radios usan ${MESH}.`,
+    credit: `btc-offgrid es un fork de ${M}, un nodo de bitcoin para Android basado en ${F} y ${U}. El teléfono de salida ejecuta ese nodo. Las radios usan ${MESH}. Para compilarla tú mismo necesitas JDK 17 y el Android SDK: ${a(REPO, `código en GitHub`)}.`,
     license: `btc-offgrid es software libre bajo la GNU General Public License, versión 3. El código que viene de Mandacaru sigue bajo su licencia MIT.`,
   };
 
@@ -188,7 +175,7 @@
       [`US$39.90`, `Formato carta, IP65, batteria integrata. Niente schermo.`],
       [`circa US$70`, `Schermo, tastiera e batteria. La sua app sullo schermo occupa l’unico collegamento della radio con un telefono: avviala in modalità Bluetooth per abbinarla.`],
     ],
-    radiosNote: `Prezzi dal negozio di ogni produttore, dicembre 2026. Alcune arrivano senza Meshtastic: installalo prima con il web flasher di Meshtastic. Qualsiasi radio dell’${a(LIST, 'elenco dispositivi di Meshtastic')} con Bluetooth dovrebbe funzionare allo stesso modo.`,
+    radiosNote: `Prezzi dal negozio di ogni produttore, dicembre 2026. Alcune arrivano senza Meshtastic: installalo prima con ${a(FLASH, 'il web flasher di Meshtastic')}. Qualsiasi radio dell’${a(LIST, 'elenco dispositivi di Meshtastic')} con Bluetooth dovrebbe funzionare allo stesso modo.`,
     band: `Compra la radio per la banda usata nel tuo paese e imposta la regione nella scheda Radio sul paese in cui ti trovi. In Giappone, usa una radio con il marchio 技適.`,
     startH: `Per iniziare`,
     start: [
@@ -204,17 +191,10 @@
     testH: `Provato finora`,
     testYes: `<b>Su radio vere, dicembre 2026:</b> due radio LILYGO T-Echo a 920 MHz, un Huawei P20 come uscita in Wi-Fi e un Huawei P40 senza internet. Una transazione vera, già confermata, è passata in due messaggi radio, e il P40 ha mostrato <b>The exit says it sent it.</b>`,
     testNo: `<b>Non ancora provato:</b> una transazione nuova non confermata, la distanza tra le radio e qualsiasi radio diversa dalla T-Echo.`,
-    roadH: `Roadmap`, builtH: `Fatto`, todoH: `Non ancora fatto`,
-    built: [`Inviare una transazione firmata via radio a un telefono di uscita`, `L’uscita risponde con l’id della transazione e il mittente lo controlla`, `Sender only: nessun nodo bitcoin sul telefono senza internet`, `Ricollegarsi all’ultima radio quando l’app si apre`, `Batteria, regione e codice di abbinamento della radio nella scheda Radio`, `Un APK di prova pubblicato`],
+    roadH: `Roadmap`,
     todo: [`Trovare le uscite via radio, senza sceglierne una a mano`, `Abbinarsi a un’uscita privata scansionando un QR`, `Modalità diretta: solo due radio, niente mesh`, `Un pulsante per controllare la portata`, `Collegare la radio con un cavo USB invece del Bluetooth`, `Attese che seguono la velocità impostata sulla radio`, `Tenere attiva un’uscita oltre il limite di sei ore di Android 15`, `Una prova, rimandata via radio, che la transazione è confermata`, `Creare transazioni offline dentro l’app`, `Provare altre radio dell’elenco qui sopra`],
-    getH: `Scaricala`,
-    get: [
-      [`APK di prova`, `La versione di prova firmata per telefoni Android a 64 bit, da GitHub.`, `Scarica da GitHub`],
-      [`Firmware della radio`, `Una radio arrivata senza Meshtastic lo riceve dal web flasher di Meshtastic, da un computer.`, `Apri il web flasher`],
-      [`Compila dal sorgente`, `Ti servono JDK 17 e l’Android SDK.`, `Leggi il codice`],
-    ],
     creditH: `Basata su`,
-    credit: `btc-offgrid è un fork di ${M}, un nodo bitcoin per Android basato su ${F} e ${U}. Il telefono di uscita esegue quel nodo. Le radio usano ${MESH}.`,
+    credit: `btc-offgrid è un fork di ${M}, un nodo bitcoin per Android basato su ${F} e ${U}. Il telefono di uscita esegue quel nodo. Le radio usano ${MESH}. Per compilarla da te servono JDK 17 e l’Android SDK: ${a(REPO, `codice su GitHub`)}.`,
     license: `btc-offgrid è software libero sotto la GNU General Public License, versione 3. Il codice preso da Mandacaru resta sotto la sua licenza MIT.`,
   };
 
@@ -257,7 +237,7 @@
       [`US$39.90`, `카드 크기, IP65, 배터리 내장. 화면 없음.`],
       [`약 US$70`, `화면, 키보드, 배터리. 자체 화면 앱이 무전기의 유일한 폰 연결을 차지하니, 블루투스 모드로 시작해서 페어링하세요.`],
     ],
-    radiosNote: `가격은 각 제조사 스토어 기준, 2026년 12월. Meshtastic 없이 오는 것도 있으니 먼저 Meshtastic 웹 플래셔로 설치하세요. ${a(LIST, 'Meshtastic 기기 목록')}에 있는 무전기 중 블루투스가 있으면 똑같이 쓸 수 있을 거예요.`,
+    radiosNote: `가격은 각 제조사 스토어 기준, 2026년 12월. Meshtastic 없이 오는 것도 있으니 먼저 ${a(FLASH, 'Meshtastic 웹 플래셔')}로 설치하세요. ${a(LIST, 'Meshtastic 기기 목록')}에 있는 무전기 중 블루투스가 있으면 똑같이 쓸 수 있을 거예요.`,
     band: `내 나라가 쓰는 주파수 대역용 무전기를 사고, Radio 탭에서 지역을 지금 있는 나라로 설정하세요. 일본에서는 技適 마크가 있는 무전기를 쓰세요.`,
     startH: `시작하기`,
     start: [
@@ -273,17 +253,10 @@
     testH: `지금까지 테스트한 것`,
     testYes: `<b>실제 무전기로, 2026년 12월:</b> 920 MHz LILYGO T-Echo 무전기 두 대, 와이파이로 출구 역할을 한 화웨이 P20, 인터넷이 없는 화웨이 P40. 이미 확정된 실제 거래가 무전 메시지 두 개로 건너갔고, P40에 <b>The exit says it sent it.</b>이 떴어요.`,
     testNo: `<b>아직 안 해 본 것:</b> 새로운 미확정 거래, 무전기 사이의 거리, T-Echo가 아닌 다른 무전기.`,
-    roadH: `로드맵`, builtH: `만든 것`, todoH: `아직 안 만든 것`,
-    built: [`서명된 거래를 무전으로 출구 폰에 보내기`, `출구가 거래 ID로 답하고, 보내는 폰이 확인하기`, `Sender only: 인터넷이 없는 폰에는 비트코인 노드 없음`, `앱을 열면 마지막 무전기에 다시 연결`, `Radio 탭에서 무전기 배터리, 지역, 페어링 코드 보기`, `테스트 릴리스 APK`],
+    roadH: `로드맵`,
     todo: [`손으로 고르지 않고 무전으로 출구 찾기`, `QR을 스캔해 개인 출구와 페어링`, `직접 모드: 메시 없이 무전기 두 대만`, `통신 거리 확인 버튼`, `블루투스 대신 USB 케이블로 무전기 연결`, `무전기 속도 설정에 맞춘 대기 시간`, `안드로이드 15의 6시간 제한을 넘어 출구 계속 실행`, `거래가 확정됐다는 증거를 무전으로 돌려받기`, `앱 안에서 오프라인으로 거래 만들기`, `위 목록의 다른 무전기 테스트`],
-    getH: `받기`,
-    get: [
-      [`테스트 APK`, `64비트 안드로이드 폰용 서명된 테스트 릴리스, GitHub에서.`, `GitHub에서 받기`],
-      [`무전기 펌웨어`, `Meshtastic 없이 온 무전기는 컴퓨터에서 Meshtastic 웹 플래셔로 설치해요.`, `웹 플래셔 열기`],
-      [`소스에서 빌드`, `JDK 17과 Android SDK가 필요해요.`, `코드 읽기`],
-    ],
     creditH: `기반 프로젝트`,
-    credit: `btc-offgrid는 ${F}와 ${U}로 만든 안드로이드용 비트코인 노드 ${M}의 포크예요. 출구 폰이 그 노드를 돌려요. 무전기는 ${MESH}을 써요.`,
+    credit: `btc-offgrid는 ${F}와 ${U}로 만든 안드로이드용 비트코인 노드 ${M}의 포크예요. 출구 폰이 그 노드를 돌려요. 무전기는 ${MESH}을 써요. 직접 빌드하려면 JDK 17과 Android SDK가 필요해요: ${a(REPO, `GitHub의 소스`)}.`,
     license: `btc-offgrid는 GNU General Public License 버전 3을 따르는 자유 소프트웨어예요. Mandacaru에서 온 코드는 MIT 라이선스를 그대로 따라요.`,
   };
 
@@ -326,7 +299,7 @@
       [`US$39.90`, `Saiz kad, IP65, bateri terbina dalam. Tiada skrin.`],
       [`kira-kira US$70`, `Skrin, papan kekunci dan bateri. Aplikasi skrinnya sendiri memegang satu-satunya sambungan radio ke telefon: mulakannya dalam mod Bluetooth untuk berpasangan.`],
     ],
-    radiosNote: `Harga dari kedai setiap pembuat, Disember 2026. Ada yang datang tanpa Meshtastic: pasangkannya dahulu dengan web flasher Meshtastic. Mana-mana radio dalam ${a(LIST, 'senarai peranti Meshtastic')} yang ada Bluetooth sepatutnya berfungsi dengan cara yang sama.`,
+    radiosNote: `Harga dari kedai setiap pembuat, Disember 2026. Ada yang datang tanpa Meshtastic: pasangkannya dahulu dengan ${a(FLASH, 'web flasher Meshtastic')}. Mana-mana radio dalam ${a(LIST, 'senarai peranti Meshtastic')} yang ada Bluetooth sepatutnya berfungsi dengan cara yang sama.`,
     band: `Beli radio untuk jalur frekuensi yang digunakan di negara anda, dan tetapkan wilayah pada tab Radio kepada negara anda berada. Di Jepun, gunakan radio yang ada tanda 技適.`,
     startH: `Mula`,
     start: [
@@ -342,17 +315,10 @@
     testH: `Diuji setakat ini`,
     testYes: `<b>Pada radio sebenar, Disember 2026:</b> dua radio LILYGO T-Echo 920 MHz, sebuah Huawei P20 sebagai pintu keluar melalui Wi-Fi dan sebuah Huawei P40 tanpa internet. Transaksi sebenar yang sudah disahkan dihantar dalam dua mesej radio, dan P40 menunjukkan <b>The exit says it sent it.</b>`,
     testNo: `<b>Belum dicuba:</b> transaksi baharu yang belum disahkan, jarak antara radio, dan mana-mana radio selain T-Echo.`,
-    roadH: `Pelan hala tuju`, builtH: `Sudah dibina`, todoH: `Belum dibina`,
-    built: [`Hantar transaksi yang ditandatangani melalui radio ke telefon pintu keluar`, `Pintu keluar menjawab dengan id transaksi, dan penghantar menyemaknya`, `Sender only: tiada nod bitcoin pada telefon tanpa internet`, `Sambung semula ke radio terakhir apabila aplikasi dibuka`, `Bateri, wilayah dan kod berpasangan radio pada tab Radio`, `APK keluaran ujian`],
+    roadH: `Pelan hala tuju`,
     todo: [`Cari pintu keluar melalui radio, tanpa memilih secara manual`, `Berpasangan dengan pintu keluar peribadi dengan mengimbas QR`, `Mod terus: dua radio sahaja, tanpa mesh`, `Butang semak jarak`, `Sambung radio dengan kabel USB dan bukan Bluetooth`, `Masa menunggu yang mengikut tetapan kelajuan radio`, `Pastikan pintu keluar terus berjalan melepasi had enam jam Android 15`, `Bukti, dihantar balik melalui radio, bahawa transaksi telah disahkan`, `Bina transaksi di luar talian dalam aplikasi`, `Uji lebih banyak radio daripada senarai di atas`],
-    getH: `Dapatkannya`,
-    get: [
-      [`APK ujian`, `Keluaran ujian yang ditandatangani untuk telefon Android 64 bit, dari GitHub.`, `Muat turun dari GitHub`],
-      [`Perisian tegar radio`, `Radio yang datang tanpa Meshtastic mendapatkannya daripada web flasher Meshtastic, menggunakan komputer.`, `Buka web flasher`],
-      [`Bina daripada kod sumber`, `Anda perlukan JDK 17 dan Android SDK.`, `Baca kod`],
-    ],
     creditH: `Dibina atas`,
-    credit: `btc-offgrid ialah fork daripada ${M}, nod bitcoin untuk Android yang dikuasakan oleh ${F} dan ${U}. Telefon pintu keluar menjalankan nod itu. Radio menjalankan ${MESH}.`,
+    credit: `btc-offgrid ialah fork daripada ${M}, nod bitcoin untuk Android yang dikuasakan oleh ${F} dan ${U}. Telefon pintu keluar menjalankan nod itu. Radio menjalankan ${MESH}. Untuk membinanya sendiri anda perlukan JDK 17 dan Android SDK: ${a(REPO, `kod sumber di GitHub`)}.`,
     license: `btc-offgrid ialah perisian bebas di bawah GNU General Public License, versi 3. Kod daripada Mandacaru kekal di bawah lesen MIT nya.`,
   };
 
@@ -395,7 +361,7 @@
       [`US$39.90`, `Kart boyutunda, IP65, pil dahili. Ekran yok.`],
       [`yaklaşık US$70`, `Ekran, klavye ve pil. Kendi ekran uygulaması telsizin tek telefon bağlantısını tutar: eşleştirmek için onu Bluetooth modunda başlat.`],
     ],
-    radiosNote: `Fiyatlar her üreticinin mağazasından, Aralık 2026. Bazıları Meshtastic olmadan gelir: önce Meshtastic’in web flasher’ıyla yükle. ${a(LIST, 'Meshtastic’in cihaz listesindeki')} Bluetooth’lu her telsiz aynı şekilde çalışmalı.`,
+    radiosNote: `Fiyatlar her üreticinin mağazasından, Aralık 2026. Bazıları Meshtastic olmadan gelir: önce ${a(FLASH, 'Meshtastic’in web flasher’ıyla')} yükle. ${a(LIST, 'Meshtastic’in cihaz listesindeki')} Bluetooth’lu her telsiz aynı şekilde çalışmalı.`,
     band: `Telsizi ülkenin kullandığı banda göre al ve Radio sekmesinde bölgeyi bulunduğun ülkeye ayarla. Japonya’da 技適 işaretli bir telsiz kullan.`,
     startH: `Başlarken`,
     start: [
@@ -411,17 +377,10 @@
     testH: `Şimdiye kadar test edilenler`,
     testYes: `<b>Gerçek telsizlerle, Aralık 2026:</b> iki adet 920 MHz LILYGO T-Echo telsiz, Wi-Fi üzerinden çıkış olarak bir Huawei P20 ve interneti olmayan bir Huawei P40. Gerçek ve zaten onaylanmış bir işlem iki telsiz mesajıyla karşıya geçti ve P40 <b>The exit says it sent it.</b> gösterdi.`,
     testNo: `<b>Henüz denenmedi:</b> yeni, onaylanmamış bir işlem, telsizler arası mesafe ve T-Echo dışındaki herhangi bir telsiz.`,
-    roadH: `Yol haritası`, builtH: `Yapıldı`, todoH: `Henüz yapılmadı`,
-    built: [`İmzalı bir işlemi telsizle bir çıkış telefonuna gönder`, `Çıkış işlem kimliğiyle cevap verir, gönderen bunu kontrol eder`, `Sender only: interneti olmayan telefonda bitcoin düğümü yok`, `Uygulama açılınca son telsize yeniden bağlan`, `Radio sekmesinde telsizin pili, bölgesi ve eşleştirme kodu`, `Bir test sürümü APK’sı`],
+    roadH: `Yol haritası`,
     todo: [`Elle seçmeden, çıkışları telsizle bul`, `QR tarayarak özel bir çıkışla eşleş`, `Doğrudan mod: sadece iki telsiz, mesh yok`, `Bir menzil kontrol düğmesi`, `Telsizi Bluetooth yerine USB kabloyla bağla`, `Telsizin hız ayarına göre bekleme süreleri`, `Bir çıkışı Android 15’in altı saatlik sınırını aşarak çalışır tut`, `İşlemin onaylandığına dair, telsizle geri gönderilen bir kanıt`, `Uygulamanın içinde çevrimdışı işlem oluştur`, `Yukarıdaki listeden daha fazla telsiz test et`],
-    getH: `İndir`,
-    get: [
-      [`Test APK’sı`, `64 bit Android telefonlar için imzalı test sürümü, GitHub’dan.`, `GitHub’dan indir`],
-      [`Telsiz yazılımı`, `Meshtastic olmadan gelen bir telsiz, onu bir bilgisayardan Meshtastic’in web flasher’ıyla alır.`, `Web flasher’ı aç`],
-      [`Kaynaktan derle`, `JDK 17 ve Android SDK gerekir.`, `Kodu oku`],
-    ],
     creditH: `Temeli`,
-    credit: `btc-offgrid, ${F} ve ${U} ile çalışan, Android için bir bitcoin düğümü olan ${M}’nun bir fork’u. Çıkış telefonu o düğümü çalıştırır. Telsizler ${MESH} çalıştırır.`,
+    credit: `btc-offgrid, ${F} ve ${U} ile çalışan, Android için bir bitcoin düğümü olan ${M}’nun bir fork’u. Çıkış telefonu o düğümü çalıştırır. Telsizler ${MESH} çalıştırır. Kendin derlemek için JDK 17 ve Android SDK gerekir: ${a(REPO, `GitHub’daki kaynak kod`)}.`,
     license: `btc-offgrid, GNU General Public License sürüm 3 altında özgür yazılımdır. Mandacaru’dan gelen kod onun MIT lisansı altında kalır.`,
   };
 
@@ -464,7 +423,7 @@
       [`US$39.90`, `カードサイズ、IP65、バッテリー内蔵。画面なし。`],
       [`約 US$70`, `画面、キーボード、バッテリー付き。本体の画面アプリが無線機の唯一のスマホ接続を使うので、ペアリングするには Bluetooth モードで起動してください。`],
     ],
-    radiosNote: `価格は各メーカーのストア、2026 年 12 月時点。Meshtastic が入っていないものもあるので、先に Meshtastic のウェブフラッシャーで入れてください。${a(LIST, 'Meshtastic の対応機種リスト')}にある Bluetooth 付きの無線機なら、同じように使えるはずです。`,
+    radiosNote: `価格は各メーカーのストア、2026 年 12 月時点。Meshtastic が入っていないものもあるので、先に ${a(FLASH, 'Meshtastic のウェブフラッシャー')}で入れてください。${a(LIST, 'Meshtastic の対応機種リスト')}にある Bluetooth 付きの無線機なら、同じように使えるはずです。`,
     band: `自分の国で使う周波数帯の無線機を買い、Radio タブで地域をいまいる国に設定してください。日本では技適マークのある無線機を使ってください。`,
     startH: `はじめかた`,
     start: [
@@ -480,17 +439,10 @@
     testH: `これまでのテスト`,
     testYes: `<b>実際の無線機で、2026 年 12 月：</b>920 MHz の LILYGO T-Echo 2 台、Wi-Fi で出口になった Huawei P20、インターネットのない Huawei P40。すでに承認済みの実際の取引が 2 つの無線メッセージで届き、P40 に <b>The exit says it sent it.</b> と表示されました。`,
     testNo: `<b>まだ試していないこと：</b>新しい未承認の取引、無線機どうしの距離、T-Echo 以外の無線機。`,
-    roadH: `ロードマップ`, builtH: `できたこと`, todoH: `まだのこと`,
-    built: [`署名済みの取引を無線で出口のスマホへ送る`, `出口が取引 ID で答え、送る側が確認する`, `Sender only：インターネットのないスマホではビットコインノードを動かさない`, `アプリを開くと前回の無線機に再接続する`, `Radio タブで無線機のバッテリー、地域、ペアリングコードを見る`, `テスト版 APK`],
+    roadH: `ロードマップ`,
     todo: [`手で選ばずに、無線で出口を見つける`, `QR を読み取って非公開の出口とペアリングする`, `ダイレクトモード：メッシュなしで無線機 2 台だけ`, `通信距離をチェックするボタン`, `Bluetooth の代わりに USB ケーブルで無線機をつなぐ`, `無線機の速度設定に合わせた待ち時間`, `Android 15 の 6 時間制限を超えて出口を動かし続ける`, `取引が承認された証拠を無線で返してもらう`, `アプリの中でオフラインのまま取引を作る`, `上のリストの他の無線機をテストする`],
-    getH: `入手する`,
-    get: [
-      [`テスト版 APK`, `64 ビット Android スマホ用の署名済みテスト版、GitHub から。`, `GitHub からダウンロード`],
-      [`無線機のファームウェア`, `Meshtastic が入っていない無線機は、パソコンから Meshtastic のウェブフラッシャーで入れます。`, `ウェブフラッシャーを開く`],
-      [`ソースからビルド`, `JDK 17 と Android SDK が必要です。`, `コードを読む`],
-    ],
     creditH: `もとになったもの`,
-    credit: `btc-offgrid は、${F} と ${U} で動く Android 用ビットコインノード ${M} のフォークです。出口のスマホがそのノードを動かします。無線機は ${MESH} で動きます。`,
+    credit: `btc-offgrid は、${F} と ${U} で動く Android 用ビットコインノード ${M} のフォークです。出口のスマホがそのノードを動かします。無線機は ${MESH} で動きます。 自分でビルドするには JDK 17 と Android SDK が必要です：${a(REPO, `GitHub のソース`)}。`,
     license: `btc-offgrid は GNU General Public License バージョン 3 の自由ソフトウェアです。Mandacaru から来たコードは MIT ライセンスのままです。`,
   };
 
@@ -533,7 +485,7 @@
       [`US$39.90`, `卡片大小，IP65，内置电池。没有屏幕。`],
       [`约 US$70`, `屏幕、键盘和电池。它自带的屏幕应用会占用无线电唯一的手机连接：配对时请以蓝牙模式启动。`],
     ],
-    radiosNote: `价格来自各厂商的商店，2026 年 12 月。有些出厂没有 Meshtastic：先用 Meshtastic 的网页刷写工具装上。${a(LIST, 'Meshtastic 设备列表')}里任何带蓝牙的无线电都应该能同样使用。`,
+    radiosNote: `价格来自各厂商的商店，2026 年 12 月。有些出厂没有 Meshtastic：先用 ${a(FLASH, 'Meshtastic 的网页刷写工具')}装上。${a(LIST, 'Meshtastic 设备列表')}里任何带蓝牙的无线电都应该能同样使用。`,
     band: `买适合你所在国家频段的无线电，并在 Radio 标签页把地区设为你所在的国家。在日本，请使用带技適标志的无线电。`,
     startH: `开始使用`,
     start: [
@@ -549,17 +501,10 @@
     testH: `目前的测试`,
     testYes: `<b>真实无线电，2026 年 12 月：</b>两台 920 MHz 的 LILYGO T-Echo，一部通过 Wi-Fi 作为出口的华为 P20，一部没有网络的华为 P40。一笔真实的、已确认的交易用两条无线电消息传了过去，P40 显示了 <b>The exit says it sent it.</b>`,
     testNo: `<b>尚未尝试：</b>一笔新的未确认交易、无线电之间的距离，以及 T-Echo 以外的任何无线电。`,
-    roadH: `路线图`, builtH: `已完成`, todoH: `尚未完成`,
-    built: [`通过无线电把已签名的交易发给出口手机`, `出口回复交易 ID，发送方核对它`, `Sender only：没有网络的手机上不运行比特币节点`, `打开应用时重新连接上次的无线电`, `在 Radio 标签页查看无线电的电量、地区和配对码`, `一个测试版 APK`],
+    roadH: `路线图`,
     todo: [`通过无线电找到出口，不用手动选择`, `扫描二维码与私人出口配对`, `直连模式：只有两台无线电，不经过网状网络`, `一个测试通信距离的按钮`, `用 USB 线代替蓝牙连接无线电`, `按无线电速度设置调整的等待时间`, `让出口在 Android 15 的六小时限制之后继续运行`, `通过无线电传回交易已确认的证明`, `在应用里离线创建交易`, `测试上面列表里更多的无线电`],
-    getH: `获取`,
-    get: [
-      [`测试版 APK`, `适用于 64 位 Android 手机的已签名测试版，来自 GitHub。`, `从 GitHub 下载`],
-      [`无线电固件`, `出厂没有 Meshtastic 的无线电，用电脑通过 Meshtastic 的网页刷写工具安装。`, `打开网页刷写工具`],
-      [`从源码构建`, `需要 JDK 17 和 Android SDK。`, `阅读代码`],
-    ],
     creditH: `基于`,
-    credit: `btc-offgrid 是 ${M} 的分支，${M} 是一个基于 ${F} 和 ${U} 的 Android比特币节点。出口手机运行这个节点。无线电运行 ${MESH}。`,
+    credit: `btc-offgrid 是 ${M} 的分支，${M} 是一个基于 ${F} 和 ${U} 的 Android比特币节点。出口手机运行这个节点。无线电运行 ${MESH}。 自己构建需要 JDK 17 和 Android SDK：${a(REPO, `GitHub 上的源码`)}。`,
     license: `btc-offgrid 是基于 GNU General Public License 第 3 版的自由软件。来自 Mandacaru 的代码仍遵循其 MIT 许可证。`,
   };
 })();
