@@ -1,7 +1,8 @@
 /* The off-grid page: btc-offgrid explained with moving pictures instead
    of a README. One big scene runs the whole trip (scenes.js,
    "off-grid-hero"); the four steps under it light up with the scene, and
-   pointing at a step lights its part of the scene. English only for now. */
+   pointing at a step lights its part of the scene. The words are in
+   text.js, one table per language. */
 (() => {
   const REPO = 'https://github.com/kkdao/btc-offgrid';
   const REL = REPO + '/releases';
@@ -111,115 +112,85 @@ main.og{max-width:1120px}
   const BOX = '<rect x="3.5" y="3.5" width="17" height="17" rx="3"/>';
   const TICK = '<path class="ck" pathLength="1" d="M7.5 12.5l3 3 6-6.5"/>';
 
-  const STEPS = [
-    ['qr', 'Scan', 'Your phone scans the signed transaction from the QR code on your signing device. This phone needs no internet.'],
-    ['bt', 'Bluetooth', 'It hands the transaction to your Meshtastic radio by Bluetooth.'],
-    ['radio', 'LoRa', 'Your radio sends it across to a second radio by LoRa: no internet, no phone signal.'],
-    ['globe', 'Exit', 'That radio’s phone has internet: the exit. It broadcasts the transaction and answers with its id, which your phone checks.'],
-  ];
-  const STATS = [
-    [0, '', '', 0, 'internet on the phone that sends'],
-    [2, '', '', 0, 'radio messages carried the tested transaction'],
-    [8, '', '', 0, 'radios on the list below'],
-    [10.9, 'US$', '', 2, 'for the cheapest one on the list'],
-  ];
-  const SHOTS = [
-    ['sender-radio', 'Connect your radio, pick the exit', 'Radio tab on the sender: connected, exit picked, key known'],
-    ['send-by-radio', 'Scan the signed QR, tap <b>send by radio</b>', 'Signed transaction scanned, with the send by radio button'],
-    ['exit-says-sent', 'The exit answers', 'The exit says it sent it'],
-    ['exit-radio', 'The exit phone, with the radios it has heard', 'Radio tab on the exit phone with the radios it has heard'],
-  ];
-  const NEED = [
-    ['phone', 'Two Android phones', 'Android 10 or newer, 64 bit. One of them needs internet: that one is the exit.'],
-    ['radio', 'Two Meshtastic radios', 'With Bluetooth, one for each phone.'],
-    ['sign', 'A signing device', 'One that shows the signed transaction as a QR code.'],
-  ];
+  /* What is the same in every language: icons, links, numbers. The words
+     are in text.js, in the same order. */
+  const STEP_ICONS = ['qr', 'bt', 'radio', 'globe'];
+  const STATS = [[0, '', 0], [2, '', 0], [8, '', 0], [10.9, 'US$', 2]];
+  const SHOTS = ['sender-radio', 'send-by-radio', 'exit-says-sent', 'exit-radio'];
+  const NEED_ICONS = ['phone', 'radio', 'sign'];
   const RADIOS = [
-    ['LILYGO T-Echo', 'https://lilygo.cc/products/t-echo-meshtastic', 'about US$50', true, 'Screen and battery built in. Meshtastic already on it.'],
-    ['Seeed XIAO ESP32S3 & Wio-SX1262 kit', 'https://www.seeedstudio.com/Wio-SX1262-with-XIAO-ESP32S3-p-5982.html', 'US$10.90', false, 'Cheapest. Bare boards: no screen, battery or case.'],
-    ['Heltec Mesh Node T114', 'https://heltec.org/project/mesh-node-t114/', 'US$17.90 to 33.70', false, 'Screen and case are options. No battery.'],
-    ['Heltec WiFi LoRa 32 V3', 'https://heltec.org/project/wifi-lora-32-v3/', 'US$17.90 to 19.90', false, 'Small screen. No battery or case.'],
-    ['Heltec WiFi LoRa 32 V4', 'https://heltec.org/project/wifi-lora-32-v4/', 'US$19.90 to 26.90', false, 'Screen is an option. No battery or case.'],
-    ['LILYGO T-Beam', 'https://lilygo.cc/products/t-beam-meshtastic', 'from about US$31', false, 'No screen or case. Needs one 18650 cell, sold without it. Meshtastic lists it as community supported.'],
-    ['Seeed SenseCAP T1000-E', 'https://www.seeedstudio.com/SenseCAP-Card-Tracker-T1000-E-for-Meshtastic-p-5913.html', 'US$39.90', false, 'Card sized, IP65, battery built in. No screen.'],
-    ['LILYGO T-Deck Plus', 'https://lilygo.cc/products/t-deck-plus', 'about US$70', false, 'Screen, keyboard and battery. Its own screen app holds the radio’s only phone link: start it in Bluetooth mode to pair.'],
+    ['LILYGO T-Echo', 'https://lilygo.cc/products/t-echo-meshtastic', true],
+    ['Seeed XIAO ESP32S3 & Wio-SX1262 kit', 'https://www.seeedstudio.com/Wio-SX1262-with-XIAO-ESP32S3-p-5982.html'],
+    ['Heltec Mesh Node T114', 'https://heltec.org/project/mesh-node-t114/'],
+    ['Heltec WiFi LoRa 32 V3', 'https://heltec.org/project/wifi-lora-32-v3/'],
+    ['Heltec WiFi LoRa 32 V4', 'https://heltec.org/project/wifi-lora-32-v4/'],
+    ['LILYGO T-Beam', 'https://lilygo.cc/products/t-beam-meshtastic'],
+    ['Seeed SenseCAP T1000-E', 'https://www.seeedstudio.com/SenseCAP-Card-Tracker-T1000-E-for-Meshtastic-p-5913.html'],
+    ['LILYGO T-Deck Plus', 'https://lilygo.cc/products/t-deck-plus'],
   ];
-  const START = [
-    `<b>Install the app on both phones.</b> Download the APK from <a href="${REL}">Releases</a> and open it.`,
-    '<b>Connect each phone to its radio.</b> Radio tab, <b>scan for radios</b>, tap yours. When Android asks for a pairing code, type the one on the radio’s screen, or the one you set for it. A radio with no screen uses <code>123456</code> unless someone changed it.',
-    '<b>Pick a role for each phone.</b> On the phone with internet, turn on <b>This phone is an exit</b>. On the phone with no internet, turn on <b>Sender only</b> if you like (no bitcoin node runs on it then). If the Radio tab shows <b>restart the app now</b>, tap it.',
-    '<b>Let the radios meet.</b> Leave both on near each other for a minute. On the sender, pick the exit under <b>exit to send to</b>. Wait until each phone shows <b>key known</b> for the other radio: the exit needs it too, to answer.',
-    '<b>Send.</b> Transactions tab, <b>Scan to broadcast</b>, scan the signed QR from your signing device, tap <b>send by radio</b>. Wait for <b>The exit says it sent it.</b>',
-  ];
-  const BUILT = ['Send a signed transaction by radio to an exit phone', 'The exit answers with the transaction id, and the sender checks it', 'Sender only: no bitcoin node on the phone with no internet', 'Reconnect to the last radio when the app opens', 'Radio battery, region and pairing code on the Radio tab', 'A test release APK'];
-  const TODO = ['Find exits by radio, without picking one by hand', 'Pair with a private exit by scanning a QR', 'Direct mode: two radios only, no mesh', 'A range check button', 'Connect the radio by USB cable instead of Bluetooth', 'Waits that follow the radio’s speed setting', 'Keep an exit running past Android 15’s six hour limit', 'Proof, sent back by radio, that the transaction confirmed', 'Build transactions offline inside the app', 'Test more radios from the list above'];
-  const GET = [
-    ['download', 'Test APK', 'The signed test release for 64 bit Android phones, from GitHub.', REL, 'Download from GitHub'],
-    ['chip', 'Radio firmware', 'A radio that came without Meshtastic gets it from Meshtastic’s web flasher, on a computer.', 'https://flasher.meshtastic.org', 'Open the web flasher'],
-    ['code', 'Build from source', 'Kotlin and Jetpack Compose, with the Floresta node built in. JDK 17 and the Android SDK.', REPO, 'Read the code'],
-  ];
+  const GET = [['download', REL], ['chip', 'https://flasher.meshtastic.org'], ['code', REPO]];
 
-  const page = () => `
+  const page = X => `
 <div class="og-top">
-  <a class="og-pill" href="${REL}"><i aria-hidden="true"></i><span data-ver>Test release</span></a>
+  <a class="og-pill" href="${REL}"><i aria-hidden="true"></i><span data-ver>${X.pill}</span></a>
   <p class="eyebrow">Android · Meshtastic · LoRa</p>
-  <h1>Send bitcoin with no internet.<br><span class="acc">By radio.</span></h1>
-  <p class="og-lead">btc-offgrid is an Android app. No internet here, internet somewhere else, a radio in between: your phone sends the signed transaction over a small Meshtastic radio to a phone that has internet, which broadcasts it.</p>
+  <h1>${X.h1a}<br><span class="acc">${X.h1b}</span></h1>
+  <p class="og-lead">${X.lead}</p>
   <div class="og-btns">
-    <a class="og-btn main" href="${REL}">${ico('download')}<span>Download the test APK</span></a>
-    <a class="og-btn ghost" href="${REPO}">${ico('gh')}<span>Source on GitHub</span></a>
+    <a class="og-btn main" href="${REL}">${ico('download')}<span>${X.dl}</span></a>
+    <a class="og-btn ghost" href="${REPO}">${ico('gh')}<span>${X.src}</span></a>
   </div>
-  <p class="og-note">Free software, GPL 3. Android 10 or newer, 64 bit.</p>
-  <div class="og-warn" role="note"><span aria-hidden="true">⚠</span><span><b>Early test software.</b> It has worked on real radios once. Do not trust it with meaningful funds yet.</span></div>
+  <p class="og-note">${X.note}</p>
+  <div class="og-warn" role="note"><span aria-hidden="true">⚠</span><span><b>${X.warnB}</b> ${X.warn}</span></div>
 </div>
-<div class="scene hero" role="img" aria-label="A signing device shows a QR code, a phone with no internet scans it and passes it by Bluetooth to a radio, the radio sends it to a second radio, whose phone has internet and passes it to the bitcoin network; the transaction id comes back and the first phone shows a check."></div>
-<ol class="og-steps" id="how">${STEPS.map(([i, h, p], k) => `<li data-step="${k + 1}" tabindex="0"><p class="n">${ico(i)}0${k + 1}</p><h3>${h}</h3><p>${p}</p></li>`).join('')}</ol>
-<div class="og-stats">${STATS.map(([v, pre, suf, d, l]) => `<div class="og-panel"><b data-n="${v}" data-d="${d}" data-pre="${pre}">${pre}${v.toFixed(d)}${suf}</b><span>${l}</span></div>`).join('')}</div>
+<div class="scene hero" role="img" aria-label="${X.scene}"></div>
+<ol class="og-steps" id="how">${X.steps.map(([h, p], k) => `<li data-step="${k + 1}" tabindex="0"><p class="n">${ico(STEP_ICONS[k])}0${k + 1}</p><h3>${h}</h3><p>${p}</p></li>`).join('')}</ol>
+<div class="og-stats">${STATS.map(([v, pre, d], k) => `<div class="og-panel"><b data-n="${v}" data-d="${d}" data-pre="${pre}">${pre}${v.toFixed(d)}</b><span>${X.stats[k]}</span></div>`).join('')}</div>
 <section>
-  <h2>The app</h2>
-  <p class="lead">Built on a bitcoin node app for Android, with a Radio tab added.</p>
-  <div class="og-shots">${SHOTS.map(([f, c, a]) => `<figure><span class="og-phone"><span class="shot"><img src="off-grid/images/${f}.webp" alt="${a}" width="524" height="1267" loading="lazy"></span></span><figcaption>${c}</figcaption></figure>`).join('')}</div>
-  <p class="og-small">Screens drawn from the app’s code, with example data.</p>
+  <h2>${X.appH}</h2>
+  <p class="lead">${X.appLead}</p>
+  <div class="og-shots">${SHOTS.map((f, k) => `<figure><span class="og-phone"><span class="shot"><img src="off-grid/images/${f}.webp" alt="${X.shots[k][1]}" width="524" height="1267" loading="lazy"></span></span><figcaption>${X.shots[k][0]}</figcaption></figure>`).join('')}</div>
+  <p class="og-small">${X.shotsNote}</p>
 </section>
 <section>
-  <h2>What you need</h2>
-  <div class="og-grid">${NEED.map(([i, h, p]) => `<div><h3>${ico(i)}${h}</h3><p>${p}</p></div>`).join('')}</div>
-  <div class="og-radios">${RADIOS.map(([n, u, p, ok, t]) => `<a href="${u}"><span class="og-tag${ok ? ' yes' : ''}">${ok ? 'tested' : 'not yet tested'}</span><strong>${n}</strong><span class="p">${p}</span><small>${t}</small></a>`).join('')}</div>
-  <p class="og-small">Prices from each maker’s store, December 2026. Some come without Meshtastic: install it with Meshtastic’s web flasher first. Any radio on <a href="https://meshtastic.org/docs/hardware/devices/">Meshtastic’s device list</a> that has Bluetooth should work the same way.</p>
-  <div class="og-box">Buy the radio for the band your country uses, and set the region on the Radio tab to the country you are in. In Japan, use a radio with the 技適 mark.</div>
+  <h2>${X.needH}</h2>
+  <div class="og-grid">${X.need.map(([h, p], k) => `<div><h3>${ico(NEED_ICONS[k])}${h}</h3><p>${p}</p></div>`).join('')}</div>
+  <div class="og-radios">${RADIOS.map(([n, u, ok], k) => `<a href="${u}"><span class="og-tag${ok ? ' yes' : ''}">${ok ? X.tested : X.untested}</span><strong>${n}</strong><span class="p">${X.radios[k][0]}</span><small>${X.radios[k][1]}</small></a>`).join('')}</div>
+  <p class="og-small">${X.radiosNote}</p>
+  <div class="og-box">${X.band}</div>
 </section>
 <section>
-  <h2>Get started</h2>
-  <ol class="og-ol">${START.map(s => `<li><p>${s}</p></li>`).join('')}</ol>
-  <p class="og-small">Both phones must use the same bitcoin network (Settings, Network; if Network is hidden, turn on <b>Advanced features</b> in Settings). An exit on mobile data only needs <b>Also use mobile data</b> turned on in Settings.</p>
+  <h2>${X.startH}</h2>
+  <ol class="og-ol">${X.start.map(s => `<li><p>${s}</p></li>`).join('')}</ol>
+  <p class="og-small">${X.startNote}</p>
 </section>
 <section class="og-trust">
-  <h2>What “The exit says it sent it” means</h2>
-  <p class="lead" style="margin:0">The exit you picked reports that its node took the transaction and gave back the same transaction id. That node does not check signatures, or that the coins are still unspent, so the bitcoin network can still refuse a bad one. Check the transaction id once you are back online.</p>
+  <h2>${X.trustH}</h2>
+  <p class="lead" style="margin:0">${X.trust}</p>
 </section>
 <section>
-  <h2>Tested so far</h2>
+  <h2>${X.testH}</h2>
   <ul class="og-check">
-    <li class="done">${ico('radio').replace('<svg', '<svg style="stroke:#7dff9b"')}<span><b>On real radios, December 2026:</b> two LILYGO T-Echo 920 MHz radios, a Huawei P20 as the exit on Wi-Fi and a Huawei P40 with no internet. A real, already confirmed transaction went across in two radio messages, and the P40 showed <b>The exit says it sent it.</b></span></li>
-    <li class="todo"><svg viewBox="0 0 24 24" aria-hidden="true">${BOX}</svg><span><b>Not tried yet:</b> a new, unconfirmed transaction, distance between the radios, and any radio other than the T-Echo.</span></li>
+    <li class="done">${ico('radio').replace('<svg', '<svg style="stroke:#7dff9b"')}<span>${X.testYes}</span></li>
+    <li class="todo"><svg viewBox="0 0 24 24" aria-hidden="true">${BOX}</svg><span>${X.testNo}</span></li>
   </ul>
 </section>
 <section>
-  <h2>Roadmap</h2>
+  <h2>${X.roadH}</h2>
   <div class="og-cols">
-    <div><h3>Built</h3><ul class="og-check" data-draw>${BUILT.map(t => `<li class="done"><svg viewBox="0 0 24 24" aria-hidden="true">${BOX}${TICK}</svg><span>${t}</span></li>`).join('')}</ul></div>
-    <div><h3>Not built yet</h3><ul class="og-check">${TODO.map(t => `<li class="todo"><svg viewBox="0 0 24 24" aria-hidden="true">${BOX}</svg><span>${t}</span></li>`).join('')}</ul></div>
+    <div><h3>${X.builtH}</h3><ul class="og-check" data-draw>${X.built.map(t => `<li class="done"><svg viewBox="0 0 24 24" aria-hidden="true">${BOX}${TICK}</svg><span>${t}</span></li>`).join('')}</ul></div>
+    <div><h3>${X.todoH}</h3><ul class="og-check">${X.todo.map(t => `<li class="todo"><svg viewBox="0 0 24 24" aria-hidden="true">${BOX}</svg><span>${t}</span></li>`).join('')}</ul></div>
   </div>
 </section>
 <section id="get">
-  <h2>Get it</h2>
-  <div class="og-grid">${GET.map(([i, h, p, u, c]) => `<a href="${u}"><h3>${ico(i)}${h}</h3><p>${p}</p><p style="margin-top:12px;color:#7dff9b">${c} →</p></a>`).join('')}</div>
-  <ul class="og-req"><li>Android 10 (API 29) or newer</li><li>A 64 bit ARM phone (arm64-v8a), or an x86_64 emulator</li><li>Two Meshtastic radios with Bluetooth</li></ul>
+  <h2>${X.getH}</h2>
+  <div class="og-grid">${GET.map(([i, u], k) => `<a href="${u}"><h3>${ico(i)}${X.get[k][0]}</h3><p>${X.get[k][1]}</p><p style="margin-top:12px;color:#7dff9b">${X.get[k][2]} →</p></a>`).join('')}</div>
+  <ul class="og-req">${X.req.map(t => `<li>${t}</li>`).join('')}</ul>
 </section>
 <section class="og-credit">
-  <h2>Built on</h2>
-  <p>btc-offgrid is a fork of <a href="https://github.com/jvsena42/mandacaru">Mandacaru</a>, a bitcoin node for Android powered by <a href="https://github.com/vinteumorg/Floresta">Floresta</a> and <a href="https://dci.mit.edu/utreexo">Utreexo</a>. The exit phone runs that node. The radios run <a href="https://meshtastic.org">Meshtastic</a>.</p>
-  <p class="og-small" style="margin:0">btc-offgrid is free software under the GNU General Public License, version 3. Code from Mandacaru stays under its MIT license.</p>
+  <h2>${X.creditH}</h2>
+  <p>${X.credit}</p>
+  <p class="og-small" style="margin:0">${X.license}</p>
 </section>`;
 
   /* Numbers count up once they come into view. */
@@ -288,28 +259,29 @@ main.og{max-width:1120px}
   }
 
   /* The latest release, pre-releases included, named on the pill. */
-  function version(out) {
+  function version(out, X) {
     fetch('https://api.github.com/repos/kkdao/btc-offgrid/releases?per_page=1', {headers: {Accept: 'application/vnd.github+json'}})
       .then(r => r.ok ? r.json() : [])
       .then(rs => {
         const r = rs[0], el = out.querySelector('[data-ver]');
         if (!r || !el) return;
-        el.innerHTML = `${r.prerelease ? 'Test release' : 'Latest release'}: <strong>${String(r.tag_name).replace(/[<&"]/g, '')}</strong>`;
+        el.innerHTML = `${r.prerelease ? X.pill : X.latest}: <strong>${String(r.tag_name).replace(/[<&"]/g, '')}</strong>`;
         if (/^https:\/\/github\.com\/kkdao\/btc-offgrid\//.test(r.html_url)) el.parentNode.href = r.html_url;
       }).catch(() => {});
   }
 
   window.Offgrid = {
-    render(out) {
+    render(out, lang) {
+      const TX = window.OffgridText, X = TX[lang] || TX.en;
       out.className = 'og';
-      document.documentElement.lang = 'en';
-      out.innerHTML = page();
+      document.documentElement.lang = TX[lang] ? lang : 'en';
+      out.innerHTML = page(X);
       const hero = out.querySelector('.scene.hero');
       if (window.Scenes) Scenes.mount(hero, 'off-grid-hero');
       steps(out, hero);
       counters(out);
       reveal(out);
-      version(out);
+      version(out, X);
     },
   };
 })();
