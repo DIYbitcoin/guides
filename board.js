@@ -20,6 +20,7 @@
 #board{position:absolute;left:0;top:0;z-index:0;pointer-events:none;display:block}
 body.t{background:#080c08;position:relative}
 body.t>nav,body.t>main{position:relative;z-index:1}
+body.t>nav{z-index:2}
 .bd .tr{fill:none;stroke:#1b4428;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .bd .via{fill:#080c08;stroke:#2f6e42;stroke-width:1.5}
 .bd .led{fill:#12261a}
