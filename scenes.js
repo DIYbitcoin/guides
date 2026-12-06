@@ -261,7 +261,7 @@
 
   /* ---------- stage: timing and moves for one scene ---------- */
   function stage(box, svg) {
-    const s = {svg, still: still.matches, vis: false};
+    const s = {svg, box, still: still.matches, vis: false};
     s.k = n => svg.querySelector(`[data-k="${n}"]`);
     s.ks = pre => [...svg.querySelectorAll(`[data-k^="${pre}"]`)];
     s.at = (ms, f) => { if (s.still) return f(); setTimeout(() => { if (box.isConnected) f(); }, ms); };
@@ -667,6 +667,78 @@
       s.on(s.k('pscr')); s.on(s.k('pui')); s.on(s.k('lscr')); s.on(s.k('lui')); s.on(s.k('nled'));
       let i = 0;
       s.loop(2400, () => s.run(s.k(i++ % 2 ? 'b' : 'a'), 900).then(() => { s.on(s.k('nact'), 'on', 400); this.ch.push(); }), 1200);
+    },
+  };
+
+  /* Off-grid: a signing device shows the signed transaction as a QR, a
+     phone with no internet scans it and hands it to its radio by
+     Bluetooth, the radio sends it over LoRa (in two messages, as in the
+     real test) to a second radio, whose phone has internet and passes it
+     to the bitcoin network. The transaction id comes back the same way
+     and the first phone shows a check. Each part has data-dev set to the
+     steps of the page it belongs to; the scene tells the page which step
+     it is on with an "og-step" event. */
+  const radio = (x, y, id, left) => {
+    const ax = left ? x + 4 : x + 52;
+    return R(ax, y - 58, 7, 60, 'fl', 3) + C(ax + 3.5, y - 60, 4.5, 'hi') +
+      R(x, y, 70, 110, 'fl', 10) + R(x + 10, y + 12, 50, 34, 'scr', 3, `data-k="${id}scr"`) +
+      `<g class="sui" data-k="${id}ui">` + R(x + 16, y + 19, 30, 4, 'ui uih', 1) + R(x + 16, y + 28, 22, 4, 'ui', 1) + R(x + 16, y + 36, 34, 4, 'ui', 1) + '</g>' +
+      C(x + 35, y + 70, 4, 'led', `data-k="${id}led"`) + R(x + 22, y + 86, 26, 7, 'ln', 3) + R(x + 25, y + 107, 20, 7, 'metal', 2);
+  };
+  const wifi = (cx, cy, cls) => P(`M${cx - 18} ${cy - 2}a26 26 0 0 1 36 0M${cx - 11} ${cy + 6}a15 15 0 0 1 22 0`, cls) + C(cx, cy + 14, 2.6, cls === 'hi' ? 'uih ui on' : 'ln');
+  const bt = (cx, cy) => P(`M${cx - 5} ${cy - 5}l10 10-5 5V${cy - 10}l5 5-10 10`, 'ln');
+  const NET = [[1036, 178], [1096, 116], [1106, 232], [1166, 172], [1160, 74], [1164, 280]];
+  SC['off-grid-hero'] = {
+    w: 1200, h: 340,
+    svg: P('M500 304L548 258 574 276 618 214 652 254 680 238 708 304', 'ln', 'style="opacity:.45"') + L(24, 304, 1176, 304, 'gl') +
+      `<g data-dev="1">` + R(60, 112, 124, 172, 'case', 14) + R(70, 124, 104, 104, 'scr', 4, 'data-k="sgscr"') + qr(80, 134, 84, 'sq', 15, 'qrg on', 4) +
+        C(102, 256, 9, 'ln') + C(142, 256, 9, 'ln') + R(56, 150, 6, 26, 'metal', 2) + `<polygon points="174,176 266,104 266,252" class="beam" data-k="beam"/>` + '</g>' +
+      `<g data-dev="1 2">` + phone(266, 84, 100, 200, 'pa') +
+        `<g class="sui" data-k="patick">` + screenUI(272, 100, 88, 170, 'tick') + '</g>' +
+        wifi(316, 48, 'ln') + L(296, 32, 336, 70, 'wr') + '</g>' +
+      `<g data-dev="2">` + trace('M366 214H424', 'bta') + bt(395, 194) + '</g>' +
+      `<g data-dev="2 3">` + radio(424, 164, 'ra') + '</g>' +
+      `<g data-dev="3">` + P('M483 102Q600 2 717 102', 'gl', 'data-k="lora"') + '</g>' +
+      `<g data-dev="3 4">` + radio(710, 164, 'rb', true) + '</g>' +
+      `<g data-dev="4">` + trace('M780 214H838', 'btb') + bt(809, 194) + phone(838, 84, 100, 200, 'pb') + wifi(888, 48, 'hi') +
+        trace('M938 178H1036', 'nt') +
+        [[0, 1], [0, 2], [1, 3], [2, 3], [1, 4], [2, 5], [3, 4], [3, 5]].map(([a, b]) => L(NET[a][0], NET[a][1], NET[b][0], NET[b][1], 'ln')).join('') +
+        NET.map(([x, y], i) => C(x, y, 13, 'fl') + C(x, y, 4.4, 'led', `data-k="n${i}"`)).join('') + '</g>',
+    play(s) {
+      const step = n => s.box.dispatchEvent(new CustomEvent('og-step', {detail: n}));
+      const ring = (x, y) => {
+        if (s.still) return;
+        const c = document.createElementNS(NS, 'circle');
+        c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', 5); c.setAttribute('class', 'hi');
+        c.setAttribute('vector-effect', 'non-scaling-stroke');
+        c.style.transformOrigin = `${x}px ${y}px`;
+        s.svg.appendChild(c);
+        c.animate([{transform: 'scale(1)', opacity: .9}, {transform: 'scale(13)', opacity: 0}], {duration: 1500, easing: 'cubic-bezier(.2,.7,.3,1)'}).onfinish = () => c.remove();
+      };
+      const lora = s.k('lora'), A = [487, 104], B = [714, 104];
+      ['pascr', 'paui', 'rascr', 'raui', 'rbscr', 'rbui', 'pbscr', 'pbui', 'sgscr'].forEach(k => s.on(s.k(k)));
+      s.loop(11800, () => {
+        step(1); s.off(s.k('patick')); s.on(s.k('paui')); s.off(s.ks('n'));
+        s.flick(s.k('sgscr'));
+        s.at(500, () => s.on(s.k('beam'), 'on', 900));
+        s.at(1400, () => s.flick(s.k('pascr')));
+        s.at(1900, () => { step(2); s.run(s.k('bta'), 700).then(() => s.on(s.k('raled'), 'on', 2400)); });
+        s.at(2900, () => {
+          step(3); ring(...A); s.run(lora, 1700);
+          s.at(500, () => { ring(...A); s.run(lora, 1700).then(() => { ring(...B); s.on(s.k('rbled'), 'on', 1400); }); });
+        });
+        s.at(5300, () => {
+          step(4);
+          s.run(s.k('btb'), 700).then(() => { s.flick(s.k('pbscr')); return s.run(s.k('nt'), 700); })
+            .then(() => [[0], [1, 2], [3], [4, 5]].forEach((g, i) => s.at(i * 160, () => g.forEach(n => s.on(s.k('n' + n))))));
+        });
+        s.at(7700, () => {
+          step(5);
+          s.run(s.k('btb'), 600, true).then(() => { ring(...B); return s.run(lora, 1500, true); })
+            .then(() => { s.on(s.k('raled'), 'on', 600); return s.run(s.k('bta'), 600, true); })
+            .then(() => { s.off(s.k('paui')); s.flick(s.k('pascr')); s.on(s.k('patick')); s.pen(s.k('patick').querySelector('.chk'), 450); step(6); });
+        });
+      }, 900);
     },
   };
 

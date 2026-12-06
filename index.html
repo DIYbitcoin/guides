@@ -178,7 +178,7 @@ main.docs{padding-top:20px}
 <body><nav id="nav"></nav><main id="out"></main>
 <script src="board.js?v=6"></script>
 <script src="motion.js?v=5"></script>
-<script src="scenes.js?v=7"></script>
+<script src="scenes.js?v=8"></script>
 <script>
 const q = new URLSearchParams(location.search);
 /* The signers list is now the start of the DIY signers guide. */
@@ -193,7 +193,7 @@ let lang = [q.get('lang'), stored, browser].find(known) || 'en';
 const T = {
   en: {title: 'DIYbitcoin guides', sub: 'Step by step guides', copy: 'copy', copied: 'copied',
        "topics": "Topics", "onpage": "On this page", "prev": "Previous", "next": "Next", "intro": "Introduction", "g": {"start": "Start", "install": "Install", "setup": "Set up", "more": "More", "flash": "Flash", "understand": "Understand", "odroid": "ODROID-M1", "core": "Bitcoin Core", "electrs": "electrs", "kern": "Kern", "kiss": "KISS Signer", "seedsigner": "SeedSigner"},
-       guides: [['signers','DIY signers','Signing device lists, and workshop related information.'],['nodes','Run your own node','Running your own node information (software and hardware).'],['javacards','Flashing javacards','A DIY bitcoin wallet, bearer card or secrets backup on a blank javacard (J3H145 or J3R180).'],['tools','Useful tools','Free tools for your node and signer, explained simply.'],['contribute','Contribute','Open source DIY and bitcoin projects to contribute to.']]},
+       guides: [['signers','DIY signers','Signing device lists, and workshop related information.'],['nodes','Run your own node','Running your own node information (software and hardware).'],['javacards','Flashing javacards','A DIY bitcoin wallet, bearer card or secrets backup on a blank javacard (J3H145 or J3R180).'],['tools','Useful tools','Free tools for your node and signer, explained simply.'],['contribute','Contribute','Open source DIY and bitcoin projects to contribute to.'],['off-grid','Off-grid','Send a signed bitcoin transaction with no internet, by radio.']]},
   es: {title: 'Guías DIYbitcoin', sub: 'Guías paso a paso', copy: 'copiar', copied: 'copiado', "topics": "Temas", "onpage": "En esta página", "prev": "Anterior", "next": "Siguiente", "intro": "Introducción", "g": {"start": "Empezar", "install": "Instalar", "setup": "Configurar", "more": "Más", "flash": "Flashear", "understand": "Entender", "odroid": "ODROID-M1", "core": "Bitcoin Core", "electrs": "electrs"},
        guides: [['signers','Signers DIY','Listas de signers e información relacionada con el taller.'],['nodes','Monta tu propio nodo','Información para montar tu propio nodo (software y hardware).'],['javacards','Flashear javacards','Una cartera de bitcoin DIY, tarjeta al portador o copia de seguridad de secretos en una javacard vacía (J3H145 o J3R180).'],['tools','Herramientas útiles','Herramientas gratuitas para tu nodo y tu signer, explicadas de forma sencilla.'],['contribute','Contribuir','Proyectos de código abierto DIY y de bitcoin a los que contribuir.']]},
   it: {"title": "Guide DIYbitcoin", "sub": "Guide passo passo", "copy": "copia", "copied": "copiato", "topics": "Argomenti", "onpage": "In questa pagina", "prev": "Precedente", "next": "Successivo", "intro": "Introduzione", "g": {"start": "Inizio", "install": "Installa", "setup": "Configura", "more": "Altro", "flash": "Flash", "understand": "Capire", "odroid": "ODROID-M1", "core": "Bitcoin Core", "electrs": "electrs"}, "guides": [["signers", "Signer DIY", "Elenchi di signer e informazioni relative al workshop."], ["nodes", "Il tuo nodo bitcoin", "Informazioni per far girare il tuo nodo (software e hardware)."], ["javacards", "Flashare le javacard", "Un wallet bitcoin DIY, una carta al portatore o un backup di segreti su una javacard vergine (J3H145 o J3R180)."], ["tools", "Strumenti utili", "Strumenti gratuiti per il tuo nodo e il tuo signer, spiegati in modo semplice."], ["contribute", "Contribuire", "Progetti open source DIY e bitcoin a cui contribuire."]]},
@@ -249,11 +249,17 @@ function render() {
   if (page === 'home') {
     out.className = '';
     out.innerHTML = `<h1>${L.title}</h1><p>${L.sub}</p><div class="cards">` +
-      L.guides.map(g => `<a class="card" data-g="${g[0]}" href="${href(g[0])}"><h3>${g[1]}</h3><p>${g[2]}</p></a>`).join('') + `</div>`;
+      /* A guide not translated yet shows its English card. */
+      T.en.guides.map(e => L.guides.find(g => g[0] === e[0]) || e).map(g => `<a class="card" data-g="${g[0]}" href="${href(g[0])}"><h3>${g[1]}</h3><p>${g[2]}</p></a>`).join('') + `</div>`;
     if (window.Scenes) Scenes.home(out);
     if (window.Motion) Motion.home(out);
     if (window.Board) { const net = () => Board.cards(out.querySelector('.cards')); (document.fonts ? document.fonts.ready : Promise.resolve()).then(net); addEventListener('resize', net); }
     return Promise.resolve();
+  }
+  /* Off-grid is a page of moving pictures, not a README (off-grid/page.js). */
+  if (page === 'off-grid') {
+    const ready = window.Offgrid ? Promise.resolve() : new Promise((ok, no) => { const js = document.createElement('script'); js.src = 'off-grid/page.js?v=1'; js.onload = ok; js.onerror = no; document.head.appendChild(js); });
+    return ready.then(() => { Offgrid.render(out); window.scrollTo(0, 0); });
   }
   const get = f => fetch(`${page}/${f}`, {cache: 'no-cache'}).then(r => { if (!r.ok) throw r.status; return r.text(); });
   return (lang === 'en' ? get('README.md') : get(`README.${lang}.md`).catch(() => get('README.md'))).then(md => {
