@@ -14,7 +14,7 @@
   TX.en = {
     pill: `Test release`, latest: `Latest release`,
     h1a: `Send bitcoin with no internet.`, h1b: `By radio.`,
-    lead: `btc-offgrid is an Android app. No internet here, internet somewhere else, a radio in between: your phone sends the signed transaction over a small Meshtastic radio to a phone that has internet, which broadcasts it.`,
+    lead: `btc-offgrid is an Android app that sends a signed bitcoin transaction from a phone with no internet, over a small Meshtastic radio, to a phone that has internet, which broadcasts it.`,
     dl: `Download the test APK`, src: `Source on GitHub`,
     note: `Free software, GPL 3. Android 10 or newer, 64 bit.`,
     warnB: `Early test software.`, warn: `It has worked on real radios once. Do not trust it with meaningful funds yet.`,
@@ -85,7 +85,7 @@
   TX.es = {
     pill: `Versión de prueba`, latest: `Última versión`,
     h1a: `Envía bitcoin sin internet.`, h1b: `Por radio.`,
-    lead: `btc-offgrid es una app de Android. Aquí no hay internet, en otro sitio sí, y una radio en medio: tu teléfono envía la transacción firmada por una pequeña radio Meshtastic a un teléfono que tiene internet, que la difunde.`,
+    lead: `btc-offgrid es una app de Android que envía una transacción de bitcoin firmada desde un teléfono sin internet, a través de una pequeña radio Meshtastic, a un teléfono con internet, que la difunde.`,
     dl: `Descargar el APK de prueba`, src: `Código en GitHub`,
     note: `Software libre, GPL 3. Android 10 o superior, 64 bits.`,
     warnB: `Software de prueba temprano.`, warn: `Ha funcionado con radios reales una vez. No le confíes todavía fondos importantes.`,
@@ -156,7 +156,7 @@
   TX.it = {
     pill: `Versione di prova`, latest: `Ultima versione`,
     h1a: `Invia bitcoin senza internet.`, h1b: `Via radio.`,
-    lead: `btc-offgrid è un’app Android. Qui niente internet, altrove sì, e una radio in mezzo: il tuo telefono invia la transazione firmata tramite una piccola radio Meshtastic a un telefono che ha internet, che la trasmette alla rete.`,
+    lead: `btc-offgrid è un’app Android che invia una transazione bitcoin firmata da un telefono senza internet, tramite una piccola radio Meshtastic, a un telefono con internet, che la trasmette alla rete.`,
     dl: `Scarica l’APK di prova`, src: `Codice su GitHub`,
     note: `Software libero, GPL 3. Android 10 o successivo, 64 bit.`,
     warnB: `Software di prova iniziale.`, warn: `Ha funzionato su radio vere una volta. Non affidargli ancora fondi importanti.`,
@@ -227,7 +227,7 @@
   TX.ko = {
     pill: `테스트 릴리스`, latest: `최신 릴리스`,
     h1a: `인터넷 없이 비트코인을 보내요.`, h1b: `무전으로.`,
-    lead: `btc-offgrid는 안드로이드 앱이에요. 여기는 인터넷이 없고, 다른 곳에는 있고, 그 사이에 무전기가 있어요. 내 폰이 서명된 거래를 작은 Meshtastic 무전기로 인터넷이 되는 폰에 보내면, 그 폰이 네트워크에 전파해요.`,
+    lead: `btc-offgrid는 인터넷이 없는 폰에서 서명된 비트코인 거래를 작은 Meshtastic 무전기로 인터넷이 되는 폰에 보내고, 그 폰이 네트워크에 전파하는 안드로이드 앱이에요.`,
     dl: `테스트 APK 받기`, src: `GitHub에서 코드 보기`,
     note: `자유 소프트웨어, GPL 3. 안드로이드 10 이상, 64비트.`,
     warnB: `초기 테스트 소프트웨어예요.`, warn: `실제 무전기로 한 번 성공했어요. 아직 중요한 금액은 맡기지 마세요.`,
@@ -298,7 +298,7 @@
   TX.ms = {
     pill: `Keluaran ujian`, latest: `Keluaran terkini`,
     h1a: `Hantar bitcoin tanpa internet.`, h1b: `Melalui radio.`,
-    lead: `btc-offgrid ialah aplikasi Android. Tiada internet di sini, ada internet di tempat lain, dan radio di tengah-tengah: telefon anda menghantar transaksi yang telah ditandatangani melalui radio Meshtastic kecil ke telefon yang ada internet, yang kemudian menyiarkannya.`,
+    lead: `btc-offgrid ialah aplikasi Android yang menghantar transaksi bitcoin yang telah ditandatangani dari telefon tanpa internet, melalui radio Meshtastic kecil, ke telefon yang ada internet, yang kemudian menyiarkannya.`,
     dl: `Muat turun APK ujian`, src: `Kod di GitHub`,
     note: `Perisian bebas, GPL 3. Android 10 atau lebih baharu, 64 bit.`,
     warnB: `Perisian ujian awal.`, warn: `Ia telah berjaya pada radio sebenar sekali. Jangan amanahkan dana yang besar kepadanya lagi.`,
@@ -369,7 +369,7 @@
   TX.tr = {
     pill: `Test sürümü`, latest: `Son sürüm`,
     h1a: `İnternetsiz bitcoin gönder.`, h1b: `Telsizle.`,
-    lead: `btc-offgrid bir Android uygulaması. Burada internet yok, başka bir yerde var, arada bir telsiz: telefonun imzalı işlemi küçük bir Meshtastic telsiziyle interneti olan bir telefona gönderir, o da işlemi ağa yayınlar.`,
+    lead: `btc-offgrid, imzalı bir bitcoin işlemini interneti olmayan bir telefondan, küçük bir Meshtastic telsiziyle interneti olan bir telefona gönderen bir Android uygulaması; o telefon da işlemi ağa yayınlar.`,
     dl: `Test APK’sını indir`, src: `GitHub’da kaynak kod`,
     note: `Özgür yazılım, GPL 3. Android 10 veya üstü, 64 bit.`,
     warnB: `Erken test yazılımı.`, warn: `Gerçek telsizlerde bir kez çalıştı. Henüz önemli miktarlar için ona güvenme.`,
@@ -440,7 +440,7 @@
   TX.ja = {
     pill: `テスト版`, latest: `最新版`,
     h1a: `インターネットなしでビットコインを送る。`, h1b: `無線で。`,
-    lead: `btc-offgrid は Android アプリです。ここにはインターネットがなく、別の場所にはある。その間に無線機がひとつ。あなたのスマホが署名済みの取引を小さな Meshtastic 無線機で、インターネットにつながったスマホへ送り、そのスマホがネットワークに流します。`,
+    lead: `btc-offgrid は、インターネットのないスマホから署名済みのビットコイン取引を小さな Meshtastic 無線機で、インターネットにつながったスマホへ送る Android アプリです。受け取ったスマホがそれをネットワークに流します。`,
     dl: `テスト版 APK をダウンロード`, src: `GitHub でソースを見る`,
     note: `自由ソフトウェア、GPL 3。Android 10 以降、64 ビット。`,
     warnB: `初期のテスト版です。`, warn: `実際の無線機で一度成功しただけです。まだ大きな金額を任せないでください。`,
@@ -511,7 +511,7 @@
   TX.zh = {
     pill: `测试版`, latest: `最新版`,
     h1a: `没有网络也能发送比特币。`, h1b: `用无线电。`,
-    lead: `btc-offgrid 是一个 Android 应用。这里没有网络，别处有网络，中间有一台无线电：你的手机通过一台小小的 Meshtastic 无线电，把已签名的交易发给一部有网络的手机，由它广播出去。`,
+    lead: `btc-offgrid 是一个 Android 应用：它把已签名的比特币交易从没有网络的手机，通过一台小小的 Meshtastic 无线电，发给一部有网络的手机，由它广播出去。`,
     dl: `下载测试版 APK`, src: `在 GitHub 上看源码`,
     note: `自由软件，GPL 3。Android 10 或更高，64 位。`,
     warnB: `早期测试软件。`, warn: `它在真实无线电上成功过一次。暂时不要把重要的资金交给它。`,
