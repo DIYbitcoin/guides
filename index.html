@@ -259,7 +259,7 @@ function render() {
   /* Off-grid is a page of moving pictures, not a README (off-grid/page.js). */
   if (page === 'off-grid') {
     const load = src => new Promise((ok, no) => { const js = document.createElement('script'); js.src = src; js.onload = ok; js.onerror = no; document.head.appendChild(js); });
-    const ready = window.Offgrid ? Promise.resolve() : load('off-grid/text.js?v=2').then(() => load('off-grid/page.js?v=2'));
+    const ready = window.Offgrid ? Promise.resolve() : load('off-grid/text.js?v=3').then(() => load('off-grid/page.js?v=2'));
     return ready.then(() => { Offgrid.render(out, lang); window.scrollTo(0, 0); });
   }
   const get = f => fetch(`${page}/${f}`, {cache: 'no-cache'}).then(r => { if (!r.ok) throw r.status; return r.text(); });

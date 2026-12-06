@@ -16,7 +16,7 @@
     h1a: `Send bitcoin with no internet.`, h1b: `By radio.`,
     lead: `btc-offgrid is an Android app that sends a signed bitcoin transaction from a phone with no internet, over a small Meshtastic radio, to a phone that has internet, which broadcasts it.`,
     dl: `Download the test APK`, src: `Source on GitHub`,
-    note: `Free software, GPL 3. Android 10 or newer, 64 bit.`,
+    note: `Android 10 or newer.`,
     warnB: `Early test software.`, warn: `It has worked on real radios once. Do not trust it with meaningful funds yet.`,
     scene: `A signing device shows a QR code, a phone with no internet scans it and passes it by Bluetooth to a radio, the radio sends it to a second radio, whose phone has internet and passes it to the bitcoin network; the transaction id comes back and the first phone shows a check.`,
     steps: [
@@ -87,7 +87,7 @@
     h1a: `Envía bitcoin sin internet.`, h1b: `Por radio.`,
     lead: `btc-offgrid es una app de Android que envía una transacción de bitcoin firmada desde un teléfono sin internet, a través de una pequeña radio Meshtastic, a un teléfono con internet, que la difunde.`,
     dl: `Descargar el APK de prueba`, src: `Código en GitHub`,
-    note: `Software libre, GPL 3. Android 10 o superior, 64 bits.`,
+    note: `Android 10 o superior.`,
     warnB: `Software de prueba temprano.`, warn: `Ha funcionado con radios reales una vez. No le confíes todavía fondos importantes.`,
     scene: `Un dispositivo de firma muestra un código QR, un teléfono sin internet lo escanea y lo pasa por Bluetooth a una radio, la radio lo envía a una segunda radio, cuyo teléfono tiene internet y lo pasa a la red de bitcoin; el id de la transacción vuelve y el primer teléfono muestra una marca de verificación.`,
     steps: [
@@ -158,7 +158,7 @@
     h1a: `Invia bitcoin senza internet.`, h1b: `Via radio.`,
     lead: `btc-offgrid è un’app Android che invia una transazione bitcoin firmata da un telefono senza internet, tramite una piccola radio Meshtastic, a un telefono con internet, che la trasmette alla rete.`,
     dl: `Scarica l’APK di prova`, src: `Codice su GitHub`,
-    note: `Software libero, GPL 3. Android 10 o successivo, 64 bit.`,
+    note: `Android 10 o successivo.`,
     warnB: `Software di prova iniziale.`, warn: `Ha funzionato su radio vere una volta. Non affidargli ancora fondi importanti.`,
     scene: `Un dispositivo di firma mostra un codice QR, un telefono senza internet lo scansiona e lo passa via Bluetooth a una radio, la radio lo invia a una seconda radio, il cui telefono ha internet e lo passa alla rete bitcoin; l’id della transazione torna indietro e il primo telefono mostra una spunta.`,
     steps: [
@@ -229,7 +229,7 @@
     h1a: `인터넷 없이 비트코인을 보내요.`, h1b: `무전으로.`,
     lead: `btc-offgrid는 인터넷이 없는 폰에서 서명된 비트코인 거래를 작은 Meshtastic 무전기로 인터넷이 되는 폰에 보내고, 그 폰이 네트워크에 전파하는 안드로이드 앱이에요.`,
     dl: `테스트 APK 받기`, src: `GitHub에서 코드 보기`,
-    note: `자유 소프트웨어, GPL 3. 안드로이드 10 이상, 64비트.`,
+    note: `안드로이드 10 이상.`,
     warnB: `초기 테스트 소프트웨어예요.`, warn: `실제 무전기로 한 번 성공했어요. 아직 중요한 금액은 맡기지 마세요.`,
     scene: `서명 장치가 QR 코드를 보여 주면, 인터넷이 없는 폰이 그것을 스캔해 블루투스로 무전기에 넘기고, 무전기는 두 번째 무전기로 보내요. 그 무전기의 폰은 인터넷이 되어 비트코인 네트워크로 넘기고, 거래 ID가 돌아오면 첫 번째 폰에 체크 표시가 떠요.`,
     steps: [
@@ -300,7 +300,7 @@
     h1a: `Hantar bitcoin tanpa internet.`, h1b: `Melalui radio.`,
     lead: `btc-offgrid ialah aplikasi Android yang menghantar transaksi bitcoin yang telah ditandatangani dari telefon tanpa internet, melalui radio Meshtastic kecil, ke telefon yang ada internet, yang kemudian menyiarkannya.`,
     dl: `Muat turun APK ujian`, src: `Kod di GitHub`,
-    note: `Perisian bebas, GPL 3. Android 10 atau lebih baharu, 64 bit.`,
+    note: `Android 10 atau lebih baharu.`,
     warnB: `Perisian ujian awal.`, warn: `Ia telah berjaya pada radio sebenar sekali. Jangan amanahkan dana yang besar kepadanya lagi.`,
     scene: `Peranti tandatangan menunjukkan kod QR, telefon tanpa internet mengimbasnya dan menghantarnya melalui Bluetooth ke radio, radio itu menghantarnya ke radio kedua, yang telefonnya ada internet dan menghantarnya ke rangkaian bitcoin; id transaksi kembali dan telefon pertama menunjukkan tanda semak.`,
     steps: [
@@ -371,7 +371,7 @@
     h1a: `İnternetsiz bitcoin gönder.`, h1b: `Telsizle.`,
     lead: `btc-offgrid, imzalı bir bitcoin işlemini interneti olmayan bir telefondan, küçük bir Meshtastic telsiziyle interneti olan bir telefona gönderen bir Android uygulaması; o telefon da işlemi ağa yayınlar.`,
     dl: `Test APK’sını indir`, src: `GitHub’da kaynak kod`,
-    note: `Özgür yazılım, GPL 3. Android 10 veya üstü, 64 bit.`,
+    note: `Android 10 veya üstü.`,
     warnB: `Erken test yazılımı.`, warn: `Gerçek telsizlerde bir kez çalıştı. Henüz önemli miktarlar için ona güvenme.`,
     scene: `Bir imzalama cihazı QR kod gösterir, interneti olmayan bir telefon onu tarar ve Bluetooth ile bir telsize verir, telsiz onu ikinci bir telsize gönderir, onun telefonunun interneti vardır ve işlemi bitcoin ağına iletir; işlem kimliği geri gelir ve ilk telefonda bir onay işareti çıkar.`,
     steps: [
@@ -442,7 +442,7 @@
     h1a: `インターネットなしでビットコインを送る。`, h1b: `無線で。`,
     lead: `btc-offgrid は、インターネットのないスマホから署名済みのビットコイン取引を小さな Meshtastic 無線機で、インターネットにつながったスマホへ送る Android アプリです。受け取ったスマホがそれをネットワークに流します。`,
     dl: `テスト版 APK をダウンロード`, src: `GitHub でソースを見る`,
-    note: `自由ソフトウェア、GPL 3。Android 10 以降、64 ビット。`,
+    note: `Android 10 以降。`,
     warnB: `初期のテスト版です。`, warn: `実際の無線機で一度成功しただけです。まだ大きな金額を任せないでください。`,
     scene: `署名デバイスが QR コードを表示し、インターネットのないスマホがそれを読み取って Bluetooth で無線機に渡し、無線機は二台目の無線機へ送ります。そのスマホはインターネットにつながっていてビットコインネットワークへ渡し、取引 ID が戻ってくると最初のスマホにチェックマークが出ます。`,
     steps: [
@@ -513,7 +513,7 @@
     h1a: `没有网络也能发送比特币。`, h1b: `用无线电。`,
     lead: `btc-offgrid 是一个 Android 应用：它把已签名的比特币交易从没有网络的手机，通过一台小小的 Meshtastic 无线电，发给一部有网络的手机，由它广播出去。`,
     dl: `下载测试版 APK`, src: `在 GitHub 上看源码`,
-    note: `自由软件，GPL 3。Android 10 或更高，64 位。`,
+    note: `Android 10 或更高。`,
     warnB: `早期测试软件。`, warn: `它在真实无线电上成功过一次。暂时不要把重要的资金交给它。`,
     scene: `签名器显示一个二维码，没有网络的手机扫描它，通过蓝牙交给一台无线电，无线电再发给第二台无线电；那台无线电的手机有网络，把交易传到比特币网络。交易 ID 传回来，第一部手机显示一个对勾。`,
     steps: [
