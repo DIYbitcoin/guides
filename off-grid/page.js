@@ -64,6 +64,7 @@ main.og{max-width:1120px}
 .og-ol li.lit::after{background:#7dff9b;box-shadow:0 0 8px rgba(125,255,155,.85);transition:background .3s .2s,box-shadow .3s .2s}
 .og-ol p{margin:0}
 .og-trust{border-color:#2e5a38}
+.og-limits{margin:0;padding-left:20px;display:grid;gap:8px}
 .og-check{margin:0;padding:0;list-style:none}
 .og-check li{display:flex;gap:10px;align-items:flex-start;margin:0 0 9px;font-size:14px}
 .og-check svg{flex:none;width:18px;height:18px;margin-top:2px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -128,6 +129,11 @@ main.og{max-width:1120px}
 <section class="og-trust">
   <h2>${X.trustH}</h2>
   <p class="lead" style="margin:0">${X.trust}</p>
+</section>
+<section>
+  <h2>${X.limitsH}</h2>
+  <ul class="og-limits">${X.limits.map(t => `<li>${t}</li>`).join('')}</ul>
+  <p class="og-small">${X.limitsNote}</p>
 </section>
 <section>
   <h2>${X.roadH}</h2>
