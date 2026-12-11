@@ -72,13 +72,6 @@ main.og{max-width:1120px}
 .og-limits li:last-child{border-bottom:1px solid #1f3a26}
 .og-limits li::before{content:counter(lim,decimal-leading-zero);position:absolute;left:2px;top:15px;color:#7dff9b;font-size:12px;letter-spacing:.12em}
 .og-limits b{color:#d6f5de}
-.og-check{margin:0;padding:0;list-style:none}
-.og-check li{display:flex;gap:10px;align-items:flex-start;margin:0;padding:11px 0;border-top:1px solid #1f3a26;font-size:14px}
-.og-check li:last-child{border-bottom:1px solid #1f3a26}
-.og-check svg{flex:none;width:18px;height:18px;margin-top:2px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.og-check .done svg{stroke:#7dff9b}
-.og-check .todo svg{stroke:#3a8550}
-.og-check .todo{color:#a9d8b6}
 .og-credit p{margin:0 0 10px}
 @media (max-width:700px) and (prefers-reduced-motion:no-preference){.og .scene.hero svg{width:190%;transition:transform 1.4s cubic-bezier(.45,0,.2,1)}}
 @media (max-width:900px){.og-steps{grid-template-columns:repeat(2,1fr)}.og-shots{grid-template-columns:repeat(2,1fr)}.og-grid{grid-template-columns:1fr}.og section{padding:22px 18px 24px}}
@@ -97,7 +90,6 @@ main.og{max-width:1120px}
     gh: '<path d="M9 19c-4 1.3-4-2-5.5-2.5M14.5 21v-3.4a3 3 0 0 0-.8-2.3c2.7-.3 5.5-1.3 5.5-6a4.7 4.7 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1-.3-3.3 1.3a11.4 11.4 0 0 0-6 0C6.2 2.6 5.2 2.9 5.2 2.9a4.3 4.3 0 0 0-.1 3.2A4.7 4.7 0 0 0 3.8 9.3c0 4.6 2.8 5.7 5.5 6a3 3 0 0 0-.8 2.3V21"/>',
   };
   const ico = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
-  const BOX = '<rect x="3.5" y="3.5" width="17" height="17" rx="3"/>';
 
   /* What is the same in every language: icons, links, numbers. The words
      are in text.js, in the same order. */
@@ -119,6 +111,10 @@ main.og{max-width:1120px}
 </div>
 <div class="scene hero" role="img" aria-label="${X.scene}"></div>
 <ol class="og-steps" id="how">${X.steps.map(([h, p], k) => `<li data-step="${k + 1}" tabindex="0"><p class="n">${ico(STEP_ICONS[k])}0${k + 1}</p><h3>${h}</h3><p>${p}</p></li>`).join('')}</ol>
+${X.whyH ? `<section>
+  <h2>${X.whyH}</h2>
+  <ul class="og-limits">${X.why.map(t => `<li>${t}</li>`).join('')}</ul>
+</section>` : ''}
 <section>
   <h2>${X.appH}</h2>
   <div class="og-shots">${SHOTS.map((f, k) => `<figure><span class="og-phone"><span class="shot"><img src="off-grid/images/${f}.webp" alt="${X.shots[k][1]}" width="524" height="1267" loading="lazy"></span></span><figcaption>${X.shots[k][0]}</figcaption></figure>`).join('')}</div>
@@ -142,10 +138,6 @@ main.og{max-width:1120px}
   <h2>${X.limitsH}</h2>
   <ul class="og-limits">${X.limits.map(t => `<li>${t}</li>`).join('')}</ul>
   <p class="og-small">${X.limitsNote}</p>
-</section>
-<section>
-  <h2>${X.roadH}</h2>
-  <ul class="og-check">${X.todo.map(t => `<li class="todo"><svg viewBox="0 0 24 24" aria-hidden="true">${BOX}</svg><span>${t}</span></li>`).join('')}</ul>
 </section>
 <section class="og-credit">
   <h2>${X.creditH}</h2>
