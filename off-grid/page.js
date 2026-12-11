@@ -64,9 +64,17 @@ main.og{max-width:1120px}
 .og-ol li.lit::after{background:#7dff9b;box-shadow:0 0 8px rgba(125,255,155,.85);transition:background .3s .2s,box-shadow .3s .2s}
 .og-ol p{margin:0}
 .og-trust{border-color:#2e5a38}
-.og-limits{margin:0;padding-left:20px;display:grid;gap:8px}
+.og{counter-reset:sec}
+.og section{counter-increment:sec;background:radial-gradient(ellipse at 12% 0%,rgba(125,255,155,.07),transparent 55%),#0b120c}
+.og section::before{content:counter(sec,decimal-leading-zero);display:block;margin:0 0 4px;color:#3f7f4f;font-size:12px;letter-spacing:.2em}
+.og-limits{margin:0;padding:0;list-style:none;counter-reset:lim}
+.og-limits li{position:relative;padding:14px 0 14px 46px;border-top:1px solid #1f3a26;color:#a9d8b6;counter-increment:lim}
+.og-limits li:last-child{border-bottom:1px solid #1f3a26}
+.og-limits li::before{content:counter(lim,decimal-leading-zero);position:absolute;left:2px;top:15px;color:#7dff9b;font-size:12px;letter-spacing:.12em}
+.og-limits b{color:#d6f5de}
 .og-check{margin:0;padding:0;list-style:none}
-.og-check li{display:flex;gap:10px;align-items:flex-start;margin:0 0 9px;font-size:14px}
+.og-check li{display:flex;gap:10px;align-items:flex-start;margin:0;padding:11px 0;border-top:1px solid #1f3a26;font-size:14px}
+.og-check li:last-child{border-bottom:1px solid #1f3a26}
 .og-check svg{flex:none;width:18px;height:18px;margin-top:2px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .og-check .done svg{stroke:#7dff9b}
 .og-check .todo svg{stroke:#3a8550}
