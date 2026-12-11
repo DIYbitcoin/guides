@@ -50,7 +50,7 @@
     need: [
       [`Two Android phones`, `Android 10 or newer, 64 bit. One of them needs internet: that one is the exit.`],
       [`Two LILYGO T-Echo radios`, `About US$50 each from ${a(TECHO, 'LILYGO')}. Other radios that should work are in the ${a(REPO + '#what-you-need', 'README')}.`],
-      [`A signing device`, `One that scans a transaction as a QR code and shows the signed one as a QR code.`],
+      [`A signing device or phone wallet`, `Any that signs by QR. A transaction signed anywhere else can also be scanned and sent by radio.`],
     ],
     band: `Buy a radio approved for the band your country uses, and set the region on the Radio tab to the country you are in.`,
     startH: `Get started`,
@@ -122,7 +122,7 @@
     need: [
       [`Dos teléfonos Android`, `Android 10 o superior, 64 bits. Uno de ellos necesita internet: ese es la salida.`],
       [`Dos radios LILYGO T-Echo`, `Unos US$50 cada una en ${a(TECHO, 'LILYGO')}. Otras radios que deberían funcionar están en el ${a(REPO + '#what-you-need', 'README')}.`],
-      [`Un dispositivo de firma`, `Uno que escanee una transacción como código QR y muestre la firmada como código QR.`],
+      [`Un dispositivo de firma o una billetera de teléfono`, `Cualquiera que firme por QR. Una transacción firmada en cualquier otro lugar también se puede escanear y enviar por radio.`],
     ],
     band: `Compra una radio aprobada para la banda que usa tu país y elige la región en la pestaña Radio según el país donde estés.`,
     startH: `Primeros pasos`,
@@ -194,7 +194,7 @@
     need: [
       [`Due telefoni Android`, `Android 10 o successivo, 64 bit. Uno dei due deve avere internet: quello è l’uscita.`],
       [`Due radio LILYGO T-Echo`, `Circa US$50 l’una da ${a(TECHO, 'LILYGO')}. Altre radio che dovrebbero funzionare sono nel ${a(REPO + '#what-you-need', 'README')}.`],
-      [`Un dispositivo di firma`, `Uno che scansioni una transazione come codice QR e mostri quella firmata come codice QR.`],
+      [`Un dispositivo di firma o un wallet sul telefono`, `Qualsiasi che firmi via QR. Anche una transazione firmata altrove si può scansionare e inviare via radio.`],
     ],
     band: `Compra una radio approvata per la banda usata nel tuo paese e imposta la regione nella scheda Radio sul paese in cui ti trovi.`,
     startH: `Per iniziare`,
@@ -266,7 +266,7 @@
     need: [
       [`안드로이드 폰 두 대`, `안드로이드 10 이상, 64비트. 그중 한 대는 인터넷이 되어야 해요. 그 폰이 출구예요.`],
       [`LILYGO T-Echo 무전기 두 대`, `${a(TECHO, 'LILYGO')}에서 한 대에 약 US$50예요. 될 만한 다른 무전기는 ${a(REPO + '#what-you-need', 'README')}에 있어요.`],
-      [`서명 장치`, `거래를 QR 코드로 스캔하고, 서명된 거래를 QR 코드로 보여 주는 것.`],
+      [`서명 장치나 폰 지갑`, `QR로 서명할 수 있으면 돼요. 다른 곳에서 서명한 거래도 스캔해서 무전으로 보낼 수 있어요.`],
     ],
     band: `내 나라가 쓰는 주파수 대역에 맞게 인증된 무전기를 사고, Radio 탭에서 지역을 지금 있는 나라로 설정하세요.`,
     startH: `시작하기`,
@@ -338,7 +338,7 @@
     need: [
       [`Dua telefon Android`, `Android 10 atau lebih baharu, 64 bit. Salah satunya perlukan internet: itulah pintu keluar.`],
       [`Dua radio LILYGO T-Echo`, `Kira-kira US$50 setiap satu daripada ${a(TECHO, 'LILYGO')}. Radio lain yang sepatutnya berfungsi ada dalam ${a(REPO + '#what-you-need', 'README')}.`],
-      [`Peranti tandatangan`, `Yang mengimbas transaksi sebagai kod QR dan menunjukkan yang telah ditandatangani sebagai kod QR.`],
+      [`Peranti tandatangan atau dompet telefon`, `Mana-mana yang menandatangani melalui QR. Transaksi yang ditandatangani di tempat lain juga boleh diimbas dan dihantar melalui radio.`],
     ],
     band: `Beli radio yang diluluskan untuk jalur frekuensi yang digunakan di negara anda, dan tetapkan wilayah pada tab Radio kepada negara anda berada.`,
     startH: `Mula`,
@@ -410,7 +410,7 @@
     need: [
       [`İki Android telefon`, `Android 10 veya üstü, 64 bit. Birinin internete ihtiyacı var: çıkış o.`],
       [`İki LILYGO T-Echo telsiz`, `${a(TECHO, 'LILYGO')}’dan tanesi yaklaşık US$50. Çalışması gereken diğer telsizler ${a(REPO + '#what-you-need', 'README')}’de.`],
-      [`Bir imzalama cihazı`, `Bir işlemi QR kod olarak tarayan ve imzalısını QR kod olarak gösteren bir cihaz.`],
+      [`Bir imzalama cihazı ya da telefon cüzdanı`, `QR ile imzalayan herhangi biri. Başka bir yerde imzalanmış bir işlem de taranıp telsizle gönderilebilir.`],
     ],
     band: `Ülkenin kullandığı bant için onaylı bir telsiz al ve Radio sekmesinde bölgeyi bulunduğun ülkeye ayarla.`,
     startH: `Başlarken`,
@@ -482,7 +482,7 @@
     need: [
       [`Android スマホ 2 台`, `Android 10 以降、64 ビット。そのうち 1 台はインターネットが必要で、それが出口になります。`],
       [`LILYGO T-Echo 無線機 2 台`, `${a(TECHO, 'LILYGO')} で 1 台あたり約 US$50。ほかに使えそうな無線機は ${a(REPO + '#what-you-need', 'README')} にあります。`],
-      [`署名デバイス`, `取引を QR コードで読み取り、署名済みの取引を QR コードで表示できるもの。`],
+      [`署名デバイスかスマホのウォレット`, `QR で署名できるものなら何でも。ほかで署名した取引も、スキャンして無線で送れます。`],
     ],
     band: `自分の国で使う周波数帯に認証された無線機を買い、Radio タブで地域をいまいる国に設定してください。`,
     startH: `はじめかた`,
@@ -554,7 +554,7 @@
     need: [
       [`两部 Android 手机`, `Android 10 或更高，64 位。其中一部需要网络：那部就是出口。`],
       [`两台 LILYGO T-Echo 无线电`, `在 ${a(TECHO, 'LILYGO')} 每台约 US$50。其他应该能用的无线电见 ${a(REPO + '#what-you-need', 'README')}。`],
-      [`一个签名器`, `能扫描二维码形式的交易，并把签好的交易显示成二维码的设备。`],
+      [`签名设备或手机钱包`, `任何能用二维码签名的都行。在别处签好的交易也可以扫描后通过无线电发送。`],
     ],
     band: `买一台获准用于你所在国家频段的无线电，并在 Radio 标签页把地区设为你所在的国家。`,
     startH: `开始使用`,
