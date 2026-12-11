@@ -102,7 +102,7 @@ main.og{max-width:1120px}
   /* What is the same in every language: icons, links, numbers. The words
      are in text.js, in the same order. */
   const STEP_ICONS = ['qr', 'bt', 'radio', 'globe'];
-  const SHOTS = ['sender-radio', 'send-by-radio', 'exit-says-sent', 'exit-radio'];
+  const SHOTS = ['sender-radio', 'send-built', 'send-by-radio', 'exit-says-sent'];
   const NEED_ICONS = ['phone', 'radio', 'sign'];
 
   const page = X => `
