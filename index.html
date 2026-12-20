@@ -399,7 +399,10 @@ let spy = null;
 function showTopic(hash, opened) {
   const sections = [...out.querySelectorAll('.docs-body .topic')];
   if (!sections.length) { const el = hash && document.getElementById(hash); if (el) el.scrollIntoView(); return; }
-  const el = hash && document.getElementById(hash);
+  let el = hash && document.getElementById(hash);
+  /* "On this page" entries get their ids (t11-2) only once their topic is
+     shown, so after a reload or a language change open the topic itself. */
+  if (!el && /^t\d+-\d+$/.test(hash || '')) el = document.getElementById(hash.split('-')[0]);
   const target = (el && el.closest('.topic')) || sections[0];
   sections.forEach(s => { s.hidden = s !== target; });
   /* Each sidebar section opens with a picture of what it is about; pages
