@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.500
+Yazılım yüklenince cihazdaki tüm veriler silinir. Yalnızca boş bir deneme kartı kullan.
+
+00:00:07.500 --> 00:00:15.000
+İki USB-C bağlantı noktasını bul. UART yazanı kullanacaksın.
+
+00:00:15.000 --> 00:00:22.500
+İki ucu da USB-C olan bir veri kablosu kullan. Yalnızca şarj kablosu işe yaramaz.
+
+00:00:22.500 --> 00:00:30.000
+Kablonun bir ucunu UART bağlantı noktasına, diğer ucunu bilgisayarına tak.
+
+00:00:30.000 --> 00:00:37.500
+Bu kılavuzdaki KISS Signer kurulum bağlantısını Chrome veya Brave ile aç.
+
+00:00:37.500 --> 00:00:45.000
+Çip v1.x ise “Waveshare 3.5in” seçeneğini seç. Çip sürümünden emin değilsen dur.
+
+00:00:45.000 --> 00:00:52.500
+Silme uyarısını oku. Kutuyu yalnızca anahtarlara bağlı bir bakiye yoksa işaretle.
+
+00:00:52.500 --> 00:01:00.000
+“Connect and install” adımında dur. Kılavuza devam etmeden önce seçtiğin kartı kontrol et.
+

@@ -1,0 +1,20 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.500
+Günlük kullandığınız bilgisayara Ubuntu Server 22.04.5 LTS amd64 ISO dosyasını indirin.
+
+00:00:07.500 --> 00:00:15.000
+ISO dosyasını USB’ye yazmadan önce Ubuntu’nun talimatlarına göre doğrulayın.
+
+00:00:15.000 --> 00:00:22.500
+balenaEtcher’da “Flash from file”a tıklayıp indirdiğiniz ISO dosyasını seçin.
+
+00:00:22.500 --> 00:00:30.000
+En az 4 GB’lık yedek bir USB bellek takın. İçindeki her şey silinecek.
+
+00:00:30.000 --> 00:00:37.500
+“Select target”a tıklayın. USB belleğin adını ve boyutunu kontrol edin. Yedekleme diskinizi asla seçmeyin.
+
+00:00:37.500 --> 00:00:45.000
+“Flash!”a tıklayın ve USB belleği çıkarmadan önce doğrulamanın bitmesini bekleyin.
+

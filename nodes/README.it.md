@@ -61,29 +61,73 @@ Opzioni:
 - **ODROID-M1:** ARM, con slot interno per l'SSD
 - **Thin client (30 a 100 €):** Fujitsu Futro S920, HP t620
 
-Come sistema operativo usa **Debian 13**, Linux LTS con supporto
-pluriennale. Aggiorna tutti i pacchetti, installa `tor` e `ssh` per la
+Per una configurazione personalizzata puoi scegliere Debian 13. Per [MiniBolt](#minibolt) usa Ubuntu Server 22.04.5 LTS e per [ODROID-M1](#odroid) Debian 12.
+
+Aggiorna tutti i pacchetti, installa `tor` e `ssh` per la
 manutenzione remota, e un gruppo di continuità (UPS) è consigliato.
 
 <a id="minibolt"></a>
 
-## 🧱 Un'altra opzione: MiniBolt
+## 🧱 MiniBolt · Installa Ubuntu Server
 
-- [MiniBolt](https://minibolt.minibolt.info/): monta un nodo su un mini
-  PC con un processore Intel o AMD dal 2010 circa in poi.
+Usa un **mini PC Intel o AMD a 64 bit già assemblato** con un solo SSD vuoto dedicato al nodo (2 TB consigliati). Non devi montare nulla. Servono almeno 2 GB di RAM per il solo Bitcoin. Se aggiungi Lightning e altri servizi, sono consigliati almeno 4 GB. Prepara un cavo Ethernet, un monitor, una tastiera e una chiavetta USB da almeno 4 GB che puoi cancellare. Controlla i [requisiti di MiniBolt](https://github.com/minibolt-guide/minibolt/blob/main/index-1/preparations.md#hardware-requirements).
+
+Per questa configurazione [MiniBolt](https://minibolt.minibolt.info/) usa **Ubuntu Server 22.04.5 LTS (amd64)**. Salta le istruzioni generali per Debian e i passaggi per ODROID-M1. Le schermate di esempio provengono da una macchina virtuale di MiniBolt. I menu e i nomi dei dischi possono variare.
+
+### 1. Prepara la chiavetta USB
+
+1. Sul computer che usi di solito, scarica `ubuntu-22.04.5-live-server-amd64.iso` da [Ubuntu](https://releases.ubuntu.com/22.04.5/). Segui le [istruzioni di Ubuntu per verificare il file](https://ubuntu.com/tutorials/how-to-verify-ubuntu). Se la verifica fallisce, fermati.
+2. Fai una copia dei dati sulla chiavetta. Apri [balenaEtcher](https://etcher.balena.io/), scegli **Flash from file** e seleziona la ISO verificata.
+3. Clicca su **Select target**. Controlla il nome e la capacità della chiavetta. **Tutti i dati sull’unità selezionata verranno cancellati.** Se la chiavetta è quella giusta, clicca su **Flash!** Attendi la fine della convalida, poi espelli la chiavetta.
+
+### 2. Avvia il mini PC dalla chiavetta
+
+1. A mini PC spento, collega la tastiera e il monitor. Collega il mini PC al router via Ethernet e inserisci la chiavetta.
+2. Accendi il mini PC e apri il menu di avvio. Il tasto varia in base al modello, spesso è **F12** o **Esc**. Scegli la chiavetta solo per questo avvio.
+3. Seleziona **Try or Install Ubuntu Server** e premi **Invio**.
+
+### 3. Installa Ubuntu Server
+
+1. Scegli la lingua e il layout della tastiera. Lascia selezionato **Ubuntu Server**. Usa le frecce per spostarti, la barra spaziatrice per spuntare le caselle e **Invio** per confermare.
+2. Usa Ethernet con indirizzo automatico (DHCP). Annota l’IP locale assegnato dal router. Lascia le impostazioni predefinite del proxy e del mirror, salvo esigenze particolari della tua rete.
+
+   <img loading="lazy" src="../media/extra/network.webp" width="664" height="214" alt="Ubuntu mostra la connessione Ethernet con l’indirizzo di esempio 192.168.1.105/24 assegnato via DHCP.">
+
+3. **Fai prima un backup. L’installazione cancella tutto l’SSD.** Controlla il modello e la capacità. Se vedi più dischi interni, se l’SSD non è vuoto o se hai dubbi sul disco da usare, fermati.
+4. Per l’unico SSD dedicato al nodo, scegli **Use an entire disk**. Togli la spunta a **Set up this disk as an LVM group**. Ricontrolla il disco prima di selezionare **Done** e **Continue**.
+
+   Il disco VBOX_HARDDISK da 10 GB è solo un esempio della macchina virtuale. Verifica il nome e la capacità del tuo SSD.
+
+   <img loading="lazy" src="../media/extra/storage.webp" width="664" height="330" alt="È selezionato l’intero disco virtuale e la casella LVM è deselezionata.">
+
+5. Salta Ubuntu Pro se compare. Inserisci `temp` come nome e nome utente e `minibolt` come nome del server. Scegli una password robusta e unica. Spunta **Install OpenSSH server**. Salta il software aggiuntivo.
+
+   <img loading="lazy" src="../media/extra/openssh.webp" width="664" height="264" alt="Nella schermata SSH Setup è spuntata la casella Install OpenSSH server.">
+
+6. Al termine scegli **Reboot Now**. Quando richiesto, rimuovi la chiavetta e premi **Invio**.
+
+### 4. Collegati tramite SSH
+
+1. Sul mini PC accedi come `temp`. Esegui `hostname -I` per controllare l’indirizzo IP locale attuale.
+2. Su un altro computer della stessa rete, apri un terminale. Sostituisci l’indirizzo di esempio con quello del mini PC ed esegui:
+
+   ```bash
+   ssh temp@192.168.1.105
+   ```
+
+3. Se SSH mostra un’impronta **ED25519**, esegui questo comando sul mini PC stesso:
+
+   ```bash
+   ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
+   ```
+
+4. Confronta per intero le due impronte `SHA256:`. Se sono diverse o non puoi verificare il tipo di chiave, fermati. Solo se coincidono, digita `yes` sull’altro computer e inserisci la password. Dovresti vedere il prompt che inizia con `temp@minibolt`.
+
+### 5. Prosegui con MiniBolt
+
+Ubuntu è pronto. Devi ancora avviare il nodo Bitcoin. Segui nell’ordine le guide di MiniBolt alla [configurazione](https://github.com/minibolt-guide/minibolt/blob/main/index-1/configuration.md), alla [sicurezza](https://github.com/minibolt-guide/minibolt/blob/main/index-1/security.md) e a [Bitcoin Core](https://github.com/minibolt-guide/minibolt/blob/main/bitcoin/bitcoin/bitcoin-core.md) per completare la procedura e avviare la sincronizzazione.
 
 💬 Trovata nella chat Telegram di Malaga 2140.
-
-I [requisiti hardware](https://github.com/minibolt-guide/minibolt/blob/main/index-1/preparations.md#hardware-requirements)
-di MiniBolt chiedono:
-
-- CPU: processore Intel/AMD dal 2010 in poi
-- RAM: 2 GB o più (solo Bitcoin), 4 GB o più consigliati (Bitcoin,
-  Lightning ed extra)
-- Disco: SSD SATA/NVMe da 2 TB o più consigliato
-- Una chiavetta USB o scheda SD da 4 GB o più per l'installazione
-- Un monitor o TV e una tastiera USB o PS2, solo per la prima
-  configurazione
 
 <a id="odroid"></a>
 
@@ -98,11 +142,17 @@ di MiniBolt chiedono:
 - Monitor con cavo HDMI
 - Mouse e tastiera USB
 
+<a id="odroid-assembly"></a>
+
 ## 🔩 Passo 1: montaggio
 
-1. Monta la memoria SSD NVMe nell'ODROID-M1.
-2. Collega tutti i cavi: mouse e tastiera, monitor, cavo ethernet.
-3. Collega il cavo di alimentazione per accendere l'ODROID-M1.
+1. Scollega l’alimentazione. Usa un SSD NVMe M.2 2280. Le unità M.2 SATA non sono compatibili.
+2. Individua lo slot M.2 e la vite all’estremità opposta. Se la vite è già montata, rimuovila.
+3. Tieni l’SSD per i bordi. Allinea la tacca con la sporgenza nello slot. Inserisci l’SSD nello slot tenendolo leggermente inclinato. Non forzarlo.
+4. Abbassa l’estremità libera sul distanziale e stringi delicatamente la vite. Prima di collegare i cavi, controlla che l’SSD sia in piano e ben fissato.
+5. Collega la tastiera e il mouse alle porte USB. Collega il monitor alla porta HDMI e seleziona quell’ingresso sul monitor.
+6. Collega un’estremità del cavo Ethernet alla porta di rete e l’altra al router.
+7. Per ultimo, collega l’alimentatore dell’ODROID-M1 alla presa DC. Sul monitor dovrebbe apparire Petitboot. Se resta nero, controlla l’alimentazione e l’ingresso HDMI.
 
 ## 🐧 Passo 2: scarica Debian 12
 

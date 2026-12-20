@@ -1,0 +1,54 @@
+DIYbitcoin visual build guides
+
+Waveshare ESP32-P4-WIFI6-Touch-LCD-3.5
+The battery and UART close-ups use the project photograph in signers/images/battery.jpg.
+The four installer views are screen captures of the DIYbitcoin KISS Signer installer,
+release 0.1.0-beta11 (9f63c65c), with added highlights and pointer movement.
+https://diybitcoin.github.io/kiss-signer/
+The walkthrough stops before connecting a device. It does not show a completed flash.
+
+ODROID-M1
+“Odroid M1 with Samsung 970 EVO Plus NVME drive” by Hardkernel company for Odroid Wiki.
+Source via Wikimedia Commons
+https://commons.wikimedia.org/wiki/File:Odroid_M1_with_Samsung_970_EVO_Plus_NVME_drive.jpg
+CC BY-SA 4.0 International
+https://creativecommons.org/licenses/by-sa/4.0/
+
+The ODROID photo is reframed and annotated with close-ups, connector illustrations
+and animated sequences. The ODROID stills, NVMe and cable videos and their
+accompanying subtitles are provided under the same CC BY-SA 4.0 license.
+The pictured 500 GB drive is an example of the mounting arrangement.
+
+Diagrams show motion and fit. They are schematic and are not to scale.
+The photographs show already assembled hardware. The Petitboot screen is a diagram.
+
+
+MiniBolt
+The mini PC photographs are examples from two different Intel NUC models.
+“IntelNUC-002.jpg” by Kent Madsen, CC BY-SA 4.0 International
+https://commons.wikimedia.org/wiki/File:IntelNUC-002.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+“Intel NUC setup - 18544295225.jpg” by scsibug, CC BY 2.0
+https://commons.wikimedia.org/wiki/File:Intel_NUC_setup_-_18544295225.jpg
+https://creativecommons.org/licenses/by/2.0/
+“Usb flash 8gb.jpg” by ゴスロリ, CC0
+https://commons.wikimedia.org/wiki/File:Usb_flash_8gb.jpg
+https://creativecommons.org/publicdomain/zero/1.0/
+The photos are resized, cropped and annotated. The adapted boot sequence,
+its stills and its captions are licensed under CC BY-SA 4.0 International.
+https://creativecommons.org/licenses/by-sa/4.0/
+
+The filename and checksum links are from https://releases.ubuntu.com/22.04.5/
+The verification, balenaEtcher and one-time boot menu views are diagrams.
+Drive capacities and boot keys are examples. The actual computer may differ.
+Ubuntu Server installer frames are cropped from the MiniBolt virtual machine demo.
+https://github.com/minibolt-guide/minibolt/blob/53f972e1471fdcd863d8c8b32c73b64b2892e0b8/.gitbook/assets/demo-install-os.gif
+The upstream MIT license and copyright notice are included in minibolt-LICENSE.txt.
+
+Waveshare workshop
+The Kern and SeedSigner sequences use the project photograph of the board.
+The Kern screens are from https://odudex.github.io/Kern/flash/
+The GitHub Actions view is from the experimental MicroPython builder.
+https://github.com/kdmukai/seedsigner-micropython-builder/actions/workflows/build-firmware.yml
+The screen captures have been cropped and annotated. Example chip revisions
+and package names are diagrams. No real device was flashed in these clips.

@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.500
+Pemasangan ini memadamkan semua data pada peranti. Gunakan papan latihan yang kosong sahaja.
+
+00:00:07.500 --> 00:00:15.000
+Cari dua port USB-C. Kenal pasti port bertanda UART.
+
+00:00:15.000 --> 00:00:22.500
+Gunakan kabel data USB-C ke USB-C. Kabel untuk pengecasan sahaja tidak akan berfungsi.
+
+00:00:22.500 --> 00:00:30.000
+Sambungkan satu hujung kabel ke UART dan hujung yang satu lagi ke komputer.
+
+00:00:30.000 --> 00:00:37.500
+Dalam Chrome atau Brave, buka pautan pemasang KISS Signer dalam panduan ini.
+
+00:00:37.500 --> 00:00:45.000
+Untuk cip v1.x, pilih “Waveshare 3.5in”. Berhenti jika anda tidak pasti versi cip.
+
+00:00:45.000 --> 00:00:52.500
+Baca amaran pemadaman. Tandakan kotak hanya jika kunci ini tidak mengawal sebarang dana.
+
+00:00:52.500 --> 00:01:00.000
+Berhenti sebelum menekan “Connect and install”. Semak pilihan papan sebelum meneruskan panduan.
+

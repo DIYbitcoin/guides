@@ -1,0 +1,20 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.500
+SeedSigner’ın bu uyarlaması deneyseldir. Yalnızca herkese açık test verileri kullanın.
+
+00:00:07.500 --> 00:00:15.000
+ESP32-P4 çip revizyonunu kılavuzda gösterildiği gibi kontrol edin. Tahmin etmeyin.
+
+00:00:15.000 --> 00:00:22.500
+v1.x için DIYbitcoin’in dokunmatik ekran düzeltmeli 3.5″ pre-rev3 derlemesini kullanın.
+
+00:00:22.500 --> 00:00:30.000
+v3.x için kdmukai’nin derleme deposunda main dalında başarıyla tamamlanan iş akışını bulun.
+
+00:00:30.000 --> 00:00:37.500
+Adı “-35” ile biten çıktıyı seçin. “-43” derlemesi başka bir ekran içindir.
+
+00:00:37.500 --> 00:00:45.000
+Yazmadan önce kaynağı ve çip revizyonunu doğrulayın. Raspberry Pi imajları burada çalışmaz.
+

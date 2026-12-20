@@ -4,18 +4,37 @@ Setiap signer DIY sumber terbuka: papan yang menjalankannya, tempat
 kodnya disimpan, tempat untuk bertanya, cara mencubanya dahulu dan
 tempat membeli papannya.
 
+<a id="builds"></a>
+
+### Mula di sini
+
+Ada papan Waveshare 3.5 inci? [Kenal pasti signer yang sudah dipasang](#workshop) sebelum memuatkan perisian tegar baharu. Lihat juga [panduan memasang bateri](#battery).
+
+Pilih projek anda. Pautan luar membawa anda ke panduan setiap projek.
+
+- **Krux** — Kenal pasti model papan K210 anda, sahkan fail keluaran dan pasang dengan [Krux-Installer](https://selfcustody.github.io/krux/getting-started/installing/from-gui/).
+- **Jade DIY** — [Semak model papan yang tepat](https://github.com/Blockstream/Jade/tree/master/diy) sebelum menyambung paparan. Lihat [contoh pendawaian ESP32-WROVER-CAM](https://github.com/Blockstream/Jade/blob/master/diy/esp32-wrover-cam/README.md).
+- **SeedSigner** — [Pasang Raspberry Pi Zero, kamera dan LCD HAT](https://seedsigner.com/hardware/). [Sahkan imej, tulis ke kad microSD dan hidupkan peranti](https://github.com/SeedSigner/seedsigner#software-installation). [Versi percubaan ESP32-P4](#seedsigner) menggunakan langkah berbeza.
+- **ShieldSigner** — [Semak pilihan pemasangan](https://github.com/3rdIteration/seedsigner/blob/dev/docs/hardware.md) untuk Raspberry Pi atau Luckfox Pico dengan paparan, kamera dan pembaca kad pintar.
+- **Specter-DIY** — [Sambung pengimbas, tetapkan pelompat kuasa dan pasang bekas](https://github.com/cryptoadvance/specter-diy/blob/master/docs/assembly.md). [Pasang perisian tegar STM32F469 Discovery](https://github.com/cryptoadvance/specter-diy/blob/master/docs/quickstart.md).
+- **Satochip-DIY** — Gunakan pembaca kad untuk [memasang applet JavaCard](https://github.com/3rdIteration/Satochip-DIY#flashing-applets-to-javacards). [Panduan bergambar kami](../javacards/) menggunakan kad J3H145 kosong.
+- **Kern** — Pada papan Waveshare 3.5 inci yang tidak dikunci, [gunakan pemasang web](#kern).
+- **KISS Signer** — Pastikan cip anda v1.x sebelum [membuka pemasang](#kiss).
+
 ## 📟 Setiap signer dan papannya
+
+[Mula di sini](#builds) · [Waveshare 3.5″](#workshop)
 
 | Signer | Papan | Cip | ESP32-P4 |
 |---|---|---|---|
 | Krux | M5StickV, Maix Amigo, Maix Dock, Maix Cube, Yahboom, WonderMV, TZT, Embed Fire, WonderK PRO | K210 | Sedang dibangunkan |
 | Jade | TTGO T-Display, M5Stack, ESP32-CAM, papan Waveshare dan lain-lain | ESP32, ESP32-S3 | |
-| SeedSigner | Raspberry Pi Zero | Raspberry Pi | Berfungsi, belum dikeluarkan |
+| SeedSigner | Raspberry Pi Zero | Raspberry Pi | [Port percubaan](#seedsigner) |
 | ShieldSigner | Raspberry Pi Zero, Luckfox Pico | Raspberry Pi, Rockchip | |
 | Specter-DIY | Papan discovery STM32F469 | STM32 | Sedang dibangunkan |
 | Satochip-DIY | Javacard J3H145 atau J3R180 | Kad pintar | |
-| Kern | Papan sentuh Waveshare ESP32-P4, Elecrow CrowPanel | ESP32-P4 | Berjalan hari ini |
-| KISS Signer | Guition 4.3 inci, Waveshare 3.5 inci, Guition 7 inci | ESP32-P4 | Berjalan hari ini |
+| Kern | Papan sentuh Waveshare ESP32-P4, Elecrow CrowPanel | ESP32-P4 | [Waveshare 3.5″ · v1.x / v3.x](#kern) |
+| KISS Signer | Guition 4.3 inci, Waveshare 3.5 inci, Guition 7 inci | ESP32-P4 | [Waveshare 3.5″ · v1.x](#kiss) |
 
 ## 💬 Kod dan sembang bantuan
 
@@ -27,7 +46,7 @@ sendiri ada dalam jadual di bawah.
 |---|---|---|
 | Krux | [selfcustody/krux](https://github.com/selfcustody/krux) | [t.me/KruxDIY](https://t.me/KruxDIY) |
 | Jade | [Blockstream/Jade](https://github.com/Blockstream/Jade) | Beberapa pekerja Blockstream ada dalam [sembang DIYbitcoin](https://t.me/DIYbitcoin) |
-| SeedSigner | [SeedSigner/seedsigner](https://github.com/SeedSigner/seedsigner) | [Sembang SeedSigner](https://t.me/joinchat/GHNuc_nhNQjLPWsS) |
+| SeedSigner | [SeedSigner/seedsigner](https://github.com/SeedSigner/seedsigner) · [ESP32-P4 · Port percubaan](https://github.com/kdmukai/seedsigner-micropython-builder) | [Sembang SeedSigner](https://t.me/joinchat/GHNuc_nhNQjLPWsS) |
 | ShieldSigner | [3rdIteration/seedsigner](https://github.com/3rdIteration/seedsigner) | [Sembang ShieldSigner](https://t.me/+mp3CIjCQuk0yMjUx) |
 | Specter-DIY | [cryptoadvance/specter-diy](https://github.com/cryptoadvance/specter-diy) | [t.me/spectersupport](https://t.me/spectersupport) |
 | Satochip-DIY | [3rdIteration/Satochip-DIY](https://github.com/3rdIteration/Satochip-DIY) | [Sembang Satochip_DIY](https://t.me/+mp3CIjCQuk0yMjUx) |
@@ -70,6 +89,8 @@ tempat papan itu dijual.
 
 ## 🛠️ Bengkel: papan Waveshare 3.5 inci
 
+<a id="workshop"></a>
+
 Signer ialah peranti kecil luar talian yang menyimpan kunci bitcoin anda dan
 menandatangani transaksi, jadi kunci anda tidak pernah menyentuh komputer
 atau telefon. Panduan ini memasang ("flash") signer sumber terbuka pada
@@ -80,9 +101,9 @@ papan skrin sentuh 3.5 inci dengan kamera dan slot microSD. Tidak perlu memateri
 menggandingkannya dengan aplikasi dompet seperti Sparrow dengan mengimbas
 kod QR menggunakan kameranya, dan menandatangani transaksi dengan cara yang sama.
 
-⚠️ **Ketiga-tiganya ialah versi awal pada papan ini. Gunakan perkataan benih
-latihan dan testnet (bitcoin latihan yang tiada nilai) atau jumlah yang sangat
-kecil sahaja, jangan sekali-kali gunakan simpanan sebenar anda.**
+⚠️ **Jika anda mendapat papan di bengkel, hidupkannya dan semak dahulu perisian tegar yang dipasang sebelum melakukan flash semula.** Setiap papan mungkin berbeza. Jika aplikasi yang anda mahu sudah ada, anda tidak perlu memasangnya semula. Jika ragu-ragu, berhenti dan tanya pengendali bengkel.
+
+Flash semula akan menggantikan perisian tegar semasa dan mungkin memadamkan data tersimpan. Gunakan frasa benih latihan dan testnet sahaja. Jangan gunakan kunci atau dana sebenar.
 
 ### 🧰 Apa yang anda perlukan
 
@@ -94,18 +115,17 @@ kecil sahaja, jangan sekali-kali gunakan simpanan sebenar anda.**
 
 ### 👉 Pilih signer anda
 
-Setiap satu ialah laluan lengkap, dari menyambungkan papan hingga skrin
-pertama signer. Ikut yang anda pilih sahaja.
+Lihat skrin permulaan untuk mengenal pasti aplikasi. Paparan sahaja tidak dapat mengesahkan ketulenan perisian tegar atau versi cip. Jika mahu menukar aplikasi, ikut satu pilihan sahaja.
 
-- 🌐 **[Kern](#kern):** paling mudah. Flash dalam Chrome atau Brave dengan
-  beberapa klik.
-- 🌐 **[KISS Signer](#kiss):** juga di-flash dalam Chrome atau Brave.
-- 💻 **[SeedSigner](#seedsigner):** di-flash dengan menaip beberapa arahan
-  dalam Terminal. Empat halaman pendek.
+- **[Kern](#kern)** memaparkan logo Kern, mungkin diikuti permintaan PIN atau mesej **Kern is R&D**, kemudian menu **KERN**. Panduan ini menggunakan binaan CI untuk penyelidikan pada papan v1.x atau v3.x yang tidak dikunci.
+- **[KISS Signer](#kiss)** bermula dengan permainan **FRUIT ISLAND** untuk menyamarkan fungsi signer. Tulis **KISS** dengan jari pada skrin menu permainan. Keluaran ini **untuk v1.x sahaja**. Binaan ujian v3.x adalah berasingan dan tidak ditandatangani.
+- **[SeedSigner](#seedsigner)** memaparkan logo diikuti menu **Scan / Seeds / Tools / Settings**. Versi 3.5 inci ialah adaptasi percubaan yang berasingan daripada versi rasmi Raspberry Pi.
 
 <a id="kern"></a>
 
 ## 🌐 Kern
+
+⚠️ **Latest CI Build** di sini ialah binaan penyelidikan untuk papan v1.x dan v3.x yang tidak dikunci oleh Secure Boot. Jika papan sudah dikunci, berhenti. Jika anda mahu bertukar perisian tegar, jangan aktifkan kunci **Secure Boot** kerana tindakan ini tidak boleh dibatalkan.
 
 Anda perlukan **Chrome** atau **Brave**. Safari dan Firefox tidak boleh
 flash.
@@ -151,8 +171,7 @@ flash.
 
 </details>
 
-📦 [Keluaran rasmi Kern](https://github.com/odudex/Kern/releases) hanya
-untuk cip **v1.x**, jadi gunakan pemancar web.
+📦 [Prakeluaran Kern 0.0.23](https://github.com/odudex/Kern/releases) menyediakan binaan 3.5 inci untuk kedua-dua cip v1.x dan v3.x. Binaan ini berasingan daripada binaan CI yang dipilih di atas.
 
 Seterusnya: [🔋 pasang bateri](#battery), atau
 [🩺 penyelesaian masalah](#troubleshooting) jika ada yang tidak kena.
@@ -164,15 +183,23 @@ Seterusnya: [🔋 pasang bateri](#battery), atau
 Anda perlukan **Chrome** atau **Brave**. Safari dan Firefox tidak boleh
 flash.
 
-1. Pasang kabel USB-C ke port pada papan yang bertanda **UART**, dan
-   hujung satu lagi ke komputer anda.
+1. Gunakan kabel data USB-C ke USB-C. Sambungkan satu hujung ke port
+   **UART** pada papan dan satu lagi ke komputer. Kabel untuk pengecasan
+   sahaja tidak boleh digunakan.
 
    🐧 **Di Linux**, buat [langkah Linux](#linux-kiss) di bawah dahulu.
 
+   ⚠️ Keluaran ini hanya untuk cip **v1.x**. [Semak versi cip](#ss-chip)
+   dahulu, kemudian kembali ke halaman ini. Jika cip anda v3.x atau anda
+   tidak pasti versinya, berhenti di sini. Jangan padamkan data atau
+   pasang perisian tegar.
+
 2. Buka [halaman pemasangan KISS Signer](https://diybitcoin.github.io/kiss-signer/).
 3. Di bawah **Which board is it?**, pilih **Waveshare 3.5in**.
-4. Tandakan kotak **This erases the device. I'm starting with keys that
-   hold nothing.**
+4. Pemasangan ini memadamkan semua data pada peranti. Gunakan papan
+   latihan yang kosong sahaja. Tandakan kotak **This erases the device.
+   I'm starting with keys that hold nothing.** hanya jika kunci ini tidak
+   mengawal sebarang dana.
 5. Klik **Connect and install**. Tetingkap kecil terbuka: pilih papan anda
    di situ (🍎 namanya ada `usbmodem`, 🐧 `ttyACM`), kemudian klik
    **Sambung**.
@@ -187,14 +214,12 @@ flash.
    ✅ Papan bermula pada **FRUIT ISLAND**, permainan yang KISS Signer
    tunjukkan dahulu. 🎉
 
-8. Skrin kekal hitam? Papan anda ada cip **v3.x** yang lebih baharu, dan
-   keluaran ini untuk v1.x. Flash semula dari
-   [pemasang ujian](https://diybitcoin.github.io/kiss-signer/test/):
-   pilih papan anda di bawah **1. Your board**, kemudian klik **Connect
-   and install**. Ia membaca cip anda dan memilih binaan yang sesuai.
+8. Jika skrin kekal hitam, berhenti. Jangan flash semula. Skrin hitam
+   sahaja tidak menunjukkan versi cip. [Semak versi cip](#ss-chip) dan
+   rujuk [penyelesaian masalah](#troubleshooting).
 
-   ⚠️ Pemasang ujian ada versi ujian yang tidak ditandatangani, belum
-   dicuba pada papan v3.x sebenar.
+   ⚠️ Terdapat binaan ujian **v3.x** berasingan yang tidak ditandatangani.
+   Panduan ini tidak menggunakannya.
 
 <details id="linux-kiss">
 <summary><b>🐧 Langkah Linux: benarkan pelayar bercakap dengan papan</b></summary>
@@ -209,8 +234,8 @@ flash.
    🔒 Ia meminta kata laluan komputer anda. Tiada apa-apa dipaparkan
    semasa anda menaip; itu normal, taip sahaja dan tekan **Enter**.
 
-3. **Log keluar dari komputer anda dan log masuk semula**, kemudian
-   kembali ke langkah 2 di atas.
+3. **Log keluar dan log masuk semula**, kemudian [semak versi cip](#ss-chip).
+   Kembali ke langkah 2 hanya jika anda sudah mengesahkan cip itu **v1.x**.
 
 </details>
 
@@ -219,12 +244,9 @@ Seterusnya: [🔋 pasang bateri](#battery), atau
 
 <a id="seedsigner"></a>
 
-## 💻 SeedSigner 1: sediakan komputer anda
+## 💻 SeedSigner 1 (percubaan): sediakan komputer anda
 
-SeedSigner untuk papan ini ialah versi awal oleh Keith (kdmukai). Anda
-flash dengan menaip arahan dalam **Terminal** menggunakan `esptool`, alat
-daripada pembuat cip. Setiap arahan di bawah ada butang **salin**: salin,
-tampal ke dalam Terminal, tekan **Enter**.
+Versi untuk papan 3.5 inci ini ialah adaptasi percubaan MicroPython oleh Keith melalui [kdmukai/seedsigner-micropython-builder](https://github.com/kdmukai/seedsigner-micropython-builder), berasingan daripada versi rasmi Raspberry Pi. Gunakan data ujian sahaja. Anda akan melakukan flash melalui **Terminal** dengan `esptool`, alat daripada pengeluar cip. Gunakan butang **salin** pada setiap arahan, tampal dalam Terminal dan tekan **Enter**.
 
 <details>
 <summary><b>🍎 Saya guna Mac</b></summary>
@@ -338,10 +360,9 @@ Seterusnya: [SeedSigner 3: muat turun binaan untuk cip anda](#ss-download).
 
 <a id="ss-download"></a>
 
-## 💻 SeedSigner 3: muat turun binaan untuk cip anda
+## 💻 SeedSigner 3 (percubaan): muat turun binaan untuk cip anda
 
-Gunakan **hanya binaan untuk cip anda** daripada SeedSigner 2. Yang satu
-lagi tidak akan bermula.
+Gunakan binaan percubaan yang sepadan dengan cip yang anda kenal pasti dalam [langkah 2](#ss-chip). Untuk **v1.x**, gunakan binaan DIYbitcoin dengan pembetulan sentuhan. Untuk **v3.x**, gunakan fail yang dihasilkan oleh pembina kdmukai di GitHub Actions. Jika versi cip tidak pasti, berhenti.
 
 <details open>
 <summary><b>1️⃣ Cip saya v1.x</b></summary>
@@ -369,7 +390,7 @@ untuk memuat turunnya.
 1. Log masuk di [github.com/login](https://github.com/login), atau buat
    akaun di sana dahulu.
 2. Buka
-   [binaan terkini SeedSigner](https://github.com/kdmukai/seedsigner-micropython-builder/actions/workflows/build-firmware.yml?query=branch%3Amain+is%3Asuccess).
+   [binaan percubaan kdmukai](https://github.com/kdmukai/seedsigner-micropython-builder/actions/workflows/build-firmware.yml?query=branch%3Amain+is%3Asuccess).
 3. Klik binaan **paling atas** dalam senarai, iaitu yang terbaharu.
 4. Tatal ke bawah ke **Artifacts** dan klik
    **flashable-dist-waveshare-esp32-p4-35** untuk memuat turunnya ke
@@ -432,18 +453,14 @@ Seterusnya: [🔋 pasang bateri](#battery), atau
 
 ## 🔋 Pasang bateri
 
-Papan ini datang dengan bateri kecil dan pemutar skru kecil, supaya ia
-boleh berjalan tanpa kabel.
+Untuk model Waveshare 3.5 inci bersarung, gunakan bateri 3.7 V yang sepadan dan pemutar skru kecil. Dalam foto, soket bateri berada di sudut kanan bawah.
 
-1. Di belakang sarung, tanggalkan empat penutup kecil dengan kuku anda.
-   Skru ada di bawahnya.
-2. Buka empat skru dengan pemutar skru dan angkat bahagian belakang
-   sarung.
-3. Pasang palam bateri ke soket bateri di bahagian bawah kanan papan. Ia
-   hanya muat satu arah, jadi jika tidak masuk, terbalikkan. Jangan paksa.
-4. ✅ Lampu hijau sepatutnya menyala di sebelah butang kuasa.
-5. Letak semula bahagian belakang sarung dan skru rapat. Sarung tertutup
-   seperti biasa dengan bateri di dalam.
+1. Matikan papan dan cabut kabel USB. Tanggalkan empat penutup skru di belakang.
+2. Buka empat skru. Angkat penutup belakang perlahan-lahan. Wayar pembesar suara masih bersambung.
+3. Cari soket bateri di sudut papan. Biarkan palam pembesar suara terpasang.
+4. Jajarkan palam bateri yang dibekalkan dengan soket. Tekan perlahan-lahan. Jangan paksa.
+5. Pastikan palam masuk sepenuhnya. Jauhkan kedua-dua wayar daripada tepi sarung supaya tidak tersepit.
+6. Pasang semula penutup belakang dan skru. Tekan PWR dan pastikan skrin menyala.
 
 ![Papan Waveshare 3.5 inci dengan sarung terbuka dan bateri dipasang](images/battery.jpg)
 
@@ -468,5 +485,5 @@ boleh berjalan tanpa kabel.
 ## 🙏 Penghargaan
 
 - [Kern](https://github.com/odudex/Kern) oleh odudex.
-- [SeedSigner](https://github.com/kdmukai/seedsigner-micropython-builder) oleh kdmukai.
+- [SeedSigner · Port percubaan (ESP32-P4)](https://github.com/kdmukai/seedsigner-micropython-builder) oleh kdmukai.
 - [KISS Signer](https://github.com/DIYbitcoin/kiss-signer) oleh DIYbitcoin.

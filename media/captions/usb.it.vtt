@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.500
+L’installazione cancella tutti i dati. Usa solo una scheda vuota per le prove.
+
+00:00:07.500 --> 00:00:15.000
+Individua le due porte USB-C. Cerca quella con la scritta UART.
+
+00:00:15.000 --> 00:00:22.500
+Usa un cavo dati da USB-C a USB-C. Un cavo solo per la ricarica non funziona.
+
+00:00:22.500 --> 00:00:30.000
+Inserisci il cavo nella porta UART e collega l’altra estremità al computer.
+
+00:00:30.000 --> 00:00:37.500
+In Chrome o Brave, apri il programma di installazione di KISS Signer dal link in questa guida.
+
+00:00:37.500 --> 00:00:45.000
+Per un chip v1.x, scegli “Waveshare 3.5in”. Se non sai che versione ha il chip, fermati.
+
+00:00:45.000 --> 00:00:52.500
+Leggi l’avviso di cancellazione. Spunta la casella solo se le chiavi non controllano fondi.
+
+00:00:52.500 --> 00:01:00.000
+Fermati a “Connect and install”. Verifica la scheda selezionata prima di proseguire nella guida.
+

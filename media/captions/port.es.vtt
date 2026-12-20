@@ -1,0 +1,20 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.500
+Esta adaptación de SeedSigner es experimental. Usa solo datos de prueba públicos.
+
+00:00:07.500 --> 00:00:15.000
+Comprueba la revisión del chip ESP32-P4 como indica la guía. No la adivines.
+
+00:00:15.000 --> 00:00:22.500
+Para v1.x, usa la versión pre-rev3 de 3.5″ de DIYbitcoin con la corrección táctil.
+
+00:00:22.500 --> 00:00:30.000
+Para v3.x, busca una ejecución correcta en la rama main del repositorio de compilación de kdmukai.
+
+00:00:30.000 --> 00:00:37.500
+Elige el archivo que termina en “-35”. La versión “-43” es para otra pantalla.
+
+00:00:37.500 --> 00:00:45.000
+Verifica el origen y la revisión del chip antes de grabar. Las imágenes de Raspberry Pi no sirven aquí.
+

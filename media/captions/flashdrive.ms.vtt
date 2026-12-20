@@ -1,0 +1,20 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.500
+Pada komputer yang biasa anda gunakan, muat turun ISO Ubuntu Server 22.04.5 LTS amd64.
+
+00:00:07.500 --> 00:00:15.000
+Ikut arahan Ubuntu untuk mengesahkan ISO sebelum menulisnya ke USB.
+
+00:00:15.000 --> 00:00:22.500
+Dalam balenaEtcher, klik “Flash from file” dan pilih ISO tadi.
+
+00:00:22.500 --> 00:00:30.000
+Masukkan pemacu USB tambahan sekurang-kurangnya 4 GB. Semua isinya akan dipadam.
+
+00:00:30.000 --> 00:00:37.500
+Klik “Select target”. Semak nama dan saiz pemacu USB. Jangan sekali-kali pilih cakera sandaran.
+
+00:00:37.500 --> 00:00:45.000
+Klik “Flash!” dan tunggu pengesahan selesai sebelum mengeluarkan pemacu USB.
+

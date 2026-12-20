@@ -1,0 +1,20 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.500
+Con el mini PC apagado, conecta el cable Ethernet, el monitor y el teclado.
+
+00:00:07.500 --> 00:00:15.000
+Conecta el USB de instalación al mini PC. Deja las demás unidades extraíbles desconectadas.
+
+00:00:15.000 --> 00:00:22.500
+Enciende el equipo y pulsa la tecla del menú de arranque. Consulta la de tu modelo, suele ser F12 o Esc.
+
+00:00:22.500 --> 00:00:30.000
+En el menú de arranque temporal, elige el USB por su nombre. El menú varía según el modelo.
+
+00:00:30.000 --> 00:00:37.500
+Elige “Try or Install Ubuntu Server” y pulsa Enter.
+
+00:00:37.500 --> 00:00:45.000
+Elige tu idioma. Antes de borrar nada, sigue la guía para comprobar el disco de instalación.
+

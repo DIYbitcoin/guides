@@ -1,0 +1,20 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.500
+With the mini PC off, connect Ethernet, the monitor and the keyboard.
+
+00:00:07.500 --> 00:00:15.000
+Plug the installer USB into the mini PC. Leave other removable drives disconnected.
+
+00:00:15.000 --> 00:00:22.500
+Power on and tap the boot menu key. Check your model’s key, often F12 or Esc.
+
+00:00:22.500 --> 00:00:30.000
+In the one-time boot menu, pick the USB drive by name. Menus vary by model.
+
+00:00:30.000 --> 00:00:37.500
+Select “Try or Install Ubuntu Server” and press Enter.
+
+00:00:37.500 --> 00:00:45.000
+Choose your language. Follow the guide to check the installation disk before erasing anything.
+

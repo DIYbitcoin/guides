@@ -1,0 +1,20 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.500
+Versi SeedSigner ini masih di peringkat percubaan. Gunakan data ujian awam sahaja.
+
+00:00:07.500 --> 00:00:15.000
+Periksa versi cip ESP32-P4 mengikut panduan. Jangan teka.
+
+00:00:15.000 --> 00:00:22.500
+Untuk v1.x, gunakan binaan pre-rev3 3.5″ DIYbitcoin dengan pembaikan skrin sentuh.
+
+00:00:22.500 --> 00:00:30.000
+Untuk v3.x, cari aliran kerja yang berjaya pada cabang main dalam repositori pembina kdmukai.
+
+00:00:30.000 --> 00:00:37.500
+Pilih artifak yang namanya berakhir dengan “-35”. Binaan “-43” untuk skrin lain.
+
+00:00:37.500 --> 00:00:45.000
+Sahkan sumber binaan dan versi cip sebelum menulis perisian tegar. Imej Raspberry Pi tidak sesuai.
+

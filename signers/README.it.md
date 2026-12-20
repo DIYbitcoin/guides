@@ -4,18 +4,37 @@ Ogni signer DIY open source: le schede su cui funziona, dove si trova il
 suo codice, dove fare domande, come provarlo prima e dove comprare le
 sue schede.
 
+<a id="builds"></a>
+
+### Inizia qui
+
+Hai una Waveshare da 3,5 pollici? [Identifica il signer installato](#workshop) prima di cambiare il firmware. C’è anche una [guida per la batteria](#battery).
+
+Scegli il tuo progetto. I link esterni portano alle istruzioni dei singoli progetti.
+
+- **Krux** — Identifica la scheda K210, verifica la release e installala con [Krux-Installer](https://selfcustody.github.io/krux/getting-started/installing/from-gui/).
+- **Jade DIY** — [Controlla il modello esatto della scheda](https://github.com/Blockstream/Jade/tree/master/diy) prima di collegare il display. Vedi l’[esempio per ESP32-WROVER-CAM](https://github.com/Blockstream/Jade/blob/master/diy/esp32-wrover-cam/README.md).
+- **SeedSigner** — [Monta Raspberry Pi Zero, fotocamera e LCD HAT](https://seedsigner.com/hardware/). [Verifica l’immagine, scrivila sulla microSD e avvia il dispositivo](https://github.com/SeedSigner/seedsigner#software-installation). L’[adattamento sperimentale per ESP32-P4](#seedsigner) è un progetto distinto.
+- **ShieldSigner** — [Consulta le opzioni di montaggio](https://github.com/3rdIteration/seedsigner/blob/dev/docs/hardware.md) per Raspberry Pi o Luckfox Pico con display, fotocamera e lettore di smart card.
+- **Specter-DIY** — [Collega lo scanner, imposta il ponticello di alimentazione e monta il guscio](https://github.com/cryptoadvance/specter-diy/blob/master/docs/assembly.md). [Installa il firmware per STM32F469 Discovery](https://github.com/cryptoadvance/specter-diy/blob/master/docs/quickstart.md).
+- **Satochip-DIY** — Usa un lettore di smart card per [installare l’applet JavaCard](https://github.com/3rdIteration/Satochip-DIY#flashing-applets-to-javacards). La nostra [guida illustrata](../javacards/) usa una J3H145 vuota.
+- **Kern** — Su una Waveshare da 3,5 pollici non bloccata, [usa il flasher web](#kern).
+- **KISS Signer** — Verifica che il chip sia v1.x prima di [aprire il programma di installazione](#kiss).
+
 ## 📟 Ogni signer e le sue schede
+
+[Inizia qui](#builds) · [Waveshare 3.5″](#workshop)
 
 | Signer | Schede | Chip | ESP32-P4 |
 |---|---|---|---|
 | Krux | M5StickV, Maix Amigo, Maix Dock, Maix Cube, Yahboom, WonderMV, TZT, Embed Fire, WonderK PRO | K210 | In sviluppo |
 | Jade | TTGO T-Display, M5Stack, ESP32-CAM, schede Waveshare e altre | ESP32, ESP32-S3 | |
-| SeedSigner | Raspberry Pi Zero | Raspberry Pi | Funziona, non rilasciato |
+| SeedSigner | Raspberry Pi Zero | Raspberry Pi | [Porting sperimentale](#seedsigner) |
 | ShieldSigner | Raspberry Pi Zero, Luckfox Pico | Raspberry Pi, Rockchip | |
 | Specter-DIY | Scheda discovery STM32F469 | STM32 | In sviluppo |
 | Satochip-DIY | Javacard J3H145 o J3R180 | Smartcard | |
-| Kern | Schede touch Waveshare ESP32-P4, Elecrow CrowPanel | ESP32-P4 | Funziona già |
-| KISS Signer | Guition da 4,3 pollici, Waveshare da 3,5 pollici, Guition da 7 pollici | ESP32-P4 | Funziona già |
+| Kern | Schede touch Waveshare ESP32-P4, Elecrow CrowPanel | ESP32-P4 | [Waveshare 3.5″ · v1.x / v3.x](#kern) |
+| KISS Signer | Guition da 4,3 pollici, Waveshare da 3,5 pollici, Guition da 7 pollici | ESP32-P4 | [Waveshare 3.5″ · v1.x](#kiss) |
 
 ## 💬 Codice e chat di aiuto
 
@@ -27,7 +46,7 @@ nella tabella qui sotto.
 |---|---|---|
 | Krux | [selfcustody/krux](https://github.com/selfcustody/krux) | [t.me/KruxDIY](https://t.me/KruxDIY) |
 | Jade | [Blockstream/Jade](https://github.com/Blockstream/Jade) | Diversi dipendenti di Blockstream sono nella [chat DIYbitcoin](https://t.me/DIYbitcoin) |
-| SeedSigner | [SeedSigner/seedsigner](https://github.com/SeedSigner/seedsigner) | [Chat di SeedSigner](https://t.me/joinchat/GHNuc_nhNQjLPWsS) |
+| SeedSigner | [SeedSigner/seedsigner](https://github.com/SeedSigner/seedsigner) · [ESP32-P4 · Porting sperimentale](https://github.com/kdmukai/seedsigner-micropython-builder) | [Chat di SeedSigner](https://t.me/joinchat/GHNuc_nhNQjLPWsS) |
 | ShieldSigner | [3rdIteration/seedsigner](https://github.com/3rdIteration/seedsigner) | [Chat di ShieldSigner](https://t.me/+mp3CIjCQuk0yMjUx) |
 | Specter-DIY | [cryptoadvance/specter-diy](https://github.com/cryptoadvance/specter-diy) | [t.me/spectersupport](https://t.me/spectersupport) |
 | Satochip-DIY | [3rdIteration/Satochip-DIY](https://github.com/3rdIteration/Satochip-DIY) | [Chat Satochip_DIY](https://t.me/+mp3CIjCQuk0yMjUx) |
@@ -70,6 +89,8 @@ dove sono in vendita.
 
 ## 🛠️ Workshop: scheda Waveshare da 3,5 pollici
 
+<a id="workshop"></a>
+
 Un signer è un piccolo dispositivo offline che custodisce le tue chiavi
 bitcoin e firma le transazioni, così le tue chiavi non toccano mai un
 computer o un telefono. Questa guida installa ("flasha") un signer open
@@ -82,34 +103,38 @@ Senza saldature.
 un'app wallet come Sparrow scansionando codici QR con la sua fotocamera,
 e firmi le transazioni allo stesso modo.
 
-⚠️ **Tutti e tre sono versioni preliminari su questa scheda. Usa solo
-parole seed di prova e testnet (bitcoin di prova senza valore) o importi
-minimi, mai i tuoi veri risparmi.**
+**Hai già una scheda del workshop?** Accendila prima di installare il firmware e controlla cosa c’è già. Se trovi il signer che vuoi, salta l’installazione. In caso di dubbi, chiedi a chi ha organizzato il workshop prima di fare modifiche.
+
+- **KISS Signer** si avvia con **FRUIT ISLAND**, un gioco che nasconde il signer. Disegna `KISS` sul menu del gioco per aprirlo.
+- **Kern** mostra il logo, a volte una richiesta di PIN o **Kern is R&D**, poi il menu **KERN**.
+- **SeedSigner** mostra il logo e poi **Scan / Seeds / Tools / Settings**.
+
+Queste schermate aiutano a riconoscere l’app. Non dimostrano l’autenticità del firmware e non indicano la versione del chip.
+
+⚠️ **L’installazione sostituisce il firmware presente e può cancellare i dati. Usa solo dati di prova. Non inserire mai chiavi o parole seed reali e non usare fondi reali.**
 
 ### 🧰 Cosa ti serve
 
 - 📟 La scheda Waveshare da 3,5 pollici
-- 🔌 Un cavo USB-C che trasmetta dati. Un cavo di sola ricarica alimenta
-  la scheda, ma il computer non vede niente.
+- 🔌 Un cavo dati USB-C. Per KISS Signer servono connettori USB-C a entrambe le estremità.
 - 💻 Un computer: un Mac o Linux per SeedSigner; qualsiasi computer con
   **Chrome** o **Brave** per Kern e KISS Signer
 
 ### 👉 Scegli il tuo signer
 
-Ognuno è un percorso completo, dal collegamento della scheda alla prima
-schermata del signer. Segui solo quello che scegli.
+Segui un solo percorso. Se non conosci la [versione del chip](#ss-chip), controllala prima.
 
-- 🌐 **[Kern](#kern):** il più facile. Si flasha in Chrome o Brave con
-  pochi clic.
-- 🌐 **[KISS Signer](#kiss):** anche questo si flasha in Chrome o Brave.
-- 💻 **[SeedSigner](#seedsigner):** si flasha digitando alcuni comandi
-  nel Terminale. Quattro pagine brevi.
+- 🌐 **[Kern](#kern)** usa una build di ricerca generata automaticamente (CI) per schede **v1.x** o **v3.x** non bloccate. Se vuoi cambiare signer, lascia disattivato **Secure Boot**. Il blocco è irreversibile.
+- 🌐 **[KISS Signer](#kiss)** usa una versione solo per **v1.x**. Se hai un chip **v3.x** o non sai quale versione hai, fermati. Le versioni di prova per v3.x non sono firmate.
+- 💻 **[SeedSigner sperimentale](#seedsigner)** è l’adattamento di kdmukai in MicroPython per questa scheda da 3,5 pollici. È distinto dal software ufficiale per Raspberry Pi.
 
 <a id="kern"></a>
 
 ## 🌐 Kern
 
 Ti serve **Chrome** o **Brave**. Safari e Firefox non possono flashare.
+
+⚠️ Usa la build di ricerca **Latest CI Build** solo su una scheda di prova non bloccata. Se vuoi cambiare signer in seguito, non attivare **Secure Boot**. Il blocco è permanente.
 
 1. Collega il cavo USB-C alla porta della scheda con la scritta **UART**,
    e l'altra estremità al tuo computer.
@@ -154,8 +179,7 @@ Ti serve **Chrome** o **Brave**. Safari e Firefox non possono flashare.
 
 </details>
 
-📦 Le [release ufficiali di Kern](https://github.com/odudex/Kern/releases)
-coprono solo i chip **v1.x**, quindi usa il flasher web.
+📦 La [versione preliminare 0.0.23 di Kern](https://github.com/odudex/Kern/releases/tag/0.0.23) include build per la scheda da 3,5 pollici con chip **v1.x** e **v3.x**. I passaggi sopra usano la build CI.
 
 Prossimo passo: [🔋 installa la batteria](#battery), oppure
 [🩺 risoluzione dei problemi](#troubleshooting) se qualcosa è andato storto.
@@ -166,11 +190,18 @@ Prossimo passo: [🔋 installa la batteria](#battery), oppure
 
 Ti serve **Chrome** o **Brave**. Safari e Firefox non possono flashare.
 
-1. Collega il cavo USB-C alla porta della scheda con la scritta **UART**,
-   e l'altra estremità al tuo computer.
+⚠️ Questo programma di installazione supporta solo i chip **v1.x**.
+L’installazione cancella tutti i dati. Usa una scheda di prova vuota,
+senza fondi a rischio.
+
+1. Usa un **cavo dati da USB-C a USB-C**. Collega un’estremità alla
+   porta con la scritta **UART** e l’altra al computer.
 
    🐧 **Su Linux**, fai prima il [passaggio per Linux](#linux-kiss) qui
    sotto.
+
+   [Controlla la versione del chip](#ss-chip), poi torna qui. Fermati
+   se leggi **v3.x** o se non puoi confermare che sia **v1.x**.
 
 2. Apri la [pagina di installazione di KISS Signer](https://diybitcoin.github.io/kiss-signer/).
 3. In **Which board is it?**, scegli **Waveshare 3.5in**.
@@ -190,14 +221,12 @@ Ti serve **Chrome** o **Brave**. Safari e Firefox non possono flashare.
    ✅ La scheda si avvia su **FRUIT ISLAND**, il gioco che KISS Signer
    mostra per primo. 🎉
 
-8. Lo schermo resta nero? La tua scheda ha il chip più recente **v3.x**, e
-   questa release è per v1.x. Flashala di nuovo dal
-   [test installer](https://diybitcoin.github.io/kiss-signer/test/): scegli
-   la tua scheda in **1. Your board**, poi clicca **Connect and install**.
-   Legge il tuo chip e sceglie la versione adatta.
+8. Se lo schermo resta nero, **fermati**. Lo schermo nero non indica
+   quale chip hai. [Controlla la versione](#ss-chip) e consulta la
+   [risoluzione dei problemi](#troubleshooting) prima di riprovare.
 
-   ⚠️ Il test installer contiene versioni di prova non firmate, non
-   ancora provate su una vera scheda v3.x.
+⚠️ Esistono versioni di prova per **v3.x**. Non sono firmate e non
+rientrano in questa guida.
 
 <details id="linux-kiss">
 <summary><b>🐧 Passaggio per Linux: fai parlare il browser con la scheda</b></summary>
@@ -212,8 +241,8 @@ Ti serve **Chrome** o **Brave**. Safari e Firefox non possono flashare.
    🔒 Ti chiede la password del computer. Mentre scrivi non si vede
    niente; è normale, scrivila e premi **Invio**.
 
-3. **Esci dalla sessione del computer e rientra**, poi torna al passo 2
-   qui sopra.
+3. **Esci dalla sessione e rientra**, poi [controlla la versione del chip](#ss-chip).
+   Torna al passo 2 solo se confermi che è **v1.x**.
 
 </details>
 
@@ -222,12 +251,11 @@ Prossimo passo: [🔋 installa la batteria](#battery), oppure
 
 <a id="seedsigner"></a>
 
-## 💻 SeedSigner 1: prepara il tuo computer
+## 💻 SeedSigner 1: prepara il computer per la versione sperimentale
 
-SeedSigner per questa scheda è una versione preliminare di Keith
-(kdmukai). Lo flashi digitando comandi nel **Terminale** con `esptool`,
-uno strumento del produttore del chip. Ogni comando qui sotto ha un
-pulsante **copia**: copialo, incollalo nel Terminale e premi **Invio**.
+Questo è l’[adattamento sperimentale di kdmukai in MicroPython](https://github.com/kdmukai/seedsigner-micropython-builder) per la Waveshare da 3,5 pollici. Usa solo dati di prova. La versione ufficiale per Raspberry Pi usa un altro software.
+
+Esegui i comandi nel **Terminale** con `esptool`, uno strumento del produttore del chip. Clicca su **copia**, incolla ogni comando e premi **Invio**.
 
 <details>
 <summary><b>🍎 Uso un Mac</b></summary>
@@ -341,10 +369,9 @@ Prossimo passo: [SeedSigner 3: scarica la build per il tuo chip](#ss-download).
 
 <a id="ss-download"></a>
 
-## 💻 SeedSigner 3: scarica la build per il tuo chip
+## 💻 SeedSigner 3: scegli la build sperimentale per il tuo chip
 
-Usa **solo la build per il tuo chip** trovato in SeedSigner 2. L'altra
-non si avvia.
+Usa la versione del chip identificata in SeedSigner 2. Per **v1.x**, usa l’archivio di DIYbitcoin con la correzione del touch. Per **v3.x**, usa la build per lo schermo da 3,5 pollici del progetto MicroPython di kdmukai. Se hai dubbi, fermati.
 
 <details open>
 <summary><b>1️⃣ Il mio chip è v1.x</b></summary>
@@ -372,7 +399,7 @@ account GitHub gratuito.
 1. Accedi su [github.com/login](https://github.com/login), oppure crea
    prima un account lì.
 2. Apri
-   [le ultime build di SeedSigner](https://github.com/kdmukai/seedsigner-micropython-builder/actions/workflows/build-firmware.yml?query=branch%3Amain+is%3Asuccess).
+   [le ultime build sperimentali di kdmukai](https://github.com/kdmukai/seedsigner-micropython-builder/actions/workflows/build-firmware.yml?query=branch%3Amain+is%3Asuccess).
 3. Clicca la build **in cima** alla lista, che è la più recente.
 4. Scorri fino ad **Artifacts** e clicca
    **flashable-dist-waveshare-esp32-p4-35** per scaricarla nella tua
@@ -436,20 +463,14 @@ Prossimo passo: [🔋 installa la batteria](#battery), oppure
 
 ## 🔋 Installa la batteria
 
-La scheda arriva con una piccola batteria e un piccolo cacciavite, così
-può funzionare senza cavo.
+Per la Waveshare da 3,5 pollici con custodia, usa la batteria compatibile da 3,7 V e un piccolo cacciavite. Nella foto il connettore della batteria è in basso a destra.
 
-1. Sul retro della custodia, togli con le unghie i quattro piccoli
-   coperchietti. Sotto ci sono le viti.
-2. Svita le quattro viti con il cacciavite e solleva il retro della
-   custodia.
-3. Inserisci lo spinotto della batteria nel connettore della batteria, in
-   basso a destra sulla scheda. Entra solo in un verso, quindi se non
-   entra giralo. Non forzarlo.
-4. ✅ Accanto al pulsante di accensione dovrebbe accendersi una luce
-   verde.
-5. Rimetti il retro della custodia e riavvitalo. La custodia si chiude
-   normalmente con la batteria dentro.
+1. Spegni la scheda e scollega il cavo USB. Togli i quattro coprivite sul retro.
+2. Svita le quattro viti. Solleva il coperchio con cura. Il cavo dell’altoparlante è ancora collegato.
+3. Trova la presa della batteria vicino all’angolo della scheda. Lascia collegato l’altoparlante.
+4. Allinea il connettore della batteria in dotazione alla presa. Premi delicatamente, senza forzare.
+5. Controlla che il connettore sia inserito a fondo. Tieni i due cavi lontani dai bordi del guscio.
+6. Rimonta il coperchio e le viti. Premi PWR e verifica che lo schermo si accenda.
 
 ![Scheda Waveshare da 3,5 pollici con la custodia aperta e la batteria collegata](images/battery.jpg)
 
@@ -474,5 +495,5 @@ può funzionare senza cavo.
 ## 🙏 Crediti
 
 - [Kern](https://github.com/odudex/Kern) di odudex.
-- [SeedSigner](https://github.com/kdmukai/seedsigner-micropython-builder) di kdmukai.
+- [SeedSigner · Porting sperimentale (ESP32-P4)](https://github.com/kdmukai/seedsigner-micropython-builder) di kdmukai.
 - [KISS Signer](https://github.com/DIYbitcoin/kiss-signer) di DIYbitcoin.

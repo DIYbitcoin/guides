@@ -4,18 +4,37 @@ Her açık kaynak DIY signer: üzerinde çalıştığı kartlar, kodunun nerede
 olduğu, nereye soru sorabileceğin, önce nasıl deneyebileceğin ve
 kartlarını nereden alabileceğin.
 
+<a id="builds"></a>
+
+### Buradan başla
+
+3,5 inç Waveshare kartın mı var? Yeni yazılım yüklemeden önce [hangi imzalayıcının kurulu olduğunu kontrol et](#workshop). [Pil takma kılavuzu](#battery) da burada.
+
+Projeni seç. Dış bağlantılar projelerin kendi talimatlarını açar.
+
+- **Krux** — K210 kartının modelini belirle, sürümü doğrula ve [Krux-Installer](https://selfcustody.github.io/krux/getting-started/installing/from-gui/) ile yükle.
+- **Jade DIY** — Ekranı bağlamadan önce [kartın tam modelini bul](https://github.com/Blockstream/Jade/tree/master/diy). [ESP32-WROVER-CAM bağlantı örneğine](https://github.com/Blockstream/Jade/blob/master/diy/esp32-wrover-cam/README.md) bak.
+- **SeedSigner** — [Raspberry Pi Zero’yu, kamerayı ve LCD HAT’i birleştir](https://seedsigner.com/hardware/). [Kalıbı doğrula, microSD karta yaz ve cihazı başlat](https://github.com/SeedSigner/seedsigner#software-installation). [Deneysel ESP32-P4 uyarlaması](#seedsigner) ayrıdır.
+- **ShieldSigner** — Raspberry Pi veya Luckfox Pico ile ekran, kamera ve akıllı kart okuyucu için [montaj seçeneklerine bak](https://github.com/3rdIteration/seedsigner/blob/dev/docs/hardware.md).
+- **Specter-DIY** — [Tarayıcıyı bağla, güç köprüsünü ayarla ve kasayı tak](https://github.com/cryptoadvance/specter-diy/blob/master/docs/assembly.md). [STM32F469 Discovery yazılımını yükle](https://github.com/cryptoadvance/specter-diy/blob/master/docs/quickstart.md).
+- **Satochip-DIY** — Kart okuyucuyla [JavaCard uygulamasını yükle](https://github.com/3rdIteration/Satochip-DIY#flashing-applets-to-javacards). [Görsel kılavuzumuzda](../javacards/) boş bir J3H145 kartı kullanıyoruz.
+- **Kern** — Kilitlenmemiş 3,5 inç Waveshare kartta [web yükleyicisini kullan](#kern).
+- **KISS Signer** — [Kurulum aracını açmadan](#kiss) önce çipin v1.x olduğunu doğrula.
+
 ## 📟 Her signer ve kartları
+
+[Buradan başla](#builds) · [Waveshare 3.5″](#workshop)
 
 | Signer | Kartlar | Çip | ESP32-P4 |
 |---|---|---|---|
 | Krux | M5StickV, Maix Amigo, Maix Dock, Maix Cube, Yahboom, WonderMV, TZT, Embed Fire, WonderK PRO | K210 | Geliştiriliyor |
 | Jade | TTGO T-Display, M5Stack, ESP32-CAM, Waveshare kartları ve daha fazlası | ESP32, ESP32-S3 | |
-| SeedSigner | Raspberry Pi Zero | Raspberry Pi | Çalışıyor, yayımlanmadı |
+| SeedSigner | Raspberry Pi Zero | Raspberry Pi | [Deneysel uyarlama](#seedsigner) |
 | ShieldSigner | Raspberry Pi Zero, Luckfox Pico | Raspberry Pi, Rockchip | |
 | Specter-DIY | STM32F469 discovery kartı | STM32 | Geliştiriliyor |
 | Satochip-DIY | J3H145 ya da J3R180 javacard | Akıllı kart | |
-| Kern | Waveshare ESP32-P4 dokunmatik kartları, Elecrow CrowPanel | ESP32-P4 | Bugün çalışıyor |
-| KISS Signer | Guition 4,3 inç, Waveshare 3,5 inç, Guition 7 inç | ESP32-P4 | Bugün çalışıyor |
+| Kern | Waveshare ESP32-P4 dokunmatik kartları, Elecrow CrowPanel | ESP32-P4 | [Waveshare 3.5″ · v1.x / v3.x](#kern) |
+| KISS Signer | Guition 4,3 inç, Waveshare 3,5 inç, Guition 7 inç | ESP32-P4 | [Waveshare 3.5″ · v1.x](#kiss) |
 
 ## 💬 Kod ve yardım sohbetleri
 
@@ -27,7 +46,7 @@ sohbeti aşağıdaki tabloda.
 |---|---|---|
 | Krux | [selfcustody/krux](https://github.com/selfcustody/krux) | [t.me/KruxDIY](https://t.me/KruxDIY) |
 | Jade | [Blockstream/Jade](https://github.com/Blockstream/Jade) | Birkaç Blockstream çalışanı [DIYbitcoin sohbetinde](https://t.me/DIYbitcoin) |
-| SeedSigner | [SeedSigner/seedsigner](https://github.com/SeedSigner/seedsigner) | [SeedSigner sohbeti](https://t.me/joinchat/GHNuc_nhNQjLPWsS) |
+| SeedSigner | [SeedSigner/seedsigner](https://github.com/SeedSigner/seedsigner) · [ESP32-P4 · Deneysel uyarlama](https://github.com/kdmukai/seedsigner-micropython-builder) | [SeedSigner sohbeti](https://t.me/joinchat/GHNuc_nhNQjLPWsS) |
 | ShieldSigner | [3rdIteration/seedsigner](https://github.com/3rdIteration/seedsigner) | [ShieldSigner sohbeti](https://t.me/+mp3CIjCQuk0yMjUx) |
 | Specter-DIY | [cryptoadvance/specter-diy](https://github.com/cryptoadvance/specter-diy) | [t.me/spectersupport](https://t.me/spectersupport) |
 | Satochip-DIY | [3rdIteration/Satochip-DIY](https://github.com/3rdIteration/Satochip-DIY) | [Satochip_DIY sohbeti](https://t.me/+mp3CIjCQuk0yMjUx) |
@@ -70,6 +89,8 @@ onun satırında kartların satıldığı yerler listeleniyor.
 
 ## 🛠️ Atölye: Waveshare 3,5 inç kart
 
+<a id="workshop"></a>
+
 Signer (imzalayıcı), bitcoin anahtarlarını tutan ve işlemleri imzalayan
 küçük, çevrimdışı bir cihazdır; böylece anahtarların hiçbir zaman bir
 bilgisayara ya da telefona dokunmaz. Bu rehber, açık kaynak bir signer'ı
@@ -81,34 +102,38 @@ dokunmatik ekranlı bir kart. Lehim gerekmez.
 QR kodları tarayarak Sparrow gibi bir cüzdan uygulamasıyla eşleştirirsin
 ve işlemleri de aynı şekilde imzalarsın.
 
-⚠️ **Üçü de bu kartta erken sürümler. Yalnızca deneme seed kelimeleri ve
-testnet (değeri olmayan deneme bitcoini) ya da çok küçük miktarlar kullan,
-asla gerçek birikimlerini kullanma.**
+**Atölyeden aldığın bir kartın mı var?** Yeni yazılım yüklemeden önce kartı aç ve hangi uygulamanın yüklü olduğunu kontrol et. İstediğin uygulama zaten yüklüyse kurulum adımlarını atla. Emin değilsen değişiklik yapmadan önce atölyeyi düzenleyen kişiye sor.
+
+- **KISS Signer**, uygulamayı gizleyen **FRUIT ISLAND** oyunuyla açılır. İmzalayıcıyı açmak için oyunun menüsüne `KISS` çiz.
+- **Kern** önce logosunu gösterir. Ardından PIN isteği veya **Kern is R&D** yazısı çıkabilir. Sonra **KERN** menüsü açılır.
+- **SeedSigner** logosundan sonra **Scan / Seeds / Tools / Settings** menüsü görünür.
+
+Bu ekranlar uygulamayı tanımana yardımcı olur. Yazılımın gerçekliğini veya çip sürümünü bunlara bakarak doğrulayamazsın.
+
+⚠️ **Yeni yazılım yüklemek karttaki yazılımı değiştirir ve verileri silebilir. Yalnızca test verileri kullan. Gerçek anahtar veya kurtarma kelimeleri girme, gerçek para kullanma.**
 
 ### 🧰 Neye ihtiyacın var
 
 - 📟 Waveshare 3,5 inç kart
-- 🔌 Veri taşıyan bir USB-C kablo. Yalnızca şarj eden bir kablo karta
-  güç verir ama bilgisayar hiçbir şey görmez.
+- 🔌 Bir USB-C veri kablosu. KISS Signer için her iki uç da USB-C olmalı.
 - 💻 Bir bilgisayar: SeedSigner için Mac ya da Linux; Kern ve KISS
   Signer için **Chrome** ya da **Brave** olan herhangi bir bilgisayar
 
 ### 👉 Signer'ını seç
 
-Her biri, kartı takmaktan signer'ın ilk ekranına kadar eksiksiz bir yol.
-Yalnızca seçtiğini takip et.
+Yalnızca bir yol seç. [Çip sürümünü](#ss-chip) bilmiyorsan önce kontrol et.
 
-- 🌐 **[Kern](#kern):** en kolayı. Chrome ya da Brave'de birkaç tıklamayla
-  flaşlanır.
-- 🌐 **[KISS Signer](#kiss):** o da Chrome ya da Brave'de flaşlanır.
-- 💻 **[SeedSigner](#seedsigner):** Terminal'e birkaç komut yazarak
-  flaşlanır. Dört kısa sayfa.
+- 🌐 **[Kern](#kern)** kilitlenmemiş **v1.x** veya **v3.x** kartlar için otomatik oluşturulan bir araştırma derlemesi (CI) kullanır. İmzalayıcıyı değiştirmek istiyorsan **Secure Boot** özelliğini kapalı tut. Kilit geri alınamaz.
+- 🌐 **[KISS Signer](#kiss)** için burada kullanılan sürüm yalnızca **v1.x** çiplerle çalışır. Çip **v3.x** ise veya sürümden emin değilsen dur. Ayrı sunulan v3.x test sürümleri imzasızdır.
+- 💻 **[Deneysel SeedSigner](#seedsigner)**, kdmukai’nin bu 3,5 inçlik kart için geliştirdiği MicroPython uyarlamasıdır. Resmî Raspberry Pi yazılımından ayrıdır.
 
 <a id="kern"></a>
 
 ## 🌐 Kern
 
 **Chrome** ya da **Brave** gerekir. Safari ve Firefox flaşlayamaz.
+
+⚠️ **Latest CI Build** araştırma derlemesini yalnızca kilitlenmemiş bir deneme kartında kullan. Daha sonra imzalayıcıyı değiştirmek istiyorsan **Secure Boot** özelliğini etkinleştirme. Kilit kalıcıdır.
 
 1. USB-C kabloyu kartın üzerinde **UART** yazan porta, diğer ucunu da
    bilgisayarına tak.
@@ -151,8 +176,7 @@ Yalnızca seçtiğini takip et.
 
 </details>
 
-📦 Resmi [Kern sürümleri](https://github.com/odudex/Kern/releases)
-yalnızca **v1.x** çipleri kapsar, bu yüzden web flaşlayıcıyı kullan.
+📦 [Kern 0.0.23 ön sürümünde](https://github.com/odudex/Kern/releases/tag/0.0.23) hem **v1.x** hem de **v3.x** çipli 3,5 inç kartlar için derlemeler var. Yukarıdaki adımlarda CI derlemesi kullanılıyor.
 
 Sonraki: [🔋 pili tak](#battery), ya da bir şey ters gittiyse
 [🩺 sorun giderme](#troubleshooting).
@@ -163,10 +187,17 @@ Sonraki: [🔋 pili tak](#battery), ya da bir şey ters gittiyse
 
 **Chrome** ya da **Brave** gerekir. Safari ve Firefox flaşlayamaz.
 
-1. USB-C kabloyu kartın üzerinde **UART** yazan porta, diğer ucunu da
-   bilgisayarına tak.
+⚠️ Bu kurulum aracı yalnızca **v1.x** çiplerini destekler. Kurulum
+cihazdaki tüm verileri siler. Yalnızca boş bir deneme kartı kullan.
+Bakiyesi olan bir cüzdanın anahtarlarını riske atma.
+
+1. **İki ucu da USB-C olan bir veri kablosu** kullan. Bir ucunu kartta
+   **UART** yazan porta, diğerini bilgisayarına tak.
 
    🐧 **Linux'ta**, önce aşağıdaki [Linux adımını](#linux-kiss) yap.
+
+   [Çip sürümünü kontrol et](#ss-chip) ve buraya dön. **v3.x** yazıyorsa
+   veya çipin **v1.x** olduğunu doğrulayamıyorsan dur.
 
 2. [KISS Signer kurulum sayfasını](https://diybitcoin.github.io/kiss-signer/) aç.
 3. **Which board is it?** altında **Waveshare 3.5in** seç.
@@ -186,14 +217,12 @@ Sonraki: [🔋 pili tak](#battery), ya da bir şey ters gittiyse
    ✅ Kart, KISS Signer'ın ilk gösterdiği oyun olan **FRUIT ISLAND** ile
    açılır. 🎉
 
-8. Ekran siyah mı kalıyor? Kartında daha yeni **v3.x** çip var ve bu
-   sürüm v1.x için. Kartı
-   [test kurulum sayfasından](https://diybitcoin.github.io/kiss-signer/test/)
-   yeniden flaşla: **1. Your board** altında kartını seç, sonra **Connect
-   and install**'a tıkla. Çipini okur ve ona uyan derlemeyi seçer.
+8. Ekran siyah kalırsa **dur**. Ekranın siyah kalması çipin sürümünü
+   göstermez. Tekrar denemeden önce [çip sürümünü kontrol et](#ss-chip)
+   ve [sorun giderme](#troubleshooting) bölümüne bak.
 
-   ⚠️ Test kurulum sayfasında imzasız test sürümleri var, henüz gerçek
-   bir v3.x kartta denenmedi.
+⚠️ **v3.x** için ayrı test sürümleri var. Bu sürümler imzasızdır ve
+bu kılavuzun kapsamı dışındadır.
 
 <details id="linux-kiss">
 <summary><b>🐧 Linux adımı: tarayıcının kartla konuşmasına izin ver</b></summary>
@@ -208,8 +237,8 @@ Sonraki: [🔋 pili tak](#battery), ya da bir şey ters gittiyse
    🔒 Bilgisayarının parolasını sorar. Yazarken hiçbir şey görünmez; bu
    normal, yaz ve **Enter**'a bas.
 
-3. **Bilgisayarından çıkış yap ve yeniden giriş yap**, sonra yukarıdaki 2. adıma
-    dön.
+3. **Oturumu kapatıp yeniden aç** ve [çip sürümünü kontrol et](#ss-chip).
+   Yalnızca **v1.x** olduğunu doğruladıysan 2. adıma dön.
 
 </details>
 
@@ -218,12 +247,11 @@ Sonraki: [🔋 pili tak](#battery), ya da bir şey ters gittiyse
 
 <a id="seedsigner"></a>
 
-## 💻 SeedSigner 1: bilgisayarını hazırla
+## 💻 SeedSigner 1: bilgisayarı deneysel sürüme hazırla
 
-Bu kart için SeedSigner, Keith'in (kdmukai) erken bir sürümü. Onu
-**Terminal**'e, çip üreticisinin aracı `esptool` ile komutlar yazarak
-flaşlarsın. Aşağıdaki her komutun bir **kopyala** butonu var: kopyala,
-Terminal'e yapıştır, **Enter**'a bas.
+Bu, 3,5 inç Waveshare kartı için [kdmukai’nin deneysel MicroPython uyarlamasıdır](https://github.com/kdmukai/seedsigner-micropython-builder). Yalnızca test verileri kullan. Resmî Raspberry Pi sürümü farklı bir yazılım kullanır.
+
+Komutları **Terminal** içinde çip üreticisinin `esptool` aracıyla çalıştır. Her komut için **kopyala** düğmesine tıkla, komutu yapıştır ve **Enter** tuşuna bas.
 
 <details>
 <summary><b>🍎 Mac kullanıyorum</b></summary>
@@ -336,10 +364,9 @@ Sonraki: [SeedSigner 3: çipin için derlemeyi indir](#ss-download).
 
 <a id="ss-download"></a>
 
-## 💻 SeedSigner 3: çipin için derlemeyi indir
+## 💻 SeedSigner 3: çipine uygun deneysel derlemeyi seç
 
-SeedSigner 2'deki **yalnızca çipine uyan derlemeyi** kullan. Diğeri
-açılmaz.
+SeedSigner 2’de belirlediğin çip sürümünü kullan. **v1.x** için DIYbitcoin’in dokunmatik ekran düzeltmesini içeren arşivini, **v3.x** için kdmukai’nin MicroPython projesindeki 3,5 inçlik derlemeyi kullan. Emin değilsen dur.
 
 <details open>
 <summary><b>1️⃣ Çipim v1.x</b></summary>
@@ -365,7 +392,7 @@ GitHub hesabı gerekir.
 
 1. [github.com/login](https://github.com/login) adresinde giriş yap ya da
    önce orada bir hesap aç.
-2. [SeedSigner'ın son derlemelerini](https://github.com/kdmukai/seedsigner-micropython-builder/actions/workflows/build-firmware.yml?query=branch%3Amain+is%3Asuccess)
+2. [kdmukai’nin son deneysel derlemelerini](https://github.com/kdmukai/seedsigner-micropython-builder/actions/workflows/build-firmware.yml?query=branch%3Amain+is%3Asuccess)
    aç.
 3. Listenin **en üstündeki** derlemeye tıkla, en yenisi o.
 4. **Artifacts** bölümüne in ve **İndirilenler** klasörüne indirmek için
@@ -427,17 +454,14 @@ Sonraki: [🔋 pili tak](#battery), ya da bir şey ters gittiyse
 
 ## 🔋 Pili tak
 
-Kart, kablosuz çalışabilmesi için küçük bir pil ve küçük bir tornavidayla
-gelir.
+Kasalı 3,5 inç Waveshare için uyumlu 3,7 V pil ve küçük bir tornavida kullan. Fotoğrafta pil soketi sağ alt köşede.
 
-1. Kasanın arkasındaki dört küçük kapağı tırnağınla çıkar. Vidalar
-   altında.
-2. Dört vidayı tornavidayla sök ve kasanın arkasını kaldır.
-3. Pilin fişini kartın sağ alt köşesindeki pil soketine tak. Yalnızca tek
-   yönde girer, girmiyorsa ters çevir. Zorlama.
-4. ✅ Güç butonunun yanında yeşil bir ışık yanmalı.
-5. Kasanın arkasını yeniden tak ve vidala. Kasa, pil içindeyken normal
-   şekilde kapanır.
+1. Kartı kapat ve USB kablosunu çıkar. Arkadaki dört vidanın kapaklarını sök.
+2. Dört vidayı sök. Arka kapağı yavaşça kaldır. Hoparlör kablosu hâlâ bağlı.
+3. Kartın köşesine yakın pil soketini bul. Hoparlör fişini yerinden çıkarma.
+4. Kutudan çıkan pilin fişini soketle hizala. Hafifçe bastırarak tak. Asla zorlama.
+5. Fişin tam oturduğundan emin ol. İki kabloyu da kasanın kenarlarından uzak tut.
+6. Kapağı ve vidaları geri tak. PWR düğmesine bas ve ekranın açıldığını kontrol et.
 
 ![Kasası açık ve pili takılı Waveshare 3,5 inç kart](images/battery.jpg)
 
@@ -462,5 +486,5 @@ gelir.
 ## 🙏 Teşekkürler
 
 - [Kern](https://github.com/odudex/Kern), odudex.
-- [SeedSigner](https://github.com/kdmukai/seedsigner-micropython-builder), kdmukai.
+- [SeedSigner · Deneysel uyarlama (ESP32-P4)](https://github.com/kdmukai/seedsigner-micropython-builder), kdmukai.
 - [KISS Signer](https://github.com/DIYbitcoin/kiss-signer), DIYbitcoin.

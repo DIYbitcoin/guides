@@ -1,0 +1,20 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.500
+Usa solo una Waveshare de 3.5″ vacía y desbloqueada y datos de prueba.
+
+00:00:07.500 --> 00:00:15.000
+Conecta un cable USB-C de datos al puerto UART y luego al ordenador.
+
+00:00:15.000 --> 00:00:22.500
+Abre el instalador web de Kern. “Latest CI Build” es una versión experimental.
+
+00:00:22.500 --> 00:00:30.000
+Abre “Board”. Puede que esté seleccionado otro modelo.
+
+00:00:30.000 --> 00:00:37.500
+Elige “Waveshare ESP32-P4 3.5″ (320×480 SPI)”.
+
+00:00:37.500 --> 00:00:45.000
+Detente antes de pulsar “Connect”. Si Secure Boot está activo, no uses una versión de CI.
+

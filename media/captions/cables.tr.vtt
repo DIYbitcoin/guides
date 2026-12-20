@@ -1,0 +1,20 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.500
+Diğer kabloları bağlarken güç kablosunu takma.
+
+00:00:07.500 --> 00:00:15.000
+Klavye ve fareyi USB bağlantı noktalarına tak.
+
+00:00:15.000 --> 00:00:22.500
+Monitörü HDMI bağlantı noktasına bağla ve monitörden o HDMI girişini seç.
+
+00:00:22.500 --> 00:00:30.000
+Ethernet kablosunun bir ucunu ağ bağlantı noktasına, diğer ucunu yönlendiricine tak.
+
+00:00:30.000 --> 00:00:37.500
+En son ODROID-M1’in güç adaptörünü DC girişine tak.
+
+00:00:37.500 --> 00:00:45.000
+Monitörde Petitboot görünmeli. Ekran boş kalırsa gücü ve HDMI girişini kontrol et.
+

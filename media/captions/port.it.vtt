@@ -1,0 +1,20 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.500
+Questo port di SeedSigner è sperimentale. Usa solo dati di prova pubblici.
+
+00:00:07.500 --> 00:00:15.000
+Controlla la revisione del chip ESP32-P4 come indicato nella guida. Non tirare a indovinare.
+
+00:00:15.000 --> 00:00:22.500
+Per v1.x usa la build pre-rev3 da 3.5″ di DIYbitcoin con la correzione per il touch.
+
+00:00:22.500 --> 00:00:30.000
+Per v3.x cerca un’esecuzione riuscita sul ramo main nel repository di build di kdmukai.
+
+00:00:30.000 --> 00:00:37.500
+Scegli il file che termina in “-35”. La build “-43” è per un altro schermo.
+
+00:00:37.500 --> 00:00:45.000
+Verifica la fonte e la revisione del chip prima del flash. Le immagini per Raspberry Pi non funzionano qui.
+

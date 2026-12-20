@@ -2,18 +2,37 @@
 
 オープンソースの DIY 署名デバイスすべてについて、動くボード、コードの場所、質問できる場所、先に試す方法、ボードの購入先をまとめました。
 
+<a id="builds"></a>
+
+### まずはここから
+
+Waveshare 3.5インチボードをお持ちですか？ 書き込む前に[今入っている署名アプリを確認](#workshop)してください。[バッテリーの取り付け方](#battery)もあります。
+
+作りたい機種を選んでください。外部リンクから各プロジェクトの手順を確認できます。
+
+- **Krux** — K210 ボードの機種を確認し、リリースを検証してから [Krux-Installer](https://selfcustody.github.io/krux/getting-started/installing/from-gui/) でインストールします。
+- **Jade DIY** — 画面を配線する前に[ボードの正確な型番を確認](https://github.com/Blockstream/Jade/tree/master/diy)します。[ESP32-WROVER-CAM の配線例](https://github.com/Blockstream/Jade/blob/master/diy/esp32-wrover-cam/README.md)も参考にしてください。
+- **SeedSigner** — [Raspberry Pi Zero、カメラ、LCD HAT を組み立て](https://seedsigner.com/hardware/)、[イメージを検証して microSD に書き込み、起動](https://github.com/SeedSigner/seedsigner#software-installation)します。[ESP32-P4 向けの実験版](#seedsigner)は別の手順です。
+- **ShieldSigner** — Raspberry Pi または Luckfox Pico に画面、カメラ、スマートカードリーダーを組み合わせる[構成と組み立て方](https://github.com/3rdIteration/seedsigner/blob/dev/docs/hardware.md)を確認します。
+- **Specter-DIY** — [スキャナーを配線し、電源ジャンパーを設定してケースに収め](https://github.com/cryptoadvance/specter-diy/blob/master/docs/assembly.md)、[STM32F469 Discovery 用のファームウェアをインストール](https://github.com/cryptoadvance/specter-diy/blob/master/docs/quickstart.md)します。
+- **Satochip-DIY** — カードリーダーで [JavaCard アプレットを書き込みます](https://github.com/3rdIteration/Satochip-DIY#flashing-applets-to-javacards)。[このサイトの図解ガイド](../javacards/)では未使用の J3H145 を使います。
+- **Kern** — ロックされていない Waveshare 3.5インチボードに[ブラウザーから書き込みます](#kern)。
+- **KISS Signer** — チップが v1.x であることを確認してから[インストーラーを開きます](#kiss)。
+
 ## 📟 すべての署名デバイスとそのボード
+
+[まずはここから](#builds) · [Waveshare 3.5″](#workshop)
 
 | 署名デバイス | ボード | チップ | ESP32-P4 |
 |---|---|---|---|
 | Krux | M5StickV、Maix Amigo、Maix Dock、Maix Cube、Yahboom、WonderMV、TZT、Embed Fire、WonderK PRO | K210 | 開発中 |
 | Jade | TTGO T-Display、M5Stack、ESP32-CAM、Waveshare のボードなど | ESP32、ESP32-S3 | |
-| SeedSigner | Raspberry Pi Zero | Raspberry Pi | 動くが、まだリリースされていない |
+| SeedSigner | Raspberry Pi Zero | Raspberry Pi | [実験的な移植版](#seedsigner) |
 | ShieldSigner | Raspberry Pi Zero、Luckfox Pico | Raspberry Pi、Rockchip | |
 | Specter-DIY | STM32F469 ディスカバリーボード | STM32 | 開発中 |
 | Satochip-DIY | J3H145 または J3R180 の javacard | スマートカード | |
-| Kern | Waveshare の ESP32-P4 タッチボード、Elecrow CrowPanel | ESP32-P4 | すでに動く |
-| KISS Signer | Guition 4.3インチ、Waveshare 3.5インチ、Guition 7インチ | ESP32-P4 | すでに動く |
+| Kern | Waveshare の ESP32-P4 タッチボード、Elecrow CrowPanel | ESP32-P4 | [Waveshare 3.5″ · v1.x / v3.x](#kern) |
+| KISS Signer | Guition 4.3インチ、Waveshare 3.5インチ、Guition 7インチ | ESP32-P4 | [Waveshare 3.5″ · v1.x](#kiss) |
 
 ## 💬 コードとヘルプのチャット
 
@@ -23,7 +42,7 @@
 |---|---|---|
 | Krux | [selfcustody/krux](https://github.com/selfcustody/krux) | [t.me/KruxDIY](https://t.me/KruxDIY) |
 | Jade | [Blockstream/Jade](https://github.com/Blockstream/Jade) | [DIYbitcoin チャット](https://t.me/DIYbitcoin)に Blockstream の社員が何人かいます |
-| SeedSigner | [SeedSigner/seedsigner](https://github.com/SeedSigner/seedsigner) | [SeedSigner チャット](https://t.me/joinchat/GHNuc_nhNQjLPWsS) |
+| SeedSigner | [SeedSigner/seedsigner](https://github.com/SeedSigner/seedsigner) · [ESP32-P4 · 実験的な移植版](https://github.com/kdmukai/seedsigner-micropython-builder) | [SeedSigner チャット](https://t.me/joinchat/GHNuc_nhNQjLPWsS) |
 | ShieldSigner | [3rdIteration/seedsigner](https://github.com/3rdIteration/seedsigner) | [ShieldSigner チャット](https://t.me/+mp3CIjCQuk0yMjUx) |
 | Specter-DIY | [cryptoadvance/specter-diy](https://github.com/cryptoadvance/specter-diy) | [t.me/spectersupport](https://t.me/spectersupport) |
 | Satochip-DIY | [3rdIteration/Satochip-DIY](https://github.com/3rdIteration/Satochip-DIY) | [Satochip_DIY チャット](https://t.me/+mp3CIjCQuk0yMjUx) |
@@ -62,13 +81,17 @@
 
 ## 🛠️ ワークショップ：Waveshare 3.5インチボード
 
+<a id="workshop"></a>
+
 署名デバイスは、ビットコインの鍵を保管して取引に署名する、オフラインの小さな機器です。そのため、鍵がパソコンやスマートフォンに触れることはありません。このガイドでは、オープンソースの署名デバイスを
 [Waveshare ESP32-P4-WIFI6-Touch-LCD-3.5](https://www.waveshare.com/esp32-p4-wifi6-touch-lcd-3.5.htm)
 にインストール（「書き込み」）します。カメラと microSD スロットが付いた3.5インチのタッチスクリーンのボードです。はんだ付けは不要です。
 
 📷 **使い方：** 署名デバイスはインターネットに一切つながりません。カメラで QR コードを読み取って Sparrow などのウォレットアプリと連携し、取引の署名も同じ方法で行います。
 
-⚠️ **3つとも、このボードではまだ初期のバージョンです。練習用のシードワードと testnet（価値のない練習用のビットコイン）か、ごく少額だけを使い、本当の貯蓄には絶対に使わないでください。**
+⚠️ **ワークショップで受け取ったボードは、書き換える前に電源を入れ、何が入っているか確認してください。** ボードによって違う場合があります。目的のアプリがすでにあれば書き込みは不要です。分からなければ作業を止め、主催者に確認してください。
+
+書き直すと今のファームウェアが置き換わり、保存データが消えることがあります。練習用のシードとテストネットだけを使い、実際の鍵や資金は使わないでください。
 
 ### 🧰 必要なもの
 
@@ -78,15 +101,17 @@
 
 ### 👉 署名デバイスを選ぶ
 
-どれも、ボードをつなぐところから署名デバイスの最初の画面までがひと続きの手順です。選んだものだけを進めてください。
+起動画面はアプリを見分ける手がかりですが、ファームウェアの正当性やチップのバージョンは判断できません。書き換える場合は、次のうち 1 つだけを選びます。
 
-- 🌐 **[Kern](#kern)：** いちばん簡単です。Chrome か Brave で数回クリックするだけで書き込めます。
-- 🌐 **[KISS Signer](#kiss)：** こちらも Chrome か Brave で書き込みます。
-- 💻 **[SeedSigner](#seedsigner)：** ターミナルにいくつかコマンドを入力して書き込みます。短いページが4つです。
+- **[Kern](#kern)** はロゴの後に PIN 入力や「Kern is R&D」が出ることがあり、その後 **KERN** メニューが開きます。ここでは未ロックの v1.x / v3.x 用の研究用 CI ビルドを使います。
+- **[KISS Signer](#kiss)** は最初に目隠し用のゲーム **FRUIT ISLAND** が開きます。ゲームのメニュー画面で指で **KISS** と書きます。このリリースは **v1.x 専用**です。v3.x 用は別の署名なしテスト版です。
+- **[SeedSigner](#seedsigner)** はロゴの後に **Scan / Seeds / Tools / Settings** が表示されます。3.5 インチ版は実験用の移植版で、Raspberry Pi 用の公式版とは別です。
 
 <a id="kern"></a>
 
 ## 🌐 Kern
+
+⚠️ ここで使う **Latest CI Build** は、Secure Boot でロックされていない v1.x / v3.x ボード用の研究用ビルドです。すでにロックされている場合は中止してください。別のファームウェアに切り替える予定なら、元に戻せない **Secure Boot** のロックを有効にしないでください。
 
 **Chrome** か **Brave** が必要です。Safari と Firefox では書き込めません。
 
@@ -125,7 +150,7 @@
 
 </details>
 
-📦 公式の [Kern リリース](https://github.com/odudex/Kern/releases)は **v1.x** チップにしか対応していないので、Web 書き込みツールを使ってください。
+📦 [Kern のプレリリース 0.0.23](https://github.com/odudex/Kern/releases) には、3.5 インチボードの v1.x 用と v3.x 用の両方があります。上の手順で選んだ CI ビルドとは別です。
 
 次へ：[🔋 バッテリーを取り付ける](#battery)、うまくいかなかったときは[🩺 困ったときは](#troubleshooting)。
 
@@ -135,13 +160,15 @@
 
 **Chrome** か **Brave** が必要です。Safari と Firefox では書き込めません。
 
-1. USB-C ケーブルをボードの **UART** と書かれたポートに差し込み、反対側をパソコンにつなぎます。
+1. 両端が USB-C のデータ通信対応ケーブルを使います。片方をボードの **UART** ポートに差し込み、もう片方をパソコンにつなぎます。充電専用ケーブルは使えません。
 
    🐧 **Linux の場合**は、先に下の [Linux の手順](#linux-kiss)を行ってください。
 
+   ⚠️ このリリースは **v1.x** チップ専用です。まず[チップのバージョンを確認](#ss-chip)し、このページに戻ってください。v3.x の場合やバージョンが不明な場合は、ここで止めてください。消去も書き込みもしないでください。
+
 2. [KISS Signer のインストールページ](https://diybitcoin.github.io/kiss-signer/)を開きます。
 3. **Which board is it?** で **Waveshare 3.5in** を選びます。
-4. **This erases the device. I'm starting with keys that hold nothing.** のチェックボックスにチェックを入れます。
+4. インストールすると端末のデータがすべて消えます。空の練習用ボードを使い、鍵で管理する資金がないことを確認してから、**This erases the device. I'm starting with keys that hold nothing.** にチェックを入れます。
 5. **Connect and install** をクリックします。小さなウィンドウが開いたら自分のボードを選び（🍎 名前に `usbmodem`、🐧 `ttyACM` が入っています）、**接続** をクリックします。
 6. 次のウィンドウで **Install KISS Signer (Waveshare 3.5in)** をクリックします。**Erase device** にチェックを入れて **Next**、続けて **Install** をクリックします。ケーブルを抜かずに待ちます。
 
@@ -151,9 +178,9 @@
 
    ✅ ボードが、KISS Signer が最初に表示するゲーム **FRUIT ISLAND** で起動します。🎉
 
-8. 画面が黒いままですか？ボードに新しい **v3.x** チップが入っていて、このリリースは v1.x 用です。[テスト用インストーラー](https://diybitcoin.github.io/kiss-signer/test/)からもう一度書き込んでください：**1. Your board** でボードを選び、**Connect and install** をクリックします。チップを読み取って、合うビルドを選びます。
+8. 画面が黒いままなら、再度書き込まず、ここで止めてください。画面だけではチップのバージョンは分かりません。[チップのバージョン](#ss-chip)と[トラブルシューティング](#troubleshooting)を確認してください。
 
-   ⚠️ テスト用インストーラーにあるのは署名なしのテスト版で、実際の v3.x ボードではまだ試していません。
+   ⚠️ **v3.x** 用には別途、署名のないテスト版があります。この手順では使用しません。
 
 <details id="linux-kiss">
 <summary><b>🐧 Linux の手順：ブラウザがボードと通信できるようにする</b></summary>
@@ -167,7 +194,7 @@
 
    🔒 パソコンのパスワードを聞かれます。入力中は何も表示されませんが、それで正常です。そのまま入力して **Enter** を押してください。
 
-3. **パソコンからいったんログアウトして、もう一度ログイン**してから、上の手順2に戻ります。
+3. **パソコンからログアウトして再度ログイン**し、[チップのバージョン](#ss-chip)を確認します。**v1.x** と確認できた場合のみ手順2に戻ります。
 
 </details>
 
@@ -175,9 +202,9 @@
 
 <a id="seedsigner"></a>
 
-## 💻 SeedSigner 1：パソコンの準備
+## 💻 SeedSigner 1（実験版）：パソコンの準備
 
-このボード用の SeedSigner は、Keith（kdmukai）による初期のバージョンです。チップのメーカーが作ったツール `esptool` を使い、**ターミナル**にコマンドを入力して書き込みます。下のコマンドにはそれぞれ**コピー**ボタンがあります：コピーしてターミナルに貼り付け、**Enter** を押してください。
+この 3.5 インチボードで使うのは Keith の [kdmukai/seedsigner-micropython-builder](https://github.com/kdmukai/seedsigner-micropython-builder) による実験用の MicroPython 移植版です。Raspberry Pi 用の公式版とは別です。テストデータだけを使ってください。チップメーカーのツール `esptool` を使って、**ターミナル**から書き込みます。各コマンドの**コピー**ボタンを押し、ターミナルに貼り付けて **Enter** を押します。
 
 <details>
 <summary><b>🍎 Mac の場合</b></summary>
@@ -280,9 +307,9 @@ esptool version
 
 <a id="ss-download"></a>
 
-## 💻 SeedSigner 3：自分のチップ用のビルドをダウンロード
+## 💻 SeedSigner 3（実験版）：自分のチップ用のビルドをダウンロード
 
-SeedSigner 2 で確認した**自分のチップ用のビルドだけ**を使ってください。もう一方は起動しません。
+[手順 2](#ss-chip) で確認したチップに合う実験用ビルドだけを使ってください。**v1.x** は DIYbitcoin のタッチ修正版、**v3.x** は kdmukai のビルダーが生成した GitHub Actions の成果物を使います。バージョンが不明なら中止してください。
 
 <details open>
 <summary><b>1️⃣ チップが v1.x の場合</b></summary>
@@ -304,7 +331,7 @@ zip の SHA256：
 Keith のビルドは GitHub で作られていて、ダウンロードには無料の GitHub アカウントが必要です。
 
 1. [github.com/login](https://github.com/login) でログインするか、先にアカウントを作ります。
-2. [SeedSigner の最新ビルド](https://github.com/kdmukai/seedsigner-micropython-builder/actions/workflows/build-firmware.yml?query=branch%3Amain+is%3Asuccess)を開きます。
+2. [kdmukai の実験用ビルド](https://github.com/kdmukai/seedsigner-micropython-builder/actions/workflows/build-firmware.yml?query=branch%3Amain+is%3Asuccess)を開きます。
 3. リストの**いちばん上**のビルドをクリックします。それが最新です。
 4. **Artifacts** までスクロールし、**flashable-dist-waveshare-esp32-p4-35** をクリックして**ダウンロード**フォルダに保存します。
 
@@ -356,13 +383,14 @@ Keith のビルドは GitHub で作られていて、ダウンロードには無
 
 ## 🔋 バッテリーを取り付ける
 
-ボードには小さなバッテリーと小さなドライバーが付いているので、ケーブルなしでも使えます。
+ケース付きの Waveshare 3.5 インチモデルには、対応する 3.7 V のバッテリーと小さなドライバーを使います。写真の右下にあるのがバッテリー用ソケットです。
 
-1. ケースの裏にある4つの小さなカバーを、爪で外します。その下にネジがあります。
-2. ドライバーで4本のネジを外し、ケースの裏ぶたを持ち上げます。
-3. バッテリーのプラグを、ボードの右下にあるバッテリー用ソケットに差し込みます。向きは一方向にしか入らないので、入らなければ裏返してください。無理に押し込まないでください。
-4. ✅ 電源ボタンの横に緑のランプがつくはずです。
-5. ケースの裏ぶたを戻してネジを締めます。バッテリーを入れたままでも、ケースは普通に閉まります。
+1. ボードの電源を切り、USBケーブルを抜きます。背面のネジカバーを4つ外します。
+2. ネジを4本外し、裏ぶたをそっと持ち上げます。スピーカーの線はまだつながっています。
+3. 基板の隅にあるバッテリー用ソケットを探します。スピーカーのプラグはそのままにします。
+4. 付属バッテリーのプラグをソケットに合わせ、そっと押し込みます。無理に押さないでください。
+5. プラグが奥まで入っているか確認し、両方の配線をケースの縁に挟まないようにします。
+6. 裏ぶたを戻し、ネジを締めます。PWRボタンを押し、画面が点灯するか確認します。
 
 ![ケースを開けてバッテリーをつないだ Waveshare 3.5インチのボード](images/battery.jpg)
 
@@ -387,5 +415,5 @@ Keith のビルドは GitHub で作られていて、ダウンロードには無
 ## 🙏 謝辞
 
 - [Kern](https://github.com/odudex/Kern)：odudex
-- [SeedSigner](https://github.com/kdmukai/seedsigner-micropython-builder)：kdmukai
+- [SeedSigner · 実験的な移植版 (ESP32-P4)](https://github.com/kdmukai/seedsigner-micropython-builder)：kdmukai
 - [KISS Signer](https://github.com/DIYbitcoin/kiss-signer)：DIYbitcoin

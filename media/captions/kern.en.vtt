@@ -1,0 +1,20 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.500
+Use only an empty, unlocked Waveshare 3.5″ board and practice data.
+
+00:00:07.500 --> 00:00:15.000
+Plug a USB-C data cable into UART, then into your computer.
+
+00:00:15.000 --> 00:00:22.500
+Open the Kern web flasher. “Latest CI Build” is experimental.
+
+00:00:22.500 --> 00:00:30.000
+Open “Board”. A different model may be selected by default.
+
+00:00:30.000 --> 00:00:37.500
+Choose “Waveshare ESP32-P4 3.5″ (320×480 SPI)”.
+
+00:00:37.500 --> 00:00:45.000
+Stop before clicking “Connect”. If Secure Boot is enabled, don’t use a CI build.
+
