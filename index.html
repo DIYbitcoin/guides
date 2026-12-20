@@ -14,7 +14,9 @@ main{max-width:860px;margin:0 auto;padding:24px 16px 80px}
 img{max-width:100%;height:auto}
 table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}
 th,td{padding:8px 10px;text-align:left;vertical-align:top}
-pre{position:relative;overflow-x:auto;padding:14px 16px}
+pre{position:relative;padding:40px 16px 14px}
+pre code{display:block;overflow-x:auto}
+pre.one code{white-space:pre-wrap;overflow-wrap:anywhere}
 pre button.copy{position:absolute;top:8px;right:8px;cursor:pointer}
 nav{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:12px 16px}
 nav a{text-decoration:none}
@@ -268,7 +270,7 @@ function render() {
     out.innerHTML = docsLayout(md, L);
     out.querySelectorAll('img').forEach(i => { const s = i.getAttribute('src'); if (!/^https?:/.test(s)) i.src = `${page}/${s}`; });
     out.querySelectorAll('.docs-body a').forEach(a => { const h = a.getAttribute('href') || ''; const m = h.match(/^\.\.\/(\w+)\/?$/); if (m) a.href = href(m[1]); });
-    out.querySelectorAll('pre').forEach(p => { const b = document.createElement('button'); b.className = 'copy'; b.textContent = L.copy; b.onclick = () => { navigator.clipboard.writeText(p.querySelector('code').innerText.trim()); b.textContent = L.copied; setTimeout(() => b.textContent = L.copy, 1200); }; p.appendChild(b); });
+    out.querySelectorAll('pre').forEach(p => { const b = document.createElement('button'); b.className = 'copy'; b.textContent = L.copy; b.onclick = () => { navigator.clipboard.writeText(p.querySelector('code').innerText.trim()); b.textContent = L.copied; setTimeout(() => b.textContent = L.copy, 1200); }; p.appendChild(b); if (!/\n/.test(p.querySelector('code').textContent.trim())) p.classList.add('one'); });
     showTopic(location.hash.slice(1), false);
   });
 }
