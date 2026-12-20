@@ -97,7 +97,7 @@
 2. [Kern の Web 書き込みツール](https://odudex.github.io/Kern/flash/)を開きます。
 3. **📦 Latest CI Build** は選ばれたままにします。
 4. **Board** で **Waveshare ESP32-P4 3.5" (320×480 SPI)** を選びます。リストは別のボードから始まるので、必ず確認してください。
-5. **🔌 Connect** をクリックします。小さなウィンドウが開いたら自分のボードを選び（🍎 名前に `usbmodem`、🐧 `ttyACM` が入っています）、**接続** をクリックします。
+5. **🔌 Connect** をクリックします。小さなウィンドウが開いたら自分のボードを選び（🍎 名前に `usbmodem`、🐧 `ttyACM`、🪟 `COM` が入っています）、**接続** をクリックします。
 
    ✅ ボタンの下の黒い枠に `Connected to: ESP32-P4` と表示されます。ツールがチップを読み取り、v1.x と v3.x のどちらのビルドかを自動で選びます。
 
@@ -142,7 +142,7 @@
 2. [KISS Signer のインストールページ](https://diybitcoin.github.io/kiss-signer/)を開きます。
 3. **Which board is it?** で **Waveshare 3.5in** を選びます。
 4. **This erases the device. I'm starting with keys that hold nothing.** のチェックボックスにチェックを入れます。
-5. **Connect and install** をクリックします。小さなウィンドウが開いたら自分のボードを選び（🍎 名前に `usbmodem`、🐧 `ttyACM` が入っています）、**接続** をクリックします。
+5. **Connect and install** をクリックします。小さなウィンドウが開いたら自分のボードを選び（🍎 名前に `usbmodem`、🐧 `ttyACM`、🪟 `COM` が入っています）、**接続** をクリックします。
 6. 次のウィンドウで **Install KISS Signer (Waveshare 3.5in)** をクリックします。**Erase device** にチェックを入れて **Next**、続けて **Install** をクリックします。ケーブルを抜かずに待ちます。
 
    ✅ **Installation complete!** と表示されます。
@@ -422,7 +422,7 @@ Keith のビルドは GitHub で作られていて、ダウンロードには無
 | ブラウザのウィンドウに選べるボードがない | **Chrome** か **Brave**、**UART** ポート、データ通信ができるケーブルを使ってください。🐧 [Kern](#linux-kern) か [KISS Signer](#linux-kiss) のページにある Linux の手順を行ってください。 |
 | `port is busy` または `could not open port` | Web 書き込みツールのタブと、ボードを使っているほかのターミナルを閉じてから、もう一度試してください。 |
 | 🍎 `no matches found: /dev/cu.usbmodem*` または 🐧 `No such file or directory` | パソコンがボードを認識していません：**UART** ポートと、データ通信ができるとわかっているケーブルを使ってください。 |
-| 🪟 esptool がボードを見つけられない | **デバイス マネージャー**を開き、**ポート (COM と LPT)** を見てください。ボードをつないでも新しいポートが出ない場合は、WCH の CH343 ドライバー（wch-ic.com の `CH343SER` パッケージ）をインストールしてください。 |
+| 🪟 ブラウザのウィンドウにボードがない、または esptool がボードを見つけられない | **デバイス マネージャー**を開き、**ポート (COM と LPT)** を見てください。ボードをつないでも新しいポートが出ない場合は、WCH の CH343 ドライバー（wch-ic.com の `CH343SER` パッケージ）をインストールしてください。 |
 | 🐧 `Permission denied`、またはブラウザがボードを開けない | ログアウトしてもう一度ログインするところまで含めて、Linux の手順を行ってください。 |
 | `Failed to connect` | ボードを使っているものを閉じ、ボードを抜いて差し直してから、もう一度試してください。 |
 | 🍎 `brew: command not found` | Homebrew のインストールが終わったときに表示された **Next steps** のコマンドを実行してください。 |

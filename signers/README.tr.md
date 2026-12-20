@@ -120,7 +120,7 @@ Yalnızca seçtiğini takip et.
 4. **Board** altında **Waveshare ESP32-P4 3.5" (320×480 SPI)** seç. Liste
    başka bir kartla başlıyor, bu yüzden bunu kontrol et.
 5. **🔌 Connect**'e tıkla. Küçük bir pencere açılır: içinde kartını seç
-   (🍎 adında `usbmodem`, 🐧 `ttyACM` geçer), sonra **Bağlan**'a tıkla.
+   (🍎 adında `usbmodem`, 🐧 `ttyACM`, 🪟 `COM` geçer), sonra **Bağlan**'a tıkla.
 
    ✅ Butonların altındaki siyah kutuda `Connected to: ESP32-P4` yazar.
    Flaşlayıcı çipini okur ve v1.x ya da v3.x derlemesini kendisi seçer.
@@ -173,7 +173,7 @@ Sonraki: [🔋 pili tak](#battery), ya da bir şey ters gittiyse
 4. **This erases the device. I'm starting with keys that hold nothing.**
    kutusunu işaretle.
 5. **Connect and install**'a tıkla. Küçük bir pencere açılır: içinde
-   kartını seç (🍎 adında `usbmodem`, 🐧 `ttyACM` geçer), sonra
+   kartını seç (🍎 adında `usbmodem`, 🐧 `ttyACM`, 🪟 `COM` geçer), sonra
    **Bağlan**'a tıkla.
 6. Sonraki pencerede **Install KISS Signer (Waveshare 3.5in)**'e tıkla.
    **Erase device**'ı işaretle, **Next**'e, sonra **Install**'a tıkla.
@@ -500,7 +500,7 @@ gelir.
 | Tarayıcı penceresinde seçilecek kart yok | **Chrome** ya da **Brave**, **UART** portu ve bir veri kablosu kullan. 🐧 [Kern](#linux-kern) ya da [KISS Signer](#linux-kiss) sayfasındaki Linux adımını yap. |
 | `port is busy` ya da `could not open port` | Web flaşlayıcı sekmesini ve kartı kullanan başka Terminal'leri kapat, sonra yeniden dene. |
 | 🍎 `no matches found: /dev/cu.usbmodem*` ya da 🐧 `No such file or directory` | Bilgisayar kartı görmüyor: **UART** portunu ve veri taşıdığını bildiğin bir kablo kullan. |
-| 🪟 esptool hiçbir kart bulamıyor | **Aygıt Yöneticisi**'ni aç ve **Bağlantı Noktaları (COM ve LPT)** altına bak. Kartı taktığında yeni bir port çıkmıyorsa WCH'nin CH343 sürücüsünü, wch-ic.com'daki `CH343SER` paketini kur. |
+| 🪟 Tarayıcı penceresinde kart yok ya da esptool hiçbir kart bulamıyor | **Aygıt Yöneticisi**'ni aç ve **Bağlantı Noktaları (COM ve LPT)** altına bak. Kartı taktığında yeni bir port çıkmıyorsa WCH'nin CH343 sürücüsünü, wch-ic.com'daki `CH343SER` paketini kur. |
 | 🐧 `Permission denied`, ya da tarayıcı kartı açamıyor | Çıkış yapıp yeniden giriş yapmak dahil Linux adımını yap. |
 | `Failed to connect` | Kartı kullanan her şeyi kapat, kartı çıkar, yeniden tak ve tekrar dene. |
 | 🍎 `brew: command not found` | Homebrew kurulumu bitince yazdığı **Next steps** komutlarını çalıştır. |

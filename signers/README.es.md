@@ -122,7 +122,7 @@ Necesitas **Chrome** o **Brave**. Safari y Firefox no pueden flashear.
 4. En **Board**, elige **Waveshare ESP32-P4 3.5" (320×480 SPI)**. La
    lista empieza en otra placa, así que comprueba esta.
 5. Haz clic en **🔌 Connect**. Se abre una ventanita: elige tu placa
-   (🍎 su nombre lleva `usbmodem`, 🐧 `ttyACM`) y haz clic en
+   (🍎 su nombre lleva `usbmodem`, 🐧 `ttyACM`, 🪟 `COM`) y haz clic en
    **Conectar**.
 
    ✅ El recuadro negro bajo los botones muestra `Connected to: ESP32-P4`.
@@ -176,7 +176,7 @@ Necesitas **Chrome** o **Brave**. Safari y Firefox no pueden flashear.
 4. Marca la casilla **This erases the device. I'm starting with keys that
    hold nothing.**
 5. Haz clic en **Connect and install**. Se abre una ventanita: elige tu
-   placa (🍎 su nombre lleva `usbmodem`, 🐧 `ttyACM`) y haz clic en
+   placa (🍎 su nombre lleva `usbmodem`, 🐧 `ttyACM`, 🪟 `COM`) y haz clic en
    **Conectar**.
 6. En la siguiente ventana, haz clic en **Install KISS Signer (Waveshare
    3.5in)**. Marca **Erase device**, haz clic en **Next** y luego en
@@ -509,7 +509,7 @@ que pueda funcionar sin cable.
 | La ventana del navegador no muestra ninguna placa para elegir | Usa **Chrome** o **Brave**, el puerto **UART** y un cable de datos. 🐧 Haz el paso de Linux en la página de [Kern](#linux-kern) o de [KISS Signer](#linux-kiss). |
 | `port is busy` o `could not open port` | Cierra la pestaña del instalador web y cualquier otro Terminal que use la placa, e inténtalo de nuevo. |
 | 🍎 `no matches found: /dev/cu.usbmodem*` o 🐧 `No such file or directory` | El ordenador no ve la placa: usa el puerto **UART** y un cable que sepas que transmite datos. |
-| 🪟 esptool no encuentra ninguna placa | Abre el **Administrador de dispositivos** y mira en **Puertos (COM y LPT)**. Si no aparece ningún puerto nuevo al conectar la placa, instala el driver CH343 de WCH, el paquete `CH343SER` de wch-ic.com. |
+| 🪟 No hay ninguna placa en la ventana del navegador, o esptool no encuentra ninguna placa | Abre el **Administrador de dispositivos** y mira en **Puertos (COM y LPT)**. Si no aparece ningún puerto nuevo al conectar la placa, instala el driver CH343 de WCH, el paquete `CH343SER` de wch-ic.com. |
 | 🐧 `Permission denied`, o el navegador no puede abrir la placa | Haz el paso de Linux, incluido cerrar la sesión y volver a entrar. |
 | `Failed to connect` | Cierra lo que esté usando la placa, desconéctala, vuelve a conectarla e inténtalo de nuevo. |
 | 🍎 `brew: command not found` | Ejecuta los comandos de **Next steps** que mostró Homebrew al terminar de instalarse. |

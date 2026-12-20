@@ -102,7 +102,7 @@ Sparrow 这类钱包应用配对，签署交易也是用同样的方式。
 2. 打开 [Kern 网页刷写工具](https://odudex.github.io/Kern/flash/)。
 3. 保持 **📦 Latest CI Build** 选中。
 4. 在 **Board** 里选 **Waveshare ESP32-P4 3.5" (320×480 SPI)**。列表默认是另一块板子，所以一定要确认这一项。
-5. 点 **🔌 Connect**。会弹出一个小窗口：在里面选你的开发板（🍎 名字里有 `usbmodem`，🐧 有 `ttyACM`），然后点 **连接**。
+5. 点 **🔌 Connect**。会弹出一个小窗口：在里面选你的开发板（🍎 名字里有 `usbmodem`，🐧 有 `ttyACM`，🪟 有 `COM`），然后点 **连接**。
 
    ✅ 按钮下面的黑框里会显示 `Connected to: ESP32-P4`。刷写工具会读取你的芯片，自动选 v1.x 或 v3.x 的版本。
 
@@ -147,7 +147,7 @@ Sparrow 这类钱包应用配对，签署交易也是用同样的方式。
 2. 打开 [KISS Signer 安装页面](https://diybitcoin.github.io/kiss-signer/)。
 3. 在 **Which board is it?** 下面选 **Waveshare 3.5in**。
 4. 勾选 **This erases the device. I'm starting with keys that hold nothing.**
-5. 点 **Connect and install**。会弹出一个小窗口：在里面选你的开发板（🍎 名字里有 `usbmodem`，🐧 有 `ttyACM`），然后点 **连接**。
+5. 点 **Connect and install**。会弹出一个小窗口：在里面选你的开发板（🍎 名字里有 `usbmodem`，🐧 有 `ttyACM`，🪟 有 `COM`），然后点 **连接**。
 6. 在下一个窗口里点 **Install KISS Signer (Waveshare 3.5in)**。勾选 **Erase device**，点 **Next**，再点 **Install**。等待，不要拔线。
 
    ✅ 会显示 **Installation complete!**
@@ -427,7 +427,7 @@ Keith 的版本是在 GitHub 上构建的，下载需要一个免费的 GitHub �
 | 浏览器窗口里没有可以选的开发板 | 用 **Chrome** 或 **Brave**、**UART** 接口和能传数据的线。🐧 做 [Kern](#linux-kern) 或 [KISS Signer](#linux-kiss) 页面上的 Linux 步骤。 |
 | `port is busy` 或 `could not open port` | 关掉网页刷写工具的标签页，以及其他正在用开发板的终端，然后再试。 |
 | 🍎 `no matches found: /dev/cu.usbmodem*` 或 🐧 `No such file or directory` | 电脑没识别到开发板：用 **UART** 接口和确定能传数据的线。 |
-| 🪟 esptool 找不到开发板 | 打开**设备管理器**，看**端口 (COM 和 LPT)**。如果插上开发板后没有出现新端口，就安装 WCH 的 CH343 驱动，也就是 wch-ic.com 上的 `CH343SER` 安装包。 |
+| 🪟 浏览器窗口里没有开发板，或 esptool 找不到开发板 | 打开**设备管理器**，看**端口 (COM 和 LPT)**。如果插上开发板后没有出现新端口，就安装 WCH 的 CH343 驱动，也就是 wch-ic.com 上的 `CH343SER` 安装包。 |
 | 🐧 `Permission denied`，或者浏览器打不开开发板 | 做 Linux 步骤，包括注销再重新登录。 |
 | `Failed to connect` | 关掉所有正在用开发板的程序，拔下开发板再插回去，然后再试。 |
 | 🍎 `brew: command not found` | 运行 Homebrew 装完时显示的 **Next steps** 命令。 |

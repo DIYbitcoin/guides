@@ -120,7 +120,7 @@ flash.
 4. Di bawah **Board**, pilih **Waveshare ESP32-P4 3.5" (320×480 SPI)**.
    Senarai bermula pada papan lain, jadi semak yang ini.
 5. Klik **🔌 Connect**. Tetingkap kecil terbuka: pilih papan anda di situ
-   (🍎 namanya ada `usbmodem`, 🐧 `ttyACM`), kemudian klik **Sambung**.
+   (🍎 namanya ada `usbmodem`, 🐧 `ttyACM`, 🪟 `COM`), kemudian klik **Sambung**.
 
    ✅ Kotak hitam di bawah butang memaparkan `Connected to: ESP32-P4`.
    Pemancar membaca cip anda dan memilih binaan v1.x atau v3.x sendiri.
@@ -174,7 +174,7 @@ flash.
 4. Tandakan kotak **This erases the device. I'm starting with keys that
    hold nothing.**
 5. Klik **Connect and install**. Tetingkap kecil terbuka: pilih papan anda
-   di situ (🍎 namanya ada `usbmodem`, 🐧 `ttyACM`), kemudian klik
+   di situ (🍎 namanya ada `usbmodem`, 🐧 `ttyACM`, 🪟 `COM`), kemudian klik
    **Sambung**.
 6. Dalam tetingkap seterusnya, klik **Install KISS Signer (Waveshare
    3.5in)**. Tandakan **Erase device**, klik **Next**, kemudian klik
@@ -507,7 +507,7 @@ boleh berjalan tanpa kabel.
 | Tetingkap pelayar tidak menyenaraikan papan untuk dipilih | Gunakan **Chrome** atau **Brave**, port **UART** dan kabel data. 🐧 Buat langkah Linux di halaman [Kern](#linux-kern) atau [KISS Signer](#linux-kiss). |
 | `port is busy` atau `could not open port` | Tutup tab pemancar web dan Terminal lain yang menggunakan papan, kemudian cuba lagi. |
 | 🍎 `no matches found: /dev/cu.usbmodem*` atau 🐧 `No such file or directory` | Komputer tidak nampak papan: gunakan port **UART** dan kabel yang anda tahu membawa data. |
-| 🪟 esptool tidak jumpa papan | Buka **Device Manager** dan lihat di bawah **Ports (COM & LPT)**. Jika tiada port baharu muncul apabila anda sambungkan papan, pasang pemacu CH343 daripada WCH, pakej `CH343SER` dari wch-ic.com. |
+| 🪟 Tiada papan dalam tetingkap pelayar, atau esptool tidak jumpa papan | Buka **Device Manager** dan lihat di bawah **Ports (COM & LPT)**. Jika tiada port baharu muncul apabila anda sambungkan papan, pasang pemacu CH343 daripada WCH, pakej `CH343SER` dari wch-ic.com. |
 | 🐧 `Permission denied`, atau pelayar tidak boleh membuka papan | Buat langkah Linux, termasuk log keluar dan log masuk semula. |
 | `Failed to connect` | Tutup apa-apa yang menggunakan papan, cabut, pasang semula dan cuba lagi. |
 | 🍎 `brew: command not found` | Jalankan arahan **Next steps** yang Homebrew paparkan apabila selesai dipasang. |

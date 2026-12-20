@@ -118,7 +118,7 @@ QR 코드를 스캔해서 Sparrow 같은 지갑 앱과 연결하고, 거래 서�
 4. **Board**에서 **Waveshare ESP32-P4 3.5" (320×480 SPI)**를 골라요.
    목록이 다른 보드로 시작하니까 꼭 확인하세요.
 5. **🔌 Connect**를 클릭해요. 작은 창이 열리면 내 보드를 고르고
-   (🍎 이름에 `usbmodem`, 🐧 `ttyACM`이 들어 있어요) **연결**을
+   (🍎 이름에 `usbmodem`, 🐧 `ttyACM`, 🪟 `COM`이 들어 있어요) **연결**을
    클릭해요.
 
    ✅ 버튼 아래 검은 상자에 `Connected to: ESP32-P4`가 나와요.
@@ -174,7 +174,7 @@ QR 코드를 스캔해서 Sparrow 같은 지갑 앱과 연결하고, 거래 서�
 4. **This erases the device. I'm starting with keys that hold nothing.**
    상자에 체크해요.
 5. **Connect and install**을 클릭해요. 작은 창이 열리면 내 보드를
-   고르고 (🍎 이름에 `usbmodem`, 🐧 `ttyACM`이 들어 있어요) **연결**을
+   고르고 (🍎 이름에 `usbmodem`, 🐧 `ttyACM`, 🪟 `COM`이 들어 있어요) **연결**을
    클릭해요.
 6. 다음 창에서 **Install KISS Signer (Waveshare 3.5in)**을 클릭해요.
    **Erase device**에 체크하고 **Next**, 그다음 **Install**을 클릭해요.
@@ -502,7 +502,7 @@ Keith의 빌드는 GitHub에서 나와서, 내려받으려면 무료 GitHub 계�
 | 브라우저 창에 고를 보드가 없어요 | **Chrome**이나 **Brave**, **UART** 포트, 데이터 케이블을 쓰세요. 🐧 [Kern](#linux-kern)이나 [KISS Signer](#linux-kiss) 페이지의 Linux 단계를 하세요. |
 | `port is busy` 또는 `could not open port` | 웹 플래셔 탭과 보드를 쓰는 다른 터미널을 닫고 다시 해 보세요. |
 | 🍎 `no matches found: /dev/cu.usbmodem*` 또는 🐧 `No such file or directory` | 컴퓨터가 보드를 못 찾고 있어요: **UART** 포트와 데이터 전송이 되는 케이블을 쓰세요. |
-| 🪟 esptool이 보드를 못 찾아요 | **장치 관리자**를 열고 **포트(COM & LPT)** 아래를 보세요. 보드를 꽂아도 새 포트가 안 나오면 WCH의 CH343 드라이버(wch-ic.com의 `CH343SER` 패키지)를 설치하세요. |
+| 🪟 브라우저 창에 보드가 없거나 esptool이 보드를 못 찾아요 | **장치 관리자**를 열고 **포트(COM & LPT)** 아래를 보세요. 보드를 꽂아도 새 포트가 안 나오면 WCH의 CH343 드라이버(wch-ic.com의 `CH343SER` 패키지)를 설치하세요. |
 | 🐧 `Permission denied`, 또는 브라우저가 보드를 열지 못해요 | 로그아웃했다가 다시 로그인하는 것까지 포함해서 Linux 단계를 하세요. |
 | `Failed to connect` | 보드를 쓰는 다른 프로그램을 닫고, 보드를 뽑았다가 다시 꽂은 다음 다시 해 보세요. |
 | 🍎 `brew: command not found` | Homebrew 설치가 끝날 때 나온 **Next steps** 명령어를 실행하세요. |
