@@ -1,38 +1,41 @@
 # 📟 DIY 签名器
 
-每一个开源 DIY 签名器：它能运行在哪些开发板上、代码放在哪里、去哪里提问、怎样先试用，
-以及去哪里买它的开发板。
+自己动手制作的开源比特币签名器。
 
 <a id="builds"></a>
 
-### 从这里开始
+### 所有 DIY 签名器
 
-手上有 Waveshare 3.5 英寸开发板？刷机前先[确认已安装的签名器](#workshop)。另有[电池安装指南](#battery)。
+每一个开源 DIY 签名器，以及它的制作方法。
 
-选择你要制作的设备。外部链接会打开各项目自己的操作指南。
+- **Krux** · K210 开发板 · [用 Krux-Installer 安装](https://selfcustody.github.io/krux/getting-started/installing/from-gui/) · [ESP32-P4 移植版](https://github.com/kkdao/krux/tree/p4/port) *非官方。仅限测试资金。*
+- **Jade DIY** · ESP32 和 ESP32-S3 开发板 · [选一块开发板并制作](https://github.com/Blockstream/Jade/tree/master/diy) · [接线示例](https://github.com/Blockstream/Jade/blob/master/diy/esp32-wrover-cam/README.md)
+- **SeedSigner** · Raspberry Pi Zero · [零件清单和安装](https://github.com/SeedSigner/seedsigner#shopping-list) · [ESP32-P4 移植版](https://github.com/kdmukai/seedsigner-micropython-builder) *仅限测试资金。*
+- **ShieldSigner** · Raspberry Pi 或 Luckfox Pico · [组装方案](https://github.com/3rdIteration/seedsigner/blob/dev/docs/hardware.md) · [购物清单](https://github.com/3rdIteration/seedsigner/blob/dev/docs/shopping_list.md)
+- **Specter-DIY** · Discovery 开发板，已停售 · [ESP32-P4 移植版](https://github.com/sandman21vs/specter-diy/tree/esp32-p4-port) *非官方。仅限测试资金。*
+- **Satochip-DIY** · Javacard · [图文指南](../javacards/) · [安装小程序](https://github.com/3rdIteration/Satochip-DIY#flashing-applets-to-javacards)
+- **Kern** · ESP32-P4 触摸屏开发板 · [刷写 Waveshare 3.5 英寸](#workshop)
+- **KISS Signer** · ESP32-P4 触摸屏开发板 · [刷写 Waveshare 3.5 英寸](#workshop)
 
-- **Krux** — 确认 K210 开发板的型号，验证发布文件，再用 [Krux-Installer](https://selfcustody.github.io/krux/getting-started/installing/from-gui/) 安装。
-- **Jade DIY** — 接线前先[核对开发板的具体型号](https://github.com/Blockstream/Jade/tree/master/diy)，再参考 [ESP32-WROVER-CAM 接线示例](https://github.com/Blockstream/Jade/blob/master/diy/esp32-wrover-cam/README.md)连接显示屏。
-- **SeedSigner** — [组装 Raspberry Pi Zero、摄像头和 LCD HAT](https://seedsigner.com/hardware/)，然后[验证镜像、写入 microSD 卡并启动](https://github.com/SeedSigner/seedsigner#software-installation)。[ESP32-P4 实验版](#seedsigner)另有安装步骤。
-- **ShieldSigner** — 查看 Raspberry Pi 或 Luckfox Pico 搭配显示屏、摄像头和智能卡读卡器的[组装方案](https://github.com/3rdIteration/seedsigner/blob/dev/docs/hardware.md)。
-- **Specter-DIY** — [连接扫码器、设置电源跳线并装好外壳](https://github.com/cryptoadvance/specter-diy/blob/master/docs/assembly.md)，再[安装 STM32F469 Discovery 固件](https://github.com/cryptoadvance/specter-diy/blob/master/docs/quickstart.md)。
-- **Satochip-DIY** — 用读卡器[安装 JavaCard 小程序](https://github.com/3rdIteration/Satochip-DIY#flashing-applets-to-javacards)。[本站图文指南](../javacards/)使用空白的 J3H145 卡。
-- **Kern** — 在未锁定的 Waveshare 3.5 英寸开发板上[使用网页刷机工具](#kern)。
-- **KISS Signer** — 确认芯片为 v1.x 后，再[打开安装工具](#kiss)。
+### 刷写 Waveshare 3.5 英寸开发板
+
+把 Kern、KISS Signer 或 SeedSigner 刷到工作坊的开发板上。
+
+- [开始之前](#workshop)
+- [Kern](#kern) · [KISS Signer](#kiss) · [SeedSigner](#seedsigner)
+- [安装电池](#battery) · [故障排除](#troubleshooting)
 
 ## 📟 每个签名器和它的开发板
 
-[从这里开始](#builds) · [Waveshare 3.5″](#workshop)
-
 | 签名器 | 开发板 | 芯片 | ESP32-P4 |
 |---|---|---|---|
-| Krux | M5StickV、Maix Amigo、Maix Dock、Maix Cube、Yahboom、WonderMV、TZT、Embed Fire、WonderK PRO | K210 | 开发中 |
+| Krux | M5StickV、Maix Amigo、Maix Dock、Maix Cube、Yahboom、WonderMV、TZT、Embed Fire、WonderK PRO | K210 | [ESP32-P4 移植版](https://github.com/kkdao/krux/tree/p4/port)，Waveshare 3.5″ 和 Guition 4.3″，v1.x 芯片。并非 Krux 团队出品。仅限测试资金。 |
 | Jade | TTGO T-Display、M5Stack、ESP32-CAM、Waveshare 开发板等 | ESP32、ESP32-S3 | |
-| SeedSigner | Raspberry Pi Zero | Raspberry Pi | [实验性移植版](#seedsigner) |
+| SeedSigner | Raspberry Pi Zero | Raspberry Pi | [实验性移植版](#seedsigner)，Waveshare 4.3″、Guition 4.3″ 和 Waveshare 3.5″。仅限测试资金。 |
 | ShieldSigner | Raspberry Pi Zero、Luckfox Pico | Raspberry Pi、Rockchip | |
-| Specter-DIY | STM32F469 Discovery 开发板 | STM32 | 开发中 |
+| Specter-DIY | STM32F469 Discovery 开发板，已停售 | STM32 | [ESP32-P4 移植版](https://github.com/sandman21vs/specter-diy/tree/esp32-p4-port)，Waveshare 4.3″，v1.x 和 v3.x 芯片。并非 Specter 团队出品。仅限测试资金。 |
 | Satochip-DIY | J3H145 或 J3R180 javacard | 智能卡 | |
-| Kern | Waveshare ESP32-P4 触摸屏开发板、Elecrow CrowPanel | ESP32-P4 | [Waveshare 3.5″ · v1.x / v3.x](#kern) |
+| Kern | Waveshare ESP32-P4 触摸屏开发板和 ESP32-P4-Pico、Elecrow CrowPanel、Guition 4.3 英寸 | ESP32-P4 | [Waveshare 3.5″ · v1.x / v3.x](#kern) |
 | KISS Signer | Guition 4.3 英寸、Waveshare 3.5 英寸、Guition 7 英寸 | ESP32-P4 | [Waveshare 3.5″ · v1.x](#kiss) |
 
 ## 💬 代码和交流群
@@ -42,11 +45,11 @@
 
 | 签名器 | 代码 | Telegram |
 |---|---|---|
-| Krux | [selfcustody/krux](https://github.com/selfcustody/krux) | [t.me/KruxDIY](https://t.me/KruxDIY) |
+| Krux | [selfcustody/krux](https://github.com/selfcustody/krux) · [ESP32-P4 · 非官方移植版](https://github.com/kkdao/krux/tree/p4/port) | [t.me/KruxDIY](https://t.me/KruxDIY) |
 | Jade | [Blockstream/Jade](https://github.com/Blockstream/Jade) | 有几位 Blockstream 员工在 [DIYbitcoin 群](https://t.me/DIYbitcoin)里 |
 | SeedSigner | [SeedSigner/seedsigner](https://github.com/SeedSigner/seedsigner) · [ESP32-P4 · 实验性移植版](https://github.com/kdmukai/seedsigner-micropython-builder) | [SeedSigner 群](https://t.me/joinchat/GHNuc_nhNQjLPWsS) |
 | ShieldSigner | [3rdIteration/seedsigner](https://github.com/3rdIteration/seedsigner) | [ShieldSigner 群](https://t.me/+mp3CIjCQuk0yMjUx) |
-| Specter-DIY | [cryptoadvance/specter-diy](https://github.com/cryptoadvance/specter-diy) | [t.me/spectersupport](https://t.me/spectersupport) |
+| Specter-DIY | [cryptoadvance/specter-diy](https://github.com/cryptoadvance/specter-diy) · [ESP32-P4 · 非官方移植版](https://github.com/sandman21vs/specter-diy/tree/esp32-p4-port) | [Specter-DIY 群](https://t.me/+VEinVSYkW5TUl5Ai) |
 | Satochip-DIY | [3rdIteration/Satochip-DIY](https://github.com/3rdIteration/Satochip-DIY) | [Satochip_DIY 群](https://t.me/+mp3CIjCQuk0yMjUx) |
 | Kern | [odudex/Kern](https://github.com/odudex/Kern) | [t.me/kern_custody](https://t.me/kern_custody) |
 | KISS Signer | [DIYbitcoin/kiss-signer](https://github.com/DIYbitcoin/kiss-signer) | [t.me/KISS_signer](https://t.me/KISS_signer) |
@@ -78,14 +81,14 @@
 | Jade | [Jade DIY 硬件指南](https://github.com/Blockstream/Jade/tree/master/diy) |
 | SeedSigner | Raspberry Pi Zero：[SeedSigner 购物清单](https://github.com/SeedSigner/seedsigner#shopping-list)。ESP32-P4：[附商店链接的开发板列表](https://github.com/kdmukai/seedsigner-micropython-builder#readme) |
 | ShieldSigner | [ShieldSigner 购物清单](https://github.com/3rdIteration/seedsigner/blob/dev/docs/shopping_list.md) |
-| Specter-DIY | STM32F469 Discovery 开发板：[Specter-DIY 购买指南](https://github.com/cryptoadvance/specter-diy/blob/master/docs/shopping.md)。ESP32-P4：待定 |
+| Specter-DIY | STM32F469 Discovery 开发板已停售。ESP32-P4 移植版：[Waveshare 4.3 英寸开发板](https://www.waveshare.com/esp32-p4-wifi6-touch-lcd-4.3.htm) |
 | Satochip-DIY | [Satochip-DIY 购买渠道](https://github.com/3rdIteration/Satochip-DIY#where-to-buy) |
 | Kern | [Kern 硬件列表](https://github.com/odudex/Kern#hardware)，每块开发板都附有商店链接 |
 | KISS Signer | Waveshare 3.5 英寸：[Waveshare 官方商店](https://www.waveshare.com/esp32-p4-wifi6-touch-lcd-3.5.htm)，或你所在国家的 [Waveshare 经销商](https://www.waveshare.com/distributors)。Guition 4.3 英寸和 7 英寸：在 AliExpress 上搜索 [JC4880P443C](https://www.aliexpress.com/w/wholesale-JC4880P443C.html) 或 [JC1060P470C](https://www.aliexpress.com/w/wholesale-JC1060P470C.html)，或者在你所在国家的 Amazon 上搜索同样的型号 |
 
-## 🛠️ 工作坊：Waveshare 3.5 英寸开发板
-
 <a id="workshop"></a>
+
+## 🛠️ 工作坊：Waveshare 3.5 英寸开发板
 
 签名器是一种不联网的小设备，用来保存你的比特币密钥并签署交易，这样你的密钥永远不会接触电脑或手机。本指南会把一个开源签名器安装（也就是“刷写”）到
 [Waveshare ESP32-P4-WIFI6-Touch-LCD-3.5](https://www.waveshare.com/esp32-p4-wifi6-touch-lcd-3.5.htm)

@@ -1,39 +1,41 @@
 # 📟 DIY signer'lar
 
-Her açık kaynak DIY signer: üzerinde çalıştığı kartlar, kodunun nerede
-olduğu, nereye soru sorabileceğin, önce nasıl deneyebileceğin ve
-kartlarını nereden alabileceğin.
+Kendin yaptığın açık kaynak bitcoin signer'ları.
 
 <a id="builds"></a>
 
-### Buradan başla
+### Tüm DIY signer'lar
 
-3,5 inç Waveshare kartın mı var? Yeni yazılım yüklemeden önce [hangi imzalayıcının kurulu olduğunu kontrol et](#workshop). [Pil takma kılavuzu](#battery) da burada.
+Her açık kaynak DIY signer ve nasıl yapılacağı.
 
-Projeni seç. Dış bağlantılar projelerin kendi talimatlarını açar.
+- **Krux** · K210 kartları · [Krux-Installer ile yükle](https://selfcustody.github.io/krux/getting-started/installing/from-gui/) · [ESP32-P4 uyarlaması](https://github.com/kkdao/krux/tree/p4/port) *Resmi değil. Yalnızca test fonları.*
+- **Jade DIY** · ESP32 ve ESP32-S3 kartları · [Bir kart seç ve yap](https://github.com/Blockstream/Jade/tree/master/diy) · [Bağlantı örneği](https://github.com/Blockstream/Jade/blob/master/diy/esp32-wrover-cam/README.md)
+- **SeedSigner** · Raspberry Pi Zero · [Parça listesi ve kurulum](https://github.com/SeedSigner/seedsigner#shopping-list) · [ESP32-P4 uyarlaması](https://github.com/kdmukai/seedsigner-micropython-builder) *Yalnızca test fonları.*
+- **ShieldSigner** · Raspberry Pi veya Luckfox Pico · [Montaj seçenekleri](https://github.com/3rdIteration/seedsigner/blob/dev/docs/hardware.md) · [Alışveriş listesi](https://github.com/3rdIteration/seedsigner/blob/dev/docs/shopping_list.md)
+- **Specter-DIY** · Discovery kartı, artık satılmıyor · [ESP32-P4 uyarlaması](https://github.com/sandman21vs/specter-diy/tree/esp32-p4-port) *Resmi değil. Yalnızca test fonları.*
+- **Satochip-DIY** · Javacard · [Görsel kılavuz](../javacards/) · [JavaCard uygulamasını yükle](https://github.com/3rdIteration/Satochip-DIY#flashing-applets-to-javacards)
+- **Kern** · ESP32-P4 dokunmatik kartları · [Waveshare 3,5 inç kartı flaşla](#workshop)
+- **KISS Signer** · ESP32-P4 dokunmatik kartları · [Waveshare 3,5 inç kartı flaşla](#workshop)
 
-- **Krux** — K210 kartının modelini belirle, sürümü doğrula ve [Krux-Installer](https://selfcustody.github.io/krux/getting-started/installing/from-gui/) ile yükle.
-- **Jade DIY** — Ekranı bağlamadan önce [kartın tam modelini bul](https://github.com/Blockstream/Jade/tree/master/diy). [ESP32-WROVER-CAM bağlantı örneğine](https://github.com/Blockstream/Jade/blob/master/diy/esp32-wrover-cam/README.md) bak.
-- **SeedSigner** — [Raspberry Pi Zero’yu, kamerayı ve LCD HAT’i birleştir](https://seedsigner.com/hardware/). [Kalıbı doğrula, microSD karta yaz ve cihazı başlat](https://github.com/SeedSigner/seedsigner#software-installation). [Deneysel ESP32-P4 uyarlaması](#seedsigner) ayrıdır.
-- **ShieldSigner** — Raspberry Pi veya Luckfox Pico ile ekran, kamera ve akıllı kart okuyucu için [montaj seçeneklerine bak](https://github.com/3rdIteration/seedsigner/blob/dev/docs/hardware.md).
-- **Specter-DIY** — [Tarayıcıyı bağla, güç köprüsünü ayarla ve kasayı tak](https://github.com/cryptoadvance/specter-diy/blob/master/docs/assembly.md). [STM32F469 Discovery yazılımını yükle](https://github.com/cryptoadvance/specter-diy/blob/master/docs/quickstart.md).
-- **Satochip-DIY** — Kart okuyucuyla [JavaCard uygulamasını yükle](https://github.com/3rdIteration/Satochip-DIY#flashing-applets-to-javacards). [Görsel kılavuzumuzda](../javacards/) boş bir J3H145 kartı kullanıyoruz.
-- **Kern** — Kilitlenmemiş 3,5 inç Waveshare kartta [web yükleyicisini kullan](#kern).
-- **KISS Signer** — [Kurulum aracını açmadan](#kiss) önce çipin v1.x olduğunu doğrula.
+### Waveshare 3,5 inç kartı flaşla
+
+Atölye kartına Kern, KISS Signer veya SeedSigner yükle.
+
+- [Başlamadan önce](#workshop)
+- [Kern](#kern) · [KISS Signer](#kiss) · [SeedSigner](#seedsigner)
+- [Pili tak](#battery) · [Sorun giderme](#troubleshooting)
 
 ## 📟 Her signer ve kartları
 
-[Buradan başla](#builds) · [Waveshare 3.5″](#workshop)
-
 | Signer | Kartlar | Çip | ESP32-P4 |
 |---|---|---|---|
-| Krux | M5StickV, Maix Amigo, Maix Dock, Maix Cube, Yahboom, WonderMV, TZT, Embed Fire, WonderK PRO | K210 | Geliştiriliyor |
+| Krux | M5StickV, Maix Amigo, Maix Dock, Maix Cube, Yahboom, WonderMV, TZT, Embed Fire, WonderK PRO | K210 | [ESP32-P4 uyarlaması](https://github.com/kkdao/krux/tree/p4/port), Waveshare 3.5″ ve Guition 4.3″, v1.x çipler. Krux ekibinden değil. Yalnızca test fonları. |
 | Jade | TTGO T-Display, M5Stack, ESP32-CAM, Waveshare kartları ve daha fazlası | ESP32, ESP32-S3 | |
-| SeedSigner | Raspberry Pi Zero | Raspberry Pi | [Deneysel uyarlama](#seedsigner) |
+| SeedSigner | Raspberry Pi Zero | Raspberry Pi | [Deneysel uyarlama](#seedsigner), Waveshare 4.3″, Guition 4.3″ ve Waveshare 3.5″. Yalnızca test fonları. |
 | ShieldSigner | Raspberry Pi Zero, Luckfox Pico | Raspberry Pi, Rockchip | |
-| Specter-DIY | STM32F469 discovery kartı | STM32 | Geliştiriliyor |
+| Specter-DIY | STM32F469 discovery kartı, artık satılmıyor | STM32 | [ESP32-P4 uyarlaması](https://github.com/sandman21vs/specter-diy/tree/esp32-p4-port), Waveshare 4.3″, v1.x ve v3.x çipler. Specter ekibinden değil. Yalnızca test fonları. |
 | Satochip-DIY | J3H145 ya da J3R180 javacard | Akıllı kart | |
-| Kern | Waveshare ESP32-P4 dokunmatik kartları, Elecrow CrowPanel | ESP32-P4 | [Waveshare 3.5″ · v1.x / v3.x](#kern) |
+| Kern | Waveshare ESP32-P4 dokunmatik kartları ve ESP32-P4-Pico, Elecrow CrowPanel, Guition 4,3 inç | ESP32-P4 | [Waveshare 3.5″ · v1.x / v3.x](#kern) |
 | KISS Signer | Guition 4,3 inç, Waveshare 3,5 inç, Guition 7 inç | ESP32-P4 | [Waveshare 3.5″ · v1.x](#kiss) |
 
 ## 💬 Kod ve yardım sohbetleri
@@ -44,11 +46,11 @@ sohbeti aşağıdaki tabloda.
 
 | Signer | Kod | Telegram |
 |---|---|---|
-| Krux | [selfcustody/krux](https://github.com/selfcustody/krux) | [t.me/KruxDIY](https://t.me/KruxDIY) |
+| Krux | [selfcustody/krux](https://github.com/selfcustody/krux) · [ESP32-P4 · Resmi olmayan uyarlama](https://github.com/kkdao/krux/tree/p4/port) | [t.me/KruxDIY](https://t.me/KruxDIY) |
 | Jade | [Blockstream/Jade](https://github.com/Blockstream/Jade) | Birkaç Blockstream çalışanı [DIYbitcoin sohbetinde](https://t.me/DIYbitcoin) |
 | SeedSigner | [SeedSigner/seedsigner](https://github.com/SeedSigner/seedsigner) · [ESP32-P4 · Deneysel uyarlama](https://github.com/kdmukai/seedsigner-micropython-builder) | [SeedSigner sohbeti](https://t.me/joinchat/GHNuc_nhNQjLPWsS) |
 | ShieldSigner | [3rdIteration/seedsigner](https://github.com/3rdIteration/seedsigner) | [ShieldSigner sohbeti](https://t.me/+mp3CIjCQuk0yMjUx) |
-| Specter-DIY | [cryptoadvance/specter-diy](https://github.com/cryptoadvance/specter-diy) | [t.me/spectersupport](https://t.me/spectersupport) |
+| Specter-DIY | [cryptoadvance/specter-diy](https://github.com/cryptoadvance/specter-diy) · [ESP32-P4 · Resmi olmayan uyarlama](https://github.com/sandman21vs/specter-diy/tree/esp32-p4-port) | [Specter-DIY sohbeti](https://t.me/+VEinVSYkW5TUl5Ai) |
 | Satochip-DIY | [3rdIteration/Satochip-DIY](https://github.com/3rdIteration/Satochip-DIY) | [Satochip_DIY sohbeti](https://t.me/+mp3CIjCQuk0yMjUx) |
 | Kern | [odudex/Kern](https://github.com/odudex/Kern) | [t.me/kern_custody](https://t.me/kern_custody) |
 | KISS Signer | [DIYbitcoin/kiss-signer](https://github.com/DIYbitcoin/kiss-signer) | [t.me/KISS_signer](https://t.me/KISS_signer) |
@@ -82,14 +84,14 @@ onun satırında kartların satıldığı yerler listeleniyor.
 | Jade | [Jade DIY donanım rehberi](https://github.com/Blockstream/Jade/tree/master/diy) |
 | SeedSigner | Raspberry Pi Zero: [SeedSigner alışveriş listesi](https://github.com/SeedSigner/seedsigner#shopping-list). ESP32-P4: [mağaza bağlantılarıyla kart listesi](https://github.com/kdmukai/seedsigner-micropython-builder#readme) |
 | ShieldSigner | [ShieldSigner alışveriş listesi](https://github.com/3rdIteration/seedsigner/blob/dev/docs/shopping_list.md) |
-| Specter-DIY | STM32F469 discovery kartı: [Specter-DIY alışveriş rehberi](https://github.com/cryptoadvance/specter-diy/blob/master/docs/shopping.md). ESP32-P4: daha sonra duyurulacak |
+| Specter-DIY | STM32F469 discovery kartı artık satılmıyor. ESP32-P4 uyarlaması: [Waveshare 4,3 inç kart](https://www.waveshare.com/esp32-p4-wifi6-touch-lcd-4.3.htm) |
 | Satochip-DIY | [Satochip-DIY nereden alınır](https://github.com/3rdIteration/Satochip-DIY#where-to-buy) |
 | Kern | [Kern donanım listesi](https://github.com/odudex/Kern#hardware), her kart için bir mağaza bağlantısıyla |
 | KISS Signer | Waveshare 3,5 inç: [Waveshare'in mağazası](https://www.waveshare.com/esp32-p4-wifi6-touch-lcd-3.5.htm) ya da ülkendeki bir [Waveshare distribütörü](https://www.waveshare.com/distributors). Guition 4,3 inç ve 7 inç: AliExpress'te [JC4880P443C](https://www.aliexpress.com/w/wholesale-JC4880P443C.html) ya da [JC1060P470C](https://www.aliexpress.com/w/wholesale-JC1060P470C.html) ara, ya da aynı model numaralarını ülkendeki Amazon'da ara |
 
-## 🛠️ Atölye: Waveshare 3,5 inç kart
-
 <a id="workshop"></a>
+
+## 🛠️ Atölye: Waveshare 3,5 inç kart
 
 Signer (imzalayıcı), bitcoin anahtarlarını tutan ve işlemleri imzalayan
 küçük, çevrimdışı bir cihazdır; böylece anahtarların hiçbir zaman bir

@@ -1,38 +1,41 @@
 # 📟 DIY 서명 장치
 
-모든 오픈 소스 DIY 서명 장치를 정리했어요: 실행되는 보드, 코드가 있는
-곳, 질문할 곳, 먼저 써 보는 방법, 보드를 사는 곳이에요.
+직접 만드는 오픈 소스 비트코인 서명 장치예요.
 
 <a id="builds"></a>
 
-### 여기서 시작하세요
+### 모든 DIY 서명 장치
 
-Waveshare 3.5인치 보드가 있나요? 새 펌웨어를 쓰기 전에 [이미 설치된 서명 앱을 확인하세요](#workshop). [배터리 장착 방법](#battery)도 있어요.
+모든 오픈 소스 DIY 서명 장치와 만드는 방법이에요.
 
-만들고 싶은 기기를 고르세요. 외부 링크를 열면 각 프로젝트의 안내가 나와요.
+- **Krux** · K210 보드 · [Krux-Installer로 설치](https://selfcustody.github.io/krux/getting-started/installing/from-gui/) · [ESP32-P4 포트](https://github.com/kkdao/krux/tree/p4/port) *비공식. 테스트 자금만 쓰세요.*
+- **Jade DIY** · ESP32, ESP32-S3 보드 · [보드를 골라 만들기](https://github.com/Blockstream/Jade/tree/master/diy) · [배선 예시](https://github.com/Blockstream/Jade/blob/master/diy/esp32-wrover-cam/README.md)
+- **SeedSigner** · Raspberry Pi Zero · [부품 목록과 설치](https://github.com/SeedSigner/seedsigner#shopping-list) · [ESP32-P4 포트](https://github.com/kdmukai/seedsigner-micropython-builder) *테스트 자금만 쓰세요.*
+- **ShieldSigner** · Raspberry Pi 또는 Luckfox Pico · [구성과 조립 방법](https://github.com/3rdIteration/seedsigner/blob/dev/docs/hardware.md) · [쇼핑 목록](https://github.com/3rdIteration/seedsigner/blob/dev/docs/shopping_list.md)
+- **Specter-DIY** · 디스커버리 보드, 판매 종료 · [ESP32-P4 포트](https://github.com/sandman21vs/specter-diy/tree/esp32-p4-port) *비공식. 테스트 자금만 쓰세요.*
+- **Satochip-DIY** · Javacard · [그림 가이드](../javacards/) · [애플릿 설치](https://github.com/3rdIteration/Satochip-DIY#flashing-applets-to-javacards)
+- **Kern** · ESP32-P4 터치 보드 · [Waveshare 3.5인치 플래싱](#workshop)
+- **KISS Signer** · ESP32-P4 터치 보드 · [Waveshare 3.5인치 플래싱](#workshop)
 
-- **Krux** — K210 보드 모델을 확인하고 배포 파일을 검증한 뒤 [Krux-Installer](https://selfcustody.github.io/krux/getting-started/installing/from-gui/)로 설치하세요.
-- **Jade DIY** — 화면을 연결하기 전에 [정확한 보드 모델을 확인하세요](https://github.com/Blockstream/Jade/tree/master/diy). [ESP32-WROVER-CAM 배선 예시](https://github.com/Blockstream/Jade/blob/master/diy/esp32-wrover-cam/README.md)를 참고하세요.
-- **SeedSigner** — [Raspberry Pi Zero, 카메라, LCD HAT을 조립하고](https://seedsigner.com/hardware/) [이미지를 검증한 뒤 microSD에 써서 부팅하세요](https://github.com/SeedSigner/seedsigner#software-installation). [ESP32-P4 실험판](#seedsigner)은 별도예요.
-- **ShieldSigner** — Raspberry Pi 또는 Luckfox Pico에 화면, 카메라, 스마트카드 리더를 연결하는 [구성과 조립 방법](https://github.com/3rdIteration/seedsigner/blob/dev/docs/hardware.md)을 살펴보세요.
-- **Specter-DIY** — [스캐너를 연결하고 전원 점퍼를 설정한 뒤 케이스를 조립하세요](https://github.com/cryptoadvance/specter-diy/blob/master/docs/assembly.md). [STM32F469 Discovery용 펌웨어를 설치하세요](https://github.com/cryptoadvance/specter-diy/blob/master/docs/quickstart.md).
-- **Satochip-DIY** — 카드 리더로 [JavaCard 애플릿을 설치하세요](https://github.com/3rdIteration/Satochip-DIY#flashing-applets-to-javacards). [이 사이트의 그림 가이드](../javacards/)에서는 빈 J3H145 카드를 사용해요.
-- **Kern** — 잠기지 않은 Waveshare 3.5인치 보드에 [웹 설치 도구로 펌웨어를 쓰세요](#kern).
-- **KISS Signer** — 칩이 v1.x인지 확인한 다음 [설치 도구를 여세요](#kiss).
+### Waveshare 3.5인치 보드 플래싱
+
+워크숍 보드에 Kern, KISS Signer 또는 SeedSigner를 설치해요.
+
+- [시작하기 전에](#workshop)
+- [Kern](#kern) · [KISS Signer](#kiss) · [SeedSigner](#seedsigner)
+- [배터리 넣기](#battery) · [문제 해결](#troubleshooting)
 
 ## 📟 모든 서명 장치와 보드
 
-[여기서 시작하세요](#builds) · [Waveshare 3.5″](#workshop)
-
 | 서명 장치 | 보드 | 칩 | ESP32-P4 |
 |---|---|---|---|
-| Krux | M5StickV, Maix Amigo, Maix Dock, Maix Cube, Yahboom, WonderMV, TZT, Embed Fire, WonderK PRO | K210 | 개발 중 |
+| Krux | M5StickV, Maix Amigo, Maix Dock, Maix Cube, Yahboom, WonderMV, TZT, Embed Fire, WonderK PRO | K210 | [ESP32-P4 포트](https://github.com/kkdao/krux/tree/p4/port), Waveshare 3.5″와 Guition 4.3″, v1.x 칩. Krux 팀이 만든 것이 아니에요. 테스트 자금만 쓰세요. |
 | Jade | TTGO T-Display, M5Stack, ESP32-CAM, Waveshare 보드 등 | ESP32, ESP32-S3 | |
-| SeedSigner | Raspberry Pi Zero | Raspberry Pi | [실험용 포트](#seedsigner) |
+| SeedSigner | Raspberry Pi Zero | Raspberry Pi | [실험용 포트](#seedsigner), Waveshare 4.3″, Guition 4.3″, Waveshare 3.5″. 테스트 자금만 쓰세요. |
 | ShieldSigner | Raspberry Pi Zero, Luckfox Pico | Raspberry Pi, Rockchip | |
-| Specter-DIY | STM32F469 디스커버리 보드 | STM32 | 개발 중 |
+| Specter-DIY | STM32F469 디스커버리 보드, 판매 종료 | STM32 | [ESP32-P4 포트](https://github.com/sandman21vs/specter-diy/tree/esp32-p4-port), Waveshare 4.3″, v1.x와 v3.x 칩. Specter 팀이 만든 것이 아니에요. 테스트 자금만 쓰세요. |
 | Satochip-DIY | J3H145 또는 J3R180 자바카드 | 스마트카드 | |
-| Kern | Waveshare ESP32-P4 터치 보드, Elecrow CrowPanel | ESP32-P4 | [Waveshare 3.5″ · v1.x / v3.x](#kern) |
+| Kern | Waveshare ESP32-P4 터치 보드와 ESP32-P4-Pico, Elecrow CrowPanel, Guition 4.3인치 | ESP32-P4 | [Waveshare 3.5″ · v1.x / v3.x](#kern) |
 | KISS Signer | Guition 4.3인치, Waveshare 3.5인치, Guition 7인치 | ESP32-P4 | [Waveshare 3.5″ · v1.x](#kiss) |
 
 ## 💬 코드와 도움 채팅방
@@ -43,11 +46,11 @@ Waveshare 3.5인치 보드가 있나요? 새 펌웨어를 쓰기 전에 [이미 
 
 | 서명 장치 | 코드 | 텔레그램 |
 |---|---|---|
-| Krux | [selfcustody/krux](https://github.com/selfcustody/krux) | [t.me/KruxDIY](https://t.me/KruxDIY) |
+| Krux | [selfcustody/krux](https://github.com/selfcustody/krux) · [ESP32-P4 · 비공식 포트](https://github.com/kkdao/krux/tree/p4/port) | [t.me/KruxDIY](https://t.me/KruxDIY) |
 | Jade | [Blockstream/Jade](https://github.com/Blockstream/Jade) | Blockstream 직원 여러 명이 [DIYbitcoin 채팅방](https://t.me/DIYbitcoin)에 있어요 |
 | SeedSigner | [SeedSigner/seedsigner](https://github.com/SeedSigner/seedsigner) · [ESP32-P4 · 실험용 포트](https://github.com/kdmukai/seedsigner-micropython-builder) | [SeedSigner 채팅방](https://t.me/joinchat/GHNuc_nhNQjLPWsS) |
 | ShieldSigner | [3rdIteration/seedsigner](https://github.com/3rdIteration/seedsigner) | [ShieldSigner 채팅방](https://t.me/+mp3CIjCQuk0yMjUx) |
-| Specter-DIY | [cryptoadvance/specter-diy](https://github.com/cryptoadvance/specter-diy) | [t.me/spectersupport](https://t.me/spectersupport) |
+| Specter-DIY | [cryptoadvance/specter-diy](https://github.com/cryptoadvance/specter-diy) · [ESP32-P4 · 비공식 포트](https://github.com/sandman21vs/specter-diy/tree/esp32-p4-port) | [Specter-DIY 채팅방](https://t.me/+VEinVSYkW5TUl5Ai) |
 | Satochip-DIY | [3rdIteration/Satochip-DIY](https://github.com/3rdIteration/Satochip-DIY) | [Satochip_DIY 채팅방](https://t.me/+mp3CIjCQuk0yMjUx) |
 | Kern | [odudex/Kern](https://github.com/odudex/Kern) | [t.me/kern_custody](https://t.me/kern_custody) |
 | KISS Signer | [DIYbitcoin/kiss-signer](https://github.com/DIYbitcoin/kiss-signer) | [t.me/KISS_signer](https://t.me/KISS_signer) |
@@ -80,14 +83,14 @@ Waveshare 3.5인치 보드가 있나요? 새 펌웨어를 쓰기 전에 [이미 
 | Jade | [Jade DIY 하드웨어 가이드](https://github.com/Blockstream/Jade/tree/master/diy) |
 | SeedSigner | Raspberry Pi Zero: [SeedSigner 쇼핑 목록](https://github.com/SeedSigner/seedsigner#shopping-list). ESP32-P4: [스토어 링크가 있는 보드 목록](https://github.com/kdmukai/seedsigner-micropython-builder#readme) |
 | ShieldSigner | [ShieldSigner 쇼핑 목록](https://github.com/3rdIteration/seedsigner/blob/dev/docs/shopping_list.md) |
-| Specter-DIY | STM32F469 디스커버리 보드: [Specter-DIY 쇼핑 가이드](https://github.com/cryptoadvance/specter-diy/blob/master/docs/shopping.md). ESP32-P4: 미정 |
+| Specter-DIY | STM32F469 디스커버리 보드는 이제 팔지 않아요. ESP32-P4 포트: [Waveshare 4.3인치 보드](https://www.waveshare.com/esp32-p4-wifi6-touch-lcd-4.3.htm) |
 | Satochip-DIY | [Satochip-DIY 구매처](https://github.com/3rdIteration/Satochip-DIY#where-to-buy) |
 | Kern | [Kern 하드웨어 목록](https://github.com/odudex/Kern#hardware), 보드마다 스토어 링크가 있어요 |
 | KISS Signer | Waveshare 3.5인치: [Waveshare 스토어](https://www.waveshare.com/esp32-p4-wifi6-touch-lcd-3.5.htm) 또는 내 나라의 [Waveshare 판매점](https://www.waveshare.com/distributors). Guition 4.3인치와 7인치: AliExpress에서 [JC4880P443C](https://www.aliexpress.com/w/wholesale-JC4880P443C.html)나 [JC1060P470C](https://www.aliexpress.com/w/wholesale-JC1060P470C.html)를 검색하거나, 내 나라의 Amazon에서 같은 모델 번호를 검색하세요 |
 
-## 🛠️ 워크숍: Waveshare 3.5인치 보드
-
 <a id="workshop"></a>
+
+## 🛠️ 워크숍: Waveshare 3.5인치 보드
 
 서명 장치는 비트코인 키를 보관하고 거래에 서명하는 작은 오프라인 장치예요.
 그래서 키가 컴퓨터나 휴대폰에 절대 닿지 않아요. 이 가이드에서는 오픈 소스

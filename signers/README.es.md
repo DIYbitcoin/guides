@@ -1,39 +1,41 @@
 # 📟 Signers DIY
 
-Cada signer DIY de código abierto: las placas en las que funciona, dónde
-está su código, dónde hacer preguntas, cómo probarlo primero y dónde
-comprar sus placas.
+Signers de bitcoin de código abierto que montas tú mismo.
 
 <a id="builds"></a>
 
-### Empieza aquí
+### Todos los signers DIY
 
-¿Tienes una Waveshare de 3,5 pulgadas? [Identifica el signer instalado](#workshop) antes de flashear. También puedes consultar la [guía de la batería](#battery).
+Cada signer DIY de código abierto y cómo montarlo.
 
-Elige tu proyecto. Los enlaces externos llevan a las instrucciones de cada proyecto.
+- **Krux** · Placas K210 · [Instalar con Krux-Installer](https://selfcustody.github.io/krux/getting-started/installing/from-gui/) · [Adaptación para ESP32-P4](https://github.com/kkdao/krux/tree/p4/port) *No oficial. Solo fondos de prueba.*
+- **Jade DIY** · Placas ESP32 y ESP32-S3 · [Elige una placa y móntala](https://github.com/Blockstream/Jade/tree/master/diy) · [Ejemplo de cableado](https://github.com/Blockstream/Jade/blob/master/diy/esp32-wrover-cam/README.md)
+- **SeedSigner** · Raspberry Pi Zero · [Lista de piezas e instalación](https://github.com/SeedSigner/seedsigner#shopping-list) · [Adaptación para ESP32-P4](https://github.com/kdmukai/seedsigner-micropython-builder) *Solo fondos de prueba.*
+- **ShieldSigner** · Raspberry Pi o Luckfox Pico · [Opciones de montaje](https://github.com/3rdIteration/seedsigner/blob/dev/docs/hardware.md) · [Lista de compra](https://github.com/3rdIteration/seedsigner/blob/dev/docs/shopping_list.md)
+- **Specter-DIY** · Placa discovery, ya no se vende · [Adaptación para ESP32-P4](https://github.com/sandman21vs/specter-diy/tree/esp32-p4-port) *No oficial. Solo fondos de prueba.*
+- **Satochip-DIY** · Javacard · [Guía ilustrada](../javacards/) · [Instalar el applet](https://github.com/3rdIteration/Satochip-DIY#flashing-applets-to-javacards)
+- **Kern** · Placas táctiles ESP32-P4 · [Flashear la Waveshare de 3,5″](#workshop)
+- **KISS Signer** · Placas táctiles ESP32-P4 · [Flashear la Waveshare de 3,5″](#workshop)
 
-- **Krux** — Identifica tu placa K210, verifica la versión e instálala con [Krux-Installer](https://selfcustody.github.io/krux/getting-started/installing/from-gui/).
-- **Jade DIY** — [Comprueba el modelo exacto de la placa](https://github.com/Blockstream/Jade/tree/master/diy) antes de conectar la pantalla. Mira el [ejemplo de la ESP32-WROVER-CAM](https://github.com/Blockstream/Jade/blob/master/diy/esp32-wrover-cam/README.md).
-- **SeedSigner** — [Monta la Raspberry Pi Zero, la cámara y la pantalla LCD HAT](https://seedsigner.com/hardware/). [Verifica la imagen, grábala en la microSD y arranca](https://github.com/SeedSigner/seedsigner#software-installation). La [adaptación experimental para ESP32-P4](#seedsigner) es distinta.
-- **ShieldSigner** — [Consulta las opciones de montaje](https://github.com/3rdIteration/seedsigner/blob/dev/docs/hardware.md) para Raspberry Pi o Luckfox Pico con pantalla, cámara y lector de tarjetas inteligentes.
-- **Specter-DIY** — [Conecta el lector de códigos, ajusta el puente de alimentación y monta la carcasa](https://github.com/cryptoadvance/specter-diy/blob/master/docs/assembly.md). [Instala el firmware de la STM32F469 Discovery](https://github.com/cryptoadvance/specter-diy/blob/master/docs/quickstart.md).
-- **Satochip-DIY** — Usa un lector de tarjetas para [instalar el applet de JavaCard](https://github.com/3rdIteration/Satochip-DIY#flashing-applets-to-javacards). Nuestra [guía ilustrada](../javacards/) usa una J3H145 en blanco.
-- **Kern** — Si tu Waveshare de 3,5 pulgadas está desbloqueada, [usa el instalador web](#kern).
-- **KISS Signer** — Confirma que el chip sea v1.x antes de [abrir el instalador](#kiss).
+### Flashear la placa Waveshare de 3,5 pulgadas
+
+Pon Kern, KISS Signer o SeedSigner en la placa del taller.
+
+- [Antes de empezar](#workshop)
+- [Kern](#kern) · [KISS Signer](#kiss) · [SeedSigner](#seedsigner)
+- [Pon la batería](#battery) · [Problemas y soluciones](#troubleshooting)
 
 ## 📟 Cada signer y sus placas
 
-[Empieza aquí](#builds) · [Waveshare 3.5″](#workshop)
-
 | Signer | Placas | Chip | ESP32-P4 |
 |---|---|---|---|
-| Krux | M5StickV, Maix Amigo, Maix Dock, Maix Cube, Yahboom, WonderMV, TZT, Embed Fire, WonderK PRO | K210 | En desarrollo |
+| Krux | M5StickV, Maix Amigo, Maix Dock, Maix Cube, Yahboom, WonderMV, TZT, Embed Fire, WonderK PRO | K210 | [Adaptación para ESP32-P4](https://github.com/kkdao/krux/tree/p4/port), Waveshare 3.5″ y Guition 4.3″, chips v1.x. No es del equipo de Krux. Solo fondos de prueba. |
 | Jade | TTGO T-Display, M5Stack, ESP32-CAM, placas Waveshare y más | ESP32, ESP32-S3 | |
-| SeedSigner | Raspberry Pi Zero | Raspberry Pi | [Adaptación experimental](#seedsigner) |
+| SeedSigner | Raspberry Pi Zero | Raspberry Pi | [Adaptación experimental](#seedsigner), Waveshare 4.3″, Guition 4.3″ y Waveshare 3.5″. Solo fondos de prueba. |
 | ShieldSigner | Raspberry Pi Zero, Luckfox Pico | Raspberry Pi, Rockchip | |
-| Specter-DIY | Placa discovery STM32F469 | STM32 | En desarrollo |
+| Specter-DIY | Placa discovery STM32F469, ya no se vende | STM32 | [Adaptación para ESP32-P4](https://github.com/sandman21vs/specter-diy/tree/esp32-p4-port), Waveshare 4.3″, chips v1.x y v3.x. No es del equipo de Specter. Solo fondos de prueba. |
 | Satochip-DIY | Javacard J3H145 o J3R180 | Tarjeta inteligente | |
-| Kern | Placas táctiles Waveshare ESP32-P4, Elecrow CrowPanel | ESP32-P4 | [Waveshare 3.5″ · v1.x / v3.x](#kern) |
+| Kern | Placas táctiles Waveshare ESP32-P4 y ESP32-P4-Pico, Elecrow CrowPanel, Guition de 4,3 pulgadas | ESP32-P4 | [Waveshare 3.5″ · v1.x / v3.x](#kern) |
 | KISS Signer | Guition de 4,3 pulgadas, Waveshare de 3,5 pulgadas, Guition de 7 pulgadas | ESP32-P4 | [Waveshare 3.5″ · v1.x](#kiss) |
 
 ## 💬 Código y chats de ayuda
@@ -44,11 +46,11 @@ cada signer está en la tabla de abajo.
 
 | Signer | Código | Telegram |
 |---|---|---|
-| Krux | [selfcustody/krux](https://github.com/selfcustody/krux) | [t.me/KruxDIY](https://t.me/KruxDIY) |
+| Krux | [selfcustody/krux](https://github.com/selfcustody/krux) · [ESP32-P4 · Adaptación no oficial](https://github.com/kkdao/krux/tree/p4/port) | [t.me/KruxDIY](https://t.me/KruxDIY) |
 | Jade | [Blockstream/Jade](https://github.com/Blockstream/Jade) | Varios empleados de Blockstream están en el [chat DIYbitcoin](https://t.me/DIYbitcoin) |
 | SeedSigner | [SeedSigner/seedsigner](https://github.com/SeedSigner/seedsigner) · [ESP32-P4 · Adaptación experimental](https://github.com/kdmukai/seedsigner-micropython-builder) | [Chat de SeedSigner](https://t.me/joinchat/GHNuc_nhNQjLPWsS) |
 | ShieldSigner | [3rdIteration/seedsigner](https://github.com/3rdIteration/seedsigner) | [Chat de ShieldSigner](https://t.me/+mp3CIjCQuk0yMjUx) |
-| Specter-DIY | [cryptoadvance/specter-diy](https://github.com/cryptoadvance/specter-diy) | [t.me/spectersupport](https://t.me/spectersupport) |
+| Specter-DIY | [cryptoadvance/specter-diy](https://github.com/cryptoadvance/specter-diy) · [ESP32-P4 · Adaptación no oficial](https://github.com/sandman21vs/specter-diy/tree/esp32-p4-port) | [Chat de Specter-DIY](https://t.me/+VEinVSYkW5TUl5Ai) |
 | Satochip-DIY | [3rdIteration/Satochip-DIY](https://github.com/3rdIteration/Satochip-DIY) | [Chat de Satochip_DIY](https://t.me/+mp3CIjCQuk0yMjUx) |
 | Kern | [odudex/Kern](https://github.com/odudex/Kern) | [t.me/kern_custody](https://t.me/kern_custody) |
 | KISS Signer | [DIYbitcoin/kiss-signer](https://github.com/DIYbitcoin/kiss-signer) | [t.me/KISS_signer](https://t.me/KISS_signer) |
@@ -83,14 +85,14 @@ venden.
 | Jade | [Guía de hardware DIY de Jade](https://github.com/Blockstream/Jade/tree/master/diy) |
 | SeedSigner | Raspberry Pi Zero: [lista de compra de SeedSigner](https://github.com/SeedSigner/seedsigner#shopping-list). ESP32-P4: [lista de placas con enlaces a tiendas](https://github.com/kdmukai/seedsigner-micropython-builder#readme) |
 | ShieldSigner | [Lista de compra de ShieldSigner](https://github.com/3rdIteration/seedsigner/blob/dev/docs/shopping_list.md) |
-| Specter-DIY | Placa discovery STM32F469: [guía de compra de Specter-DIY](https://github.com/cryptoadvance/specter-diy/blob/master/docs/shopping.md). ESP32-P4: por anunciar |
+| Specter-DIY | La placa discovery STM32F469 ya no se vende. Adaptación para ESP32-P4: la [placa Waveshare de 4,3 pulgadas](https://www.waveshare.com/esp32-p4-wifi6-touch-lcd-4.3.htm) |
 | Satochip-DIY | [Dónde comprar Satochip-DIY](https://github.com/3rdIteration/Satochip-DIY#where-to-buy) |
 | Kern | [Lista de hardware de Kern](https://github.com/odudex/Kern#hardware), con un enlace a una tienda para cada placa |
 | KISS Signer | Waveshare de 3,5 pulgadas: [la tienda de Waveshare](https://www.waveshare.com/esp32-p4-wifi6-touch-lcd-3.5.htm) o un [distribuidor de Waveshare](https://www.waveshare.com/distributors) en tu país. Guition de 4,3 y de 7 pulgadas: busca en AliExpress [JC4880P443C](https://www.aliexpress.com/w/wholesale-JC4880P443C.html) o [JC1060P470C](https://www.aliexpress.com/w/wholesale-JC1060P470C.html), o en el Amazon de tu país los mismos números de modelo |
 
-## 🛠️ Taller: placa Waveshare de 3,5 pulgadas
-
 <a id="workshop"></a>
+
+## 🛠️ Taller: placa Waveshare de 3,5 pulgadas
 
 Un signer (firmador) es un pequeño dispositivo sin conexión que guarda tus
 claves de bitcoin y firma transacciones, así tus claves nunca tocan un
