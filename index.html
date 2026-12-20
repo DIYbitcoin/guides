@@ -199,11 +199,13 @@ main.docs{padding-top:20px}
 .docs-pager a{max-width:none}
 }
 @media (prefers-reduced-motion:reduce){.rail-chev{transition:none}}
-</style></head>
+</style>
+<link rel="stylesheet" href="media/guides.css?v=1"></head>
 <body><nav id="nav"></nav><main id="out"></main>
 <script src="board.js?v=7"></script>
 <script src="motion.js?v=5"></script>
 <script src="scenes.js?v=9"></script>
+<script src="media/guides.js?v=2"></script>
 <script>
 const q = new URLSearchParams(location.search);
 /* The signers list is now the start of the DIY signers guide. */
@@ -324,7 +326,7 @@ const ICONS = {
 const GROUPS = {
   javacards: [[1, 'book', 'start'], [3, 'download', 'install'], [7, 'power', 'setup'], [10, 'compass', 'more']],
   signers: [[1, null, 'home'], [2, null, 'tables'], [6, null, 'flash'], [7, null, 'kern', 'track'], [8, null, 'kiss', 'track'], [9, null, 'seedsigner', 'track'], [13, null, 'more']],
-  nodes: [[1, 'book', 'understand'], [6, 'box', 'odroid'], [14, 'chain', 'core'], [17, 'bolt', 'electrs'], [24, 'compass', 'more']],
+  nodes: [[1, 'book', 'understand'], [5, 'box', 'MiniBolt'], [6, 'box', 'odroid'], [14, 'chain', 'core'], [17, 'bolt', 'electrs'], [24, 'compass', 'more']],
 };
 /* A guide can fold its groups into a few named sections, the only things
    its sidebar shows until one is opened: [first topic, name]. A group that
@@ -421,6 +423,16 @@ function docsLayout(md, L) {
       if (prev && prev.group.sec !== t.group.sec) prev = t.group.sec ? topics[0] : null;
       if (next && next.group.sec !== t.group.sec) next = null;
       picks = [];
+    }
+    // The two node installations branch after hardware selection. MiniBolt
+    // continues in its own upstream documentation after the first SSH login.
+    if (page === 'nodes') {
+      if (t.id === 't4') {
+        picks = [[topics[4], 'MiniBolt'], [topics[5], 'ODROID-M1']];
+        next = null;
+      }
+      if (t.id === 't5') next = null;
+      if (t.id === 't6') prev = topics[3];
     }
     const nextLink = (to, name) => `<a class="pager-next" href="#${to.id}"><span>${label('next', L)}</span><strong>${name}</strong></a>`;
     const pager = !prev && !next && !picks.length ? '' : `<div class="docs-pager${picks.length ? ' picks' : ''}">` +
@@ -600,9 +612,10 @@ function showTopic(hash, opened) {
   if (!el && /^t\d+-\d+$/.test(hash || '')) el = document.getElementById(hash.split('-')[0]);
   const target = (el && el.closest('.topic')) || sections[0];
   sections.forEach(s => { s.hidden = s !== target; });
+  const hasGuide = window.BuildGuides?.(target, page, lang, LANGS, T[lang] || T.en);
   /* Each sidebar section opens with a picture of what it is about; pages
      without sections get one per topic. */
-  if (window.Scenes && !target.querySelector(':scope > .scene')) {
+  if (!hasGuide && window.Scenes && !target.querySelector(':scope > .scene')) {
     const grp = GROUPS[page] && GROUPS[page].find(g => g[0] === +target.id.slice(1));
     /* The node hardware section shows a generic board, not the one the guide uses. */
     const key = GROUPS[page] ? grp && `${page}-${grp[2] === 'odroid' ? 'hardware' : grp[2]}` : `${page}-${target.id}`;

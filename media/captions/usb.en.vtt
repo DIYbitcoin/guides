@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.500
+Flashing erases the device. Use only an empty board for practice.
+
+00:00:07.500 --> 00:00:15.000
+Find the two USB-C ports. Look for the one marked UART.
+
+00:00:15.000 --> 00:00:22.500
+Use a USB-C to USB-C data cable. A charge-only cable won’t work.
+
+00:00:22.500 --> 00:00:30.000
+Plug the cable into UART and connect the other end to your computer.
+
+00:00:30.000 --> 00:00:37.500
+In Chrome or Brave, open the KISS Signer installer linked in this guide.
+
+00:00:37.500 --> 00:00:45.000
+For a v1.x chip, select “Waveshare 3.5in”. Stop if unsure of your chip version.
+
+00:00:45.000 --> 00:00:52.500
+Read the erase warning. Tick the box only if the keys control no funds.
+
+00:00:52.500 --> 00:01:00.000
+Stop at “Connect and install”. Check the selected board before continuing in the guide.
+

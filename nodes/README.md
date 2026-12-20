@@ -60,29 +60,73 @@ Options:
 - **ODROID-M1:** ARM, with an internal slot for the SSD
 - **Thin client (30 to 100 €):** Fujitsu Futro S920, HP t620
 
-For the operating system use **Debian 13**, a long term support Linux
-with years of updates.
+For a custom setup, Debian 13 is one option. Use Ubuntu Server 22.04.5 LTS for [MiniBolt](#minibolt) and Debian 12 for the [ODROID-M1](#odroid).
+
 Update all packages, install `tor` and `ssh` to look after the node
 remotely, and a UPS (backup battery) is recommended.
 
 <a id="minibolt"></a>
 
-## 🧱 Another option: MiniBolt
+## 🧱 MiniBolt · Install Ubuntu Server
 
-- [MiniBolt](https://minibolt.minibolt.info/): build a node on a mini PC
-  with an Intel or AMD processor from about 2010 onwards.
+Use a **prebuilt 64-bit Intel or AMD mini PC** with one empty SSD dedicated to the node (2 TB recommended). No assembly is needed. Allow at least 2 GB of RAM for Bitcoin alone, or 4 GB or more for Lightning and extras. Have an Ethernet cable, a monitor, a keyboard and a spare USB drive of at least 4 GB ready. Check [MiniBolt’s hardware requirements](https://github.com/minibolt-guide/minibolt/blob/main/index-1/preparations.md#hardware-requirements).
+
+[MiniBolt](https://minibolt.minibolt.info/) uses **Ubuntu Server 22.04.5 LTS (amd64)** for this setup. Skip the general Debian instructions and the ODROID-M1 steps. The example screens come from a MiniBolt virtual machine. Your menus and disk names may differ.
+
+### 1. Create the USB installer
+
+1. On your usual computer, download `ubuntu-22.04.5-live-server-amd64.iso` from [Ubuntu](https://releases.ubuntu.com/22.04.5/). Follow [Ubuntu’s verification instructions](https://ubuntu.com/tutorials/how-to-verify-ubuntu) for that file. Stop if verification fails.
+2. Back up the USB drive. Open [balenaEtcher](https://etcher.balena.io/), choose **Flash from file** and select the ISO you verified.
+3. Click **Select target**. Check the USB drive’s name and capacity. **Flashing erases the selected drive.** If you’re sure it’s the spare USB drive, click **Flash!** Wait for validation to finish, then eject it.
+
+### 2. Boot the mini PC from USB
+
+1. With the mini PC off, connect the keyboard and monitor. Connect the mini PC to your router by Ethernet. Insert the USB drive.
+2. Turn it on and open the one-time boot menu. The key varies by model, often **F12** or **Esc**. Choose the USB drive for this boot only.
+3. Select **Try or Install Ubuntu Server** and press **Enter**.
+
+### 3. Install Ubuntu Server
+
+1. Choose your language and keyboard layout. Keep **Ubuntu Server** selected. Use the arrow keys to move, **Space** to tick boxes and **Enter** to confirm.
+2. Use wired Ethernet with automatic addressing (DHCP). Write down the local IP address assigned by your router. Keep the default proxy and mirror settings unless your network requires changes.
+
+   <img loading="lazy" src="../media/extra/network.webp" width="664" height="214" alt="Ubuntu shows a wired connection with the example DHCP address 192.168.1.105/24.">
+
+3. **Back up anything you need first. Installing erases the whole SSD.** Check its model and capacity. Stop if you see more than one internal disk, the SSD isn’t empty or you’re unsure which disk to use.
+4. For the single dedicated SSD, choose **Use an entire disk**. Uncheck **Set up this disk as an LVM group**. Review the disk again before choosing **Done** and **Continue**.
+
+   The 10 GB VBOX_HARDDISK is only an example from the virtual machine. Check the name and capacity of your own SSD.
+
+   <img loading="lazy" src="../media/extra/storage.webp" width="664" height="330" alt="The entire virtual disk is selected and the LVM box is unchecked.">
+
+5. Skip Ubuntu Pro if offered. Enter `temp` for your name and username, `minibolt` for the server name and a strong, unique password. Select **Install OpenSSH server**. Skip extra software.
+
+   <img loading="lazy" src="../media/extra/openssh.webp" width="664" height="264" alt="Install OpenSSH server is checked on the SSH Setup screen.">
+
+6. When installation finishes, choose **Reboot Now**. Remove the USB drive when prompted and press **Enter**.
+
+### 4. Connect with SSH
+
+1. On the mini PC, log in as `temp`. Run `hostname -I` to check its current local IP address.
+2. On another computer on the same network, open a terminal. Replace the example address with the mini PC’s address and run:
+
+   ```bash
+   ssh temp@192.168.1.105
+   ```
+
+3. If SSH shows an **ED25519** fingerprint, run this on the mini PC itself:
+
+   ```bash
+   ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
+   ```
+
+4. Compare the full `SHA256:` fingerprints. Stop if they differ or you can’t verify the key type. Only if they match, type `yes` on the other computer and enter the password you set. You should see a prompt starting with `temp@minibolt`.
+
+### 5. Continue with MiniBolt
+
+Ubuntu is ready. You still need to set up the Bitcoin node. Follow MiniBolt’s [configuration](https://github.com/minibolt-guide/minibolt/blob/main/index-1/configuration.md), [security](https://github.com/minibolt-guide/minibolt/blob/main/index-1/security.md) and [Bitcoin Core](https://github.com/minibolt-guide/minibolt/blob/main/bitcoin/bitcoin/bitcoin-core.md) guides in order to finish setup and start syncing.
 
 💬 Found in the Malaga 2140 Telegram chat.
-
-MiniBolt's own [hardware requirements](https://github.com/minibolt-guide/minibolt/blob/main/index-1/preparations.md#hardware-requirements)
-ask for:
-
-- CPU: "Intel/AMD processor (2010+ gen)"
-- RAM: "2+ GB RAM (only Bitcoin), 4+ GB RAM is recommended (Bitcoin +
-  Lightning + bonus)"
-- Storage: "SSD SATA/NVMe 2+ TB is recommended"
-- A USB pen drive or SD card of "4+ GB" to install from
-- A temporary monitor or TV and a USB or PS2 keyboard for the first setup
 
 <a id="odroid"></a>
 
@@ -97,11 +141,17 @@ ask for:
 - Monitor with an HDMI cable
 - USB mouse and keyboard
 
+<a id="odroid-assembly"></a>
+
 ## 🔩 Step 1: put it together
 
-1. Fit the NVMe SSD into the ODROID-M1.
-2. Plug in all the cables: mouse and keyboard, monitor, Ethernet cable.
-3. Plug in the power cable to turn the ODROID-M1 on.
+1. Disconnect power. Use an M.2 2280 NVMe SSD. M.2 SATA drives won’t work.
+2. Find the M.2 socket and the screw at the opposite end. Remove the screw if fitted.
+3. Hold the drive by its edges. Align the notch with the ridge in the socket. Slide the drive into the socket at a slight angle. Don’t force it.
+4. Lower the free end onto the mounting post and gently tighten the screw. Check that the SSD is level and secure before connecting any cables.
+5. Connect the keyboard and mouse to the USB ports. Connect the monitor to HDMI and select that input on the monitor.
+6. Plug an Ethernet cable into the network port and connect the other end to your router.
+7. Connect the ODROID-M1 power supply to the DC jack last. Look for Petitboot on the monitor. If the screen stays blank, check power and the HDMI input.
 
 ## 🐧 Step 2: download Debian 12
 

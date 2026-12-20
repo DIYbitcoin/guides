@@ -3,18 +3,37 @@
 每一个开源 DIY 签名器：它能运行在哪些开发板上、代码放在哪里、去哪里提问、怎样先试用，
 以及去哪里买它的开发板。
 
+<a id="builds"></a>
+
+### 从这里开始
+
+手上有 Waveshare 3.5 英寸开发板？刷机前先[确认已安装的签名器](#workshop)。另有[电池安装指南](#battery)。
+
+选择你要制作的设备。外部链接会打开各项目自己的操作指南。
+
+- **Krux** — 确认 K210 开发板的型号，验证发布文件，再用 [Krux-Installer](https://selfcustody.github.io/krux/getting-started/installing/from-gui/) 安装。
+- **Jade DIY** — 接线前先[核对开发板的具体型号](https://github.com/Blockstream/Jade/tree/master/diy)，再参考 [ESP32-WROVER-CAM 接线示例](https://github.com/Blockstream/Jade/blob/master/diy/esp32-wrover-cam/README.md)连接显示屏。
+- **SeedSigner** — [组装 Raspberry Pi Zero、摄像头和 LCD HAT](https://seedsigner.com/hardware/)，然后[验证镜像、写入 microSD 卡并启动](https://github.com/SeedSigner/seedsigner#software-installation)。[ESP32-P4 实验版](#seedsigner)另有安装步骤。
+- **ShieldSigner** — 查看 Raspberry Pi 或 Luckfox Pico 搭配显示屏、摄像头和智能卡读卡器的[组装方案](https://github.com/3rdIteration/seedsigner/blob/dev/docs/hardware.md)。
+- **Specter-DIY** — [连接扫码器、设置电源跳线并装好外壳](https://github.com/cryptoadvance/specter-diy/blob/master/docs/assembly.md)，再[安装 STM32F469 Discovery 固件](https://github.com/cryptoadvance/specter-diy/blob/master/docs/quickstart.md)。
+- **Satochip-DIY** — 用读卡器[安装 JavaCard 小程序](https://github.com/3rdIteration/Satochip-DIY#flashing-applets-to-javacards)。[本站图文指南](../javacards/)使用空白的 J3H145 卡。
+- **Kern** — 在未锁定的 Waveshare 3.5 英寸开发板上[使用网页刷机工具](#kern)。
+- **KISS Signer** — 确认芯片为 v1.x 后，再[打开安装工具](#kiss)。
+
 ## 📟 每个签名器和它的开发板
+
+[从这里开始](#builds) · [Waveshare 3.5″](#workshop)
 
 | 签名器 | 开发板 | 芯片 | ESP32-P4 |
 |---|---|---|---|
 | Krux | M5StickV、Maix Amigo、Maix Dock、Maix Cube、Yahboom、WonderMV、TZT、Embed Fire、WonderK PRO | K210 | 开发中 |
 | Jade | TTGO T-Display、M5Stack、ESP32-CAM、Waveshare 开发板等 | ESP32、ESP32-S3 | |
-| SeedSigner | Raspberry Pi Zero | Raspberry Pi | 能用，尚未发布 |
+| SeedSigner | Raspberry Pi Zero | Raspberry Pi | [实验性移植版](#seedsigner) |
 | ShieldSigner | Raspberry Pi Zero、Luckfox Pico | Raspberry Pi、Rockchip | |
 | Specter-DIY | STM32F469 Discovery 开发板 | STM32 | 开发中 |
 | Satochip-DIY | J3H145 或 J3R180 javacard | 智能卡 | |
-| Kern | Waveshare ESP32-P4 触摸屏开发板、Elecrow CrowPanel | ESP32-P4 | 现在就能运行 |
-| KISS Signer | Guition 4.3 英寸、Waveshare 3.5 英寸、Guition 7 英寸 | ESP32-P4 | 现在就能运行 |
+| Kern | Waveshare ESP32-P4 触摸屏开发板、Elecrow CrowPanel | ESP32-P4 | [Waveshare 3.5″ · v1.x / v3.x](#kern) |
+| KISS Signer | Guition 4.3 英寸、Waveshare 3.5 英寸、Guition 7 英寸 | ESP32-P4 | [Waveshare 3.5″ · v1.x](#kiss) |
 
 ## 💬 代码和交流群
 
@@ -25,7 +44,7 @@
 |---|---|---|
 | Krux | [selfcustody/krux](https://github.com/selfcustody/krux) | [t.me/KruxDIY](https://t.me/KruxDIY) |
 | Jade | [Blockstream/Jade](https://github.com/Blockstream/Jade) | 有几位 Blockstream 员工在 [DIYbitcoin 群](https://t.me/DIYbitcoin)里 |
-| SeedSigner | [SeedSigner/seedsigner](https://github.com/SeedSigner/seedsigner) | [SeedSigner 群](https://t.me/joinchat/GHNuc_nhNQjLPWsS) |
+| SeedSigner | [SeedSigner/seedsigner](https://github.com/SeedSigner/seedsigner) · [ESP32-P4 · 实验性移植版](https://github.com/kdmukai/seedsigner-micropython-builder) | [SeedSigner 群](https://t.me/joinchat/GHNuc_nhNQjLPWsS) |
 | ShieldSigner | [3rdIteration/seedsigner](https://github.com/3rdIteration/seedsigner) | [ShieldSigner 群](https://t.me/+mp3CIjCQuk0yMjUx) |
 | Specter-DIY | [cryptoadvance/specter-diy](https://github.com/cryptoadvance/specter-diy) | [t.me/spectersupport](https://t.me/spectersupport) |
 | Satochip-DIY | [3rdIteration/Satochip-DIY](https://github.com/3rdIteration/Satochip-DIY) | [Satochip_DIY 群](https://t.me/+mp3CIjCQuk0yMjUx) |
@@ -66,6 +85,8 @@
 
 ## 🛠️ 工作坊：Waveshare 3.5 英寸开发板
 
+<a id="workshop"></a>
+
 签名器是一种不联网的小设备，用来保存你的比特币密钥并签署交易，这样你的密钥永远不会接触电脑或手机。本指南会把一个开源签名器安装（也就是“刷写”）到
 [Waveshare ESP32-P4-WIFI6-Touch-LCD-3.5](https://www.waveshare.com/esp32-p4-wifi6-touch-lcd-3.5.htm)
 上，这是一块带摄像头和 microSD 卡槽的 3.5 英寸触摸屏开发板。不需要焊接。
@@ -73,7 +94,9 @@
 📷 **使用方式**：签名器永远不联网。你用它的摄像头扫描二维码，把它和
 Sparrow 这类钱包应用配对，签署交易也是用同样的方式。
 
-⚠️ **这三个签名器在这块开发板上都还是早期版本。只能用练习用的助记词和 testnet（没有价值的练习用比特币），或者极少的金额，绝对不要用你真正的积蓄。**
+⚠️ **在工作坊领到开发板后，先开机确认已安装的固件，再决定是否重刷。** 每块板子上预装的固件可能不同。如果已经装好了你想用的应用，就不用重刷。无法确认时，请停下来问工作坊的指导人员。
+
+重新刷写会替换原有固件，也可能清除已保存的数据。只使用练习用助记词和测试网，切勿使用真实密钥或资金。
 
 ### 🧰 你需要准备
 
@@ -83,15 +106,17 @@ Sparrow 这类钱包应用配对，签署交易也是用同样的方式。
 
 ### 👉 选择你的签名器
 
-每一个都是一条完整的路线，从插上开发板一直到签名器的第一个画面。只跟着你选的那一个做。
+先看开机画面。画面可以帮助辨认应用，但不能证明固件的真伪，也不能说明芯片版本。要换固件时，只选下面一种方法。
 
-- 🌐 **[Kern](#kern)**：最简单。在 Chrome 或 Brave 里点几下就能刷写。
-- 🌐 **[KISS Signer](#kiss)**：也是在 Chrome 或 Brave 里刷写。
-- 💻 **[SeedSigner](#seedsigner)**：在终端里输入几条命令来刷写。一共四个短页面。
+- **[Kern](#kern)** 会先显示 Kern 标志，可能接着要求输入 PIN 或显示 **Kern is R&D**，随后进入 **KERN** 菜单。这里使用供研究用的 CI 构建，适用于未锁定的 v1.x 和 v3.x 开发板。
+- **[KISS Signer](#kiss)** 开机时用 **FRUIT ISLAND** 游戏掩饰签名功能。在游戏菜单上用手指写出 **KISS**。这里的发行版**仅适用于 v1.x**。v3.x 另有未签名的测试版。
+- **[SeedSigner](#seedsigner)** 显示标志后会出现 **Scan / Seeds / Tools / Settings** 菜单。3.5 英寸版是实验性移植版，与 Raspberry Pi 官方版分开开发。
 
 <a id="kern"></a>
 
 ## 🌐 Kern
+
+⚠️ 这里的 **Latest CI Build** 是研究用版本，适用于未被 Secure Boot 锁定的 v1.x 和 v3.x 开发板。如果已锁定，请停下。若打算切换固件，请勿启用 **Secure Boot** 锁定，一旦锁定就无法撤销。
 
 需要 **Chrome** 或 **Brave**。Safari 和 Firefox 不能刷写。
 
@@ -130,7 +155,7 @@ Sparrow 这类钱包应用配对，签署交易也是用同样的方式。
 
 </details>
 
-📦 官方的 [Kern 发布版](https://github.com/odudex/Kern/releases)只支持 **v1.x** 芯片，所以请用网页刷写工具。
+📦 [Kern 0.0.23 预发布版](https://github.com/odudex/Kern/releases)同时提供 3.5 英寸开发板的 v1.x 和 v3.x 版本，与上面选择的 CI 构建不同。
 
 下一步：[🔋 安装电池](#battery)；如果出了问题，看[🩺 故障排除](#troubleshooting)。
 
@@ -140,13 +165,15 @@ Sparrow 这类钱包应用配对，签署交易也是用同样的方式。
 
 需要 **Chrome** 或 **Brave**。Safari 和 Firefox 不能刷写。
 
-1. 把 USB-C 线插到开发板上标有 **UART** 的接口，另一头插到电脑上。
+1. 使用两端都是 USB-C 的数据线。把一端插入开发板上标有 **UART** 的接口，另一端连接电脑。仅支持充电的线不能用。
 
    🐧 **在 Linux 上**，先做下面的 [Linux 步骤](#linux-kiss)。
 
+   ⚠️ 这个发行版仅适用于 **v1.x** 芯片。请先[查看芯片版本](#ss-chip)，然后回到本页。如果芯片是 v3.x，或你不确定版本，请停在这里，不要擦除数据或刷写固件。
+
 2. 打开 [KISS Signer 安装页面](https://diybitcoin.github.io/kiss-signer/)。
 3. 在 **Which board is it?** 下面选 **Waveshare 3.5in**。
-4. 勾选 **This erases the device. I'm starting with keys that hold nothing.**
+4. 安装会清除设备上的所有数据。请只用空白的练习板，并且只有在确认这些密钥没有管理任何资金后，才能勾选 **This erases the device. I'm starting with keys that hold nothing.**
 5. 点 **Connect and install**。会弹出一个小窗口：在里面选你的开发板（🍎 名字里有 `usbmodem`，🐧 有 `ttyACM`，🪟 有 `COM`），然后点 **连接**。
 6. 在下一个窗口里点 **Install KISS Signer (Waveshare 3.5in)**。勾选 **Erase device**，点 **Next**，再点 **Install**。等待，不要拔线。
 
@@ -156,9 +183,9 @@ Sparrow 这类钱包应用配对，签署交易也是用同样的方式。
 
    ✅ 开发板会启动到 **FRUIT ISLAND**，这是 KISS Signer 首先显示的游戏。🎉
 
-8. 屏幕一直是黑的？说明你的开发板是较新的 **v3.x** 芯片，而这个版本是给 v1.x 的。请用[测试安装页面](https://diybitcoin.github.io/kiss-signer/test/)重新刷写：在 **1. Your board** 下面选你的开发板，然后点 **Connect and install**。它会读取你的芯片并选出适合的版本。
+8. 如果屏幕一直是黑的，请停下来，不要重新刷写。仅凭黑屏无法判断芯片版本。请[核对芯片版本](#ss-chip)，并参阅[故障排除](#troubleshooting)。
 
-   ⚠️ 测试安装页面里是没有签名的测试版本，还没有在真正的 v3.x 开发板上试过。
+   ⚠️ 另有未签名的 **v3.x** 测试版，本指南不使用该版本。
 
 <details id="linux-kiss">
 <summary><b>🐧 Linux 步骤：让浏览器能和开发板通信</b></summary>
@@ -172,7 +199,7 @@ Sparrow 这类钱包应用配对，签署交易也是用同样的方式。
 
    🔒 它会要你输入电脑的密码。输入时什么都不显示，这是正常的，直接输入然后按 **Enter**。
 
-3. **注销电脑再重新登录**，然后回到上面的第 2 步。
+3. **注销电脑再重新登录**，然后[检查芯片版本](#ss-chip)。确认是 **v1.x** 后再回到上面的第 2 步。
 
 </details>
 
@@ -180,9 +207,9 @@ Sparrow 这类钱包应用配对，签署交易也是用同样的方式。
 
 <a id="seedsigner"></a>
 
-## 💻 SeedSigner 1：准备好你的电脑
+## 💻 SeedSigner 1（实验版）：准备好你的电脑
 
-这块开发板上的 SeedSigner 是 Keith（kdmukai）做的早期版本。你要在**终端**里用芯片厂商的工具 `esptool` 输入命令来刷写。下面每条命令都有一个**复制**按钮：复制，粘贴到终端里，按 **Enter**。
+这块 3.5 英寸开发板使用 Keith 的 [kdmukai/seedsigner-micropython-builder](https://github.com/kdmukai/seedsigner-micropython-builder) 项目提供的实验性 MicroPython 移植版，与 Raspberry Pi 官方版不同。仅使用测试数据。刷写时，在**终端**里使用芯片厂商的工具 `esptool`。点击每条命令的**复制**按钮，把命令粘贴到终端，再按 **Enter**。
 
 <details>
 <summary><b>🍎 我用的是 Mac</b></summary>
@@ -320,9 +347,9 @@ py -m esptool version
 
 <a id="ss-download"></a>
 
-## 💻 SeedSigner 3：下载适合你芯片的版本
+## 💻 SeedSigner 3（实验版）：下载适合你芯片的版本
 
-**只用适合你芯片的版本**（在 SeedSigner 2 里查到的）。另一个启动不了。
+只使用与[第 2 步](#ss-chip)查到的芯片版本匹配的实验版。**v1.x** 用 DIYbitcoin 提供的触摸修复版，**v3.x** 用 kdmukai 的构建工具在 GitHub Actions 中生成的文件。不确定芯片版本时，请停下。
 
 <details open>
 <summary><b>1️⃣ 我的芯片是 v1.x</b></summary>
@@ -344,7 +371,7 @@ zip 的 SHA256：
 Keith 的版本是在 GitHub 上构建的，下载需要一个免费的 GitHub 账号。
 
 1. 在 [github.com/login](https://github.com/login) 登录，或者先在那里注册一个账号。
-2. 打开 [SeedSigner 的最新构建](https://github.com/kdmukai/seedsigner-micropython-builder/actions/workflows/build-firmware.yml?query=branch%3Amain+is%3Asuccess)。
+2. 打开 [kdmukai 的实验版构建](https://github.com/kdmukai/seedsigner-micropython-builder/actions/workflows/build-firmware.yml?query=branch%3Amain+is%3Asuccess)。
 3. 点列表**最上面**的那一个构建，它是最新的。
 4. 往下滚到 **Artifacts**，点 **flashable-dist-waveshare-esp32-p4-35**，把它下载到你的**下载**文件夹。
 
@@ -408,13 +435,14 @@ Keith 的版本是在 GitHub 上构建的，下载需要一个免费的 GitHub �
 
 ## 🔋 安装电池
 
-开发板附带一块小电池和一把小螺丝刀，这样不接线也能用。
+带外壳的 Waveshare 3.5 英寸型号需要配套的 3.7 V 电池和一把小螺丝刀。照片右下角是电池插座。
 
-1. 用指甲撬开外壳背面的四个小盖子，螺丝就在下面。
-2. 用螺丝刀拧下四颗螺丝，把外壳后盖拿下来。
-3. 把电池插头插到开发板右下角的电池插座上。它只能朝一个方向插进去，插不进去就翻过来。不要硬插。
-4. ✅ 电源按钮旁边应该会亮起一个绿灯。
-5. 把外壳后盖装回去并拧紧螺丝。装着电池时外壳也能正常合上。
+1. 关闭开发板电源，拔掉 USB 线。取下背面的四个螺丝盖。
+2. 拧下四颗螺丝，轻轻抬起后盖。扬声器的连线还接着，别拉扯。
+3. 找到电路板角落的电池插座。不要拔动扬声器插头。
+4. 将随附电池的插头对准插座，轻轻按入。不要硬塞。
+5. 确认插头已完全插入。把两组线整理好，避免被外壳边缘夹住。
+6. 装回后盖并拧紧螺丝。按下 PWR 键，确认屏幕亮起。
 
 ![打开外壳、插好电池的 Waveshare 3.5 英寸开发板](images/battery.jpg)
 
@@ -440,5 +468,5 @@ Keith 的版本是在 GitHub 上构建的，下载需要一个免费的 GitHub �
 ## 🙏 致谢
 
 - [Kern](https://github.com/odudex/Kern)：odudex
-- [SeedSigner](https://github.com/kdmukai/seedsigner-micropython-builder)：kdmukai
+- [SeedSigner · 实验性移植版 (ESP32-P4)](https://github.com/kdmukai/seedsigner-micropython-builder)：kdmukai
 - [KISS Signer](https://github.com/DIYbitcoin/kiss-signer)：DIYbitcoin

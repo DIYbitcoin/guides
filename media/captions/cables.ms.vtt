@@ -1,0 +1,20 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.500
+Biarkan kabel kuasa tercabut semasa menyambungkan kabel lain.
+
+00:00:07.500 --> 00:00:15.000
+Sambungkan papan kekunci dan tetikus ke port USB.
+
+00:00:15.000 --> 00:00:22.500
+Sambungkan monitor ke port HDMI. Pilih input HDMI yang sepadan pada monitor.
+
+00:00:22.500 --> 00:00:30.000
+Sambungkan satu hujung kabel Ethernet ke port rangkaian dan hujung yang satu lagi ke penghala.
+
+00:00:30.000 --> 00:00:37.500
+Akhir sekali, sambungkan penyesuai kuasa ODROID-M1 ke bicu DC.
+
+00:00:37.500 --> 00:00:45.000
+Pastikan Petitboot muncul pada monitor. Jika skrin kekal kosong, semak bekalan kuasa dan input HDMI.
+

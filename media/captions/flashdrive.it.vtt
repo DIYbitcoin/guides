@@ -1,0 +1,20 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.500
+Sul computer che usi di solito, scarica la ISO di Ubuntu Server 22.04.5 LTS per amd64.
+
+00:00:07.500 --> 00:00:15.000
+Prima di scrivere la ISO, verificala seguendo le istruzioni di Ubuntu.
+
+00:00:15.000 --> 00:00:22.500
+In balenaEtcher, fai clic su “Flash from file” e seleziona quella ISO.
+
+00:00:22.500 --> 00:00:30.000
+Inserisci una chiavetta USB da almeno 4 GB che puoi svuotare. Tutti i dati verranno cancellati.
+
+00:00:30.000 --> 00:00:37.500
+Fai clic su “Select target”. Controlla nome e capacità della chiavetta. Non scegliere mai il disco di backup.
+
+00:00:37.500 --> 00:00:45.000
+Fai clic su “Flash!” e attendi la fine della verifica prima di espellere la chiavetta.
+

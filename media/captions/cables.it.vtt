@@ -1,0 +1,20 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.500
+Lascia scollegato il cavo di alimentazione mentre colleghi gli altri cavi.
+
+00:00:07.500 --> 00:00:15.000
+Collega la tastiera e il mouse alle porte USB.
+
+00:00:15.000 --> 00:00:22.500
+Collega il monitor alla porta HDMI e seleziona quell’ingresso sul monitor.
+
+00:00:22.500 --> 00:00:30.000
+Collega un’estremità del cavo Ethernet alla porta di rete e l’altra al router.
+
+00:00:30.000 --> 00:00:37.500
+Per ultimo, collega l’alimentatore dell’ODROID-M1 alla presa DC.
+
+00:00:37.500 --> 00:00:45.000
+Sul monitor dovrebbe apparire Petitboot. Se resta nero, controlla l’alimentazione e l’ingresso HDMI.
+

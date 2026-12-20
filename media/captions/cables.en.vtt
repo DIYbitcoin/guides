@@ -1,0 +1,20 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.500
+Leave the power cable unplugged while you connect the other cables.
+
+00:00:07.500 --> 00:00:15.000
+Connect the keyboard and mouse to the USB ports.
+
+00:00:15.000 --> 00:00:22.500
+Connect the monitor to HDMI and select that input on the monitor.
+
+00:00:22.500 --> 00:00:30.000
+Plug an Ethernet cable into the network port and connect the other end to your router.
+
+00:00:30.000 --> 00:00:37.500
+Connect the ODROID-M1 power supply to the DC jack last.
+
+00:00:37.500 --> 00:00:45.000
+Look for Petitboot on the monitor. If the screen stays blank, check power and the HDMI input.
+

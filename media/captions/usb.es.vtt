@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.500
+El flasheo borra el contenido del dispositivo. Usa solo una placa vacía de prueba.
+
+00:00:07.500 --> 00:00:15.000
+Localiza los dos puertos USB-C. Busca el que lleva la marca UART.
+
+00:00:15.000 --> 00:00:22.500
+Usa un cable de datos USB-C a USB-C. Un cable solo de carga no sirve.
+
+00:00:22.500 --> 00:00:30.000
+Enchufa el cable al puerto UART y conecta el otro extremo al ordenador.
+
+00:00:30.000 --> 00:00:37.500
+En Chrome o Brave, abre el instalador de KISS Signer desde el enlace de esta guía.
+
+00:00:37.500 --> 00:00:45.000
+Para un chip v1.x, elige «Waveshare 3.5in». Si no sabes la versión del chip, detente.
+
+00:00:45.000 --> 00:00:52.500
+Lee el aviso de borrado. Marca la casilla solo si las claves no controlan ningún fondo.
+
+00:00:52.500 --> 00:01:00.000
+Detente en «Connect and install». Verifica la placa seleccionada antes de seguir con la guía.
+

@@ -1,0 +1,20 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.500
+Usa solo una Waveshare da 3.5″ vuota e sbloccata e dati di prova.
+
+00:00:07.500 --> 00:00:15.000
+Collega un cavo dati USB-C alla porta UART e poi al computer.
+
+00:00:15.000 --> 00:00:22.500
+Apri lo strumento web di Kern per il flash. “Latest CI Build” è una versione sperimentale.
+
+00:00:22.500 --> 00:00:30.000
+Apri “Board”. Potrebbe essere preselezionato un altro modello.
+
+00:00:30.000 --> 00:00:37.500
+Scegli “Waveshare ESP32-P4 3.5″ (320×480 SPI)”.
+
+00:00:37.500 --> 00:00:45.000
+Fermati prima di fare clic su “Connect”. Se Secure Boot è attivo, non usare una build CI.
+

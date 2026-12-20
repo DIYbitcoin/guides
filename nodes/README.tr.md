@@ -61,30 +61,74 @@ Seçenekler:
 - **ODROID-M1:** ARM, SSD için dahili yuvası var
 - **İnce istemci (30 ile 100 € arası):** Fujitsu Futro S920, HP t620
 
-İşletim sistemi olarak yıllarca desteklenen uzun süreli destekli bir
-Linux olan **Debian 13**'ü kullan. Tüm paketleri güncelle, düğümü uzaktan
+Özel bir kurulum için Debian 13 de bir seçenek. [MiniBolt](#minibolt) için Ubuntu Server 22.04.5 LTS, [ODROID-M1](#odroid) için Debian 12 kullan.
+
+Tüm paketleri güncelle, düğümü uzaktan
 yönetmek için `tor` ve `ssh` kur, bir UPS (kesintisiz güç kaynağı)
 önerilir.
 
 <a id="minibolt"></a>
 
-## 🧱 Başka bir seçenek: MiniBolt
+## 🧱 MiniBolt · Ubuntu Server kurulumu
 
-- [MiniBolt](https://minibolt.minibolt.info/): yaklaşık 2010 ve sonrasına
-  ait Intel ya da AMD işlemcili bir mini PC üzerinde düğüm kur.
+**Önceden monte edilmiş, 64 bit Intel veya AMD işlemcili bir mini PC** kullan. İçinde yalnızca düğüme ayırdığın tek bir boş SSD olsun (2 TB önerilir). Montaj gerekmez. Yalnızca Bitcoin için en az 2 GB, Lightning ve ek hizmetler içinse en az 4 GB RAM önerilir. Bir Ethernet kablosu, monitör, klavye ve içeriğini silebileceğin en az 4 GB’lık bir USB bellek hazırla. [MiniBolt’un donanım gereksinimlerini](https://github.com/minibolt-guide/minibolt/blob/main/index-1/preparations.md#hardware-requirements) kontrol et.
+
+[MiniBolt](https://minibolt.minibolt.info/) bu kurulumda **Ubuntu Server 22.04.5 LTS (amd64)** kullanır. Genel Debian talimatlarını ve ODROID-M1 adımlarını atla. Örnek ekran görüntüleri MiniBolt’un sanal makinesinden alınmıştır. Menüler ve disk adları sende farklı olabilir.
+
+### 1. Kurulum için USB belleği hazırla
+
+1. Her gün kullandığın bilgisayara [Ubuntu’dan](https://releases.ubuntu.com/22.04.5/) `ubuntu-22.04.5-live-server-amd64.iso` dosyasını indir. [Ubuntu’nun doğrulama talimatlarını](https://ubuntu.com/tutorials/how-to-verify-ubuntu) uygula. Doğrulama başarısız olursa dur.
+2. USB bellekteki verileri yedekle. [balenaEtcher’ı](https://etcher.balena.io/) aç, **Flash from file** düğmesine tıkla ve doğruladığın ISO dosyasını seç.
+3. **Select target** düğmesine tıkla. USB belleğin adını ve kapasitesini kontrol et. **Seçilen sürücüdeki tüm veriler silinir.** Doğru belleği seçtiğinden eminsen **Flash!** düğmesine tıkla. Doğrulama bitince belleği güvenle çıkar.
+
+### 2. Mini PC’yi USB bellekten başlat
+
+1. Mini PC kapalıyken klavyeyi ve monitörü bağla. Ethernet kablosuyla mini PC’yi yönlendiriciye bağla ve USB belleği tak.
+2. Mini PC’yi açıp önyükleme menüsüne gir. Tuş modele göre değişir, genellikle **F12** veya **Esc** olur. Yalnızca bu açılış için USB belleği seç.
+3. **Try or Install Ubuntu Server** seçeneğini seç ve **Enter** tuşuna bas.
+
+### 3. Ubuntu Server’ı kur
+
+1. Dili ve klavye düzenini seç. **Ubuntu Server** seçili kalsın. Ok tuşlarıyla ilerle, boşluk tuşuyla kutuları işaretle ve **Enter** ile onayla.
+2. Kablolu Ethernet bağlantısında otomatik IP ayarını (DHCP) kullan. Yönlendiricinin verdiği yerel IP adresini not et. Ağın farklı ayarlar gerektirmiyorsa vekil sunucu ve indirme sunucusu ayarlarını değiştirme.
+
+   <img loading="lazy" src="../media/extra/network.webp" width="664" height="214" alt="Ubuntu, Ethernet bağlantısı için DHCP ile atanan 192.168.1.105/24 örnek adresini gösteriyor.">
+
+3. **Önce verilerini yedekle. Kurulum SSD’nin tamamını siler.** Modeli ve kapasiteyi kontrol et. Birden fazla dahili disk görünüyorsa, SSD boş değilse veya hangi diski kullanacağından emin değilsen dur.
+4. Düğüme ayırdığın tek SSD için **Use an entire disk** seçeneğini seç. **Set up this disk as an LVM group** kutusundaki işareti kaldır. **Done** ve **Continue** ile onaylamadan önce diski tekrar kontrol et.
+
+   10 GB kapasiteli VBOX_HARDDISK yalnızca sanal makinedeki bir örnektir. Kendi SSD’nin adını ve kapasitesini kontrol et.
+
+   <img loading="lazy" src="../media/extra/storage.webp" width="664" height="330" alt="Sanal diskin tamamı seçili, LVM kutusu işaretli değil.">
+
+5. Ubuntu Pro önerilirse atla. Ad ve kullanıcı adı alanlarına `temp`, sunucu adı alanına `minibolt` yaz. Güçlü ve başka yerde kullanmadığın bir parola belirle. **Install OpenSSH server** kutusunu işaretle. Ek yazılımları atla.
+
+   <img loading="lazy" src="../media/extra/openssh.webp" width="664" height="264" alt="SSH Setup ekranında Install OpenSSH server kutusu işaretli.">
+
+6. Kurulum bitince **Reboot Now** seçeneğini seç. İstendiğinde USB belleği çıkar ve **Enter** tuşuna bas.
+
+### 4. SSH ile bağlan
+
+1. Mini PC’de `temp` kullanıcısıyla oturum aç. Güncel yerel IP adresini görmek için `hostname -I` komutunu çalıştır.
+2. Aynı ağdaki başka bir bilgisayarda terminal aç. Örnekteki IP adresini mini PC’nin adresiyle değiştirip şu komutu çalıştır:
+
+   ```bash
+   ssh temp@192.168.1.105
+   ```
+
+3. SSH bir **ED25519** parmak izi gösterirse şu komutu doğrudan mini PC’de çalıştır:
+
+   ```bash
+   ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
+   ```
+
+4. İki `SHA256:` parmak izinin tamamını karşılaştır. Eşleşmiyorlarsa veya anahtar türünü doğrulayamıyorsan dur. Yalnızca birebir eşleşirlerse diğer bilgisayarda `yes` yaz ve parolanı gir. Komut satırının başında `temp@minibolt` görmelisin.
+
+### 5. MiniBolt ile devam et
+
+Ubuntu hazır. Bitcoin düğümünü çalıştırmak için birkaç adım daha var. Kurulumu tamamlayıp eşitlemeyi başlatmak için sırasıyla MiniBolt’un [yapılandırma](https://github.com/minibolt-guide/minibolt/blob/main/index-1/configuration.md), [güvenlik](https://github.com/minibolt-guide/minibolt/blob/main/index-1/security.md) ve [Bitcoin Core](https://github.com/minibolt-guide/minibolt/blob/main/bitcoin/bitcoin/bitcoin-core.md) kılavuzlarını izle.
 
 💬 Malaga 2140 Telegram sohbetinde bulundu.
-
-MiniBolt'un kendi [donanım gereksinimleri](https://github.com/minibolt-guide/minibolt/blob/main/index-1/preparations.md#hardware-requirements)
-şunları istiyor:
-
-- CPU: 2010 ve sonrası nesil Intel/AMD işlemci
-- RAM: 2 GB ya da üzeri (yalnızca Bitcoin), 4 GB ya da üzeri önerilir
-  (Bitcoin, Lightning ve ekstralar)
-- Depolama: 2 TB ya da üzeri SSD SATA/NVMe önerilir
-- Kurulum için 4 GB ya da üzeri bir USB bellek ya da SD kart
-- İlk kurulum için geçici olarak bir monitör ya da televizyon ve bir USB ya
-  da PS2 klavye
 
 <a id="odroid"></a>
 
@@ -99,11 +143,17 @@ MiniBolt'un kendi [donanım gereksinimleri](https://github.com/minibolt-guide/mi
 - HDMI kablolu monitör
 - USB fare ve klavye
 
+<a id="odroid-assembly"></a>
+
 ## 🔩 Adım 1: birleştir
 
-1. NVMe SSD'yi ODROID-M1'e tak.
-2. Tüm kabloları bağla: fare ve klavye, monitör, Ethernet kablosu.
-3. ODROID-M1'i açmak için güç kablosunu tak.
+1. Güç bağlantısını kes. M.2 2280 NVMe SSD kullan. M.2 SATA sürücüler çalışmaz.
+2. M.2 yuvasını ve karşı uçtaki vidayı bul. Vida takılıysa çıkar.
+3. SSD’yi kenarlarından tut. Çentiği yuvadaki çıkıntıyla hizala. SSD’yi hafif eğik tutarak yuvaya kaydır. Zorlama.
+4. Boştaki ucu montaj desteğinin üzerine indir ve vidayı hafifçe sık. Kabloları bağlamadan önce SSD’nin düz durduğundan ve sabitlendiğinden emin ol.
+5. Klavye ve fareyi USB bağlantı noktalarına tak. Monitörü HDMI bağlantı noktasına bağla ve monitörden o HDMI girişini seç.
+6. Ethernet kablosunun bir ucunu ağ bağlantı noktasına, diğer ucunu yönlendiricine tak.
+7. En son ODROID-M1’in güç adaptörünü DC girişine tak. Monitörde Petitboot görünmeli. Ekran boş kalırsa gücü ve HDMI girişini kontrol et.
 
 ## 🐧 Adım 2: Debian 12'yi indir
 

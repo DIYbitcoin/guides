@@ -50,25 +50,71 @@
 - **ODROID-M1：** ARM，内置 SSD 插槽
 - **瘦客户机（30 到 100 €）：** Fujitsu Futro S920、HP t620
 
-操作系统用 **Debian 13**，一个支持多年的长期支持版 Linux。更新所有软件包，安装 `tor` 和 `ssh` 以便远程维护，并推荐配一台 UPS（不间断电源）。
+自定义配置可以选择 Debian 13。[MiniBolt](#minibolt) 使用 Ubuntu Server 22.04.5 LTS，[ODROID-M1](#odroid) 使用 Debian 12。
+
+更新所有软件包，安装 `tor` 和 `ssh` 以便远程维护，并推荐配一台 UPS（不间断电源）。
 
 <a id="minibolt"></a>
 
-## 🧱 另一个选择：MiniBolt
+## 🧱 MiniBolt · 安装 Ubuntu Server
 
-- [MiniBolt](https://minibolt.minibolt.info/)：用一台装有大约 2010
-  年以后的 Intel 或 AMD 处理器的迷你主机搭建节点。
+使用 [MiniBolt](https://minibolt.minibolt.info/) 时，可以直接用配备 64 位 Intel 或 AMD 处理器的迷你主机成品，无需自己组装。前一节介绍了 Debian，这里使用 MiniBolt 测试过的 **Ubuntu Server 22.04.5 LTS（amd64）**。
 
-💬 在 Malaga 2140 的 Telegram 群聊里发现的。
+[准备好](https://github.com/minibolt-guide/minibolt/blob/main/index-1/preparations.md#hardware-requirements)一块专供节点使用的空白内置固态硬盘（建议至少 2 TB）、有线网络、键盘、显示器，以及一个可以清空的 4 GB 或更大容量的 U 盘。只运行比特币节点至少需要 2 GB 内存，同时运行闪电网络建议至少 4 GB。用平时的电脑制作安装盘，稍后再用它远程连接迷你主机。
 
-MiniBolt 自己的[硬件要求](https://github.com/minibolt-guide/minibolt/blob/main/index-1/preparations.md#hardware-requirements)是：
+### 1. 制作安装 U 盘
 
-- CPU：Intel/AMD 处理器（2010 年以后的型号）
-- RAM：2 GB 以上（只运行比特币），推荐 4 GB
-  以上（比特币、闪电网络和额外功能）
-- 存储：推荐 2 TB 以上的 SATA/NVMe SSD
-- 一个 4 GB 以上的 U 盘或 SD 卡，用来安装
-- 首次设置时临时使用的显示器或电视，以及一个 USB 或 PS2 键盘
+1. 用平时的电脑从 [Ubuntu 发布页面](https://releases.ubuntu.com/22.04.5/)下载 `ubuntu-22.04.5-live-server-amd64.iso`。按照 [Ubuntu 官方说明](https://ubuntu.com/tutorials/how-to-verify-ubuntu)验证签名并核对 ISO 校验和。验证失败就停下。
+2. 插入 U 盘，打开 [balenaEtcher](https://etcher.balena.io/)，点击 **Flash from file**，选中刚才下载的 ISO 文件。
+3. 点击 **Select target**，核对 U 盘的名称和容量。**所选设备上的数据会全部清除。** 确认无误后点击 **Flash!**，等待写入和验证完成，再安全弹出 U 盘。
+
+### 2. 从 U 盘启动一次
+
+1. 将 U 盘、键盘、显示器和网线接到迷你主机上。开机后立即按启动菜单键。不同机型的按键不同，常见的有 **F12** 和 **Esc**。
+2. 在一次性启动菜单中选择 U 盘，再选择 **Try or Install Ubuntu Server**，按 **Enter**。
+
+### 3. 安装 Ubuntu Server
+
+示例截图来自 MiniBolt 的虚拟机。实际的菜单和磁盘名称可能不同。
+
+1. 选择语言、键盘布局和 **Ubuntu Server**。用方向键移动，按空格键勾选或取消勾选，按 **Enter** 确认。
+2. 有线网络保留自动配置（DHCP），记下显示的局域网 IP 地址。通常可以留空代理设置，使用默认镜像站。
+
+   <img loading="lazy" src="../media/extra/network.webp" width="664" height="214" alt="Ubuntu 有线网络设置中，DHCP 分配的示例地址为 192.168.1.105/24。">
+
+3. **固态硬盘上的所有数据都会被清除。** 先备份重要数据，再核对硬盘型号和容量。如果有多块内置硬盘，或无法确认目标硬盘，请先停下。
+4. 只有在主机内仅装了一块专用空白硬盘时，才选择 **Use an entire disk**，并取消勾选 **Set up this disk as an LVM group**。核对更改后，依次选择 **Done** 和 **Continue**。
+
+   图中的 VBOX_HARDDISK 和 10 GB 容量仅为虚拟机示例。请核对自己固态硬盘的名称和容量。
+
+   <img loading="lazy" src="../media/extra/storage.webp" width="664" height="330" alt="已选择使用整块虚拟磁盘，LVM 选项未勾选。">
+
+5. 如果出现 Ubuntu Pro 选项，请跳过。姓名和用户名都填 `temp`，服务器名称填 `minibolt`。设置一个从未在其他地方用过的强密码，勾选 **Install OpenSSH server**。跳过附加软件。
+
+   <img loading="lazy" src="../media/extra/openssh.webp" width="664" height="264" alt="SSH Setup 页面已勾选 Install OpenSSH server。">
+
+6. 安装结束后选择 **Reboot Now**。看到提示时拔出 U 盘，再按 **Enter**。
+
+### 4. 从同一局域网首次通过 SSH 连接
+
+1. 在迷你主机上用 `temp` 登录，运行 `hostname -I`，确认当前的局域网 IP 地址。先别拔掉显示器。
+2. 在同一局域网内平时使用的电脑上打开终端。把下面示例中的 `192.168.1.105` 换成迷你主机的实际 IP 地址。
+
+   ```bash
+   ssh temp@192.168.1.105
+   ```
+
+3. 如果 SSH 显示的主机密钥类型是 **ED25519**，请直接在迷你主机上运行以下命令，逐一核对两个屏幕上以 `SHA256:` 开头的密钥指纹。
+
+   ```bash
+   ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
+   ```
+
+4. 只有指纹完全一致时才输入 `yes`，然后输入 `temp` 的密码。如果指纹不同或无法确认密钥类型，请取消连接。
+
+### 5. 运行比特币节点
+
+目前运行的只有 Ubuntu Server。接下来请依次完成 MiniBolt 的[系统配置](https://github.com/minibolt-guide/minibolt/blob/main/index-1/configuration.md)、[安全设置](https://github.com/minibolt-guide/minibolt/blob/main/index-1/security.md)和 [Bitcoin Core 安装与同步](https://github.com/minibolt-guide/minibolt/blob/main/bitcoin/bitcoin/bitcoin-core.md)。
 
 <a id="odroid"></a>
 
@@ -83,11 +129,17 @@ MiniBolt 自己的[硬件要求](https://github.com/minibolt-guide/minibolt/blob
 - 带 HDMI 线的显示器
 - USB 鼠标和键盘
 
+<a id="odroid-assembly"></a>
+
 ## 🔩 第 1 步：组装
 
-1. 把 NVMe SSD 装进 ODROID-M1。
-2. 接好所有线：鼠标和键盘、显示器、网线。
-3. 插上电源线，打开 ODROID-M1。
+1. 断开电源。请使用 2280 规格的 M.2 NVMe 固态硬盘。此插槽不支持 M.2 SATA 硬盘。
+2. 找到 M.2 插槽和另一端的固定螺丝孔。如果已装有螺丝，先将它拧下。
+3. 拿住硬盘两侧边缘，将接口上的缺口对准插槽内的凸起。 将硬盘稍微倾斜，顺着插槽插入。不要硬推。
+4. 将硬盘另一端放低，搭在固定柱上，再轻轻拧紧螺丝。 连接线缆前，确认硬盘与主板平行且固定牢靠。
+5. 将键盘和鼠标接到 USB 接口。 用 HDMI 线连接显示器，并在显示器上选择对应的 HDMI 输入源。
+6. 将网线一端插入主板的网口，另一端连接路由器。
+7. 最后，将 ODROID-M1 的电源适配器接到直流电源插孔。 查看显示器上是否出现 Petitboot 界面。如果屏幕一直不亮，请检查电源和 HDMI 输入源。
 
 ## 🐧 第 2 步：下载 Debian 12
 

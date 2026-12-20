@@ -3,18 +3,37 @@
 모든 오픈 소스 DIY 서명 장치를 정리했어요: 실행되는 보드, 코드가 있는
 곳, 질문할 곳, 먼저 써 보는 방법, 보드를 사는 곳이에요.
 
+<a id="builds"></a>
+
+### 여기서 시작하세요
+
+Waveshare 3.5인치 보드가 있나요? 새 펌웨어를 쓰기 전에 [이미 설치된 서명 앱을 확인하세요](#workshop). [배터리 장착 방법](#battery)도 있어요.
+
+만들고 싶은 기기를 고르세요. 외부 링크를 열면 각 프로젝트의 안내가 나와요.
+
+- **Krux** — K210 보드 모델을 확인하고 배포 파일을 검증한 뒤 [Krux-Installer](https://selfcustody.github.io/krux/getting-started/installing/from-gui/)로 설치하세요.
+- **Jade DIY** — 화면을 연결하기 전에 [정확한 보드 모델을 확인하세요](https://github.com/Blockstream/Jade/tree/master/diy). [ESP32-WROVER-CAM 배선 예시](https://github.com/Blockstream/Jade/blob/master/diy/esp32-wrover-cam/README.md)를 참고하세요.
+- **SeedSigner** — [Raspberry Pi Zero, 카메라, LCD HAT을 조립하고](https://seedsigner.com/hardware/) [이미지를 검증한 뒤 microSD에 써서 부팅하세요](https://github.com/SeedSigner/seedsigner#software-installation). [ESP32-P4 실험판](#seedsigner)은 별도예요.
+- **ShieldSigner** — Raspberry Pi 또는 Luckfox Pico에 화면, 카메라, 스마트카드 리더를 연결하는 [구성과 조립 방법](https://github.com/3rdIteration/seedsigner/blob/dev/docs/hardware.md)을 살펴보세요.
+- **Specter-DIY** — [스캐너를 연결하고 전원 점퍼를 설정한 뒤 케이스를 조립하세요](https://github.com/cryptoadvance/specter-diy/blob/master/docs/assembly.md). [STM32F469 Discovery용 펌웨어를 설치하세요](https://github.com/cryptoadvance/specter-diy/blob/master/docs/quickstart.md).
+- **Satochip-DIY** — 카드 리더로 [JavaCard 애플릿을 설치하세요](https://github.com/3rdIteration/Satochip-DIY#flashing-applets-to-javacards). [이 사이트의 그림 가이드](../javacards/)에서는 빈 J3H145 카드를 사용해요.
+- **Kern** — 잠기지 않은 Waveshare 3.5인치 보드에 [웹 설치 도구로 펌웨어를 쓰세요](#kern).
+- **KISS Signer** — 칩이 v1.x인지 확인한 다음 [설치 도구를 여세요](#kiss).
+
 ## 📟 모든 서명 장치와 보드
+
+[여기서 시작하세요](#builds) · [Waveshare 3.5″](#workshop)
 
 | 서명 장치 | 보드 | 칩 | ESP32-P4 |
 |---|---|---|---|
 | Krux | M5StickV, Maix Amigo, Maix Dock, Maix Cube, Yahboom, WonderMV, TZT, Embed Fire, WonderK PRO | K210 | 개발 중 |
 | Jade | TTGO T-Display, M5Stack, ESP32-CAM, Waveshare 보드 등 | ESP32, ESP32-S3 | |
-| SeedSigner | Raspberry Pi Zero | Raspberry Pi | 작동하지만 아직 출시 전 |
+| SeedSigner | Raspberry Pi Zero | Raspberry Pi | [실험용 포트](#seedsigner) |
 | ShieldSigner | Raspberry Pi Zero, Luckfox Pico | Raspberry Pi, Rockchip | |
 | Specter-DIY | STM32F469 디스커버리 보드 | STM32 | 개발 중 |
 | Satochip-DIY | J3H145 또는 J3R180 자바카드 | 스마트카드 | |
-| Kern | Waveshare ESP32-P4 터치 보드, Elecrow CrowPanel | ESP32-P4 | 지금 작동 |
-| KISS Signer | Guition 4.3인치, Waveshare 3.5인치, Guition 7인치 | ESP32-P4 | 지금 작동 |
+| Kern | Waveshare ESP32-P4 터치 보드, Elecrow CrowPanel | ESP32-P4 | [Waveshare 3.5″ · v1.x / v3.x](#kern) |
+| KISS Signer | Guition 4.3인치, Waveshare 3.5인치, Guition 7인치 | ESP32-P4 | [Waveshare 3.5″ · v1.x](#kiss) |
 
 ## 💬 코드와 도움 채팅방
 
@@ -26,7 +45,7 @@
 |---|---|---|
 | Krux | [selfcustody/krux](https://github.com/selfcustody/krux) | [t.me/KruxDIY](https://t.me/KruxDIY) |
 | Jade | [Blockstream/Jade](https://github.com/Blockstream/Jade) | Blockstream 직원 여러 명이 [DIYbitcoin 채팅방](https://t.me/DIYbitcoin)에 있어요 |
-| SeedSigner | [SeedSigner/seedsigner](https://github.com/SeedSigner/seedsigner) | [SeedSigner 채팅방](https://t.me/joinchat/GHNuc_nhNQjLPWsS) |
+| SeedSigner | [SeedSigner/seedsigner](https://github.com/SeedSigner/seedsigner) · [ESP32-P4 · 실험용 포트](https://github.com/kdmukai/seedsigner-micropython-builder) | [SeedSigner 채팅방](https://t.me/joinchat/GHNuc_nhNQjLPWsS) |
 | ShieldSigner | [3rdIteration/seedsigner](https://github.com/3rdIteration/seedsigner) | [ShieldSigner 채팅방](https://t.me/+mp3CIjCQuk0yMjUx) |
 | Specter-DIY | [cryptoadvance/specter-diy](https://github.com/cryptoadvance/specter-diy) | [t.me/spectersupport](https://t.me/spectersupport) |
 | Satochip-DIY | [3rdIteration/Satochip-DIY](https://github.com/3rdIteration/Satochip-DIY) | [Satochip_DIY 채팅방](https://t.me/+mp3CIjCQuk0yMjUx) |
@@ -68,6 +87,8 @@
 
 ## 🛠️ 워크숍: Waveshare 3.5인치 보드
 
+<a id="workshop"></a>
+
 서명 장치는 비트코인 키를 보관하고 거래에 서명하는 작은 오프라인 장치예요.
 그래서 키가 컴퓨터나 휴대폰에 절대 닿지 않아요. 이 가이드에서는 오픈 소스
 서명 장치를
@@ -78,9 +99,9 @@
 QR 코드를 스캔해서 Sparrow 같은 지갑 앱과 연결하고, 거래 서명도
 같은 방식으로 해요.
 
-⚠️ **세 가지 모두 이 보드에서는 초기 버전이에요. 연습용 시드 단어와
-테스트넷(가치가 없는 연습용 비트코인) 또는 아주 적은 금액으로만 쓰고,
-진짜 저축에는 절대 쓰지 마세요.**
+⚠️ **워크숍에서 받은 보드는 다시 플래싱하기 전에 먼저 전원을 켜고 어떤 펌웨어가 설치돼 있는지 확인하세요.** 보드마다 다를 수 있어요. 원하는 앱이 이미 있으면 다시 설치할 필요가 없어요. 확실하지 않으면 멈추고 진행자에게 확인하세요.
+
+다시 플래싱하면 기존 펌웨어가 교체되고 저장된 데이터가 지워질 수 있어요. 연습용 시드와 테스트넷만 쓰세요. 실제 키나 자금은 절대 사용하지 마세요.
 
 ### 🧰 필요한 것
 
@@ -92,18 +113,17 @@ QR 코드를 스캔해서 Sparrow 같은 지갑 앱과 연결하고, 거래 서�
 
 ### 👉 서명 장치 고르기
 
-각각 보드를 꽂는 것부터 서명 장치의 첫 화면까지 이어지는 완전한
-경로예요. 고른 것 하나만 따라 하세요.
+부팅 화면으로 설치된 앱을 짐작할 수 있지만 펌웨어가 정품인지, 칩 버전이 무엇인지는 알 수 없어요. 바꾸려면 아래에서 하나만 골라 따라 하세요.
 
-- 🌐 **[Kern](#kern):** 가장 쉬워요. Chrome이나 Brave에서 몇 번 클릭하면
-  플래싱돼요.
-- 🌐 **[KISS Signer](#kiss):** 이것도 Chrome이나 Brave에서 플래싱해요.
-- 💻 **[SeedSigner](#seedsigner):** 터미널에 명령어 몇 개를 입력해서
-  플래싱해요. 짧은 페이지 네 개예요.
+- **[Kern](#kern)** 로고 다음에 PIN 입력 화면이나 **Kern is R&D** 문구가 나올 수 있고, 이어서 **KERN** 메뉴가 열려요. 여기서는 잠기지 않은 v1.x 또는 v3.x 보드용 연구 단계의 CI 빌드를 써요.
+- **[KISS Signer](#kiss)**는 서명 기능을 감추는 **FRUIT ISLAND** 게임으로 시작해요. 게임 메뉴에서 손가락으로 **KISS**를 그리세요. 이 릴리스는 **v1.x 전용**이에요. v3.x용은 별도의 서명되지 않은 테스트 빌드예요.
+- **[SeedSigner](#seedsigner)** 로고 다음에 **Scan / Seeds / Tools / Settings** 메뉴가 보여요. 3.5인치 버전은 실험용으로 이식한 것으로, 공식 Raspberry Pi 버전과 달라요.
 
 <a id="kern"></a>
 
 ## 🌐 Kern
+
+⚠️ 이 가이드의 **Latest CI Build**는 Secure Boot로 잠기지 않은 v1.x와 v3.x 보드용 연구 빌드예요. 이미 잠겨 있으면 멈추세요. 다른 펌웨어로 바꿀 계획이라면 **Secure Boot** 잠금을 켜지 마세요. 한 번 잠그면 되돌릴 수 없어요.
 
 **Chrome**이나 **Brave**가 필요해요. Safari와 Firefox로는 플래싱할 수
 없어요.
@@ -150,8 +170,7 @@ QR 코드를 스캔해서 Sparrow 같은 지갑 앱과 연결하고, 거래 서�
 
 </details>
 
-📦 공식 [Kern 릴리스](https://github.com/odudex/Kern/releases)는
-**v1.x** 칩만 지원하니까 웹 플래셔를 쓰세요.
+📦 [Kern 0.0.23 사전 릴리스](https://github.com/odudex/Kern/releases)에는 3.5인치 보드의 v1.x용과 v3.x용이 모두 있어요. 위에서 고른 CI 빌드와는 별개예요.
 
 다음: [🔋 배터리 넣기](#battery), 문제가 생겼다면
 [🩺 문제 해결](#troubleshooting).
@@ -163,16 +182,22 @@ QR 코드를 스캔해서 Sparrow 같은 지갑 앱과 연결하고, 거래 서�
 **Chrome**이나 **Brave**가 필요해요. Safari와 Firefox로는 플래싱할 수
 없어요.
 
-1. USB-C 케이블을 보드의 **UART** 포트에 꽂고, 반대쪽을 컴퓨터에
-   꽂아요.
+1. 양쪽이 모두 USB-C인 데이터 케이블을 써요. 한쪽을 보드의 **UART**
+   포트에 꽂고 반대쪽은 컴퓨터에 연결해요. 충전 전용 케이블은 쓸 수 없어요.
 
    🐧 **Linux에서는** 아래 [Linux 단계](#linux-kiss)를 먼저 하세요.
+
+   ⚠️ 이 릴리스는 **v1.x** 칩 전용이에요. 먼저 [칩 버전을 확인](#ss-chip)하고
+   이 페이지로 돌아오세요. v3.x이거나 버전이 확실하지 않으면 여기서 멈추세요.
+   기기 데이터를 지우거나 펌웨어를 설치하지 마세요.
 
 2. [KISS Signer 설치 페이지](https://diybitcoin.github.io/kiss-signer/)를
    열어요.
 3. **Which board is it?**에서 **Waveshare 3.5in**을 골라요.
-4. **This erases the device. I'm starting with keys that hold nothing.**
-   상자에 체크해요.
+4. 설치하면 기기 데이터가 모두 지워져요. 빈 연습용 보드만 쓰세요.
+   이 키로 관리하는 자금이 전혀 없을 때만
+   **This erases the device. I'm starting with keys that hold nothing.**
+   상자에 체크하세요.
 5. **Connect and install**을 클릭해요. 작은 창이 열리면 내 보드를
    고르고 (🍎 이름에 `usbmodem`, 🐧 `ttyACM`, 🪟 `COM`이 들어 있어요) **연결**을
    클릭해요.
@@ -186,14 +211,12 @@ QR 코드를 스캔해서 Sparrow 같은 지갑 앱과 연결하고, 거래 서�
 
    ✅ 보드가 KISS Signer의 첫 화면인 게임 **FRUIT ISLAND**로 시작해요. 🎉
 
-8. 화면이 계속 검은가요? 보드에 새 **v3.x** 칩이 들어 있는데 이
-   릴리스는 v1.x용이에요.
-   [테스트 설치 페이지](https://diybitcoin.github.io/kiss-signer/test/)에서
-   다시 플래싱하세요: **1. Your board**에서 보드를 고르고
-   **Connect and install**을 클릭해요. 칩을 읽어서 맞는 빌드를 골라요.
+8. 화면이 계속 검은색이라면 다시 플래싱하지 말고 멈추세요. 화면만으로
+   칩 버전을 알 수는 없어요. [칩 버전](#ss-chip)을 다시 확인하고
+   [문제 해결](#troubleshooting)을 참고하세요.
 
-   ⚠️ 테스트 설치 페이지에는 서명되지 않은 테스트 버전이 있고, 실제
-   v3.x 보드에서는 아직 시험해 보지 않았어요.
+   ⚠️ **v3.x**용으로 서명되지 않은 테스트 빌드가 따로 있어요.
+   이 가이드에서는 사용하지 않아요.
 
 <details id="linux-kiss">
 <summary><b>🐧 Linux 단계: 브라우저가 보드와 통신하게 하기</b></summary>
@@ -208,8 +231,8 @@ QR 코드를 스캔해서 Sparrow 같은 지갑 앱과 연결하고, 거래 서�
    🔒 컴퓨터 비밀번호를 물어봐요. 입력하는 동안 아무것도 안 보이는 게
    정상이니까 그냥 입력하고 **Enter**를 누르세요.
 
-3. **컴퓨터에서 로그아웃했다가 다시 로그인**한 다음, 위의 2단계로
-   돌아가요.
+3. **컴퓨터에서 로그아웃했다가 다시 로그인**한 뒤 [칩 버전](#ss-chip)을
+   확인하세요. **v1.x**가 맞을 때만 위의 2단계로 돌아가세요.
 
 </details>
 
@@ -218,12 +241,9 @@ QR 코드를 스캔해서 Sparrow 같은 지갑 앱과 연결하고, 거래 서�
 
 <a id="seedsigner"></a>
 
-## 💻 SeedSigner 1: 컴퓨터 준비하기
+## 💻 SeedSigner 1(실험판): 컴퓨터 준비하기
 
-이 보드용 SeedSigner는 Keith(kdmukai)가 만든 초기 버전이에요. 칩
-제조사가 만든 도구인 `esptool`로 **터미널**에 명령어를 입력해서
-플래싱해요. 아래 명령어마다 **복사** 버튼이 있어요: 복사해서 터미널에
-붙여 넣고 **Enter**를 누르세요.
+이 3.5인치 보드에서는 Keith의 [kdmukai/seedsigner-micropython-builder](https://github.com/kdmukai/seedsigner-micropython-builder)로 만든 실험용 MicroPython 이식판을 써요. 공식 Raspberry Pi 버전과 다른 프로젝트이므로 테스트 데이터만 사용하세요. 칩 제조사의 도구인 `esptool`로 **터미널**에서 플래싱해요. 각 명령의 **복사** 버튼을 눌러 터미널에 붙여 넣고 **Enter**를 누르세요.
 
 <details>
 <summary><b>🍎 Mac을 써요</b></summary>
@@ -374,10 +394,9 @@ py -m esptool version
 
 <a id="ss-download"></a>
 
-## 💻 SeedSigner 3: 내 칩에 맞는 빌드 내려받기
+## 💻 SeedSigner 3(실험판): 내 칩에 맞는 빌드 내려받기
 
-SeedSigner 2에서 확인한 **내 칩에 맞는 빌드만** 쓰세요. 다른 빌드는
-시작되지 않아요.
+[2단계](#ss-chip)에서 확인한 칩에 맞는 실험용 빌드만 쓰세요. **v1.x**는 DIYbitcoin의 터치 수정판, **v3.x**는 kdmukai의 빌더가 만든 GitHub Actions 빌드 파일을 받아요. 칩 버전이 확실하지 않으면 멈추세요.
 
 <details open>
 <summary><b>1️⃣ 내 칩은 v1.x예요</b></summary>
@@ -404,7 +423,7 @@ Keith의 빌드는 GitHub에서 나와서, 내려받으려면 무료 GitHub 계�
 
 1. [github.com/login](https://github.com/login)에서 로그인하거나, 먼저
    계정을 만들어요.
-2. [SeedSigner 최신 빌드](https://github.com/kdmukai/seedsigner-micropython-builder/actions/workflows/build-firmware.yml?query=branch%3Amain+is%3Asuccess)를
+2. [kdmukai 실험용 빌드](https://github.com/kdmukai/seedsigner-micropython-builder/actions/workflows/build-firmware.yml?query=branch%3Amain+is%3Asuccess)를
    열어요.
 3. 목록 **맨 위**의 빌드를 클릭해요. 그게 가장 최신이에요.
 4. **Artifacts**까지 내려가서
@@ -479,17 +498,14 @@ Keith의 빌드는 GitHub에서 나와서, 내려받으려면 무료 GitHub 계�
 
 ## 🔋 배터리 넣기
 
-보드에는 작은 배터리와 작은 드라이버가 들어 있어서 케이블 없이도 쓸 수
-있어요.
+케이스가 있는 Waveshare 3.5인치 모델에는 호환되는 3.7V 배터리와 작은 드라이버를 사용하세요. 사진에서 배터리 소켓은 오른쪽 아래에 있어요.
 
-1. 케이스 뒷면에 있는 작은 덮개 네 개를 손톱으로 떼어 내요. 그 아래에
-   나사가 있어요.
-2. 드라이버로 나사 네 개를 풀고 케이스 뒷면을 들어 올려요.
-3. 배터리 플러그를 보드 오른쪽 아래의 배터리 소켓에 꽂아요. 한 방향으로만
-   들어가니까 안 들어가면 뒤집어 보세요. 억지로 밀어 넣지 마세요.
-4. ✅ 전원 버튼 옆에 초록색 불이 켜져야 해요.
-5. 케이스 뒷면을 다시 덮고 나사를 조여요. 배터리를 넣어도 케이스는
-   평소처럼 닫혀요.
+1. 보드 전원을 끄고 USB 케이블을 뽑으세요. 뒷면의 나사 덮개 4개를 빼세요.
+2. 나사 4개를 풀고 뒷판을 살짝 들어 올리세요. 스피커 선이 아직 연결돼 있어요.
+3. 보드 모서리 쪽에서 배터리 소켓을 찾으세요. 스피커 플러그는 그대로 두세요.
+4. 동봉된 배터리의 플러그를 소켓에 맞춰 살짝 누르세요. 억지로 끼우지 마세요.
+5. 플러그가 끝까지 들어갔는지 확인하세요. 두 선 모두 케이스 가장자리에 끼지 않게 정리하세요.
+6. 뒷판을 덮고 나사를 조이세요. PWR 버튼을 눌러 화면이 켜지는지 확인하세요.
 
 ![케이스를 열고 배터리를 꽂은 Waveshare 3.5인치 보드](images/battery.jpg)
 
@@ -515,5 +531,5 @@ Keith의 빌드는 GitHub에서 나와서, 내려받으려면 무료 GitHub 계�
 ## 🙏 감사의 말
 
 - [Kern](https://github.com/odudex/Kern), odudex.
-- [SeedSigner](https://github.com/kdmukai/seedsigner-micropython-builder), kdmukai.
+- [SeedSigner · 실험용 포트 (ESP32-P4)](https://github.com/kdmukai/seedsigner-micropython-builder), kdmukai.
 - [KISS Signer](https://github.com/DIYbitcoin/kiss-signer), DIYbitcoin.

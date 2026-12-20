@@ -61,30 +61,73 @@ Pilihan:
 - **ODROID-M1:** ARM, dengan slot dalaman untuk SSD
 - **Thin client (30 hingga 100 €):** Fujitsu Futro S920, HP t620
 
-Untuk sistem pengendalian, gunakan **Debian 13**, Linux sokongan jangka
-panjang dengan kemas kini bertahun-tahun. Kemas kini semua pakej, pasang
+Untuk persediaan tersuai, Debian 13 ialah satu pilihan. Gunakan Ubuntu Server 22.04.5 LTS untuk [MiniBolt](#minibolt) dan Debian 12 untuk [ODROID-M1](#odroid).
+
+Kemas kini semua pakej, pasang
 `tor` dan `ssh` untuk menjaga nod dari jauh, dan UPS (bateri sandaran)
 disyorkan.
 
 <a id="minibolt"></a>
 
-## 🧱 Pilihan lain: MiniBolt
+## 🧱 MiniBolt · Pasang Ubuntu Server
 
-- [MiniBolt](https://minibolt.minibolt.info/): bina nod pada PC mini
-  dengan pemproses Intel atau AMD dari sekitar tahun 2010 dan seterusnya.
+Dengan [MiniBolt](https://minibolt.minibolt.info/), anda boleh menggunakan PC mini Intel atau AMD 64 bit yang siap dipasang. Anda tidak perlu memasang komponen sendiri. Bahagian sebelum ini membincangkan Debian. Untuk MiniBolt, gunakan **Ubuntu Server 22.04.5 LTS (amd64)**, versi yang diuji oleh projek MiniBolt.
 
-💬 Ditemui dalam sembang Telegram Malaga 2140.
+[Sediakan](https://github.com/minibolt-guide/minibolt/blob/main/index-1/preparations.md#hardware-requirements) satu SSD dalaman kosong khas untuk nod (2 TB atau lebih disyorkan), sambungan Ethernet, papan kekunci, monitor dan pemacu USB sekurang-kurangnya 4 GB yang boleh dipadamkan. Bitcoin sahaja memerlukan sekurang-kurangnya 2 GB RAM. Untuk Lightning juga, 4 GB atau lebih disyorkan. Gunakan komputer harian anda untuk menyediakan USB dan menyambung ke PC mini dari jauh.
 
-[Keperluan perkakasan](https://github.com/minibolt-guide/minibolt/blob/main/index-1/preparations.md#hardware-requirements) MiniBolt sendiri
-menyenaraikan:
+### 1. Sediakan USB pemasangan
 
-- CPU: pemproses Intel/AMD (generasi 2010 ke atas)
-- RAM: 2 GB RAM atau lebih (Bitcoin sahaja), 4 GB RAM atau lebih disyorkan
-  (Bitcoin, Lightning dan tambahan)
-- Storan: SSD SATA/NVMe 2 TB atau lebih disyorkan
-- Pemacu pen USB atau kad SD 4 GB atau lebih untuk memasang
-- Monitor atau TV sementara dan papan kekunci USB atau PS2 untuk persediaan
-  pertama
+1. Pada komputer harian anda, muat turun `ubuntu-22.04.5-live-server-amd64.iso` daripada [laman Ubuntu](https://releases.ubuntu.com/22.04.5/). Ikut [arahan Ubuntu](https://ubuntu.com/tutorials/how-to-verify-ubuntu) untuk menyemak tandatangan dan nilai semak ISO. Berhenti jika pengesahan gagal.
+2. Sambungkan pemacu USB. Dalam [balenaEtcher](https://etcher.balena.io/), klik **Flash from file** dan pilih ISO tadi.
+3. Klik **Select target** dan semak nama serta kapasiti pemacu USB. **Semua data pada pemacu yang dipilih akan dipadamkan.** Jika betul, klik **Flash!**. Tunggu sehingga penulisan dan pengesahan selesai sebelum mengeluarkan USB dengan selamat.
+
+### 2. But sekali daripada USB
+
+1. Sambungkan pemacu USB, papan kekunci, monitor dan kabel Ethernet ke PC mini. Sebaik sahaja anda menghidupkannya, tekan kekunci menu but. Kekunci ini berbeza mengikut model, contohnya **F12** atau **Esc**.
+2. Pilih pemacu USB untuk but kali ini sahaja. Pilih **Try or Install Ubuntu Server** dan tekan **Enter**.
+
+### 3. Pasang Ubuntu Server
+
+Contoh skrin diambil daripada mesin maya MiniBolt. Menu dan nama cakera pada PC anda mungkin berbeza.
+
+1. Pilih bahasa, susun atur papan kekunci dan **Ubuntu Server**. Gunakan kekunci anak panah untuk bergerak, **Space** untuk menandakan kotak dan **Enter** untuk mengesahkan.
+2. Gunakan tetapan automatik (DHCP) untuk Ethernet dan catat alamat IP tempatan yang tertera. Biasanya anda boleh membiarkan ruang proksi kosong dan menggunakan pelayan cermin lalai.
+
+   <img loading="lazy" src="../media/extra/network.webp" width="664" height="214" alt="Ubuntu memaparkan sambungan Ethernet dengan contoh alamat 192.168.1.105/24 yang diberikan oleh DHCP.">
+
+3. **Semua data pada SSD akan dipadamkan.** Sandarkan data penting dahulu. Semak model dan kapasiti SSD. Jika terdapat lebih daripada satu cakera dalaman atau anda tidak pasti cakera yang mana, berhenti di sini.
+4. Hanya jika ada satu SSD kosong khas untuk nod, pilih **Use an entire disk** dan buang tanda pada **Set up this disk as an LVM group**. Semak perubahan sebelum memilih **Done** dan kemudian **Continue**.
+
+   VBOX_HARDDISK berkapasiti 10 GB hanyalah contoh daripada mesin maya. Semak nama dan kapasiti SSD anda sendiri.
+
+   <img loading="lazy" src="../media/extra/storage.webp" width="664" height="330" alt="Seluruh cakera maya dipilih dan kotak LVM tidak ditandakan.">
+
+5. Langkau Ubuntu Pro jika ditawarkan. Masukkan `temp` sebagai nama dan nama pengguna, serta `minibolt` sebagai nama pelayan. Tetapkan kata laluan kukuh yang tidak digunakan di tempat lain. Tandakan **Install OpenSSH server**. Langkau perisian tambahan.
+
+   <img loading="lazy" src="../media/extra/openssh.webp" width="664" height="264" alt="Kotak Install OpenSSH server ditandakan pada skrin SSH Setup.">
+
+6. Apabila pemasangan selesai, pilih **Reboot Now**. Cabut USB apabila diminta dan tekan **Enter**.
+
+### 4. Sambung melalui SSH buat kali pertama
+
+1. Log masuk sebagai `temp` pada PC mini. Jalankan `hostname -I` untuk melihat alamat IP tempatan semasa. Biarkan monitor tersambung.
+2. Buka Terminal pada komputer harian anda yang berada dalam rangkaian yang sama. Gantikan `192.168.1.105` dalam contoh ini dengan alamat IP sebenar PC mini.
+
+   ```bash
+   ssh temp@192.168.1.105
+   ```
+
+3. Jika SSH memaparkan kunci hos **ED25519**, jalankan arahan berikut pada PC mini itu sendiri. Bandingkan cap jari kunci yang bermula dengan `SHA256:` pada kedua-dua skrin.
+
+   ```bash
+   ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
+   ```
+
+4. Hanya jika kedua-duanya sepadan, taip `yes` dan masukkan kata laluan `temp`. Jika cap jari berbeza atau jenis kunci tidak dapat disahkan, batalkan sambungan.
+
+### 5. Jalankan nod Bitcoin
+
+Setakat ini, hanya Ubuntu Server yang berjalan. Ikut panduan MiniBolt untuk [mengkonfigurasi sistem](https://github.com/minibolt-guide/minibolt/blob/main/index-1/configuration.md), [menetapkan keselamatan](https://github.com/minibolt-guide/minibolt/blob/main/index-1/security.md), kemudian [memasang dan menyegerakkan Bitcoin Core](https://github.com/minibolt-guide/minibolt/blob/main/bitcoin/bitcoin/bitcoin-core.md).
 
 <a id="odroid"></a>
 
@@ -99,12 +142,17 @@ menyenaraikan:
 - Monitor dengan kabel HDMI
 - Tetikus dan papan kekunci USB
 
+<a id="odroid-assembly"></a>
+
 ## 🔩 Langkah 1: pasang
 
-1. Pasang SSD NVMe ke dalam ODROID-M1.
-2. Sambungkan semua kabel: tetikus dan papan kekunci, monitor, kabel
-   Ethernet.
-3. Sambungkan kabel kuasa untuk menghidupkan ODROID-M1.
+1. Cabut kabel kuasa. Gunakan SSD M.2 NVMe saiz 2280. Pemacu M.2 SATA tidak disokong.
+2. Cari soket M.2 dan tempat skru di hujung bertentangan. Tanggalkan skru jika ada.
+3. Pegang tepi SSD. Jajarkan takuk pada penyambung dengan kepingan pemadan dalam soket. Condongkan sedikit SSD dan luncurkannya ke dalam soket. Jangan paksa.
+4. Turunkan hujung yang satu lagi ke atas tiang sokongan dan ketatkan skru perlahan-lahan. Pastikan SSD selari dengan papan dan terpasang kukuh sebelum menyambungkan kabel.
+5. Sambungkan papan kekunci dan tetikus ke port USB. Sambungkan monitor ke port HDMI. Pilih input HDMI yang sepadan pada monitor.
+6. Sambungkan satu hujung kabel Ethernet ke port rangkaian dan hujung yang satu lagi ke penghala.
+7. Akhir sekali, sambungkan penyesuai kuasa ODROID-M1 ke bicu DC. Pastikan Petitboot muncul pada monitor. Jika skrin kekal kosong, semak bekalan kuasa dan input HDMI.
 
 ## 🐧 Langkah 2: muat turun Debian 12
 

@@ -1,0 +1,20 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.500
+On your everyday computer, download the Ubuntu Server 22.04.5 LTS amd64 ISO.
+
+00:00:07.500 --> 00:00:15.000
+Follow Ubuntu’s instructions to verify the ISO before writing it.
+
+00:00:15.000 --> 00:00:22.500
+In balenaEtcher, click “Flash from file” and select that ISO.
+
+00:00:22.500 --> 00:00:30.000
+Insert a spare USB drive of at least 4 GB. Everything on it will be erased.
+
+00:00:30.000 --> 00:00:37.500
+Click “Select target”. Check the USB drive’s name and size. Never pick your backup disk.
+
+00:00:37.500 --> 00:00:45.000
+Click “Flash!” and wait for validation to finish before ejecting the USB drive.
+

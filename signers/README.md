@@ -4,18 +4,37 @@ Every open source DIY signer: the boards it runs on, where its code
 lives, where to ask questions, how to try it first and where to buy
 its boards.
 
+<a id="builds"></a>
+
+### Start here
+
+Have a Waveshare 3.5-inch board? [Identify the installed signer](#workshop) before flashing. There’s a separate [battery guide](#battery).
+
+Choose your project below. External links open the project’s own instructions.
+
+- **Krux** — Identify your K210 board, verify the release and install it with [Krux-Installer](https://selfcustody.github.io/krux/getting-started/installing/from-gui/).
+- **Jade DIY** — [Match your exact board](https://github.com/Blockstream/Jade/tree/master/diy) before wiring the display. See the [ESP32-WROVER-CAM example](https://github.com/Blockstream/Jade/blob/master/diy/esp32-wrover-cam/README.md).
+- **SeedSigner** — [Assemble the Raspberry Pi Zero, camera and LCD HAT](https://seedsigner.com/hardware/). [Verify the image, write it to microSD and boot](https://github.com/SeedSigner/seedsigner#software-installation). The [experimental ESP32-P4 port](#seedsigner) is separate.
+- **ShieldSigner** — [Check the assembly options](https://github.com/3rdIteration/seedsigner/blob/dev/docs/hardware.md) for a Raspberry Pi or Luckfox Pico, display, camera and smartcard reader.
+- **Specter-DIY** — [Wire the scanner, set the power jumper and fit the case](https://github.com/cryptoadvance/specter-diy/blob/master/docs/assembly.md). [Install the STM32F469 Discovery firmware](https://github.com/cryptoadvance/specter-diy/blob/master/docs/quickstart.md).
+- **Satochip-DIY** — Use a card reader to [install the JavaCard applet](https://github.com/3rdIteration/Satochip-DIY#flashing-applets-to-javacards). Our [illustrated guide](../javacards/) uses a blank J3H145.
+- **Kern** — On an unlocked Waveshare 3.5-inch board, [use the web flasher](#kern).
+- **KISS Signer** — Confirm a v1.x chip before [opening the installer](#kiss).
+
 ## 📟 Every signer and its boards
+
+[Start here](#builds) · [Waveshare 3.5″](#workshop)
 
 | Signer | Boards | Chip | ESP32-P4 |
 |---|---|---|---|
 | Krux | M5StickV, Maix Amigo, Maix Dock, Maix Cube, Yahboom, WonderMV, TZT, Embed Fire, WonderK PRO | K210 | In development |
 | Jade | TTGO T-Display, M5Stack, ESP32-CAM, Waveshare boards and more | ESP32, ESP32-S3 | |
-| SeedSigner | Raspberry Pi Zero | Raspberry Pi | Works, not released |
+| SeedSigner | Raspberry Pi Zero | Raspberry Pi | [Experimental port](#seedsigner) |
 | ShieldSigner | Raspberry Pi Zero, Luckfox Pico | Raspberry Pi, Rockchip | |
 | Specter-DIY | STM32F469 discovery board | STM32 | In development |
 | Satochip-DIY | J3H145 or J3R180 javacard | Smartcard | |
-| Kern | Waveshare ESP32-P4 touch boards, Elecrow CrowPanel | ESP32-P4 | Runs today |
-| KISS Signer | Guition 4.3 inch, Waveshare 3.5 inch, Guition 7 inch | ESP32-P4 | Runs today |
+| Kern | Waveshare ESP32-P4 touch boards, Elecrow CrowPanel | ESP32-P4 | [Waveshare 3.5″ · v1.x / v3.x](#kern) |
+| KISS Signer | Guition 4.3 inch, Waveshare 3.5 inch, Guition 7 inch | ESP32-P4 | [Waveshare 3.5″ · v1.x](#kiss) |
 
 ## 💬 Code and help chats
 
@@ -27,7 +46,7 @@ in the table below.
 |---|---|---|
 | Krux | [selfcustody/krux](https://github.com/selfcustody/krux) | [t.me/KruxDIY](https://t.me/KruxDIY) |
 | Jade | [Blockstream/Jade](https://github.com/Blockstream/Jade) | Several Blockstream employees are in the [DIYbitcoin chat](https://t.me/DIYbitcoin) |
-| SeedSigner | [SeedSigner/seedsigner](https://github.com/SeedSigner/seedsigner) | [SeedSigner chat](https://t.me/joinchat/GHNuc_nhNQjLPWsS) |
+| SeedSigner | [SeedSigner/seedsigner](https://github.com/SeedSigner/seedsigner) · [ESP32-P4 · Experimental port](https://github.com/kdmukai/seedsigner-micropython-builder) | [SeedSigner chat](https://t.me/joinchat/GHNuc_nhNQjLPWsS) |
 | ShieldSigner | [3rdIteration/seedsigner](https://github.com/3rdIteration/seedsigner) | [ShieldSigner chat](https://t.me/+mp3CIjCQuk0yMjUx) |
 | Specter-DIY | [cryptoadvance/specter-diy](https://github.com/cryptoadvance/specter-diy) | [t.me/spectersupport](https://t.me/spectersupport) |
 | Satochip-DIY | [3rdIteration/Satochip-DIY](https://github.com/3rdIteration/Satochip-DIY) | [Satochip_DIY chat](https://t.me/+mp3CIjCQuk0yMjUx) |
@@ -69,6 +88,8 @@ its boards without a store, so its row lists where they are sold.
 
 ## 🛠️ Workshop: Waveshare 3.5 inch board
 
+<a id="workshop"></a>
+
 A signer is a small offline device that holds your bitcoin keys and signs
 transactions, so your keys never touch a computer or phone. This guide
 installs ("flashes") an open source signer onto the
@@ -79,34 +100,38 @@ a 3.5 inch touchscreen board with a camera and a microSD slot. No soldering.
 pair it with a wallet app like Sparrow by scanning QR codes with its
 camera, and sign transactions the same way.
 
-⚠️ **All three are early versions on this board. Use practice seed words
-and testnet (practice bitcoin with no value) or tiny amounts only, never
-your real savings.**
+**Already have a workshop board?** Turn it on before flashing. Check what is installed. If it already runs the signer you want, skip flashing. If you’re unsure, ask the workshop organiser before changing anything.
+
+- **KISS Signer** starts with the decoy game **FRUIT ISLAND**. Draw `KISS` on the game’s menu to reveal the signer.
+- **Kern** shows its logo, possibly a PIN prompt or **Kern is R&D**, then the **KERN** menu.
+- **SeedSigner** shows its logo, then **Scan / Seeds / Tools / Settings**.
+
+These screens help identify the app. They can’t prove the firmware is genuine or tell you the chip revision.
+
+⚠️ **Flashing replaces the installed firmware and may erase data. Use test data only. Never enter real keys or seed words, or use real funds.**
 
 ### 🧰 What you need
 
 - 📟 The Waveshare 3.5 inch board
-- 🔌 A USB-C cable that carries data. A charge only cable powers the
-  board, but the computer sees nothing at all.
+- 🔌 A USB-C data cable. For KISS Signer, use USB-C at both ends.
 - 💻 A computer: a Mac, Linux or Windows one for SeedSigner; any computer with
   **Chrome** or **Brave** for Kern and KISS Signer
 
 ### 👉 Pick your signer
 
-Each one is a complete path, from plugging in to the signer's first
-screen. Follow only the one you pick.
+Follow just one path. [Check the chip revision](#ss-chip) if you don’t know it.
 
-- 🌐 **[Kern](#kern):** the easiest. Flash it in Chrome or Brave in a few
-  clicks.
-- 🌐 **[KISS Signer](#kiss):** also flashed in Chrome or Brave.
-- 💻 **[SeedSigner](#seedsigner):** flashed by typing a few commands in
-  the Terminal. Four short pages.
+- 🌐 **[Kern](#kern)** uses an automatically generated research build (CI) on unlocked **v1.x** or **v3.x** boards. If you plan to switch signers, leave **Secure Boot** off. Locking is irreversible.
+- 🌐 **[KISS Signer](#kiss)** uses a release for **v1.x only**. Stop if the revision is unknown or **v3.x**. The separate v3.x test builds are unsigned.
+- 💻 **[Experimental SeedSigner](#seedsigner)** is kdmukai’s MicroPython port for this 3.5-inch board. It’s separate from the official Raspberry Pi software.
 
 <a id="kern"></a>
 
 ## 🌐 Kern
 
 You need **Chrome** or **Brave**. Safari and Firefox can't flash.
+
+⚠️ Use the research **Latest CI Build** only on an unlocked practice board. Don’t enable **Secure Boot** if you want to change signers later. The lock is permanent.
 
 1. Plug the USB-C cable into the port on the board marked **UART**, and
    the other end into your computer.
@@ -151,8 +176,7 @@ You need **Chrome** or **Brave**. Safari and Firefox can't flash.
 
 </details>
 
-📦 The official [Kern releases](https://github.com/odudex/Kern/releases)
-only cover **v1.x** chips, so use the web flasher.
+📦 The [Kern 0.0.23 prerelease](https://github.com/odudex/Kern/releases/tag/0.0.23) includes 3.5-inch builds for both **v1.x** and **v3.x**. The steps above use the CI build.
 
 Next: [🔋 install the battery](#battery), or
 [🩺 troubleshooting](#troubleshooting) if something went wrong.
@@ -163,10 +187,16 @@ Next: [🔋 install the battery](#battery), or
 
 You need **Chrome** or **Brave**. Safari and Firefox can't flash.
 
-1. Plug the USB-C cable into the port on the board marked **UART**, and
-   the other end into your computer.
+⚠️ This installer supports only **v1.x** chips. Flashing erases the
+device. Use an empty practice board with no funds at risk.
+
+1. Use a **USB-C to USB-C data cable**. Plug one end into the port
+   marked **UART** and the other into your computer.
 
    🐧 **On Linux**, do the [Linux step](#linux-kiss) below first.
+
+   [Check your chip revision](#ss-chip), then return here. Stop if
+   you see **v3.x** or can’t confirm **v1.x**.
 
 2. Open the [KISS Signer install page](https://diybitcoin.github.io/kiss-signer/).
 3. Under **Which board is it?**, pick **Waveshare 3.5in**.
@@ -187,14 +217,12 @@ You need **Chrome** or **Brave**. Safari and Firefox can't flash.
    ✅ The board starts on **FRUIT ISLAND**, the game KISS Signer shows
    first. 🎉
 
-8. Screen stays black? Your board has the newer **v3.x** chip, and this
-   release is for v1.x. Flash it again from the
-   [test installer](https://diybitcoin.github.io/kiss-signer/test/): pick
-   your board under **1. Your board**, then click **Connect and install**.
-   It reads your chip and picks the build that fits.
+8. If the screen stays black, **stop**. A blank screen doesn't tell you
+   which chip you have. [Check the revision](#ss-chip) and see
+   [troubleshooting](#troubleshooting) before trying again.
 
-   ⚠️ The test installer has unsigned test versions, not yet tried on a
-   real v3.x board.
+⚠️ Separate test builds for **v3.x** exist. They are unsigned and are
+outside this guide.
 
 <details id="linux-kiss">
 <summary><b>🐧 Linux step: let the browser talk to the board</b></summary>
@@ -209,8 +237,8 @@ You need **Chrome** or **Brave**. Safari and Firefox can't flash.
    🔒 It asks for your computer's password. Nothing shows while you type;
    that's normal, just type it and press **Enter**.
 
-3. **Log out of your computer and log back in**, then go back to step 2
-   above.
+3. **Log out and log back in**, then [check your chip revision](#ss-chip).
+   Return to step 2 only if you confirm **v1.x**.
 
 </details>
 
@@ -219,12 +247,11 @@ Next: [🔋 install the battery](#battery), or
 
 <a id="seedsigner"></a>
 
-## 💻 SeedSigner 1: get your computer ready
+## 💻 SeedSigner 1: prepare your computer for the experimental port
 
-SeedSigner for this board is an early version by Keith (kdmukai). You
-flash it by typing commands in the **Terminal** with `esptool`, a tool
-from the chip's maker. Each command below has a **copy** button: copy it,
-paste it into the Terminal, press **Enter**.
+This is [kdmukai’s experimental MicroPython port](https://github.com/kdmukai/seedsigner-micropython-builder) for the Waveshare 3.5-inch board. Use test data only. The official Raspberry Pi version uses different software.
+
+Run the commands in the **Terminal** with `esptool`, the chip maker’s tool. Use the **copy** button, paste each command and press **Enter**.
 
 <details>
 <summary><b>🍎 I'm on a Mac</b></summary>
@@ -376,10 +403,9 @@ Next: [SeedSigner 3: download the build for your chip](#ss-download).
 
 <a id="ss-download"></a>
 
-## 💻 SeedSigner 3: download the build for your chip
+## 💻 SeedSigner 3: choose the experimental build for your chip
 
-Use **only the build for your chip** from SeedSigner 2. The other one
-won't start.
+Use the revision you found in SeedSigner 2. For **v1.x**, use the DIYbitcoin archive with the touch fix. For **v3.x**, use the 3.5-inch build from kdmukai’s MicroPython builder. Stop if you’re unsure.
 
 <details open>
 <summary><b>1️⃣ My chip is v1.x</b></summary>
@@ -407,7 +433,7 @@ download them.
 1. Sign in at [github.com/login](https://github.com/login), or make an
    account there first.
 2. Open
-   [SeedSigner's latest builds](https://github.com/kdmukai/seedsigner-micropython-builder/actions/workflows/build-firmware.yml?query=branch%3Amain+is%3Asuccess).
+   [the latest experimental builds from kdmukai](https://github.com/kdmukai/seedsigner-micropython-builder/actions/workflows/build-firmware.yml?query=branch%3Amain+is%3Asuccess).
 3. Click the **top** build in the list, which is the newest.
 4. Scroll down to **Artifacts** and click
    **flashable-dist-waveshare-esp32-p4-35** to download it into your
@@ -482,19 +508,14 @@ Next: [🔋 install the battery](#battery), or
 
 ## 🔋 Install the battery
 
-The board comes with a small battery and a small screwdriver, so it can
-run without a cable.
+For the enclosed Waveshare 3.5″ model, use the matching 3.7 V battery and a small screwdriver. The photo shows the battery socket at the bottom right.
 
-1. On the back of the case, pop off the four small covers with your
-   fingernails. The screws are underneath.
-2. Unscrew the four screws with the screwdriver and lift the back of the
-   case off.
-3. Plug the battery's plug into the battery socket at the bottom right of
-   the board. It only fits one way up, so if it doesn't go in, turn it
-   over. Don't force it.
-4. ✅ A green light should come on next to the power button.
-5. Put the back of the case on again and screw it shut. The case closes
-   normally with the battery inside.
+1. Turn off the board and unplug USB. Remove the four screw covers on the back.
+2. Undo the four screws. Lift the back gently. The speaker wire is still attached.
+3. Find the battery socket near the corner of the board. Leave the speaker plug in place.
+4. Line up the supplied battery plug with the socket. Press it in gently. Never force it.
+5. Check that the plug is fully seated. Keep both wires clear of the case edges.
+6. Refit the back and screws. Press PWR and check that the screen turns on.
 
 ![Waveshare 3.5 inch board with the case open and the battery plugged in](images/battery.jpg)
 
@@ -520,5 +541,5 @@ run without a cable.
 ## 🙏 Credits
 
 - [Kern](https://github.com/odudex/Kern) by odudex.
-- [SeedSigner](https://github.com/kdmukai/seedsigner-micropython-builder) by kdmukai.
+- [SeedSigner · Experimental port (ESP32-P4)](https://github.com/kdmukai/seedsigner-micropython-builder) by kdmukai.
 - [KISS Signer](https://github.com/DIYbitcoin/kiss-signer) by DIYbitcoin.

@@ -50,23 +50,71 @@
 - **ODROID-M1：** ARM、SSD 用の内部スロットあり
 - **シンクライアント（30〜100 €）：** Fujitsu Futro S920、HP t620
 
-OS には、何年もサポートされる長期サポート版 Linux の **Debian 13** を使います。すべてのパッケージを更新し、リモートで保守するために `tor` と `ssh` を入れ、UPS（無停電電源装置）を推奨します。
+独自に構成する場合は Debian 13 も選択肢です。[MiniBolt](#minibolt) では Ubuntu Server 22.04.5 LTS、[ODROID-M1](#odroid) では Debian 12 を使います。
+
+すべてのパッケージを更新し、リモートで保守するために `tor` と `ssh` を入れ、UPS（無停電電源装置）を推奨します。
 
 <a id="minibolt"></a>
 
-## 🧱 もうひとつの方法：MiniBolt
+## 🧱 MiniBolt · Ubuntu Server のインストール
 
-- [MiniBolt](https://minibolt.minibolt.info/)：2010年ごろ以降の Intel または AMD のプロセッサを積んだミニ PC で、ノードを組み立てます。
+[MiniBolt](https://minibolt.minibolt.info/) なら、組み立て済みの 64 ビット Intel / AMD ミニ PC をそのまま使えます。ここでは前の項で紹介した Debian ではなく、MiniBolt が動作を確認した **Ubuntu Server 22.04.5 LTS（amd64）** を使います。
 
-💬 Malaga 2140 の Telegram チャットで見つけました。
+[必要なもの](https://github.com/minibolt-guide/minibolt/blob/main/index-1/preparations.md#hardware-requirements)は、ノード専用の空の内蔵 SSD 1 台（2 TB 以上を推奨）、有線 LAN、キーボード、モニター、消去してもよい 4 GB 以上の USB メモリです。RAM はビットコインだけなら 2 GB 以上、Lightning も使うなら 4 GB 以上を推奨します。USB メモリの作成とリモート操作には普段のパソコンを使います。
 
-MiniBolt 自身の [ハードウェア要件](https://github.com/minibolt-guide/minibolt/blob/main/index-1/preparations.md#hardware-requirements)では、次のものが必要です。
+### 1. インストール用 USB メモリを作る
 
-- CPU：2010年以降の世代の Intel/AMD プロセッサ
-- RAM：2 GB 以上（ビットコインのみ）、4 GB 以上を推奨（ビットコイン、Lightning、追加機能）
-- ストレージ：2 TB 以上の SATA/NVMe SSD を推奨
-- インストール用の 4 GB 以上の USB メモリまたは SD カード
-- 最初の設定のときだけ使うモニターかテレビと、USB または PS2 のキーボード
+1. 普段のパソコンで [Ubuntu の配布ページ](https://releases.ubuntu.com/22.04.5/)から `ubuntu-22.04.5-live-server-amd64.iso` をダウンロードします。[Ubuntu の手順](https://ubuntu.com/tutorials/how-to-verify-ubuntu)に従い、署名と ISO のチェックサムを確認します。検証に失敗したら作業を止めます。
+2. USB メモリを挿し、[balenaEtcher](https://etcher.balena.io/) の **Flash from file** でその ISO を選びます。
+3. **Select target** で USB メモリの名前と容量を確認します。**選んだドライブのデータはすべて消えます。** 間違いがなければ **Flash!** を押し、書き込みと検証が終わったら安全に取り外します。
+
+### 2. USB メモリから一度だけ起動する
+
+1. ミニ PC に USB メモリ、キーボード、モニター、LAN ケーブルを接続します。電源を入れたらすぐに起動メニューのキーを押します。機種によって **F12** や **Esc** などが使われます。
+2. 今回だけ USB メモリから起動するように選び、**Try or Install Ubuntu Server** を選んで **Enter** を押します。
+
+### 3. Ubuntu Server をインストールする
+
+画面例は MiniBolt の仮想マシンのものです。メニューやディスク名は実機と異なることがあります。
+
+1. 言語、キーボード配列、**Ubuntu Server** を選びます。 矢印キーで移動し、**Space** でチェックを切り替え、**Enter** で決定します。
+2. 有線 LAN は自動設定（DHCP）にし、表示されたローカル IP アドレスを控えます。通常はプロキシ欄を空にし、ミラーは初期設定のまま進みます。
+
+   <img loading="lazy" src="../media/extra/network.webp" width="664" height="214" alt="Ubuntu の有線 LAN 設定画面。DHCP で割り当てられたアドレスの例は 192.168.1.105/24 です。">
+
+3. **SSD のデータはすべて消えます。** 必要なデータは先にバックアップし、型番と容量を確認します。内蔵ディスクが複数ある場合や、対象が分からない場合はここで止めます。
+4. 空の専用 SSD が 1 台だけなら **Use an entire disk** を選び、**Set up this disk as an LVM group** のチェックを外します。変更内容を確認してから **Done**、**Continue** と進みます。
+
+   画面の 10 GB の VBOX_HARDDISK は仮想マシンの例です。実際に使う SSD の名前と容量を確認してください。
+
+   <img loading="lazy" src="../media/extra/storage.webp" width="664" height="330" alt="仮想ディスク全体が選択され、LVM のチェックが外れています。">
+
+5. Ubuntu Pro が表示されたらスキップします。 名前とユーザー名は `temp`、サーバー名は `minibolt` にします。ほかで使っていない強いパスワードを設定し、**Install OpenSSH server** にチェックを入れます。 追加ソフトウェアの選択はスキップします。
+
+   <img loading="lazy" src="../media/extra/openssh.webp" width="664" height="264" alt="SSH Setup で Install OpenSSH server にチェックが入っています。">
+
+6. インストールが終わったら **Reboot Now** を選びます。指示が出たら USB メモリを抜き、**Enter** を押します。
+
+### 4. 同じネットワークから初めて SSH で接続する
+
+1. ミニ PC で `temp` としてログインし、`hostname -I` で現在の LAN 側の IP アドレスを確認します。モニターはまだ外さないでください。
+2. 同じネットワーク上の普段のパソコンでターミナルを開きます。次の例の `192.168.1.105` は実際のアドレスに置き換えます。
+
+   ```bash
+   ssh temp@192.168.1.105
+   ```
+
+3. 接続先の鍵が **ED25519** なら、ミニ PC 本体で次のコマンドを実行し、両方の画面に表示された `SHA256:` で始まる指紋を照合します。
+
+   ```bash
+   ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
+   ```
+
+4. 一致したときだけ `yes` と入力し、続いて `temp` のパスワードを入力します。指紋が違う場合や鍵の種類を確認できない場合は、接続を中止します。
+
+### 5. ビットコインノードを起動するには
+
+ここまでで動くのは Ubuntu Server です。続いて MiniBolt の[システム設定](https://github.com/minibolt-guide/minibolt/blob/main/index-1/configuration.md)、[セキュリティ設定](https://github.com/minibolt-guide/minibolt/blob/main/index-1/security.md)、[Bitcoin Core のインストールと同期](https://github.com/minibolt-guide/minibolt/blob/main/bitcoin/bitcoin/bitcoin-core.md)の順に進みます。
 
 <a id="odroid"></a>
 
@@ -81,11 +129,17 @@ MiniBolt 自身の [ハードウェア要件](https://github.com/minibolt-guide/
 - HDMI ケーブル付きのモニター
 - USB マウスとキーボード
 
+<a id="odroid-assembly"></a>
+
 ## 🔩 ステップ1：組み立てる
 
-1. NVMe SSD を ODROID-M1 に取り付けます。
-2. すべてのケーブルをつなぎます：マウスとキーボード、モニター、イーサネットケーブル。
-3. 電源ケーブルをつないで ODROID-M1 の電源を入れます。
+1. 電源ケーブルを抜きます。2280サイズのM.2 NVMe SSDを使います。M.2 SATAは使えません。
+2. M.2ソケットと、その反対側のネジ穴を探します。ネジが付いていれば外します。
+3. SSDの両端を持ち、端子の切り欠きをソケットの突起に合わせます。 SSDを少し傾けてソケットに差し込みます。無理に押し込まないでください。
+4. 反対側の端を支柱の上に下ろし、ネジを軽く締めて固定します。 ケーブルをつなぐ前に、SSDが基板と平行で、ぐらつかないことを確認します。
+5. キーボードとマウスをUSBポートにつなぎます。 モニターをHDMIポートにつなぎ、モニター側で対応するHDMI入力を選びます。
+6. LANケーブルの片方をネットワークポートに挿し、もう片方をルーターにつなぎます。
+7. 最後に、ODROID-M1用の電源アダプターをDCジャックに挿します。 モニターにPetitbootが表示されるか確認します。何も映らなければ電源とHDMI入力を確認します。
 
 ## 🐧 ステップ2：Debian 12 をダウンロードする
 
