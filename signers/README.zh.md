@@ -79,7 +79,7 @@ Sparrow 这类钱包应用配对，签署交易也是用同样的方式。
 
 - 📟 Waveshare 3.5 英寸开发板
 - 🔌 一根能传数据的 USB-C 线。只能充电的线可以给开发板供电，但电脑完全识别不到它。
-- 💻 一台电脑：SeedSigner 需要 Mac 或 Linux；Kern 和 KISS Signer 只要电脑上有 **Chrome** 或 **Brave** 就行
+- 💻 一台电脑：SeedSigner 需要 Mac、Linux 或 Windows；Kern 和 KISS Signer 只要电脑上有 **Chrome** 或 **Brave** 就行
 
 ### 👉 选择你的签名器
 
@@ -242,13 +242,42 @@ Sparrow 这类钱包应用配对，签署交易也是用同样的方式。
 
 </details>
 
+<details>
+<summary><b>🪟 我用的是 Windows</b></summary>
+
+1. 打开 **PowerShell**：按 **Windows 键**，输入 `powershell`，按 **Enter**。
+
+2. 检查有没有 Python：
+
+   ```powershell
+   py --version
+   ```
+
+   如果失败，先从 [python.org](https://www.python.org/downloads/) 安装 Python，然后关掉 PowerShell 再重新打开。
+
+3. 安装 esptool：
+
+   ```powershell
+   py -m pip install --upgrade esptool
+   ```
+
+</details>
+
 ✅ 检查 esptool 能不能用：
+
+🍎 Mac、🐧 Linux：
 
 ```bash
 esptool version
 ```
 
-必须显示 **5.3 或更新**。旧版本刷不了新的芯片：🍎 `brew upgrade esptool`，🐧 `pipx upgrade esptool`。
+🪟 Windows：
+
+```powershell
+py -m esptool version
+```
+
+必须显示 **5.3 或更新**。旧版本刷不了新的芯片：🍎 `brew upgrade esptool`，🐧 `pipx upgrade esptool`，🪟 `py -m pip install --upgrade esptool`。
 
 下一步：[SeedSigner 2：插上开发板并查看芯片](#ss-chip)。
 
@@ -272,6 +301,12 @@ esptool version
 
    ```bash
    esptool -p $(ls /dev/ttyACM* | head -n 1) chip-id
+   ```
+
+   🪟 Windows：
+
+   ```powershell
+   py -m esptool chip-id
    ```
 
 3. 找到写着 `ESP32-P4 (revision ...)` 的那一行：
@@ -349,6 +384,18 @@ Keith 的版本是在 GitHub 上构建的，下载需要一个免费的 GitHub �
    cd ~/Downloads && { [ -f flashable-dist-waveshare-esp32-p4-35.zip ] && unzip -oq flashable-dist-waveshare-esp32-p4-35.zip -d flashable-dist-waveshare-esp32-p4-35; cd flashable-dist-waveshare-esp32-p4-35; } && esptool --chip esp32p4 -p $(ls /dev/ttyACM* | head -n 1) write-flash @flash_args
    ```
 
+   🪟 Windows, v1.x 芯片：
+
+   ```powershell
+   cd ~\Downloads; Expand-Archive -Force seedsigner-waveshare-p4-35-pre-rev3-touchfix.zip .; cd seedsigner-waveshare-p4-35-pre-rev3-touchfix; py -m esptool --chip esp32p4 write-flash "@flash_args"
+   ```
+
+   🪟 Windows, v3.x 芯片：
+
+   ```powershell
+   cd ~\Downloads; Expand-Archive -Force flashable-dist-waveshare-esp32-p4-35.zip; cd flashable-dist-waveshare-esp32-p4-35; py -m esptool --chip esp32p4 write-flash "@flash_args"
+   ```
+
    大约需要 4 分钟，所以不要拔开发板。开头出现几条 `Deprecated` 警告没关系。
 
    ✅ 完成后，开发板会重启进入 SeedSigner。🎉
@@ -380,6 +427,7 @@ Keith 的版本是在 GitHub 上构建的，下载需要一个免费的 GitHub �
 | 浏览器窗口里没有可以选的开发板 | 用 **Chrome** 或 **Brave**、**UART** 接口和能传数据的线。🐧 做 [Kern](#linux-kern) 或 [KISS Signer](#linux-kiss) 页面上的 Linux 步骤。 |
 | `port is busy` 或 `could not open port` | 关掉网页刷写工具的标签页，以及其他正在用开发板的终端，然后再试。 |
 | 🍎 `no matches found: /dev/cu.usbmodem*` 或 🐧 `No such file or directory` | 电脑没识别到开发板：用 **UART** 接口和确定能传数据的线。 |
+| 🪟 esptool 找不到开发板 | 打开**设备管理器**，看**端口 (COM 和 LPT)**。如果插上开发板后没有出现新端口，就安装 WCH 的 CH343 驱动，也就是 wch-ic.com 上的 `CH343SER` 安装包。 |
 | 🐧 `Permission denied`，或者浏览器打不开开发板 | 做 Linux 步骤，包括注销再重新登录。 |
 | `Failed to connect` | 关掉所有正在用开发板的程序，拔下开发板再插回去，然后再试。 |
 | 🍎 `brew: command not found` | 运行 Homebrew 装完时显示的 **Next steps** 命令。 |
@@ -387,7 +435,7 @@ Keith 的版本是在 GitHub 上构建的，下载需要一个免费的 GitHub �
 | `requires chip revision in range` | 版本和芯片不匹配：重做 [SeedSigner 2](#ss-chip)，下载另一个版本。 |
 | `cd: no such file or directory: …` or `cd: …: No such file or directory` | 下载文件夹里没有这个版本，或者它是另一种芯片的版本：重做 [SeedSigner 3](#ss-download)。 |
 | 刷写后屏幕上什么都没有 | 拔下来，等 3 秒，再插回去。检查版本和芯片是否匹配。 |
-| `esptool` 刷不了芯片 | 必须是 5.3 或更新：🍎 `brew upgrade esptool`，🐧 `pipx upgrade esptool`。 |
+| `esptool` 刷不了芯片 | 必须是 5.3 或更新：🍎 `brew upgrade esptool`，🐧 `pipx upgrade esptool`，🪟 `py -m pip install --upgrade esptool`。 |
 
 ## 🙏 致谢
 

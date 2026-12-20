@@ -89,7 +89,7 @@ kecil sahaja, jangan sekali-kali gunakan simpanan sebenar anda.**
 - 📟 Papan Waveshare 3.5 inci
 - 🔌 Kabel USB-C yang boleh membawa data. Kabel cas sahaja menghidupkan
   papan, tetapi komputer tidak nampak apa-apa.
-- 💻 Komputer: Mac atau Linux untuk SeedSigner; mana-mana komputer dengan
+- 💻 Komputer: Mac, Linux atau Windows untuk SeedSigner; mana-mana komputer dengan
   **Chrome** atau **Brave** untuk Kern dan KISS Signer
 
 ### 👉 Pilih signer anda
@@ -290,15 +290,48 @@ tampal ke dalam Terminal, tekan **Enter**.
 
 </details>
 
+<details>
+<summary><b>🪟 Saya guna Windows</b></summary>
+
+1. Buka **PowerShell**: tekan **kekunci Windows**, taip `powershell`, tekan
+   **Enter**.
+
+2. Semak anda ada Python:
+
+   ```powershell
+   py --version
+   ```
+
+   Jika gagal, pasang Python dari
+   [python.org](https://www.python.org/downloads/), kemudian tutup
+   PowerShell dan buka semula.
+
+3. Pasang esptool:
+
+   ```powershell
+   py -m pip install --upgrade esptool
+   ```
+
+</details>
+
 ✅ Semak esptool berfungsi:
+
+🍎 Mac, 🐧 Linux:
 
 ```bash
 esptool version
 ```
 
+🪟 Windows:
+
+```powershell
+py -m esptool version
+```
+
 Ia mesti memaparkan **5.3 atau lebih baharu**. Versi lama tidak boleh
 flash cip yang lebih baharu: 🍎 `brew upgrade esptool`,
-🐧 `pipx upgrade esptool`.
+🐧 `pipx upgrade esptool`,
+🪟 `py -m pip install --upgrade esptool`.
 
 Seterusnya: [SeedSigner 2: sambungkan papan dan semak cip anda](#ss-chip).
 
@@ -325,6 +358,12 @@ binaan SeedSigner sendiri. Halaman ini memberitahu yang mana anda ada.
 
    ```bash
    esptool -p $(ls /dev/ttyACM* | head -n 1) chip-id
+   ```
+
+   🪟 Windows:
+
+   ```powershell
+   py -m esptool chip-id
    ```
 
 3. Cari baris yang berbunyi `ESP32-P4 (revision ...)`:
@@ -416,6 +455,18 @@ Seterusnya: [SeedSigner 4: nyahzip dan flash](#ss-flash).
    cd ~/Downloads && { [ -f flashable-dist-waveshare-esp32-p4-35.zip ] && unzip -oq flashable-dist-waveshare-esp32-p4-35.zip -d flashable-dist-waveshare-esp32-p4-35; cd flashable-dist-waveshare-esp32-p4-35; } && esptool --chip esp32p4 -p $(ls /dev/ttyACM* | head -n 1) write-flash @flash_args
    ```
 
+   🪟 Windows, v1.x cip:
+
+   ```powershell
+   cd ~\Downloads; Expand-Archive -Force seedsigner-waveshare-p4-35-pre-rev3-touchfix.zip .; cd seedsigner-waveshare-p4-35-pre-rev3-touchfix; py -m esptool --chip esp32p4 write-flash "@flash_args"
+   ```
+
+   🪟 Windows, v3.x cip:
+
+   ```powershell
+   cd ~\Downloads; Expand-Archive -Force flashable-dist-waveshare-esp32-p4-35.zip; cd flashable-dist-waveshare-esp32-p4-35; py -m esptool --chip esp32p4 write-flash "@flash_args"
+   ```
+
    Ia mengambil kira-kira 4 minit, jadi jangan cabut papan. Beberapa
    amaran `Deprecated` pada permulaan tidak mengapa.
 
@@ -456,6 +507,7 @@ boleh berjalan tanpa kabel.
 | Tetingkap pelayar tidak menyenaraikan papan untuk dipilih | Gunakan **Chrome** atau **Brave**, port **UART** dan kabel data. 🐧 Buat langkah Linux di halaman [Kern](#linux-kern) atau [KISS Signer](#linux-kiss). |
 | `port is busy` atau `could not open port` | Tutup tab pemancar web dan Terminal lain yang menggunakan papan, kemudian cuba lagi. |
 | 🍎 `no matches found: /dev/cu.usbmodem*` atau 🐧 `No such file or directory` | Komputer tidak nampak papan: gunakan port **UART** dan kabel yang anda tahu membawa data. |
+| 🪟 esptool tidak jumpa papan | Buka **Device Manager** dan lihat di bawah **Ports (COM & LPT)**. Jika tiada port baharu muncul apabila anda sambungkan papan, pasang pemacu CH343 daripada WCH, pakej `CH343SER` dari wch-ic.com. |
 | 🐧 `Permission denied`, atau pelayar tidak boleh membuka papan | Buat langkah Linux, termasuk log keluar dan log masuk semula. |
 | `Failed to connect` | Tutup apa-apa yang menggunakan papan, cabut, pasang semula dan cuba lagi. |
 | 🍎 `brew: command not found` | Jalankan arahan **Next steps** yang Homebrew paparkan apabila selesai dipasang. |
@@ -463,7 +515,7 @@ boleh berjalan tanpa kabel.
 | `requires chip revision in range` | Binaan tidak sepadan dengan cip anda: ulang [SeedSigner 2](#ss-chip) dan muat turun binaan yang satu lagi. |
 | `cd: no such file or directory: …` or `cd: …: No such file or directory` | Binaan tiada dalam folder Downloads, atau ia binaan untuk cip yang satu lagi: ulang [SeedSigner 3](#ss-download). |
 | Tiada apa-apa pada skrin selepas flash | Cabut, tunggu 3 saat, pasang semula. Semak binaan sepadan dengan cip anda. |
-| `esptool` tidak boleh flash cip | Ia mesti 5.3 atau lebih baharu: 🍎 `brew upgrade esptool`, 🐧 `pipx upgrade esptool`. |
+| `esptool` tidak boleh flash cip | Ia mesti 5.3 atau lebih baharu: 🍎 `brew upgrade esptool`, 🐧 `pipx upgrade esptool`, 🪟 `py -m pip install --upgrade esptool`. |
 
 ## 🙏 Penghargaan
 

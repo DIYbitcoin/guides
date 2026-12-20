@@ -74,7 +74,7 @@
 
 - 📟 Waveshare 3.5インチのボード
 - 🔌 データ通信ができる USB-C ケーブル。充電専用のケーブルでもボードに電源は入りますが、パソコンはボードをまったく認識しません。
-- 💻 パソコン：SeedSigner には Mac か Linux、Kern と KISS Signer には **Chrome** か **Brave** が入ったパソコンなら何でも大丈夫です
+- 💻 パソコン：SeedSigner には Mac か Linux か Windows、Kern と KISS Signer には **Chrome** か **Brave** が入ったパソコンなら何でも大丈夫です
 
 ### 👉 署名デバイスを選ぶ
 
@@ -237,13 +237,42 @@
 
 </details>
 
+<details>
+<summary><b>🪟 Windows の場合</b></summary>
+
+1. **PowerShell** を開きます：**Windows キー**を押し、`powershell` と入力して **Enter** を押します。
+
+2. Python が入っているか確認します：
+
+   ```powershell
+   py --version
+   ```
+
+   うまくいかない場合は、[python.org](https://www.python.org/downloads/) から Python をインストールし、PowerShell を閉じてもう一度開いてください。
+
+3. esptool をインストールします：
+
+   ```powershell
+   py -m pip install --upgrade esptool
+   ```
+
+</details>
+
 ✅ esptool が動くか確認します：
+
+🍎 Mac、🐧 Linux：
 
 ```bash
 esptool version
 ```
 
-**5.3 以上**と表示される必要があります。古いバージョンでは新しいチップに書き込めません：🍎 `brew upgrade esptool`、🐧 `pipx upgrade esptool`。
+🪟 Windows：
+
+```powershell
+py -m esptool version
+```
+
+**5.3 以上**と表示される必要があります。古いバージョンでは新しいチップに書き込めません：🍎 `brew upgrade esptool`、🐧 `pipx upgrade esptool`、🪟 `py -m pip install --upgrade esptool`。
 
 次へ：[SeedSigner 2：ボードをつないでチップを確認する](#ss-chip)。
 
@@ -267,6 +296,12 @@ esptool version
 
    ```bash
    esptool -p $(ls /dev/ttyACM* | head -n 1) chip-id
+   ```
+
+   🪟 Windows：
+
+   ```powershell
+   py -m esptool chip-id
    ```
 
 3. `ESP32-P4 (revision ...)` と書かれた行を探します：
@@ -344,6 +379,18 @@ Keith のビルドは GitHub で作られていて、ダウンロードには無
    cd ~/Downloads && { [ -f flashable-dist-waveshare-esp32-p4-35.zip ] && unzip -oq flashable-dist-waveshare-esp32-p4-35.zip -d flashable-dist-waveshare-esp32-p4-35; cd flashable-dist-waveshare-esp32-p4-35; } && esptool --chip esp32p4 -p $(ls /dev/ttyACM* | head -n 1) write-flash @flash_args
    ```
 
+   🪟 Windows, v1.x チップ：
+
+   ```powershell
+   cd ~\Downloads; Expand-Archive -Force seedsigner-waveshare-p4-35-pre-rev3-touchfix.zip .; cd seedsigner-waveshare-p4-35-pre-rev3-touchfix; py -m esptool --chip esp32p4 write-flash "@flash_args"
+   ```
+
+   🪟 Windows, v3.x チップ：
+
+   ```powershell
+   cd ~\Downloads; Expand-Archive -Force flashable-dist-waveshare-esp32-p4-35.zip; cd flashable-dist-waveshare-esp32-p4-35; py -m esptool --chip esp32p4 write-flash "@flash_args"
+   ```
+
    4分ほどかかるので、ボードを抜かないでください。最初に出るいくつかの `Deprecated` の警告は問題ありません。
 
    ✅ 終わると、ボードが再起動して SeedSigner が立ち上がります。🎉
@@ -375,6 +422,7 @@ Keith のビルドは GitHub で作られていて、ダウンロードには無
 | ブラウザのウィンドウに選べるボードがない | **Chrome** か **Brave**、**UART** ポート、データ通信ができるケーブルを使ってください。🐧 [Kern](#linux-kern) か [KISS Signer](#linux-kiss) のページにある Linux の手順を行ってください。 |
 | `port is busy` または `could not open port` | Web 書き込みツールのタブと、ボードを使っているほかのターミナルを閉じてから、もう一度試してください。 |
 | 🍎 `no matches found: /dev/cu.usbmodem*` または 🐧 `No such file or directory` | パソコンがボードを認識していません：**UART** ポートと、データ通信ができるとわかっているケーブルを使ってください。 |
+| 🪟 esptool がボードを見つけられない | **デバイス マネージャー**を開き、**ポート (COM と LPT)** を見てください。ボードをつないでも新しいポートが出ない場合は、WCH の CH343 ドライバー（wch-ic.com の `CH343SER` パッケージ）をインストールしてください。 |
 | 🐧 `Permission denied`、またはブラウザがボードを開けない | ログアウトしてもう一度ログインするところまで含めて、Linux の手順を行ってください。 |
 | `Failed to connect` | ボードを使っているものを閉じ、ボードを抜いて差し直してから、もう一度試してください。 |
 | 🍎 `brew: command not found` | Homebrew のインストールが終わったときに表示された **Next steps** のコマンドを実行してください。 |
@@ -382,7 +430,7 @@ Keith のビルドは GitHub で作られていて、ダウンロードには無
 | `requires chip revision in range` | ビルドがチップに合っていません：[SeedSigner 2](#ss-chip) をやり直して、もう一方のビルドをダウンロードしてください。 |
 | `cd: no such file or directory: …` or `cd: …: No such file or directory` | ビルドがダウンロードフォルダにないか、もう一方のチップ用のビルドです：[SeedSigner 3](#ss-download) をやり直してください。 |
 | 書き込み後、画面に何も表示されない | 抜いて3秒待ってから差し直してください。ビルドがチップに合っているか確認してください。 |
-| `esptool` がチップに書き込めない | 5.3 以上が必要です：🍎 `brew upgrade esptool`、🐧 `pipx upgrade esptool`。 |
+| `esptool` がチップに書き込めない | 5.3 以上が必要です：🍎 `brew upgrade esptool`、🐧 `pipx upgrade esptool`、🪟 `py -m pip install --upgrade esptool`。 |
 
 ## 🙏 謝辞
 

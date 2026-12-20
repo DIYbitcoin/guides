@@ -87,7 +87,7 @@ QR 코드를 스캔해서 Sparrow 같은 지갑 앱과 연결하고, 거래 서�
 - 📟 Waveshare 3.5인치 보드
 - 🔌 데이터 전송이 되는 USB-C 케이블. 충전 전용 케이블은 보드에 전원은
   들어가지만 컴퓨터가 보드를 전혀 인식하지 못해요.
-- 💻 컴퓨터: SeedSigner는 Mac이나 Linux, Kern과 KISS Signer는
+- 💻 컴퓨터: SeedSigner는 Mac이나 Linux나 Windows, Kern과 KISS Signer는
   **Chrome**이나 **Brave**가 있는 컴퓨터면 다 돼요
 
 ### 👉 서명 장치 고르기
@@ -289,14 +289,46 @@ QR 코드를 스캔해서 Sparrow 같은 지갑 앱과 연결하고, 거래 서�
 
 </details>
 
+<details>
+<summary><b>🪟 Windows를 써요</b></summary>
+
+1. **PowerShell**을 열어요: **Windows 키**를 누르고 `powershell`을 입력한
+   다음 **Enter**를 눌러요.
+
+2. Python이 있는지 확인해요:
+
+   ```powershell
+   py --version
+   ```
+
+   안 되면 [python.org](https://www.python.org/downloads/)에서
+   Python을 설치한 다음, PowerShell을 닫았다가 다시 열어요.
+
+3. esptool을 설치해요:
+
+   ```powershell
+   py -m pip install --upgrade esptool
+   ```
+
+</details>
+
 ✅ esptool이 잘 되는지 확인해요:
+
+🍎 Mac, 🐧 Linux:
 
 ```bash
 esptool version
 ```
 
+🪟 Windows:
+
+```powershell
+py -m esptool version
+```
+
 **5.3 이상**이 나와야 해요. 더 오래된 버전은 새 칩을 플래싱하지 못해요:
-🍎 `brew upgrade esptool`, 🐧 `pipx upgrade esptool`.
+🍎 `brew upgrade esptool`, 🐧 `pipx upgrade esptool`,
+🪟 `py -m pip install --upgrade esptool`.
 
 다음: [SeedSigner 2: 보드 꽂고 칩 확인하기](#ss-chip).
 
@@ -323,6 +355,12 @@ esptool version
 
    ```bash
    esptool -p $(ls /dev/ttyACM* | head -n 1) chip-id
+   ```
+
+   🪟 Windows:
+
+   ```powershell
+   py -m esptool chip-id
    ```
 
 3. `ESP32-P4 (revision ...)`라고 나온 줄을 찾아요:
@@ -413,6 +451,18 @@ Keith의 빌드는 GitHub에서 나와서, 내려받으려면 무료 GitHub 계�
    cd ~/Downloads && { [ -f flashable-dist-waveshare-esp32-p4-35.zip ] && unzip -oq flashable-dist-waveshare-esp32-p4-35.zip -d flashable-dist-waveshare-esp32-p4-35; cd flashable-dist-waveshare-esp32-p4-35; } && esptool --chip esp32p4 -p $(ls /dev/ttyACM* | head -n 1) write-flash @flash_args
    ```
 
+   🪟 Windows, v1.x 칩:
+
+   ```powershell
+   cd ~\Downloads; Expand-Archive -Force seedsigner-waveshare-p4-35-pre-rev3-touchfix.zip .; cd seedsigner-waveshare-p4-35-pre-rev3-touchfix; py -m esptool --chip esp32p4 write-flash "@flash_args"
+   ```
+
+   🪟 Windows, v3.x 칩:
+
+   ```powershell
+   cd ~\Downloads; Expand-Archive -Force flashable-dist-waveshare-esp32-p4-35.zip; cd flashable-dist-waveshare-esp32-p4-35; py -m esptool --chip esp32p4 write-flash "@flash_args"
+   ```
+
    4분쯤 걸리니까 보드를 뽑지 마세요. 처음에 나오는 `Deprecated`
    경고 몇 개는 괜찮아요.
 
@@ -452,6 +502,7 @@ Keith의 빌드는 GitHub에서 나와서, 내려받으려면 무료 GitHub 계�
 | 브라우저 창에 고를 보드가 없어요 | **Chrome**이나 **Brave**, **UART** 포트, 데이터 케이블을 쓰세요. 🐧 [Kern](#linux-kern)이나 [KISS Signer](#linux-kiss) 페이지의 Linux 단계를 하세요. |
 | `port is busy` 또는 `could not open port` | 웹 플래셔 탭과 보드를 쓰는 다른 터미널을 닫고 다시 해 보세요. |
 | 🍎 `no matches found: /dev/cu.usbmodem*` 또는 🐧 `No such file or directory` | 컴퓨터가 보드를 못 찾고 있어요: **UART** 포트와 데이터 전송이 되는 케이블을 쓰세요. |
+| 🪟 esptool이 보드를 못 찾아요 | **장치 관리자**를 열고 **포트(COM & LPT)** 아래를 보세요. 보드를 꽂아도 새 포트가 안 나오면 WCH의 CH343 드라이버(wch-ic.com의 `CH343SER` 패키지)를 설치하세요. |
 | 🐧 `Permission denied`, 또는 브라우저가 보드를 열지 못해요 | 로그아웃했다가 다시 로그인하는 것까지 포함해서 Linux 단계를 하세요. |
 | `Failed to connect` | 보드를 쓰는 다른 프로그램을 닫고, 보드를 뽑았다가 다시 꽂은 다음 다시 해 보세요. |
 | 🍎 `brew: command not found` | Homebrew 설치가 끝날 때 나온 **Next steps** 명령어를 실행하세요. |
@@ -459,7 +510,7 @@ Keith의 빌드는 GitHub에서 나와서, 내려받으려면 무료 GitHub 계�
 | `requires chip revision in range` | 빌드가 칩과 맞지 않아요: [SeedSigner 2](#ss-chip)를 다시 하고 다른 빌드를 내려받으세요. |
 | `cd: no such file or directory: …` or `cd: …: No such file or directory` | 빌드가 다운로드 폴더에 없거나 다른 칩용 빌드예요: [SeedSigner 3](#ss-download)을 다시 하세요. |
 | 플래싱 후 화면에 아무것도 안 나와요 | 뽑고 3초 기다린 다음 다시 꽂으세요. 빌드가 칩과 맞는지 확인하세요. |
-| `esptool`이 칩을 플래싱하지 못해요 | 5.3 이상이어야 해요: 🍎 `brew upgrade esptool`, 🐧 `pipx upgrade esptool`. |
+| `esptool`이 칩을 플래싱하지 못해요 | 5.3 이상이어야 해요: 🍎 `brew upgrade esptool`, 🐧 `pipx upgrade esptool`, 🪟 `py -m pip install --upgrade esptool`. |
 
 ## 🙏 감사의 말
 

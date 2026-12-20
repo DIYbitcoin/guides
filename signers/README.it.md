@@ -91,7 +91,7 @@ minimi, mai i tuoi veri risparmi.**
 - 📟 La scheda Waveshare da 3,5 pollici
 - 🔌 Un cavo USB-C che trasmetta dati. Un cavo di sola ricarica alimenta
   la scheda, ma il computer non vede niente.
-- 💻 Un computer: un Mac o Linux per SeedSigner; qualsiasi computer con
+- 💻 Un computer: un Mac, Linux o Windows per SeedSigner; qualsiasi computer con
   **Chrome** o **Brave** per Kern e KISS Signer
 
 ### 👉 Scegli il tuo signer
@@ -294,14 +294,47 @@ pulsante **copia**: copialo, incollalo nel Terminale e premi **Invio**.
 
 </details>
 
+<details>
+<summary><b>🪟 Uso Windows</b></summary>
+
+1. Apri **PowerShell**: premi il **tasto Windows**, scrivi `powershell` e
+   premi **Invio**.
+
+2. Controlla di avere Python:
+
+   ```powershell
+   py --version
+   ```
+
+   Se non funziona, installa Python da
+   [python.org](https://www.python.org/downloads/), poi chiudi
+   PowerShell e riaprilo.
+
+3. Installa esptool:
+
+   ```powershell
+   py -m pip install --upgrade esptool
+   ```
+
+</details>
+
 ✅ Controlla che esptool funzioni:
+
+🍎 Mac, 🐧 Linux:
 
 ```bash
 esptool version
 ```
 
+🪟 Windows:
+
+```powershell
+py -m esptool version
+```
+
 Deve mostrare **5.3 o più recente**. Una versione più vecchia non può
-flashare i chip più recenti: 🍎 `brew upgrade esptool`, 🐧 `pipx upgrade esptool`.
+flashare i chip più recenti: 🍎 `brew upgrade esptool`, 🐧 `pipx upgrade esptool`,
+🪟 `py -m pip install --upgrade esptool`.
 
 Prossimo passo: [SeedSigner 2: collega la scheda e controlla il tuo chip](#ss-chip).
 
@@ -328,6 +361,12 @@ della sua build di SeedSigner. Questa pagina ti dice quale hai.
 
    ```bash
    esptool -p $(ls /dev/ttyACM* | head -n 1) chip-id
+   ```
+
+   🪟 Windows:
+
+   ```powershell
+   py -m esptool chip-id
    ```
 
 3. Trova la riga che dice `ESP32-P4 (revision ...)`:
@@ -420,6 +459,18 @@ Prossimo passo: [SeedSigner 4: decomprimi e flasha](#ss-flash).
    cd ~/Downloads && { [ -f flashable-dist-waveshare-esp32-p4-35.zip ] && unzip -oq flashable-dist-waveshare-esp32-p4-35.zip -d flashable-dist-waveshare-esp32-p4-35; cd flashable-dist-waveshare-esp32-p4-35; } && esptool --chip esp32p4 -p $(ls /dev/ttyACM* | head -n 1) write-flash @flash_args
    ```
 
+   🪟 Windows, chip v1.x:
+
+   ```powershell
+   cd ~\Downloads; Expand-Archive -Force seedsigner-waveshare-p4-35-pre-rev3-touchfix.zip .; cd seedsigner-waveshare-p4-35-pre-rev3-touchfix; py -m esptool --chip esp32p4 write-flash "@flash_args"
+   ```
+
+   🪟 Windows, chip v3.x:
+
+   ```powershell
+   cd ~\Downloads; Expand-Archive -Force flashable-dist-waveshare-esp32-p4-35.zip; cd flashable-dist-waveshare-esp32-p4-35; py -m esptool --chip esp32p4 write-flash "@flash_args"
+   ```
+
    Ci vogliono circa 4 minuti, quindi non scollegare la scheda. Qualche
    avviso `Deprecated` all'inizio è innocuo.
 
@@ -462,6 +513,7 @@ può funzionare senza cavo.
 | La finestra del browser non elenca nessuna scheda da scegliere | Usa **Chrome** o **Brave**, la porta **UART** e un cavo dati. 🐧 Fai il passaggio per Linux nella pagina di [Kern](#linux-kern) o di [KISS Signer](#linux-kiss). |
 | `port is busy` o `could not open port` | Chiudi la pagina del flasher nel browser e qualsiasi altro Terminale che usa la scheda, poi riprova. |
 | 🍎 `no matches found: /dev/cu.usbmodem*` o 🐧 `No such file or directory` | Il computer non vede la scheda: usa la porta **UART** e un cavo che sai che trasmette dati. |
+| 🪟 esptool non trova nessuna scheda | Apri **Gestione dispositivi** e guarda sotto **Porte (COM e LPT)**. Se non compare nessuna nuova porta quando colleghi la scheda, installa il driver CH343 di WCH, il pacchetto `CH343SER` da wch-ic.com. |
 | 🐧 `Permission denied`, oppure il browser non riesce ad aprire la scheda | Fai il passaggio per Linux, compresa l'uscita dalla sessione e il rientro. |
 | `Failed to connect` | Chiudi qualsiasi altra cosa che usa la scheda, scollegala, ricollegala e riprova. |
 | 🍎 `brew: command not found` | Esegui i comandi **Next steps** che Homebrew ha mostrato alla fine dell'installazione. |
@@ -469,7 +521,7 @@ può funzionare senza cavo.
 | `requires chip revision in range` | La build non corrisponde al tuo chip: rifai [SeedSigner 2](#ss-chip) e scarica l'altra build. |
 | `cd: no such file or directory: …` o `cd: …: No such file or directory` | La build non è nella tua cartella Download, oppure è la build dell'altro chip: rifai [SeedSigner 3](#ss-download). |
 | Niente sullo schermo dopo il flash | Scollega, aspetta 3 secondi, ricollega. Controlla che la build corrisponda al tuo chip. |
-| `esptool` non riesce a flashare il chip | Deve essere 5.3 o più recente: 🍎 `brew upgrade esptool`, 🐧 `pipx upgrade esptool`. |
+| `esptool` non riesce a flashare il chip | Deve essere 5.3 o più recente: 🍎 `brew upgrade esptool`, 🐧 `pipx upgrade esptool`, 🪟 `py -m pip install --upgrade esptool`. |
 
 ## 🙏 Crediti
 

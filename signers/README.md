@@ -88,7 +88,7 @@ your real savings.**
 - 📟 The Waveshare 3.5 inch board
 - 🔌 A USB-C cable that carries data. A charge only cable powers the
   board, but the computer sees nothing at all.
-- 💻 A computer: a Mac or Linux for SeedSigner; any computer with
+- 💻 A computer: a Mac, Linux or Windows one for SeedSigner; any computer with
   **Chrome** or **Brave** for Kern and KISS Signer
 
 ### 👉 Pick your signer
@@ -118,7 +118,8 @@ You need **Chrome** or **Brave**. Safari and Firefox can't flash.
 4. Under **Board**, pick **Waveshare ESP32-P4 3.5" (320×480 SPI)**. The
    list starts on a different board, so check this one.
 5. Click **🔌 Connect**. A small window opens: pick your board in it
-   (🍎 its name has `usbmodem` in it, 🐧 `ttyACM`), then click
+   (🍎 its name has `usbmodem` in it, 🐧 `ttyACM`,
+   🪟 `COM`), then click
    **Connect**.
 
    ✅ The black box under the buttons prints `Connected to: ESP32-P4`.
@@ -172,7 +173,8 @@ You need **Chrome** or **Brave**. Safari and Firefox can't flash.
 4. Tick the box **This erases the device. I'm starting with keys that
    hold nothing.**
 5. Click **Connect and install**. A small window opens: pick your board in
-   it (🍎 its name has `usbmodem` in it, 🐧 `ttyACM`), then click
+   it (🍎 its name has `usbmodem` in it, 🐧 `ttyACM`,
+   🪟 `COM`), then click
    **Connect**.
 6. In the next window, click **Install KISS Signer (Waveshare 3.5in)**.
    Tick **Erase device**, click **Next**, then click **Install**. Wait,
@@ -288,14 +290,47 @@ paste it into the Terminal, press **Enter**.
 
 </details>
 
+<details>
+<summary><b>🪟 I'm on Windows</b></summary>
+
+1. Open **PowerShell**: press the **Windows key**, type `powershell`,
+   press **Enter**.
+
+2. Check you have Python:
+
+   ```powershell
+   py --version
+   ```
+
+   If it fails, install Python from
+   [python.org](https://www.python.org/downloads/), then close
+   PowerShell and open it again.
+
+3. Install esptool:
+
+   ```powershell
+   py -m pip install --upgrade esptool
+   ```
+
+</details>
+
 ✅ Check esptool works:
+
+🍎 Mac, 🐧 Linux:
 
 ```bash
 esptool version
 ```
 
+🪟 Windows:
+
+```powershell
+py -m esptool version
+```
+
 It must print **5.3 or newer**. An older one can't flash the newer chips:
-🍎 `brew upgrade esptool`, 🐧 `pipx upgrade esptool`.
+🍎 `brew upgrade esptool`, 🐧 `pipx upgrade esptool`,
+🪟 `py -m pip install --upgrade esptool`.
 
 Next: [SeedSigner 2: plug in and check your chip](#ss-chip).
 
@@ -322,6 +357,12 @@ build. This page tells you which one you have.
 
    ```bash
    esptool -p $(ls /dev/ttyACM* | head -n 1) chip-id
+   ```
+
+   🪟 Windows:
+
+   ```powershell
+   py -m esptool chip-id
    ```
 
 3. Find the line that says `ESP32-P4 (revision ...)`:
@@ -413,6 +454,18 @@ Next: [SeedSigner 4: unzip and flash](#ss-flash).
    cd ~/Downloads && { [ -f flashable-dist-waveshare-esp32-p4-35.zip ] && unzip -oq flashable-dist-waveshare-esp32-p4-35.zip -d flashable-dist-waveshare-esp32-p4-35; cd flashable-dist-waveshare-esp32-p4-35; } && esptool --chip esp32p4 -p $(ls /dev/ttyACM* | head -n 1) write-flash @flash_args
    ```
 
+   🪟 Windows, v1.x chip:
+
+   ```powershell
+   cd ~\Downloads; Expand-Archive -Force seedsigner-waveshare-p4-35-pre-rev3-touchfix.zip .; cd seedsigner-waveshare-p4-35-pre-rev3-touchfix; py -m esptool --chip esp32p4 write-flash "@flash_args"
+   ```
+
+   🪟 Windows, v3.x chip:
+
+   ```powershell
+   cd ~\Downloads; Expand-Archive -Force flashable-dist-waveshare-esp32-p4-35.zip; cd flashable-dist-waveshare-esp32-p4-35; py -m esptool --chip esp32p4 write-flash "@flash_args"
+   ```
+
    It takes about 4 minutes, so don't unplug the board. A few
    `Deprecated` warnings at the start are harmless.
 
@@ -454,6 +507,7 @@ run without a cable.
 | The browser window lists no board to pick | Use **Chrome** or **Brave**, the **UART** port and a data cable. 🐧 Do the Linux step on the [Kern](#linux-kern) or [KISS Signer](#linux-kiss) page. |
 | `port is busy` or `could not open port` | Close the browser flasher tab and any other Terminal using the board, then try again. |
 | 🍎 `no matches found: /dev/cu.usbmodem*` or 🐧 `No such file or directory` | The computer doesn't see the board: use the **UART** port and a cable you know carries data. |
+| 🪟 No board in the browser window, or esptool finds no board | Open **Device Manager** and look under **Ports (COM & LPT)**. If no new port appears when you plug the board in, install WCH's CH343 driver, the `CH343SER` package from wch-ic.com. |
 | 🐧 `Permission denied`, or the browser can't open the board | Do the Linux step, including logging out and back in. |
 | `Failed to connect` | Close anything else using the board, unplug it, plug it back in and try again. |
 | 🍎 `brew: command not found` | Run the **Next steps** commands Homebrew printed when it finished installing. |
@@ -461,7 +515,7 @@ run without a cable.
 | `requires chip revision in range` | The build doesn't match your chip: redo [SeedSigner 2](#ss-chip) and download the other build. |
 | `cd: no such file or directory: …` or `cd: …: No such file or directory` | The build isn't in your Downloads folder, or it's the other chip's build: redo [SeedSigner 3](#ss-download). |
 | Nothing on screen after flashing | Unplug, wait 3 seconds, plug back in. Check the build matches your chip. |
-| `esptool` can't flash the chip | It must be 5.3 or newer: 🍎 `brew upgrade esptool`, 🐧 `pipx upgrade esptool`. |
+| `esptool` can't flash the chip | It must be 5.3 or newer: 🍎 `brew upgrade esptool`, 🐧 `pipx upgrade esptool`, 🪟 `py -m pip install --upgrade esptool`. |
 
 ## 🙏 Credits
 

@@ -90,7 +90,7 @@ asla gerçek birikimlerini kullanma.**
 - 📟 Waveshare 3,5 inç kart
 - 🔌 Veri taşıyan bir USB-C kablo. Yalnızca şarj eden bir kablo karta
   güç verir ama bilgisayar hiçbir şey görmez.
-- 💻 Bir bilgisayar: SeedSigner için Mac ya da Linux; Kern ve KISS
+- 💻 Bir bilgisayar: SeedSigner için Mac, Linux ya da Windows; Kern ve KISS
   Signer için **Chrome** ya da **Brave** olan herhangi bir bilgisayar
 
 ### 👉 Signer'ını seç
@@ -289,14 +289,46 @@ Terminal'e yapıştır, **Enter**'a bas.
 
 </details>
 
+<details>
+<summary><b>🪟 Windows kullanıyorum</b></summary>
+
+1. **PowerShell**'i aç: **Windows tuşuna** bas, `powershell` yaz, **Enter**'a
+   bas.
+
+2. Python'ın olduğunu kontrol et:
+
+   ```powershell
+   py --version
+   ```
+
+   Çalışmazsa [python.org](https://www.python.org/downloads/)
+   adresinden Python'ı kur, sonra PowerShell'i kapatıp yeniden aç.
+
+3. esptool'u kur:
+
+   ```powershell
+   py -m pip install --upgrade esptool
+   ```
+
+</details>
+
 ✅ esptool'un çalıştığını kontrol et:
+
+🍎 Mac, 🐧 Linux:
 
 ```bash
 esptool version
 ```
 
+🪟 Windows:
+
+```powershell
+py -m esptool version
+```
+
 **5.3 ya da daha yeni** yazmalı. Daha eskisi yeni çipleri flaşlayamaz:
-🍎 `brew upgrade esptool`, 🐧 `pipx upgrade esptool`.
+🍎 `brew upgrade esptool`, 🐧 `pipx upgrade esptool`,
+🪟 `py -m pip install --upgrade esptool`.
 
 Sonraki: [SeedSigner 2: kartı tak ve çipini kontrol et](#ss-chip).
 
@@ -323,6 +355,12 @@ sahip olduğunu söyler.
 
    ```bash
    esptool -p $(ls /dev/ttyACM* | head -n 1) chip-id
+   ```
+
+   🪟 Windows:
+
+   ```powershell
+   py -m esptool chip-id
    ```
 
 3. `ESP32-P4 (revision ...)` yazan satırı bul:
@@ -411,6 +449,18 @@ Sonraki: [SeedSigner 4: zip'i aç ve flaşla](#ss-flash).
    cd ~/Downloads && { [ -f flashable-dist-waveshare-esp32-p4-35.zip ] && unzip -oq flashable-dist-waveshare-esp32-p4-35.zip -d flashable-dist-waveshare-esp32-p4-35; cd flashable-dist-waveshare-esp32-p4-35; } && esptool --chip esp32p4 -p $(ls /dev/ttyACM* | head -n 1) write-flash @flash_args
    ```
 
+   🪟 Windows, v1.x çip:
+
+   ```powershell
+   cd ~\Downloads; Expand-Archive -Force seedsigner-waveshare-p4-35-pre-rev3-touchfix.zip .; cd seedsigner-waveshare-p4-35-pre-rev3-touchfix; py -m esptool --chip esp32p4 write-flash "@flash_args"
+   ```
+
+   🪟 Windows, v3.x çip:
+
+   ```powershell
+   cd ~\Downloads; Expand-Archive -Force flashable-dist-waveshare-esp32-p4-35.zip; cd flashable-dist-waveshare-esp32-p4-35; py -m esptool --chip esp32p4 write-flash "@flash_args"
+   ```
+
    Yaklaşık 4 dakika sürer, bu yüzden kartı çıkarma. Başta çıkan birkaç
    `Deprecated` uyarısı zararsızdır.
 
@@ -450,6 +500,7 @@ gelir.
 | Tarayıcı penceresinde seçilecek kart yok | **Chrome** ya da **Brave**, **UART** portu ve bir veri kablosu kullan. 🐧 [Kern](#linux-kern) ya da [KISS Signer](#linux-kiss) sayfasındaki Linux adımını yap. |
 | `port is busy` ya da `could not open port` | Web flaşlayıcı sekmesini ve kartı kullanan başka Terminal'leri kapat, sonra yeniden dene. |
 | 🍎 `no matches found: /dev/cu.usbmodem*` ya da 🐧 `No such file or directory` | Bilgisayar kartı görmüyor: **UART** portunu ve veri taşıdığını bildiğin bir kablo kullan. |
+| 🪟 esptool hiçbir kart bulamıyor | **Aygıt Yöneticisi**'ni aç ve **Bağlantı Noktaları (COM ve LPT)** altına bak. Kartı taktığında yeni bir port çıkmıyorsa WCH'nin CH343 sürücüsünü, wch-ic.com'daki `CH343SER` paketini kur. |
 | 🐧 `Permission denied`, ya da tarayıcı kartı açamıyor | Çıkış yapıp yeniden giriş yapmak dahil Linux adımını yap. |
 | `Failed to connect` | Kartı kullanan her şeyi kapat, kartı çıkar, yeniden tak ve tekrar dene. |
 | 🍎 `brew: command not found` | Homebrew kurulumu bitince yazdığı **Next steps** komutlarını çalıştır. |
@@ -457,7 +508,7 @@ gelir.
 | `requires chip revision in range` | Derleme çipine uymuyor: [SeedSigner 2](#ss-chip)'yi yeniden yap ve diğer derlemeyi indir. |
 | `cd: no such file or directory: …` or `cd: …: No such file or directory` | Derleme İndirilenler klasöründe değil ya da diğer çipin derlemesi: [SeedSigner 3](#ss-download)'ü yeniden yap. |
 | Flaşladıktan sonra ekranda bir şey yok | Çıkar, 3 saniye bekle, yeniden tak. Derlemenin çipine uyduğunu kontrol et. |
-| `esptool` çipi flaşlayamıyor | 5.3 ya da daha yeni olmalı: 🍎 `brew upgrade esptool`, 🐧 `pipx upgrade esptool`. |
+| `esptool` çipi flaşlayamıyor | 5.3 ya da daha yeni olmalı: 🍎 `brew upgrade esptool`, 🐧 `pipx upgrade esptool`, 🪟 `py -m pip install --upgrade esptool`. |
 
 ## 🙏 Teşekkürler
 
