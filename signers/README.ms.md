@@ -16,6 +16,8 @@ Setiap signer DIY sumber terbuka dan cara membinanya.
 - **Satochip-DIY** · Javacard · [Panduan bergambar](../javacards/) · [Pasang applet](https://github.com/3rdIteration/Satochip-DIY#flashing-applets-to-javacards)
 - **Kern** · Papan sentuh ESP32-P4 · [Flash Waveshare 3.5 inci](#workshop)
 - **KISS Signer** · Papan sentuh ESP32-P4 · [Flash Waveshare 3.5 inci](#workshop)
+- **Goldfish** · Papan sentuh Waveshare RP2350 2 inci · [Dapatkan komponen](https://goldfish.getalby.com/parts/) · [Flash dalam pelayar](https://goldfish.getalby.com/flasher/)
+- **PicoSigner** · Papan sentuh Waveshare RP2350 2 inci · [Bina daripada kod sumber](https://github.com/musdom/picosigner) *Dalam pembangunan. Dana ujian sahaja.*
 
 ### Flash papan Waveshare 3.5 inci
 
@@ -27,67 +29,33 @@ Pasang Kern, KISS Signer atau SeedSigner pada papan bengkel.
 
 ## 📟 Setiap signer dan papannya
 
-| Signer | Papan | Cip | ESP32-P4 |
-|---|---|---|---|
-| Krux | M5StickV, Maix Amigo, Maix Dock, Maix Cube, Yahboom, WonderMV, TZT, Embed Fire, WonderK PRO | K210 | [Port ESP32-P4](https://github.com/kkdao/krux/tree/p4/port), Waveshare 3.5″ dan Guition 4.3″, cip v1.x. Bukan daripada pasukan Krux. Dana ujian sahaja. |
-| Jade | TTGO T-Display, M5Stack, ESP32-CAM, papan Waveshare dan lain-lain | ESP32, ESP32-S3 | |
-| SeedSigner | Raspberry Pi Zero | Raspberry Pi | [Port percubaan](#seedsigner), Waveshare 4.3″, Guition 4.3″ dan Waveshare 3.5″. Dana ujian sahaja. |
-| ShieldSigner | Raspberry Pi Zero, Luckfox Pico | Raspberry Pi, Rockchip | |
-| Specter-DIY | Papan discovery STM32F469, tidak lagi dijual | STM32 | [Port ESP32-P4](https://github.com/sandman21vs/specter-diy/tree/esp32-p4-port), Waveshare 4.3″, cip v1.x dan v3.x. Bukan daripada pasukan Specter. Dana ujian sahaja. |
-| Satochip-DIY | Javacard J3H145 atau J3R180 | Kad pintar | |
-| Kern | Papan sentuh Waveshare ESP32-P4 dan ESP32-P4-Pico, Elecrow CrowPanel, Guition 4.3 inci | ESP32-P4 | [Waveshare 3.5″ · v1.x / v3.x](#kern) |
-| KISS Signer | Guition 4.3 inci, Waveshare 3.5 inci, Guition 7 inci | ESP32-P4 | [Waveshare 3.5″ · v1.x](#kiss) |
+Setiap signer, setiap papan yang menjalankannya, dan cara memasangnya.
+Papan yang sedang diusahakan dan papan yang tidak lagi dijual ditanda.
+
+**[Buka senarai langsung](https://diybitcoin.github.io/guides/?lang=ms&page=signers#t2)**, tempat anda boleh mencari papan dan menapis mengikut cip.
 
 ## 💬 Kod dan sembang bantuan
 
 Sembang 🦾 DIYbitcoin, [t.me/DIYbitcoin](https://t.me/DIYbitcoin),
 menerima soalan tentang mana-mana signer ini. Sembang setiap signer
-sendiri ada dalam jadual di bawah.
+sendiri ada dalam senarai di bawah.
 
-| Signer | Kod | Telegram |
-|---|---|---|
-| Krux | [selfcustody/krux](https://github.com/selfcustody/krux) · [ESP32-P4 · Port tidak rasmi](https://github.com/kkdao/krux/tree/p4/port) | [t.me/KruxDIY](https://t.me/KruxDIY) |
-| Jade | [Blockstream/Jade](https://github.com/Blockstream/Jade) | Beberapa pekerja Blockstream ada dalam [sembang DIYbitcoin](https://t.me/DIYbitcoin) |
-| SeedSigner | [SeedSigner/seedsigner](https://github.com/SeedSigner/seedsigner) · [ESP32-P4 · Port percubaan](https://github.com/kdmukai/seedsigner-micropython-builder) | [Sembang SeedSigner](https://t.me/joinchat/GHNuc_nhNQjLPWsS) |
-| ShieldSigner | [3rdIteration/seedsigner](https://github.com/3rdIteration/seedsigner) | [Sembang ShieldSigner](https://t.me/+mp3CIjCQuk0yMjUx) |
-| Specter-DIY | [cryptoadvance/specter-diy](https://github.com/cryptoadvance/specter-diy) · [ESP32-P4 · Port tidak rasmi](https://github.com/sandman21vs/specter-diy/tree/esp32-p4-port) | [Sembang Specter-DIY](https://t.me/+VEinVSYkW5TUl5Ai) |
-| Satochip-DIY | [3rdIteration/Satochip-DIY](https://github.com/3rdIteration/Satochip-DIY) | [Sembang Satochip_DIY](https://t.me/+mp3CIjCQuk0yMjUx) |
-| Kern | [odudex/Kern](https://github.com/odudex/Kern) | [t.me/kern_custody](https://t.me/kern_custody) |
-| KISS Signer | [DIYbitcoin/kiss-signer](https://github.com/DIYbitcoin/kiss-signer) | [t.me/KISS_signer](https://t.me/KISS_signer) |
+**[Buka senarai langsung](https://diybitcoin.github.io/guides/?lang=ms&page=signers#t3)** setiap signer dengan kod dan sembangnya.
 
 ## 🎮 Cuba sebelum membeli
 
-Main dengan skrin setiap signer pada komputer anda sebelum membeli
-papan. Hanya KISS Signer berjalan dalam pelayar; yang lain dipasang
-pada komputer anda, dan sesetengahnya perlukan alat binaan.
+Main dengan skrin setiap signer sebelum membeli papan. KISS Signer dan
+Goldfish berjalan dalam pelayar. Simulator yang lain dipasang pada
+komputer anda, dan sesetengahnya perlukan alat binaan.
 
-| Signer | Simulator | Berjalan pada |
-|---|---|---|
-| Krux | [Simulator peranti Krux](https://github.com/selfcustody/krux#run-the-device-simulator) | Komputer anda |
-| Jade | [Emulator Jade](https://github.com/Blockstream/Jade#emulatorvirtualizer-qemu-in-docker) | Komputer anda, dalam Docker |
-| SeedSigner | [Emulator SeedSigner](https://github.com/enteropositivo/seedsigner-emulator), projek komuniti | Komputer anda |
-| ShieldSigner | [Panduan simulasi desktop](https://github.com/3rdIteration/seedsigner/blob/dev/docs/desktop_simulation.md) | Komputer anda |
-| Specter-DIY | [Simulator Specter-DIY](https://github.com/cryptoadvance/specter-diy/blob/master/docs/simulator.md) | Komputer anda (Linux atau macOS) |
-| Satochip-DIY | Tiada: ia kad tanpa skrin | |
-| Kern | [Simulator desktop Kern](https://github.com/odudex/Kern#desktop-simulator) | Komputer anda |
-| KISS Signer | [Simulator KISS Signer](https://diybitcoin.github.io/kiss-signer/sim/) | Pelayar anda |
+**[Buka senarai langsung](https://diybitcoin.github.io/guides/?lang=ms&page=signers#t4)** simulator.
 
 ## 🛒 Tempat membeli
 
-Tempat yang disebut oleh setiap projek untuk membeli papannya. README
-KISS Signer menamakan papannya tanpa kedai, jadi barisnya menyenaraikan
-tempat papan itu dijual.
+Pautan beli ada pada setiap papan, jadi ia sama tidak kira signer mana
+yang anda pasang padanya.
 
-| Signer | Tempat membeli |
-|---|---|
-| Krux | [Senarai komponen Krux](https://selfcustody.github.io/krux/parts/) |
-| Jade | [Panduan perkakasan DIY Jade](https://github.com/Blockstream/Jade/tree/master/diy) |
-| SeedSigner | Raspberry Pi Zero: [senarai beli-belah SeedSigner](https://github.com/SeedSigner/seedsigner#shopping-list). ESP32-P4: [senarai papan dengan pautan kedai](https://github.com/kdmukai/seedsigner-micropython-builder#readme) |
-| ShieldSigner | [Senarai beli-belah ShieldSigner](https://github.com/3rdIteration/seedsigner/blob/dev/docs/shopping_list.md) |
-| Specter-DIY | Papan discovery STM32F469 tidak lagi dijual. Port ESP32-P4: [papan Waveshare 4.3 inci](https://www.waveshare.com/esp32-p4-wifi6-touch-lcd-4.3.htm) |
-| Satochip-DIY | [Tempat membeli Satochip-DIY](https://github.com/3rdIteration/Satochip-DIY#where-to-buy) |
-| Kern | [Senarai perkakasan Kern](https://github.com/odudex/Kern#hardware), dengan pautan kedai untuk setiap papan |
-| KISS Signer | Waveshare 3.5 inci: [kedai Waveshare](https://www.waveshare.com/esp32-p4-wifi6-touch-lcd-3.5.htm) atau [pengedar Waveshare](https://www.waveshare.com/distributors) di negara anda. Guition 4.3 inci dan 7 inci: cari di AliExpress untuk [JC4880P443C](https://www.aliexpress.com/w/wholesale-JC4880P443C.html) atau [JC1060P470C](https://www.aliexpress.com/w/wholesale-JC1060P470C.html), atau di Amazon negara anda untuk nombor model yang sama |
+**[Buka senarai langsung](https://diybitcoin.github.io/guides/?lang=ms&page=signers#t5)** papan, dikumpulkan mengikut cip.
 
 <a id="workshop"></a>
 

@@ -16,6 +16,8 @@
 - **Satochip-DIY** · Javacard · [그림 가이드](../javacards/) · [애플릿 설치](https://github.com/3rdIteration/Satochip-DIY#flashing-applets-to-javacards)
 - **Kern** · ESP32-P4 터치 보드 · [Waveshare 3.5인치 플래싱](#workshop)
 - **KISS Signer** · ESP32-P4 터치 보드 · [Waveshare 3.5인치 플래싱](#workshop)
+- **Goldfish** · Waveshare RP2350 2인치 터치 보드 · [부품 구하기](https://goldfish.getalby.com/parts/) · [브라우저에서 플래싱](https://goldfish.getalby.com/flasher/)
+- **PicoSigner** · Waveshare RP2350 2인치 터치 보드 · [소스에서 빌드](https://github.com/musdom/picosigner) *개발 중. 테스트 자금만 쓰세요.*
 
 ### Waveshare 3.5인치 보드 플래싱
 
@@ -27,66 +29,32 @@
 
 ## 📟 모든 서명 장치와 보드
 
-| 서명 장치 | 보드 | 칩 | ESP32-P4 |
-|---|---|---|---|
-| Krux | M5StickV, Maix Amigo, Maix Dock, Maix Cube, Yahboom, WonderMV, TZT, Embed Fire, WonderK PRO | K210 | [ESP32-P4 포트](https://github.com/kkdao/krux/tree/p4/port), Waveshare 3.5″와 Guition 4.3″, v1.x 칩. Krux 팀이 만든 것이 아니에요. 테스트 자금만 쓰세요. |
-| Jade | TTGO T-Display, M5Stack, ESP32-CAM, Waveshare 보드 등 | ESP32, ESP32-S3 | |
-| SeedSigner | Raspberry Pi Zero | Raspberry Pi | [실험용 포트](#seedsigner), Waveshare 4.3″, Guition 4.3″, Waveshare 3.5″. 테스트 자금만 쓰세요. |
-| ShieldSigner | Raspberry Pi Zero, Luckfox Pico | Raspberry Pi, Rockchip | |
-| Specter-DIY | STM32F469 디스커버리 보드, 판매 종료 | STM32 | [ESP32-P4 포트](https://github.com/sandman21vs/specter-diy/tree/esp32-p4-port), Waveshare 4.3″, v1.x와 v3.x 칩. Specter 팀이 만든 것이 아니에요. 테스트 자금만 쓰세요. |
-| Satochip-DIY | J3H145 또는 J3R180 자바카드 | 스마트카드 | |
-| Kern | Waveshare ESP32-P4 터치 보드와 ESP32-P4-Pico, Elecrow CrowPanel, Guition 4.3인치 | ESP32-P4 | [Waveshare 3.5″ · v1.x / v3.x](#kern) |
-| KISS Signer | Guition 4.3인치, Waveshare 3.5인치, Guition 7인치 | ESP32-P4 | [Waveshare 3.5″ · v1.x](#kiss) |
+모든 서명 장치와 각 장치가 돌아가는 보드, 설치 방법이에요. 작업 중인
+보드와 판매가 끝난 보드는 표시해 두었어요.
+
+**[실시간 목록 열기](https://diybitcoin.github.io/guides/?lang=ko&page=signers#t2)**. 보드를 검색하고 칩으로 걸러 볼 수 있어요.
 
 ## 💬 코드와 도움 채팅방
 
 🦾 DIYbitcoin 채팅방 [t.me/DIYbitcoin](https://t.me/DIYbitcoin)에서는
 이 서명 장치 어느 것에 대해서든 질문할 수 있어요. 서명 장치마다 따로
-있는 채팅방은 아래 표에 있어요.
+있는 채팅방은 아래 목록에 있어요.
 
-| 서명 장치 | 코드 | 텔레그램 |
-|---|---|---|
-| Krux | [selfcustody/krux](https://github.com/selfcustody/krux) · [ESP32-P4 · 비공식 포트](https://github.com/kkdao/krux/tree/p4/port) | [t.me/KruxDIY](https://t.me/KruxDIY) |
-| Jade | [Blockstream/Jade](https://github.com/Blockstream/Jade) | Blockstream 직원 여러 명이 [DIYbitcoin 채팅방](https://t.me/DIYbitcoin)에 있어요 |
-| SeedSigner | [SeedSigner/seedsigner](https://github.com/SeedSigner/seedsigner) · [ESP32-P4 · 실험용 포트](https://github.com/kdmukai/seedsigner-micropython-builder) | [SeedSigner 채팅방](https://t.me/joinchat/GHNuc_nhNQjLPWsS) |
-| ShieldSigner | [3rdIteration/seedsigner](https://github.com/3rdIteration/seedsigner) | [ShieldSigner 채팅방](https://t.me/+mp3CIjCQuk0yMjUx) |
-| Specter-DIY | [cryptoadvance/specter-diy](https://github.com/cryptoadvance/specter-diy) · [ESP32-P4 · 비공식 포트](https://github.com/sandman21vs/specter-diy/tree/esp32-p4-port) | [Specter-DIY 채팅방](https://t.me/+VEinVSYkW5TUl5Ai) |
-| Satochip-DIY | [3rdIteration/Satochip-DIY](https://github.com/3rdIteration/Satochip-DIY) | [Satochip_DIY 채팅방](https://t.me/+mp3CIjCQuk0yMjUx) |
-| Kern | [odudex/Kern](https://github.com/odudex/Kern) | [t.me/kern_custody](https://t.me/kern_custody) |
-| KISS Signer | [DIYbitcoin/kiss-signer](https://github.com/DIYbitcoin/kiss-signer) | [t.me/KISS_signer](https://t.me/KISS_signer) |
+**[실시간 목록 열기](https://diybitcoin.github.io/guides/?lang=ko&page=signers#t3)**. 서명 장치마다 코드와 채팅방이 나와 있어요.
 
 ## 🎮 사기 전에 써 보기
 
-보드를 사기 전에 내 컴퓨터에서 각 서명 장치의 화면을 직접 만져 보세요.
-브라우저에서 돌아가는 건 KISS Signer뿐이에요. 나머지는 내 컴퓨터에
+보드를 사기 전에 각 서명 장치의 화면을 직접 만져 보세요. KISS Signer와
+Goldfish는 브라우저에서 돌아가요. 나머지 시뮬레이터는 내 컴퓨터에
 설치해야 하고, 일부는 빌드 도구가 필요해요.
 
-| 서명 장치 | 시뮬레이터 | 실행 환경 |
-|---|---|---|
-| Krux | [Krux 장치 시뮬레이터](https://github.com/selfcustody/krux#run-the-device-simulator) | 내 컴퓨터 |
-| Jade | [Jade 에뮬레이터](https://github.com/Blockstream/Jade#emulatorvirtualizer-qemu-in-docker) | 내 컴퓨터, Docker 안에서 |
-| SeedSigner | [SeedSigner 에뮬레이터](https://github.com/enteropositivo/seedsigner-emulator), 커뮤니티 프로젝트 | 내 컴퓨터 |
-| ShieldSigner | [데스크톱 시뮬레이션 가이드](https://github.com/3rdIteration/seedsigner/blob/dev/docs/desktop_simulation.md) | 내 컴퓨터 |
-| Specter-DIY | [Specter-DIY 시뮬레이터](https://github.com/cryptoadvance/specter-diy/blob/master/docs/simulator.md) | 내 컴퓨터 (Linux 또는 macOS) |
-| Satochip-DIY | 없음: 화면이 없는 카드예요 | |
-| Kern | [Kern 데스크톱 시뮬레이터](https://github.com/odudex/Kern#desktop-simulator) | 내 컴퓨터 |
-| KISS Signer | [KISS Signer 시뮬레이터](https://diybitcoin.github.io/kiss-signer/sim/) | 내 브라우저 |
+**[실시간 목록 열기](https://diybitcoin.github.io/guides/?lang=ko&page=signers#t4)**. 시뮬레이터 목록이에요.
 
 ## 🛒 구매처
 
-각 프로젝트가 안내하는 보드 구매처예요. KISS Signer의 README는 보드
-이름만 적고 매장은 적지 않아서, 그 줄에는 보드를 파는 곳을 적었어요.
+구매 링크는 보드마다 붙어 있어서, 어떤 서명 장치를 올리든 똑같아요.
 
-| 서명 장치 | 구매처 |
-|---|---|
-| Krux | [Krux 부품 목록](https://selfcustody.github.io/krux/parts/) |
-| Jade | [Jade DIY 하드웨어 가이드](https://github.com/Blockstream/Jade/tree/master/diy) |
-| SeedSigner | Raspberry Pi Zero: [SeedSigner 쇼핑 목록](https://github.com/SeedSigner/seedsigner#shopping-list). ESP32-P4: [스토어 링크가 있는 보드 목록](https://github.com/kdmukai/seedsigner-micropython-builder#readme) |
-| ShieldSigner | [ShieldSigner 쇼핑 목록](https://github.com/3rdIteration/seedsigner/blob/dev/docs/shopping_list.md) |
-| Specter-DIY | STM32F469 디스커버리 보드는 이제 팔지 않아요. ESP32-P4 포트: [Waveshare 4.3인치 보드](https://www.waveshare.com/esp32-p4-wifi6-touch-lcd-4.3.htm) |
-| Satochip-DIY | [Satochip-DIY 구매처](https://github.com/3rdIteration/Satochip-DIY#where-to-buy) |
-| Kern | [Kern 하드웨어 목록](https://github.com/odudex/Kern#hardware), 보드마다 스토어 링크가 있어요 |
-| KISS Signer | Waveshare 3.5인치: [Waveshare 스토어](https://www.waveshare.com/esp32-p4-wifi6-touch-lcd-3.5.htm) 또는 내 나라의 [Waveshare 판매점](https://www.waveshare.com/distributors). Guition 4.3인치와 7인치: AliExpress에서 [JC4880P443C](https://www.aliexpress.com/w/wholesale-JC4880P443C.html)나 [JC1060P470C](https://www.aliexpress.com/w/wholesale-JC1060P470C.html)를 검색하거나, 내 나라의 Amazon에서 같은 모델 번호를 검색하세요 |
+**[실시간 목록 열기](https://diybitcoin.github.io/guides/?lang=ko&page=signers#t5)**. 보드가 칩별로 묶여 있어요.
 
 <a id="workshop"></a>
 

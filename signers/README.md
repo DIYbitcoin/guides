@@ -16,6 +16,8 @@ Every open source DIY signer and how to build it.
 - **Satochip-DIY** · Javacard · [Illustrated guide](../javacards/) · [Install the applet](https://github.com/3rdIteration/Satochip-DIY#flashing-applets-to-javacards)
 - **Kern** · ESP32-P4 touch boards · [Flash the Waveshare 3.5 inch](#workshop)
 - **KISS Signer** · ESP32-P4 touch boards · [Flash the Waveshare 3.5 inch](#workshop)
+- **Goldfish** · Waveshare RP2350 2 inch touch board · [Get the parts](https://goldfish.getalby.com/parts/) · [Flash in the browser](https://goldfish.getalby.com/flasher/)
+- **PicoSigner** · Waveshare RP2350 2 inch touch board · [Build from source](https://github.com/musdom/picosigner) *In development. Test funds only.*
 
 ### Flash the Waveshare 3.5 inch board
 
@@ -27,66 +29,33 @@ Put Kern, KISS Signer or SeedSigner on the workshop board.
 
 ## 📟 Every signer and its boards
 
-| Signer | Boards | Chip | ESP32-P4 |
-|---|---|---|---|
-| Krux | M5StickV, Maix Amigo, Maix Dock, Maix Cube, Yahboom, WonderMV, TZT, Embed Fire, WonderK PRO | K210 | [ESP32-P4 port](https://github.com/kkdao/krux/tree/p4/port), Waveshare 3.5″ and Guition 4.3″, v1.x chips. Not from the Krux team. Test funds only. |
-| Jade | TTGO T-Display, M5Stack, ESP32-CAM, Waveshare boards and more | ESP32, ESP32-S3 | |
-| SeedSigner | Raspberry Pi Zero | Raspberry Pi | [Experimental port](#seedsigner), Waveshare 4.3″, Guition 4.3″ and Waveshare 3.5″. Test funds only. |
-| ShieldSigner | Raspberry Pi Zero, Luckfox Pico | Raspberry Pi, Rockchip | |
-| Specter-DIY | STM32F469 discovery board, no longer sold | STM32 | [ESP32-P4 port](https://github.com/sandman21vs/specter-diy/tree/esp32-p4-port), Waveshare 4.3″, v1.x and v3.x chips. Not from the Specter team. Test funds only. |
-| Satochip-DIY | J3H145 or J3R180 javacard | Smartcard | |
-| Kern | Waveshare ESP32-P4 touch boards and ESP32-P4-Pico, Elecrow CrowPanel, Guition 4.3 inch | ESP32-P4 | [Waveshare 3.5″ · v1.x / v3.x](#kern) |
-| KISS Signer | Guition 4.3 inch, Waveshare 3.5 inch, Guition 7 inch | ESP32-P4 | [Waveshare 3.5″ · v1.x](#kiss) |
+Every signer, each board it runs on, and how it installs. Boards being
+worked on and boards no longer sold are marked.
+
+**[Open the live list](https://diybitcoin.github.io/guides/?page=signers#t2)**, where you can search for a board and filter by chip.
 
 ## 💬 Code and help chats
 
 The 🦾 DIYbitcoin chat, [t.me/DIYbitcoin](https://t.me/DIYbitcoin),
 takes questions about any of these signers. Each signer's own chat is
-in the table below.
+in the list below.
 
-| Signer | Code | Telegram |
-|---|---|---|
-| Krux | [selfcustody/krux](https://github.com/selfcustody/krux) · [ESP32-P4 · Unofficial port](https://github.com/kkdao/krux/tree/p4/port) | [t.me/KruxDIY](https://t.me/KruxDIY) |
-| Jade | [Blockstream/Jade](https://github.com/Blockstream/Jade) | Several Blockstream employees are in the [DIYbitcoin chat](https://t.me/DIYbitcoin) |
-| SeedSigner | [SeedSigner/seedsigner](https://github.com/SeedSigner/seedsigner) · [ESP32-P4 · Experimental port](https://github.com/kdmukai/seedsigner-micropython-builder) | [SeedSigner chat](https://t.me/joinchat/GHNuc_nhNQjLPWsS) |
-| ShieldSigner | [3rdIteration/seedsigner](https://github.com/3rdIteration/seedsigner) | [ShieldSigner chat](https://t.me/+mp3CIjCQuk0yMjUx) |
-| Specter-DIY | [cryptoadvance/specter-diy](https://github.com/cryptoadvance/specter-diy) · [ESP32-P4 · Unofficial port](https://github.com/sandman21vs/specter-diy/tree/esp32-p4-port) | [Specter-DIY chat](https://t.me/+VEinVSYkW5TUl5Ai) |
-| Satochip-DIY | [3rdIteration/Satochip-DIY](https://github.com/3rdIteration/Satochip-DIY) | [Satochip_DIY chat](https://t.me/+mp3CIjCQuk0yMjUx) |
-| Kern | [odudex/Kern](https://github.com/odudex/Kern) | [t.me/kern_custody](https://t.me/kern_custody) |
-| KISS Signer | [DIYbitcoin/kiss-signer](https://github.com/DIYbitcoin/kiss-signer) | [t.me/KISS_signer](https://t.me/KISS_signer) |
+**[Open the live list](https://diybitcoin.github.io/guides/?page=signers#t3)** of every signer with its code and its chat.
 
 ## 🎮 Try it before you buy
 
-Play with each signer's screens on your computer before buying a
-board. Only KISS Signer runs in the browser; the others install on
-your computer, and some need build tools.
+Play with each signer's screens before buying a board. KISS Signer and
+Goldfish run in the browser. The other simulators install on your
+computer, and some need build tools.
 
-| Signer | Simulator | Runs on |
-|---|---|---|
-| Krux | [Krux device simulator](https://github.com/selfcustody/krux#run-the-device-simulator) | Your computer |
-| Jade | [Jade emulator](https://github.com/Blockstream/Jade#emulatorvirtualizer-qemu-in-docker) | Your computer, in Docker |
-| SeedSigner | [SeedSigner emulator](https://github.com/enteropositivo/seedsigner-emulator), a community project | Your computer |
-| ShieldSigner | [Desktop simulation guide](https://github.com/3rdIteration/seedsigner/blob/dev/docs/desktop_simulation.md) | Your computer |
-| Specter-DIY | [Specter-DIY simulator](https://github.com/cryptoadvance/specter-diy/blob/master/docs/simulator.md) | Your computer (Linux or macOS) |
-| Satochip-DIY | None: it's a card with no screen | |
-| Kern | [Kern desktop simulator](https://github.com/odudex/Kern#desktop-simulator) | Your computer |
-| KISS Signer | [KISS Signer simulator](https://diybitcoin.github.io/kiss-signer/sim/) | Your browser |
+**[Open the live list](https://diybitcoin.github.io/guides/?page=signers#t4)** of simulators.
 
 ## 🛒 Where to buy
 
-Where each project says to buy its boards. KISS Signer's README names
-its boards without a store, so its row lists where they are sold.
+Buy links sit on each board, so they are the same whichever signer you
+put on it.
 
-| Signer | Where to buy |
-|---|---|
-| Krux | [Krux parts list](https://selfcustody.github.io/krux/parts/) |
-| Jade | [Jade DIY hardware guide](https://github.com/Blockstream/Jade/tree/master/diy) |
-| SeedSigner | Raspberry Pi Zero: [SeedSigner shopping list](https://github.com/SeedSigner/seedsigner#shopping-list). ESP32-P4: [board list with store links](https://github.com/kdmukai/seedsigner-micropython-builder#readme) |
-| ShieldSigner | [ShieldSigner shopping list](https://github.com/3rdIteration/seedsigner/blob/dev/docs/shopping_list.md) |
-| Specter-DIY | The STM32F469 discovery board is no longer sold. ESP32-P4 port, the [Waveshare 4.3 inch board](https://www.waveshare.com/esp32-p4-wifi6-touch-lcd-4.3.htm) |
-| Satochip-DIY | [Satochip-DIY where to buy](https://github.com/3rdIteration/Satochip-DIY#where-to-buy) |
-| Kern | [Kern hardware list](https://github.com/odudex/Kern#hardware), with a store link for each board |
-| KISS Signer | Waveshare 3.5 inch: [Waveshare's store](https://www.waveshare.com/esp32-p4-wifi6-touch-lcd-3.5.htm) or a [Waveshare distributor](https://www.waveshare.com/distributors) in your country. Guition 4.3 inch and 7 inch: search AliExpress for [JC4880P443C](https://www.aliexpress.com/w/wholesale-JC4880P443C.html) or [JC1060P470C](https://www.aliexpress.com/w/wholesale-JC1060P470C.html), or Amazon in your country for the same model numbers |
+**[Open the live list](https://diybitcoin.github.io/guides/?page=signers#t5)** of boards, grouped by chip.
 
 <a id="workshop"></a>
 

@@ -16,6 +16,8 @@
 - **Satochip-DIY** · Javacard · [図解ガイド](../javacards/) · [アプレットを書き込む](https://github.com/3rdIteration/Satochip-DIY#flashing-applets-to-javacards)
 - **Kern** · ESP32-P4 タッチボード · [Waveshare 3.5インチに書き込む](#workshop)
 - **KISS Signer** · ESP32-P4 タッチボード · [Waveshare 3.5インチに書き込む](#workshop)
+- **Goldfish** · Waveshare RP2350 2インチ タッチボード · [部品をそろえる](https://goldfish.getalby.com/parts/) · [ブラウザで書き込む](https://goldfish.getalby.com/flasher/)
+- **PicoSigner** · Waveshare RP2350 2インチ タッチボード · [ソースからビルド](https://github.com/musdom/picosigner) *開発中。テスト用の資金のみ。*
 
 ### Waveshare 3.5インチボードに書き込む
 
@@ -27,61 +29,27 @@
 
 ## 📟 すべての署名デバイスとそのボード
 
-| 署名デバイス | ボード | チップ | ESP32-P4 |
-|---|---|---|---|
-| Krux | M5StickV、Maix Amigo、Maix Dock、Maix Cube、Yahboom、WonderMV、TZT、Embed Fire、WonderK PRO | K210 | [ESP32-P4 移植版](https://github.com/kkdao/krux/tree/p4/port)、Waveshare 3.5″ と Guition 4.3″、v1.x チップ。Krux チームのものではありません。テスト用の資金のみ。 |
-| Jade | TTGO T-Display、M5Stack、ESP32-CAM、Waveshare のボードなど | ESP32、ESP32-S3 | |
-| SeedSigner | Raspberry Pi Zero | Raspberry Pi | [実験的な移植版](#seedsigner)、Waveshare 4.3″、Guition 4.3″、Waveshare 3.5″。テスト用の資金のみ。 |
-| ShieldSigner | Raspberry Pi Zero、Luckfox Pico | Raspberry Pi、Rockchip | |
-| Specter-DIY | STM32F469 ディスカバリーボード（販売終了） | STM32 | [ESP32-P4 移植版](https://github.com/sandman21vs/specter-diy/tree/esp32-p4-port)、Waveshare 4.3″、v1.x と v3.x チップ。Specter チームのものではありません。テスト用の資金のみ。 |
-| Satochip-DIY | J3H145 または J3R180 の javacard | スマートカード | |
-| Kern | Waveshare の ESP32-P4 タッチボードと ESP32-P4-Pico、Elecrow CrowPanel、Guition 4.3インチ | ESP32-P4 | [Waveshare 3.5″ · v1.x / v3.x](#kern) |
-| KISS Signer | Guition 4.3インチ、Waveshare 3.5インチ、Guition 7インチ | ESP32-P4 | [Waveshare 3.5″ · v1.x](#kiss) |
+すべての署名デバイスと、それが動くボード、インストールの方法です。開発中のボードと販売終了のボードには印が付いています。
+
+**[最新の一覧を開く](https://diybitcoin.github.io/guides/?lang=ja&page=signers#t2)**。ボードを検索したり、チップで絞り込んだりできます。
 
 ## 💬 コードとヘルプのチャット
 
-🦾 DIYbitcoin チャット [t.me/DIYbitcoin](https://t.me/DIYbitcoin) では、これらの署名デバイスのどれについても質問できます。それぞれの署名デバイス専用のチャットは、下の表にあります。
+🦾 DIYbitcoin チャット [t.me/DIYbitcoin](https://t.me/DIYbitcoin) では、これらの署名デバイスのどれについても質問できます。それぞれの署名デバイス専用のチャットは、下の一覧にあります。
 
-| 署名デバイス | コード | Telegram |
-|---|---|---|
-| Krux | [selfcustody/krux](https://github.com/selfcustody/krux) · [ESP32-P4 · 非公式の移植版](https://github.com/kkdao/krux/tree/p4/port) | [t.me/KruxDIY](https://t.me/KruxDIY) |
-| Jade | [Blockstream/Jade](https://github.com/Blockstream/Jade) | [DIYbitcoin チャット](https://t.me/DIYbitcoin)に Blockstream の社員が何人かいます |
-| SeedSigner | [SeedSigner/seedsigner](https://github.com/SeedSigner/seedsigner) · [ESP32-P4 · 実験的な移植版](https://github.com/kdmukai/seedsigner-micropython-builder) | [SeedSigner チャット](https://t.me/joinchat/GHNuc_nhNQjLPWsS) |
-| ShieldSigner | [3rdIteration/seedsigner](https://github.com/3rdIteration/seedsigner) | [ShieldSigner チャット](https://t.me/+mp3CIjCQuk0yMjUx) |
-| Specter-DIY | [cryptoadvance/specter-diy](https://github.com/cryptoadvance/specter-diy) · [ESP32-P4 · 非公式の移植版](https://github.com/sandman21vs/specter-diy/tree/esp32-p4-port) | [Specter-DIY チャット](https://t.me/+VEinVSYkW5TUl5Ai) |
-| Satochip-DIY | [3rdIteration/Satochip-DIY](https://github.com/3rdIteration/Satochip-DIY) | [Satochip_DIY チャット](https://t.me/+mp3CIjCQuk0yMjUx) |
-| Kern | [odudex/Kern](https://github.com/odudex/Kern) | [t.me/kern_custody](https://t.me/kern_custody) |
-| KISS Signer | [DIYbitcoin/kiss-signer](https://github.com/DIYbitcoin/kiss-signer) | [t.me/KISS_signer](https://t.me/KISS_signer) |
+**[最新の一覧を開く](https://diybitcoin.github.io/guides/?lang=ja&page=signers#t3)**。すべての署名デバイスのコードとチャットが載っています。
 
 ## 🎮 買う前に試す
 
-ボードを買う前に、パソコンでそれぞれの署名デバイスの画面を試せます。ブラウザで動くのは KISS Signer だけです。ほかはパソコンにインストールするもので、ビルドツールが必要なものもあります。
+ボードを買う前に、それぞれの署名デバイスの画面を試せます。KISS Signer と Goldfish はブラウザで動きます。ほかのシミュレーターはパソコンにインストールするもので、ビルドツールが必要なものもあります。
 
-| 署名デバイス | シミュレーター | 動く場所 |
-|---|---|---|
-| Krux | [Krux デバイスシミュレーター](https://github.com/selfcustody/krux#run-the-device-simulator) | 自分のパソコン |
-| Jade | [Jade エミュレーター](https://github.com/Blockstream/Jade#emulatorvirtualizer-qemu-in-docker) | 自分のパソコン（Docker の中） |
-| SeedSigner | [SeedSigner エミュレーター](https://github.com/enteropositivo/seedsigner-emulator)、コミュニティのプロジェクト | 自分のパソコン |
-| ShieldSigner | [デスクトップシミュレーションのガイド](https://github.com/3rdIteration/seedsigner/blob/dev/docs/desktop_simulation.md) | 自分のパソコン |
-| Specter-DIY | [Specter-DIY シミュレーター](https://github.com/cryptoadvance/specter-diy/blob/master/docs/simulator.md) | 自分のパソコン（Linux または macOS） |
-| Satochip-DIY | なし：画面のないカードです | |
-| Kern | [Kern デスクトップシミュレーター](https://github.com/odudex/Kern#desktop-simulator) | 自分のパソコン |
-| KISS Signer | [KISS Signer シミュレーター](https://diybitcoin.github.io/kiss-signer/sim/) | 自分のブラウザ |
+**[最新の一覧を開く](https://diybitcoin.github.io/guides/?lang=ja&page=signers#t4)**。シミュレーターの一覧です。
 
 ## 🛒 購入先
 
-それぞれのプロジェクトが案内しているボードの購入先です。KISS Signer の README はボードの名前だけでストアを挙げていないので、その行には販売している場所を載せています。
+購入リンクはボードごとに付いているので、どの署名デバイスを書き込む場合でも同じです。
 
-| 署名デバイス | 購入先 |
-|---|---|
-| Krux | [Krux の部品リスト](https://selfcustody.github.io/krux/parts/) |
-| Jade | [Jade の DIY ハードウェアガイド](https://github.com/Blockstream/Jade/tree/master/diy) |
-| SeedSigner | Raspberry Pi Zero：[SeedSigner の買い物リスト](https://github.com/SeedSigner/seedsigner#shopping-list)。ESP32-P4：[ストアへのリンク付きのボード一覧](https://github.com/kdmukai/seedsigner-micropython-builder#readme) |
-| ShieldSigner | [ShieldSigner の買い物リスト](https://github.com/3rdIteration/seedsigner/blob/dev/docs/shopping_list.md) |
-| Specter-DIY | STM32F469 ディスカバリーボードは販売終了。ESP32-P4 移植版：[Waveshare 4.3インチボード](https://www.waveshare.com/esp32-p4-wifi6-touch-lcd-4.3.htm) |
-| Satochip-DIY | [Satochip-DIY の購入先](https://github.com/3rdIteration/Satochip-DIY#where-to-buy) |
-| Kern | [Kern のハードウェア一覧](https://github.com/odudex/Kern#hardware)、ボードごとにストアへのリンクがあります |
-| KISS Signer | Waveshare 3.5インチ：[Waveshare のストア](https://www.waveshare.com/esp32-p4-wifi6-touch-lcd-3.5.htm)か、自分の国の [Waveshare 販売代理店](https://www.waveshare.com/distributors)。Guition 4.3インチと7インチ：AliExpress で [JC4880P443C](https://www.aliexpress.com/w/wholesale-JC4880P443C.html) か [JC1060P470C](https://www.aliexpress.com/w/wholesale-JC1060P470C.html) を検索するか、自分の国の Amazon で同じ型番を検索します |
+**[最新の一覧を開く](https://diybitcoin.github.io/guides/?lang=ja&page=signers#t5)**。ボードがチップごとにまとまっています。
 
 <a id="workshop"></a>
 
