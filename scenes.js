@@ -177,14 +177,6 @@
       layers.map(l => `<g class="sl" data-k="${id}${l}">${make[l]()}</g>`).join('') +
       `<g data-k="${id}draw"></g></g></g>`;
   };
-  /* Unlock on the main screen: draw K, I, S, S, then the home opens. */
-  const kissUnlock = (s, id, at = 0) => {
-    const g = s.k(id + 'draw');
-    const strokes = ['M250 186V296M300 186L254 244L300 296', 'M362 186V296', 'M462 196Q426 178 414 206Q406 234 442 240Q478 248 472 276Q462 304 418 290', 'M572 196Q536 178 524 206Q516 234 552 240Q588 248 582 276Q572 304 528 290'];
-    s.at(at, () => { g.innerHTML = strokes.map(d => P(d, 'drw', 'style="opacity:0"')).join(''); });
-    strokes.forEach((_, i) => s.at(at + 60 + i * 650, () => { const p = g.children[i]; if (!p) return; p.style.opacity = 1; s.pen(p, 500); }));
-    s.at(at + 3000, () => { g.innerHTML = ''; s.off(s.k(id + 'lock')); s.flick(s.k(id + 'scr')); s.on(s.k(id + 'home')); });
-  };
   /* A signer in its three real parts, each drawn where it sits once put
      together: the main board, the screen module on top of it and the
      camera module at the corner. */
@@ -332,19 +324,6 @@
 
   /* ---------- the scenes ---------- */
   const W = 760, H = 220;
-  const flash = (kind) => ({
-    svg: laptop(70, 42, 190, 'l', R(96, 136, 138, 8, 'ln', 4) + R(98, 138, 134, 4, 'bar', 2, 'data-k="prog"')) +
-      trace('M282 166C360 166 372 118 468 118', 'cab') + kissDev(470, 40, 220, 's', [kind]),
-    play(s) {
-      s.on(s.k('lui'));
-      s.loop(7800, () => {
-        s.off([s.k('sscr'), s.k('s' + kind)]);
-        s.anim(s.k('prog'), [{transform: 'scaleX(0)'}, {transform: 'scaleX(1)'}], {duration: 2600, easing: 'linear'});
-        for (let i = 0; i < 11; i++) s.at(i * 230, () => s.run(s.k('cab'), 800));
-        s.at(2900, () => { s.flick(s.k('sscr')); s.at(250, () => s.on(s.k('s' + kind))); });
-      }, 300);
-    },
-  });
   const SC = {};
 
   SC.home = {
@@ -381,34 +360,6 @@
         s.at(6000, () => s.run(s.k('tc'), 1300));
         s.at(7300, () => { s.on(s.k('cchip'), 'on', 1400); s.on(s.k('rled'), 'on', 1400); });
       }, 3200);
-    },
-  };
-
-  SC['signers-start'] = {
-    w: 560, h: 344,
-    svg: kissDev(14, 10, 532, 'a'),
-    play(s) {
-      s.at(500, () => { s.flick(s.k('ascr')); s.on(s.k('alock')); });
-      s.loop(12000, () => {
-        s.off(s.k('ahome')); s.on(s.k('alock'));
-        kissUnlock(s, 'a', 1400);
-      }, 600);
-    },
-  };
-  SC['signers-flash'] = flash('tick');
-  SC['signers-kern'] = flash('tick');
-  SC['signers-kiss'] = flash('lock');
-  SC['signers-seedsigner'] = flash('tick');
-  SC['signers-more'] = {
-    svg: kissDev(440, 33, 240, 's', ['lock']) + R(426, 100, 16, 22, 'fl', 3) +
-      `<g data-k="bat">` + R(110, 128, 116, 50, 'fl', 8) + R(226, 143, 8, 20, 'fl', 2) + [0, 1, 2, 3].map(i => R(119 + i * 26, 137, 20, 32, 'ui uih', 3, `data-k="lv${i}"`)).join('') + '</g>' +
-      P('M234 149C330 149 340 107 428 107', 'wr') + P('M234 157C334 157 344 115 428 115', 'wb'),
-    init(s) { if (!s.still) { s.k('bat').style.transform = 'translateX(-60px)'; s.k('bat').style.opacity = 0; } },
-    play(s) {
-      s.anim(s.k('bat'), [{transform: 'translateX(-60px)', opacity: 0}, {transform: 'none', opacity: 1}], {duration: 900, delay: 300});
-      s.at(1300, () => { s.flick(s.k('sscr')); s.at(200, () => s.on(s.k('slock'))); });
-      let lv = 0;
-      s.loop(650, () => { const segs = s.ks('lv'); segs.forEach((e, i) => e.classList.toggle('on', i <= lv % 5 - 1 || lv % 5 === 4 && i < 4)); lv++; }, 1400);
     },
   };
 

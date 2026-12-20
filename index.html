@@ -139,6 +139,21 @@ main.docs{max-width:1480px;padding:40px 28px 80px}
 .rail-group[open]>summary{color:var(--muted)}
 .rail-group>summary span::before{content:'[ ';color:var(--accent)}
 .rail-group>summary span::after{content:' ]';color:var(--accent)}
+.t .rail-sec{margin:0 0 10px}
+.t .rail-sec>summary{padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--key);color:var(--ink);font-size:14px;line-height:1.3;letter-spacing:0;text-transform:none}
+.t .rail-sec>summary:hover{border-color:var(--accent)}
+.t .rail-sec[open]>summary{margin-bottom:6px;border-color:var(--control);color:var(--ink)}
+.rail-sec>summary span::before,.rail-sec>summary span::after{content:none}
+.rail-sub{margin:8px 0 2px;padding:0 12px;color:var(--muted);font-size:13px;line-height:1.35}
+.rail-group a.rail-step{display:flex;gap:8px;padding-left:22px}
+.rail-step b{flex:none;color:var(--dim);font-weight:400}
+.sec-picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:30px}
+.t .docs-body .sec-picks a{display:block;padding:24px 20px;border:1px solid var(--control);border-radius:10px;background:var(--key);color:var(--ink);font-size:19px;line-height:1.3;text-decoration:none}
+.t .docs-body .sec-picks a:hover{border-color:var(--accent);color:var(--accent)}
+.t .docs-body ul.pick-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 0;padding:0;list-style:none}
+.t .docs-body ul.pick-cards li{margin:0;padding:16px;border:1px solid var(--control);border-radius:10px;background:var(--key);line-height:1.5;cursor:pointer}
+.t .docs-body ul.pick-cards li:hover{border-color:var(--accent)}
+@media (max-width:700px){.sec-picks,.t .docs-body ul.pick-cards{grid-template-columns:1fr}}
 .rail-ico{flex:none;width:16px;height:16px;fill:none;stroke:var(--accent);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .rail-chev{flex:none;width:13px;height:13px;margin-left:auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .22s}
 .rail-group[open]>summary .rail-chev{transform:rotate(180deg)}
@@ -180,7 +195,7 @@ main.docs{padding-top:20px}
 <body><nav id="nav"></nav><main id="out"></main>
 <script src="board.js?v=7"></script>
 <script src="motion.js?v=5"></script>
-<script src="scenes.js?v=8"></script>
+<script src="scenes.js?v=9"></script>
 <script>
 const q = new URLSearchParams(location.search);
 /* The signers list is now the start of the DIY signers guide. */
@@ -194,7 +209,7 @@ const browser = (navigator.language || 'en').slice(0, 2).toLowerCase();
 let lang = [q.get('lang'), stored, browser].find(known) || 'en';
 const T = {
   en: {title: 'DIYbitcoin guides', sub: 'Step by step guides', copy: 'copy', copied: 'copied',
-       "topics": "Topics", "onpage": "On this page", "prev": "Previous", "next": "Next", "intro": "Introduction", "g": {"start": "Start", "install": "Install", "setup": "Set up", "more": "More", "flash": "Flash", "understand": "Understand", "odroid": "ODROID-M1", "core": "Bitcoin Core", "electrs": "electrs", "kern": "Kern", "kiss": "KISS Signer", "seedsigner": "SeedSigner"},
+       "topics": "Topics", "onpage": "On this page", "prev": "Previous", "next": "Next", "intro": "Introduction", "g": {"start": "Start", "install": "Install", "setup": "Set up", "more": "More", "flash": "Flash", "understand": "Understand", "odroid": "ODROID-M1", "core": "Bitcoin Core", "electrs": "electrs", "kern": "Kern", "kiss": "KISS Signer", "seedsigner": "SeedSigner", "allsigners": "All DIY signers", "flash35": "Flash the Waveshare 3.5 inch board", "before": "Before you start"},
        guides: [['signers','DIY signers','Signing device lists, and workshop related information.'],['nodes','Run your own node','Running your own node information (software and hardware).'],['javacards','Flashing javacards','A DIY bitcoin wallet, bearer card or secrets backup on a blank javacard (J3H145 or J3R180).'],['tools','Useful tools','Free tools for your node and signer, explained simply.'],['contribute','Contribute','Open source DIY and bitcoin projects to contribute to.'],['off-grid','Off-grid','Send a signed bitcoin transaction with no internet, by radio.']]},
   es: {title: 'Guías DIYbitcoin', sub: 'Guías paso a paso', copy: 'copiar', copied: 'copiado', "topics": "Temas", "onpage": "En esta página", "prev": "Anterior", "next": "Siguiente", "intro": "Introducción", "g": {"start": "Empezar", "install": "Instalar", "setup": "Configurar", "more": "Más", "flash": "Flashear", "understand": "Entender", "odroid": "ODROID-M1", "core": "Bitcoin Core", "electrs": "electrs"},
        guides: [['signers','Signers DIY','Listas de signers e información relacionada con el taller.'],['nodes','Monta tu propio nodo','Información para montar tu propio nodo (software y hardware).'],['javacards','Flashear javacards','Una cartera de bitcoin DIY, tarjeta al portador o copia de seguridad de secretos en una javacard vacía (J3H145 o J3R180).'],['tools','Herramientas útiles','Herramientas gratuitas para tu nodo y tu signer, explicadas de forma sencilla.'],['contribute','Contribuir','Proyectos de código abierto DIY y de bitcoin a los que contribuir.'], ['off-grid','Off-grid','Envía una transacción de bitcoin firmada sin internet, por radio.']]},
@@ -271,6 +286,15 @@ function render() {
     out.querySelectorAll('img').forEach(i => { const s = i.getAttribute('src'); if (!/^https?:/.test(s)) i.src = `${page}/${s}`; });
     out.querySelectorAll('.docs-body a').forEach(a => { const h = a.getAttribute('href') || ''; const m = h.match(/^\.\.\/(\w+)\/?$/); if (m) a.href = href(m[1]); });
     out.querySelectorAll('pre').forEach(p => { const b = document.createElement('button'); b.className = 'copy'; b.textContent = L.copy; b.onclick = () => { navigator.clipboard.writeText(p.querySelector('code').innerText.trim()); b.textContent = L.copied; setTimeout(() => b.textContent = L.copy, 1200); }; p.appendChild(b); if (!/\n/.test(p.querySelector('code').textContent.trim())) p.classList.add('one'); });
+    /* A list whose every item links to the first page of a path (one per
+       signer) is drawn as cards, and the whole card is the link. */
+    out.querySelectorAll('.docs-body .topic ul').forEach(ul => {
+      const first = li => { const a = li.querySelector('a[href^="#"]'); const to = a && document.getElementById(a.getAttribute('href').slice(1)); return to && to.closest('.topic[data-path]') ? a : null; };
+      const items = [...ul.children];
+      if (items.length < 2 || !items.every(first)) return;
+      ul.classList.add('pick-cards');
+      items.forEach(li => { li.onclick = e => { if (!e.target.closest('a')) location.hash = first(li).getAttribute('href'); }; });
+    });
     showTopic(location.hash.slice(1), false);
   });
 }
@@ -291,8 +315,18 @@ const ICONS = {
 };
 const GROUPS = {
   javacards: [[1, 'book', 'start'], [3, 'download', 'install'], [7, 'power', 'setup'], [10, 'compass', 'more']],
-  signers: [[1, 'book', 'start'], [6, 'download', 'flash'], [7, 'bolt', 'kern', 'track'], [8, 'power', 'kiss', 'track'], [9, 'download', 'seedsigner', 'track'], [13, 'compass', 'more']],
+  signers: [[1, null, 'home'], [2, null, 'tables'], [6, null, 'flash'], [7, null, 'kern', 'track'], [8, null, 'kiss', 'track'], [9, null, 'seedsigner', 'track'], [13, null, 'more']],
   nodes: [[1, 'book', 'understand'], [6, 'box', 'odroid'], [14, 'chain', 'core'], [17, 'bolt', 'electrs'], [24, 'compass', 'more']],
+};
+/* A guide can fold its groups into a few named sections, the only things
+   its sidebar shows until one is opened: [first topic, name]. A group that
+   starts before the first section (the first page) is not listed at all.
+   RENAME gives a topic a shorter name in the sidebar and on Previous. */
+const SECTIONS = {
+  signers: [[2, 'allsigners'], [6, 'flash35']],
+};
+const RENAME = {
+  signers: {6: 'before'},
 };
 const label = (k, L) => L[k] || T.en[k];
 const plain = h => h.replace(/<[^>]+>/g, '').trim();
@@ -339,17 +373,26 @@ function docsLayout(md, L) {
   if (!topics.length) return marked.parse(md);
   const plan = GROUPS[page] || [[1, 'book', title]];
   const gname = k => (L.g && L.g[k]) || T.en.g[k] || k;
-  const groups = plan.map(([from, icon, key, track]) => ({from, icon, name: gname(key), track: !!track, topics: []}));
+  const secs = (SECTIONS[page] || []).map(([from, key]) => ({from, name: gname(key)}));
+  const groups = plan.map(([from, icon, key, track]) => ({from, icon, name: gname(key), track: !!track, topics: [], sec: secs.filter(s => s.from <= from).at(-1) || null}));
   topics.forEach((t, i) => {
     t.id = 't' + (i + 1);
-    t.label = short(plain(marked.parseInline(t.name)));
+    t.label = (RENAME[page] || {})[i + 1] ? gname(RENAME[page][i + 1]) : short(plain(marked.parseInline(t.name)));
     t.group = groups.filter(g => g.from <= i + 1).at(-1) || groups[0];
     t.group.topics.push(t);
   });
   const html = toks => { toks.links = all.links; return marked.parser(toks); };
-  const rail = groups.filter(g => g.topics.length).map(g =>
+  const link = (t, n) => `<a href="#${t.id}" data-topic="${t.id}"${n ? ' class="rail-step"' : ''}>${n ? `<b>${n}</b>` : ''}<span>${t.label}</span></a>`;
+  /* With sections, the sidebar holds only the sections. A path of several
+     pages (one signer) shows its name with its pages numbered under it. */
+  const rail = secs.length ? secs.map(s =>
+    `<details class="rail-group rail-sec" data-from="${s.from}"><summary><span>${s.name}</span>${CHEV}</summary>` +
+    groups.filter(g => g.sec === s).map(g => g.track && g.topics.length > 1
+      ? `<p class="rail-sub">${g.name}</p>` + g.topics.map((t, k) => link(t, k + 1)).join('')
+      : g.topics.map(t => link(t)).join('')).join('') + `</details>`).join('')
+    : groups.filter(g => g.topics.length).map(g =>
     `<details class="rail-group" data-from="${g.from}"><summary>${svg(g.icon)}<span>${g.name}</span>${CHEV}</summary>` +
-    g.topics.map(t => `<a href="#${t.id}" data-topic="${t.id}">${t.label}</a>`).join('') + `</details>`).join('');
+    g.topics.map(t => link(t)).join('') + `</details>`).join('');
   /* A track is one path through a guide, such as one signer. Previous and
      Next never cross from one track into another: leaving a track goes to
      the pages after all the tracks, coming back goes to the introduction,
@@ -363,13 +406,24 @@ function docsLayout(md, L) {
       if (t.group.track) next = topics.slice(i + 1).find(x => !x.group.track);
       else { picks = groups.filter(g => g.track && g.from > i && g.topics.length).map(g => [g.topics[0], g.name]); next = null; }
     }
+    /* With sections, Previous and Next stay inside a section: going back
+       over the line leads to the first page, and the paths are offered by
+       cards on the page itself, not by Next buttons. */
+    if (secs.length) {
+      if (prev && prev.group.sec !== t.group.sec) prev = t.group.sec ? topics[0] : null;
+      if (next && next.group.sec !== t.group.sec) next = null;
+      picks = [];
+    }
     const nextLink = (to, name) => `<a class="pager-next" href="#${to.id}"><span>${label('next', L)}</span><strong>${name}</strong></a>`;
-    const pager = `<div class="docs-pager${picks.length ? ' picks' : ''}">` +
+    const pager = !prev && !next && !picks.length ? '' : `<div class="docs-pager${picks.length ? ' picks' : ''}">` +
       (prev ? `<a class="pager-prev" href="#${prev.id}"><span>${label('prev', L)}</span><strong>${prev.label}</strong></a>` : '') +
       (next ? nextLink(next, next.label) : '') + picks.map(([to, name]) => nextLink(to, name)).join('') + `</div>`;
     const g = t.group, k = g.topics.indexOf(t) + 1;
-    const eyebrow = `<p class="eyebrow">${g.track ? g.name + (g.topics.length > 1 ? ` · ${k} / ${g.topics.length}` : '') : `${String(i + 1).padStart(2, '0')} / ${g.name}`}</p>`;
-    return `<section class="topic" id="${t.id}" hidden>${eyebrow}${html(t.body)}${pager}</section>`;
+    const mark = g.track ? g.name + (g.topics.length > 1 ? ` · ${k} / ${g.topics.length}` : '') : secs.length ? (g.sec ? g.sec.name : '') : `${String(i + 1).padStart(2, '0')} / ${g.name}`;
+    const eyebrow = mark ? `<p class="eyebrow">${mark}</p>` : '';
+    /* The first page of a guide with sections offers the sections. */
+    const doors = secs.length && !g.sec ? `<div class="sec-picks">` + secs.map(s => { const to = topics.find(x => x.group.sec === s); return to ? `<a href="#${to.id}">${s.name}</a>` : ''; }).join('') + `</div>` : '';
+    return `<section class="topic" id="${t.id}"${g.track && k === 1 ? ' data-path' : ''} hidden>${eyebrow}${html(t.body)}${doors}${pager}</section>`;
   }).join('');
   return `<div class="docs-layout">` +
     `<details class="docs-rail"${matchMedia('(max-width:900px)').matches ? '' : ' open'}><summary>${label('topics', L)}</summary>${rail}</details>` +
