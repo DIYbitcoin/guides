@@ -1,0 +1,49 @@
+# Once a month, and by button, compares signers/boards.json with what each
+# project publishes. When the differences are new it opens one issue, "Board
+# list needs a look". The same differences as the newest such issue, open or
+# closed, open nothing. The issue names signers and boards only.
+name: Board list check
+
+on:
+  schedule:
+    - cron: '17 6 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: boards-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Compare boards.json with the projects
+        id: check
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          node signers/check.mjs --plain > found.txt
+          code=$?
+          cat found.txt
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          if [ "$code" -ge 2 ]; then
+            echo "::error::A read failed or boards.json is wrong. See the lines above."
+            exit 1
+          fi
+
+      - name: Open an issue when the differences are new
+        if: steps.check.outputs.code == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: bash signers/issue.sh found.txt

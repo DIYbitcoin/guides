@@ -5,6 +5,8 @@
      node signers/check.mjs          what differs, nothing when up to date
      node signers/check.mjs --seen   what each watch finds now, as JSON
      node signers/check.mjs --local  check the file itself, no network
+     node signers/check.mjs --plain  what differs, with no repo names or
+                                     numbers, for the monthly issue
 
    A watch reads one of five things:
      dir      file names in a repo folder
@@ -60,6 +62,8 @@ function matches(text, re) {
   return out;
 }
 const HALF_YEAR = 183 * 24 * 3600 * 1000;
+const plain = mode === '--plain';
+const KIND = {dir: 'build files', file: 'board list', url: 'board list', release: 'releases', pr: 'work in progress'};
 
 async function find(w) {
   if (w.k === 'dir') {
@@ -89,10 +93,11 @@ let differs = false, failed = false;
 const found = {};
 for (const s of data.signers) {
   for (const [i, w] of (s.watches || []).entries()) {
-    const what = `${s.name}${s.portOf ? ' port' : ''}, ${w.k} ${w.repo || w.url}${w.n ? ' ' + w.n : ''}`;
+    const who = `${s.name}${s.portOf ? ' port' : ''}`;
+    const what = plain ? `${who}, ${KIND[w.k]}` : `${who}, ${w.k} ${w.repo || w.url}${w.n ? ' ' + w.n : ''}`;
     let now;
     try { now = (await find(w)).sort(); }
-    catch (e) { failed = true; console.log(`could not read: ${what} (${e.message})`); continue; }
+    catch (e) { failed = true; if (plain) console.error(e.message); console.log(`could not read: ${what}` + (plain ? '' : ` (${e.message})`)); continue; }
     (found[s.id] ||= [])[i] = now;
     if (mode === '--seen') continue;
     const seen = new Set(w.seen), cur = new Set(now);
