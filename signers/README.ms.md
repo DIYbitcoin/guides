@@ -8,16 +8,16 @@ Signer bitcoin sumber terbuka yang anda bina sendiri.
 
 Setiap signer DIY sumber terbuka dan cara membinanya.
 
-- **Krux** · Papan K210 · [Pasang dengan Krux-Installer](https://selfcustody.github.io/krux/getting-started/installing/from-gui/) · [Port ESP32-P4](https://github.com/kkdao/krux/tree/p4/port) *Tidak rasmi. Dana ujian sahaja.*
 - **Jade DIY** · Papan ESP32 dan ESP32-S3 · [Pilih papan dan bina](https://github.com/Blockstream/Jade/tree/master/diy) · [Contoh pendawaian](https://github.com/Blockstream/Jade/blob/master/diy/esp32-wrover-cam/README.md)
-- **SeedSigner** · Raspberry Pi Zero · [Komponen dan pemasangan](https://github.com/SeedSigner/seedsigner#shopping-list) · [Port ESP32-P4](https://github.com/kdmukai/seedsigner-micropython-builder) *Dana ujian sahaja.*
+- **Specter-DIY** · Discovery, tidak lagi dijual · [Versi ESP32-P4](https://github.com/sandman21vs/specter-diy/tree/esp32-p4-port) *Tidak rasmi. Dana ujian sahaja.*
+- **SeedSigner** · Raspberry Pi Zero · [Komponen dan pemasangan](https://github.com/SeedSigner/seedsigner#shopping-list) · [Versi ESP32-P4](https://github.com/kdmukai/seedsigner-micropython-builder) *Dana ujian sahaja.*
+- **Krux** · Papan K210 · [Pasang dengan Krux-Installer](https://selfcustody.github.io/krux/getting-started/installing/from-gui/) · [Versi ESP32-P4](https://github.com/kkdao/krux/tree/p4/port) *Tidak rasmi. Dana ujian sahaja.*
 - **ShieldSigner** · Raspberry Pi atau Luckfox Pico · [Pilihan pemasangan](https://github.com/3rdIteration/seedsigner/blob/dev/docs/hardware.md) · [Senarai beli-belah](https://github.com/3rdIteration/seedsigner/blob/dev/docs/shopping_list.md)
-- **Specter-DIY** · Discovery, tidak lagi dijual · [Port ESP32-P4](https://github.com/sandman21vs/specter-diy/tree/esp32-p4-port) *Tidak rasmi. Dana ujian sahaja.*
 - **Satochip-DIY** · Javacard · [Panduan bergambar](../javacards/) · [Pasang applet](https://github.com/3rdIteration/Satochip-DIY#flashing-applets-to-javacards)
-- **Kern** · Papan sentuh ESP32-P4 · [Flash Waveshare 3.5 inci](#workshop)
-- **KISS Signer** · Papan sentuh ESP32-P4 · [Flash Waveshare 3.5 inci](#workshop)
-- **Goldfish** · Papan sentuh Waveshare RP2350 2 inci · [Dapatkan komponen](https://goldfish.getalby.com/parts/) · [Flash dalam pelayar](https://goldfish.getalby.com/flasher/)
+- **Kern** · Papan sentuh ESP32-P4 · [Flash Waveshare 3.5 inci](#workshop) *Projek penyelidikan. Dana ujian sahaja.*
+- **KISS Signer** · Papan sentuh ESP32-P4 · [Flash Waveshare 3.5 inci](#workshop) *Beta. Dana ujian sahaja.*
 - **PicoSigner** · Papan sentuh Waveshare RP2350 2 inci · [Bina daripada kod sumber](https://github.com/musdom/picosigner) *Dalam pembangunan. Dana ujian sahaja.*
+- **Goldfish** · Papan sentuh Waveshare RP2350 2 inci · [Dapatkan komponen](https://goldfish.getalby.com/parts/) · [Flash dalam pelayar](https://goldfish.getalby.com/flasher/) *Baharu. Belum diaudit.*
 
 ### Flash papan Waveshare 3.5 inci
 
@@ -52,10 +52,11 @@ komputer anda, dan sesetengahnya perlukan alat binaan.
 
 ## 🛒 Tempat membeli
 
-Pautan beli ada pada setiap papan, jadi ia sama tidak kira signer mana
-yang anda pasang padanya.
+Buka satu signer, kemudian guna nama papan atau Beli untuk melihat tempat
+mendapatkannya. Tanda kuning ialah amaran. Signer tanpa tanda pun mungkin
+belum diaudit.
 
-**[Buka senarai langsung](https://diybitcoin.github.io/guides/?lang=ms&page=signers#t5)** papan, dikumpulkan mengikut cip.
+**[Buka senarai langsung](https://diybitcoin.github.io/guides/?lang=ms&page=signers#t5)** papan, mengikut signer.
 
 <a id="workshop"></a>
 

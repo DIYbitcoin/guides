@@ -8,16 +8,16 @@ Kendin yaptığın açık kaynak bitcoin signer'ları.
 
 Her açık kaynak DIY signer ve nasıl yapılacağı.
 
-- **Krux** · K210 kartları · [Krux-Installer ile yükle](https://selfcustody.github.io/krux/getting-started/installing/from-gui/) · [ESP32-P4 uyarlaması](https://github.com/kkdao/krux/tree/p4/port) *Resmi değil. Yalnızca test fonları.*
 - **Jade DIY** · ESP32 ve ESP32-S3 kartları · [Bir kart seç ve yap](https://github.com/Blockstream/Jade/tree/master/diy) · [Bağlantı örneği](https://github.com/Blockstream/Jade/blob/master/diy/esp32-wrover-cam/README.md)
-- **SeedSigner** · Raspberry Pi Zero · [Parça listesi ve kurulum](https://github.com/SeedSigner/seedsigner#shopping-list) · [ESP32-P4 uyarlaması](https://github.com/kdmukai/seedsigner-micropython-builder) *Yalnızca test fonları.*
-- **ShieldSigner** · Raspberry Pi veya Luckfox Pico · [Montaj seçenekleri](https://github.com/3rdIteration/seedsigner/blob/dev/docs/hardware.md) · [Alışveriş listesi](https://github.com/3rdIteration/seedsigner/blob/dev/docs/shopping_list.md)
 - **Specter-DIY** · Discovery kartı, artık satılmıyor · [ESP32-P4 uyarlaması](https://github.com/sandman21vs/specter-diy/tree/esp32-p4-port) *Resmi değil. Yalnızca test fonları.*
+- **SeedSigner** · Raspberry Pi Zero · [Parça listesi ve kurulum](https://github.com/SeedSigner/seedsigner#shopping-list) · [ESP32-P4 uyarlaması](https://github.com/kdmukai/seedsigner-micropython-builder) *Yalnızca test fonları.*
+- **Krux** · K210 kartları · [Krux-Installer ile yükle](https://selfcustody.github.io/krux/getting-started/installing/from-gui/) · [ESP32-P4 uyarlaması](https://github.com/kkdao/krux/tree/p4/port) *Resmi değil. Yalnızca test fonları.*
+- **ShieldSigner** · Raspberry Pi veya Luckfox Pico · [Montaj seçenekleri](https://github.com/3rdIteration/seedsigner/blob/dev/docs/hardware.md) · [Alışveriş listesi](https://github.com/3rdIteration/seedsigner/blob/dev/docs/shopping_list.md)
 - **Satochip-DIY** · Javacard · [Görsel kılavuz](../javacards/) · [JavaCard uygulamasını yükle](https://github.com/3rdIteration/Satochip-DIY#flashing-applets-to-javacards)
-- **Kern** · ESP32-P4 dokunmatik kartları · [Waveshare 3,5 inç kartı flaşla](#workshop)
-- **KISS Signer** · ESP32-P4 dokunmatik kartları · [Waveshare 3,5 inç kartı flaşla](#workshop)
-- **Goldfish** · Waveshare RP2350 2 inç dokunmatik kart · [Parçaları al](https://goldfish.getalby.com/parts/) · [Tarayıcıda flaşla](https://goldfish.getalby.com/flasher/)
+- **Kern** · ESP32-P4 dokunmatik kartları · [Waveshare 3,5 inç kartı flaşla](#workshop) *Araştırma projesi. Yalnızca test fonları.*
+- **KISS Signer** · ESP32-P4 dokunmatik kartları · [Waveshare 3,5 inç kartı flaşla](#workshop) *Beta. Yalnızca test fonları.*
 - **PicoSigner** · Waveshare RP2350 2 inç dokunmatik kart · [Kaynaktan derle](https://github.com/musdom/picosigner) *Geliştirme aşamasında. Yalnızca test fonları.*
+- **Goldfish** · Waveshare RP2350 2 inç dokunmatik kart · [Parçaları al](https://goldfish.getalby.com/parts/) · [Tarayıcıda flaşla](https://goldfish.getalby.com/flasher/) *Yeni. Denetlenmedi.*
 
 ### Waveshare 3,5 inç kartı flaşla
 
@@ -52,10 +52,11 @@ ve bazıları derleme araçları ister.
 
 ## 🛒 Nereden alınır
 
-Satın alma bağlantıları her kartın üzerinde, bu yüzden karta hangi
-signer'ı yüklersen yükle aynıdır.
+Bir signer'ı aç, sonra nereden alınacağını görmek için kartın adını ya da
+Satın al'ı kullan. Sarı işaret bir uyarıdır. İşareti olmayan bir signer da
+denetlenmemiş olabilir.
 
-**[Canlı listeyi aç](https://diybitcoin.github.io/guides/?lang=tr&page=signers#t5)**. Kartlar çipe göre gruplanmış.
+**[Canlı listeyi aç](https://diybitcoin.github.io/guides/?lang=tr&page=signers#t5)**. Kartlar signer'a göre gruplanmış.
 
 <a id="workshop"></a>
 

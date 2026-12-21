@@ -1,15 +1,15 @@
 {
-  "checked": "2026-12-20",
+  "checked": "2026-12-21",
   "chips": ["p4", "esp", "k210", "rp", "pi", "stm", "card"],
   "groupOf": {"linux": "pi"},
   "boards": {
-    "m5stickv": {"name": "M5StickV", "chip": "k210", "list": "https://selfcustody.github.io/krux/parts/"},
-    "dock": {"name": "Maix Dock", "chip": "k210", "list": "https://selfcustody.github.io/krux/parts/"},
-    "cube": {"name": "Maix Cube", "chip": "k210", "list": "https://selfcustody.github.io/krux/parts/"},
-    "yahboom": {"name": "Yahboom k210 module", "chip": "k210", "list": "https://selfcustody.github.io/krux/parts/"},
-    "wondermv": {"name": "WonderMV", "chip": "k210", "list": "https://selfcustody.github.io/krux/parts/"},
-    "tzt": {"name": "TZT", "chip": "k210", "list": "https://selfcustody.github.io/krux/parts/"},
-    "embedfire": {"name": "Embed Fire", "chip": "k210", "list": "https://selfcustody.github.io/krux/parts/"},
+    "m5stickv": {"name": "M5StickV", "chip": "k210", "list": "https://selfcustody.github.io/krux/parts/#m5stickv"},
+    "dock": {"name": "Maix Dock", "chip": "k210", "list": "https://selfcustody.github.io/krux/parts/#maix-dock"},
+    "cube": {"name": "Maix Cube", "chip": "k210", "list": "https://selfcustody.github.io/krux/parts/#maix-cube"},
+    "yahboom": {"name": "Yahboom k210 module", "chip": "k210", "list": "https://selfcustody.github.io/krux/parts/#yahboom-k210-module"},
+    "wondermv": {"name": "WonderMV", "chip": "k210", "list": "https://selfcustody.github.io/krux/parts/#wondermv"},
+    "tzt": {"name": "TZT", "chip": "k210", "list": "https://selfcustody.github.io/krux/parts/#tzt"},
+    "embedfire": {"name": "Embed Fire", "chip": "k210", "list": "https://selfcustody.github.io/krux/parts/#embed-fire"},
     "wonderk": {"name": "WonderK PRO", "chip": "k210"},
     "amigo": {"name": "Maix Amigo", "chip": "k210", "sale": "discontinued", "saleSrc": "https://selfcustody.github.io/krux/parts/"},
     "bit": {"name": "Maix Bit", "chip": "k210"},
@@ -22,23 +22,23 @@
     "ws-p4-7b": {"name": "Waveshare 7 inch 7B", "model": "ESP32-P4-WIFI6-Touch-LCD-7B", "chip": "p4", "buy": "https://www.waveshare.com/esp32-p4-wifi6-touch-lcd-7b.htm"},
     "ws-p4-pico": {"name": "Waveshare ESP32-P4-Pico with 5 inch display", "model": "ESP32-P4-Pico + 5-DSI-TOUCH-A", "chip": "p4", "buy": "https://www.waveshare.com/esp32-p4-pico.htm"},
     "guition-7": {"name": "Guition 7 inch", "model": "JC1060P470C", "chip": "p4", "buy": "https://www.aliexpress.com/w/wholesale-JC1060P470C.html"},
-    "crowpanel": {"name": "Elecrow CrowPanel 7 and 10.1 inch", "model": "CrowPanel Advanced ESP32-P4", "chip": "p4"},
+    "crowpanel": {"name": "Elecrow CrowPanel 7 and 10.1 inch", "model": "CrowPanel Advanced ESP32-P4", "chip": "p4", "buy": "https://www.elecrow.com/crowpanel-advanced-10-1inch-esp32-p4-hmi-ai-display-1024x600-ips-touch-screen-wifi-6.html"},
     "crowpanel-5": {"name": "Elecrow CrowPanel 5 inch", "model": "CrowPanel Advance 5 ESP32-P4", "chip": "p4", "buy": "https://www.elecrow.com/crowpanel-advanced-5inch-esp32-p4-hmi-ai-display-800x480-ips-touch-screen-with-wifi-6.html"},
     "tab5": {"name": "M5Stack Tab5", "chip": "p4", "buy": "https://shop.m5stack.com/products/m5stack-tab5-iot-development-kit-esp32-p4"},
     "lilygo-tdisplay-p4": {"name": "LilyGO T-Display-P4", "chip": "p4"},
 
-    "ttgo-tdisplay": {"name": "TTGO T-Display", "chip": "esp", "list": "https://github.com/Blockstream/Jade/tree/master/diy"},
-    "ttgo-tdisplay-s3": {"name": "TTGO T-Display S3", "chip": "esp", "list": "https://github.com/Blockstream/Jade/tree/master/diy"},
-    "m5sticks3": {"name": "M5Stack M5StickS3", "chip": "esp", "list": "https://github.com/Blockstream/Jade/tree/master/diy"},
-    "m5-basic": {"name": "M5Stack Basic Core", "chip": "esp", "list": "https://github.com/Blockstream/Jade/tree/master/diy"},
-    "m5-core2": {"name": "M5Stack Core2", "chip": "esp", "list": "https://github.com/Blockstream/Jade/tree/master/diy"},
-    "twatch-s3": {"name": "TTGO T-Watch S3", "chip": "esp", "list": "https://github.com/Blockstream/Jade/tree/master/diy"},
-    "tcamera-plus": {"name": "Lilygo T-Camera Plus", "chip": "esp", "list": "https://github.com/Blockstream/Jade/tree/master/diy"},
-    "wrover-cam": {"name": "ESP32-Wrover-Cam with an LCD hat", "chip": "esp", "list": "https://github.com/Blockstream/Jade/tree/master/diy"},
-    "esp32-cam": {"name": "ESP32-CAM with an LCD and a button", "chip": "esp", "list": "https://github.com/Blockstream/Jade/tree/master/diy"},
-    "s3-devkitc": {"name": "ESP32-S3-DevKitC-1 with an LCD and a camera", "chip": "esp", "list": "https://github.com/Blockstream/Jade/tree/master/diy"},
-    "m5-cores3": {"name": "M5Stack CoreS3", "chip": "esp", "list": "https://github.com/Blockstream/Jade/tree/master/diy"},
-    "tdisplay-s3-pro": {"name": "TTGO T-Display S3 Pro Camera", "chip": "esp", "list": "https://github.com/Blockstream/Jade/tree/master/diy"},
+    "ttgo-tdisplay": {"name": "TTGO T-Display", "chip": "esp", "list": "https://github.com/Blockstream/Jade/tree/master/diy#ttgo-lilygo-t-display"},
+    "ttgo-tdisplay-s3": {"name": "TTGO T-Display S3", "chip": "esp", "list": "https://github.com/Blockstream/Jade/tree/master/diy#ttgo-lilygo-t-display-s3"},
+    "m5sticks3": {"name": "M5Stack M5StickS3", "chip": "esp", "list": "https://github.com/Blockstream/Jade/tree/master/diy#m5stack-m5sticks3"},
+    "m5-basic": {"name": "M5Stack Basic Core", "chip": "esp", "list": "https://github.com/Blockstream/Jade/tree/master/diy#m5stack-basic-core"},
+    "m5-core2": {"name": "M5Stack Core2", "chip": "esp", "list": "https://github.com/Blockstream/Jade/tree/master/diy#m5stack-core2"},
+    "twatch-s3": {"name": "TTGO T-Watch S3", "chip": "esp", "list": "https://github.com/Blockstream/Jade/tree/master/diy#ttgo-lilygo-t-watch-s3"},
+    "tcamera-plus": {"name": "Lilygo T-Camera Plus", "chip": "esp", "list": "https://github.com/Blockstream/Jade/tree/master/diy#lilygo-t-camera-plus--digital-pushbutton"},
+    "wrover-cam": {"name": "ESP32-Wrover-Cam with an LCD hat", "chip": "esp", "list": "https://github.com/Blockstream/Jade/tree/master/diy#esp32-wrover-cam-board--114-pico-lcd-hat-or-waveshare-13-lcd-hat"},
+    "esp32-cam": {"name": "ESP32-CAM with an LCD and a button", "chip": "esp", "list": "https://github.com/Blockstream/Jade/tree/master/diy#esp32-cam-board--114-pico-lcd--digital-pushbutton"},
+    "s3-devkitc": {"name": "ESP32-S3-DevKitC-1 with an LCD and a camera", "chip": "esp", "list": "https://github.com/Blockstream/Jade/tree/master/diy#esp32-s3-devkitc-1--st7789-114-lcd--ov2640-camera"},
+    "m5-cores3": {"name": "M5Stack CoreS3", "chip": "esp", "list": "https://github.com/Blockstream/Jade/tree/master/diy#m5stack-cores3"},
+    "tdisplay-s3-pro": {"name": "TTGO T-Display S3 Pro Camera", "chip": "esp", "list": "https://github.com/Blockstream/Jade/tree/master/diy#ttgo-lilygo-t-display-s3-pro-camera"},
     "ws-s3-2": {"name": "Waveshare S3 Touch LCD 2", "model": "ESP32-S3-Touch-LCD-2", "chip": "esp", "buy": "https://www.waveshare.com/esp32-s3-touch-lcd-2.htm"},
     "ws-s3-35": {"name": "Waveshare S3 Touch LCD 3.5", "model": "ESP32-S3-Touch-LCD-3.5", "chip": "esp", "buy": "https://www.waveshare.com/esp32-s3-touch-lcd-3.5.htm"},
     "m5stickc-plus": {"name": "M5Stack M5StickC PLUS", "chip": "esp", "sale": "discontinued", "saleSrc": "https://github.com/Blockstream/Jade/tree/master/diy"},
@@ -56,8 +56,8 @@
     "pi-400": {"name": "Raspberry Pi 400", "chip": "pi", "list": "https://github.com/SeedSigner/seedsigner#shopping-list"},
     "gamepi13": {"name": "Waveshare GamePi13", "chip": "pi"},
     "luckfox-mini": {"name": "Luckfox Pico Mini", "chip": "linux", "buy": "https://cryptoguide.tips/product/luckfox-pico-mini/"},
-    "luckfox-max": {"name": "Luckfox Pico Pro/Max", "chip": "linux"},
-    "luckfox-pi": {"name": "Luckfox Pico Pi", "chip": "linux"},
+    "luckfox-max": {"name": "Luckfox Pico Pro/Max", "chip": "linux", "buy": "https://www.waveshare.com/luckfox-pico-pro.htm"},
+    "luckfox-pi": {"name": "Luckfox Pico Pi", "chip": "linux", "buy": "https://www.waveshare.com/luckfox-pico-pi.htm"},
     "lafrite": {"name": "Libre Computer La Frite", "model": "AML-S805X-AC", "chip": "linux", "buy": "https://libre.computer/products/aml-s805x-ac/"},
 
     "disco": {"name": "STM32F469 discovery board", "model": "STM32F469I-DISCO", "chip": "stm", "sale": "gone"},
@@ -73,43 +73,6 @@
     "ws-rp-35c": {"name": "Waveshare RP2350 3.5 inch", "model": "RP2350-Touch-LCD-3.5-C", "chip": "rp"}
   },
   "signers": [
-    {
-      "id": "krux", "name": "Krux", "state": "release", "install": "app",
-      "links": {
-        "install": "https://selfcustody.github.io/krux/getting-started/installing/from-gui/",
-        "releases": "https://github.com/selfcustody/krux/releases",
-        "code": "https://github.com/selfcustody/krux", "repo": "selfcustody/krux",
-        "chat": "https://t.me/KruxDIY", "chatName": "t.me/KruxDIY",
-        "sim": "https://github.com/selfcustody/krux#run-the-device-simulator", "simName": "Krux device simulator", "simOn": "computer",
-        "parts": "https://selfcustody.github.io/krux/parts/"
-      },
-      "source": {"name": "Krux parts list", "url": "https://selfcustody.github.io/krux/parts/"}, "checked": "2026-12-20",
-      "boards": [
-        {"b": "m5stickv"}, {"b": "dock", "n": ["solder"]}, {"b": "cube"}, {"b": "yahboom"}, {"b": "wondermv"}, {"b": "tzt"},
-        {"b": "embedfire"}, {"b": "wonderk"}, {"b": "amigo"},
-        {"b": "bit", "s": "dropped"}
-      ],
-      "watches": [
-        {"k": "file", "repo": "selfcustody/krux", "path": ".github/workflows/build.yml", "re": "maixpy_(\\w+)", "seen": ["amigo", "cube", "dock", "embed_fire", "m5stickv", "tzt", "wonder_k", "wonder_mv", "yahboom"]},
-        {"k": "release", "repo": "selfcustody/krux", "tag": "^v", "seen": ["release"]}
-      ]
-    },
-    {
-      "id": "krux-p4", "name": "Krux", "portOf": "krux", "unofficial": true, "state": "test", "install": "build",
-      "links": {
-        "install": "https://github.com/kkdao/krux/tree/p4/port#build",
-        "code": "https://github.com/kkdao/krux/tree/p4/port", "repo": "kkdao/krux",
-        "warning": "https://github.com/kkdao/krux/tree/p4/port#readme"
-      },
-      "source": {"name": "kkdao/krux", "url": "https://github.com/kkdao/krux/tree/p4/port#boards"}, "checked": "2026-12-20",
-      "boards": [
-        {"b": "ws-p4-35", "rev": ["v1"]}, {"b": "guition-43", "rev": ["v1"]},
-        {"b": "ws-p4-5", "s": "wip", "n": ["neverrun"]}
-      ],
-      "watches": [
-        {"k": "file", "repo": "kkdao/krux", "ref": "p4/port", "path": "README.md", "re": "`(KRUX_P4_\\w+)` \\|[^|\\n]*\\|[^|\\n]*\\| ([^|\\n]+?) \\|", "seen": ["KRUX_P4_GUITION43: Runs, being tested", "KRUX_P4_WS35: Runs, tested by hand", "KRUX_P4_WS5: Builds, never run on a board"]}
-      ]
-    },
     {
       "id": "jade", "name": "Jade DIY", "state": "release", "install": "build",
       "links": {
@@ -128,6 +91,34 @@
       ],
       "watches": [
         {"k": "dir", "repo": "Blockstream/Jade", "path": "configs", "re": "^sdkconfig_(?:display|diycam)_(.+)\\.defaults$", "seen": ["esp32-cam", "esp32-s3-devkitc-1", "esp32-wrover-cam", "m5blackgray", "m5core2", "m5cores3", "m5fire", "m5stickcplus", "m5stickcplus2", "m5sticks3", "tcameraplus", "ttgo_tdisplay", "ttgo_tdisplays3", "ttgo_tdisplays3procamera", "ttgo_twatchs3", "waveshares3_touch_lcd2", "waveshares3_touch_lcd35"]}
+      ]
+    },
+    {
+      "id": "specter", "name": "Specter-DIY", "state": "release", "install": "",
+      "links": {
+        "releases": "https://github.com/cryptoadvance/specter-diy/releases",
+        "code": "https://github.com/cryptoadvance/specter-diy", "repo": "cryptoadvance/specter-diy",
+        "chat": "https://t.me/+VEinVSYkW5TUl5Ai", "chatName": "Specter-DIY chat",
+        "sim": "https://github.com/cryptoadvance/specter-diy/blob/master/docs/simulator.md", "simName": "Specter-DIY simulator", "simOn": "unix"
+      },
+      "source": {"name": "cryptoadvance/specter-diy", "url": "https://github.com/cryptoadvance/specter-diy/blob/master/docs/shopping.md"}, "checked": "2026-12-20",
+      "boards": [{"b": "disco"}],
+      "watches": [
+        {"k": "release", "repo": "cryptoadvance/specter-diy", "tag": "^v", "seen": ["release"]}
+      ]
+    },
+    {
+      "id": "specter-p4", "name": "Specter-DIY", "team": "Specter", "portOf": "specter", "unofficial": true, "state": "test", "install": "web",
+      "links": {
+        "install": "https://sandman21vs.github.io/specter-diy/",
+        "releases": "https://github.com/sandman21vs/specter-diy/releases",
+        "code": "https://github.com/sandman21vs/specter-diy/tree/esp32-p4-port", "repo": "sandman21vs/specter-diy",
+        "warning": "https://github.com/sandman21vs/specter-diy/tree/esp32-p4-port#readme"
+      },
+      "source": {"name": "sandman21vs/specter-diy", "url": "https://github.com/sandman21vs/specter-diy/tree/esp32-p4-port#what-you-need"}, "checked": "2026-12-20",
+      "boards": [{"b": "ws-p4-43", "rev": ["v1", "v3"]}],
+      "watches": [
+        {"k": "release", "repo": "sandman21vs/specter-diy", "tag": "^esp32p4-v[\\d.]+-alpha\\.\\d+$", "re": "^specter-diy-(\\w+?)-v", "seen": ["pre-release", "wave_43", "wave_43_v3"]}
       ]
     },
     {
@@ -172,6 +163,43 @@
       ]
     },
     {
+      "id": "krux", "name": "Krux", "state": "release", "install": "app",
+      "links": {
+        "install": "https://selfcustody.github.io/krux/getting-started/installing/from-gui/",
+        "releases": "https://github.com/selfcustody/krux/releases",
+        "code": "https://github.com/selfcustody/krux", "repo": "selfcustody/krux",
+        "chat": "https://t.me/KruxDIY", "chatName": "t.me/KruxDIY",
+        "sim": "https://github.com/selfcustody/krux#run-the-device-simulator", "simName": "Krux device simulator", "simOn": "computer",
+        "parts": "https://selfcustody.github.io/krux/parts/"
+      },
+      "source": {"name": "Krux parts list", "url": "https://selfcustody.github.io/krux/parts/"}, "checked": "2026-12-20",
+      "boards": [
+        {"b": "m5stickv"}, {"b": "dock", "n": ["solder"]}, {"b": "cube"}, {"b": "yahboom"}, {"b": "wondermv"}, {"b": "tzt"},
+        {"b": "embedfire"}, {"b": "wonderk"}, {"b": "amigo"},
+        {"b": "bit", "s": "dropped"}
+      ],
+      "watches": [
+        {"k": "file", "repo": "selfcustody/krux", "path": ".github/workflows/build.yml", "re": "maixpy_(\\w+)", "seen": ["amigo", "cube", "dock", "embed_fire", "m5stickv", "tzt", "wonder_k", "wonder_mv", "yahboom"]},
+        {"k": "release", "repo": "selfcustody/krux", "tag": "^v", "seen": ["release"]}
+      ]
+    },
+    {
+      "id": "krux-p4", "name": "Krux", "portOf": "krux", "unofficial": true, "state": "test", "install": "build",
+      "links": {
+        "install": "https://github.com/kkdao/krux/tree/p4/port#build",
+        "code": "https://github.com/kkdao/krux/tree/p4/port", "repo": "kkdao/krux",
+        "warning": "https://github.com/kkdao/krux/tree/p4/port#readme"
+      },
+      "source": {"name": "kkdao/krux", "url": "https://github.com/kkdao/krux/tree/p4/port#boards"}, "checked": "2026-12-20",
+      "boards": [
+        {"b": "ws-p4-35", "rev": ["v1"]}, {"b": "guition-43", "rev": ["v1"]},
+        {"b": "ws-p4-5", "s": "wip", "n": ["neverrun"]}
+      ],
+      "watches": [
+        {"k": "file", "repo": "kkdao/krux", "ref": "p4/port", "path": "README.md", "re": "`(KRUX_P4_\\w+)` \\|[^|\\n]*\\|[^|\\n]*\\| ([^|\\n]+?) \\|", "seen": ["KRUX_P4_GUITION43: Runs, being tested", "KRUX_P4_WS35: Runs, tested by hand", "KRUX_P4_WS5: Builds, never run on a board"]}
+      ]
+    },
+    {
       "id": "shieldsigner", "name": "ShieldSigner", "state": "release", "install": "sdmost",
       "links": {
         "install": "https://github.com/3rdIteration/seedsigner/blob/dev/docs/hardware.md",
@@ -189,34 +217,6 @@
       ],
       "watches": [
         {"k": "release", "repo": "3rdIteration/seedsigner", "tag": "^SeSi-.*B\\d+$", "re": "luckfox-pico-(\\w+)-(?:sd|nand|emmc)|_\\.(\\w+)-smartcard", "seen": ["lafrite", "max", "mini", "pi", "pi0", "pi02w", "pi2", "pi4", "release"]}
-      ]
-    },
-    {
-      "id": "specter", "name": "Specter-DIY", "state": "release", "install": "",
-      "links": {
-        "releases": "https://github.com/cryptoadvance/specter-diy/releases",
-        "code": "https://github.com/cryptoadvance/specter-diy", "repo": "cryptoadvance/specter-diy",
-        "chat": "https://t.me/+VEinVSYkW5TUl5Ai", "chatName": "Specter-DIY chat",
-        "sim": "https://github.com/cryptoadvance/specter-diy/blob/master/docs/simulator.md", "simName": "Specter-DIY simulator", "simOn": "unix"
-      },
-      "source": {"name": "cryptoadvance/specter-diy", "url": "https://github.com/cryptoadvance/specter-diy/blob/master/docs/shopping.md"}, "checked": "2026-12-20",
-      "boards": [{"b": "disco"}],
-      "watches": [
-        {"k": "release", "repo": "cryptoadvance/specter-diy", "tag": "^v", "seen": ["release"]}
-      ]
-    },
-    {
-      "id": "specter-p4", "name": "Specter-DIY", "team": "Specter", "portOf": "specter", "unofficial": true, "state": "test", "install": "web",
-      "links": {
-        "install": "https://sandman21vs.github.io/specter-diy/",
-        "releases": "https://github.com/sandman21vs/specter-diy/releases",
-        "code": "https://github.com/sandman21vs/specter-diy/tree/esp32-p4-port", "repo": "sandman21vs/specter-diy",
-        "warning": "https://github.com/sandman21vs/specter-diy/tree/esp32-p4-port#readme"
-      },
-      "source": {"name": "sandman21vs/specter-diy", "url": "https://github.com/sandman21vs/specter-diy/tree/esp32-p4-port#what-you-need"}, "checked": "2026-12-20",
-      "boards": [{"b": "ws-p4-43", "rev": ["v1", "v3"]}],
-      "watches": [
-        {"k": "release", "repo": "sandman21vs/specter-diy", "tag": "^esp32p4-v[\\d.]+-alpha\\.\\d+$", "re": "^specter-diy-(\\w+?)-v", "seen": ["pre-release", "wave_43", "wave_43_v3"]}
       ]
     },
     {
@@ -239,7 +239,7 @@
       ]
     },
     {
-      "id": "kern-fw", "name": "Kern", "state": "pre", "install": "web",
+      "id": "kern-fw", "name": "Kern", "state": "test", "install": "web",
       "links": {
         "install": "https://odudex.github.io/Kern/flash/",
         "releases": "https://github.com/odudex/Kern/releases",
@@ -265,7 +265,7 @@
       ]
     },
     {
-      "id": "kiss-fw", "name": "KISS Signer", "state": "pre", "install": "web",
+      "id": "kiss-fw", "name": "KISS Signer", "state": "test", "install": "web",
       "links": {
         "install": "https://diybitcoin.github.io/kiss-signer/",
         "releases": "https://github.com/DIYbitcoin/kiss-signer/releases",
@@ -288,7 +288,23 @@
       ]
     },
     {
-      "id": "goldfish", "name": "Goldfish", "by": "Alby", "state": "release", "install": "web",
+      "id": "picosigner", "name": "PicoSigner", "state": "test", "install": "build",
+      "links": {
+        "install": "https://github.com/musdom/picosigner#readme",
+        "code": "https://github.com/musdom/picosigner", "repo": "musdom/picosigner",
+        "chat": "https://t.me/DIYbitcoin", "chatName": "DIYbitcoin chat",
+        "sim": "https://github.com/musdom/picosigner#desktop-emulator", "simName": "PicoSigner desktop emulator", "simOn": "linux",
+        "warning": "https://github.com/musdom/picosigner#security"
+      },
+      "source": {"name": "musdom/picosigner", "url": "https://github.com/musdom/picosigner#hardware"}, "checked": "2026-12-20",
+      "boards": [{"b": "ws-rp-2c"}],
+      "watches": [
+        {"k": "file", "repo": "musdom/picosigner", "path": "README.md", "re": "\\[(Waveshare [^\\]]+)\\]", "seen": ["Waveshare RP2350-Touch-LCD-2"]},
+        {"k": "release", "repo": "musdom/picosigner", "tag": ".", "seen": ["no release"]}
+      ]
+    },
+    {
+      "id": "goldfish", "name": "Goldfish", "by": "Alby", "state": "early", "install": "web",
       "links": {
         "install": "https://goldfish.getalby.com/flasher/",
         "releases": "https://github.com/getAlby/goldfish/releases",
@@ -306,22 +322,6 @@
         {"k": "file", "repo": "getAlby/goldfish", "path": "firmware/platformio.ini", "re": "^\\[env:(\\w+)\\]", "seen": ["camdump", "rp2350_touch_lcd_2", "sim", "test"]},
         {"k": "release", "repo": "getAlby/goldfish", "tag": "^v", "seen": ["release"]},
         {"k": "pr", "repo": "getAlby/goldfish", "n": 477, "seen": ["open"]}
-      ]
-    },
-    {
-      "id": "picosigner", "name": "PicoSigner", "state": "test", "install": "build",
-      "links": {
-        "install": "https://github.com/musdom/picosigner#readme",
-        "code": "https://github.com/musdom/picosigner", "repo": "musdom/picosigner",
-        "chat": "https://t.me/DIYbitcoin", "chatName": "DIYbitcoin chat",
-        "sim": "https://github.com/musdom/picosigner#desktop-emulator", "simName": "PicoSigner desktop emulator", "simOn": "linux",
-        "warning": "https://github.com/musdom/picosigner#security"
-      },
-      "source": {"name": "musdom/picosigner", "url": "https://github.com/musdom/picosigner#hardware"}, "checked": "2026-12-20",
-      "boards": [{"b": "ws-rp-2c"}],
-      "watches": [
-        {"k": "file", "repo": "musdom/picosigner", "path": "README.md", "re": "\\[(Waveshare [^\\]]+)\\]", "seen": ["Waveshare RP2350-Touch-LCD-2"]},
-        {"k": "release", "repo": "musdom/picosigner", "tag": ".", "seen": ["no release"]}
       ]
     }
   ]

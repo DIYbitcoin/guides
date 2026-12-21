@@ -8,16 +8,16 @@
 
 每一个开源 DIY 签名器，以及它的制作方法。
 
-- **Krux** · K210 开发板 · [用 Krux-Installer 安装](https://selfcustody.github.io/krux/getting-started/installing/from-gui/) · [ESP32-P4 移植版](https://github.com/kkdao/krux/tree/p4/port) *非官方。仅限测试资金。*
 - **Jade DIY** · ESP32 和 ESP32-S3 开发板 · [选一块开发板并制作](https://github.com/Blockstream/Jade/tree/master/diy) · [接线示例](https://github.com/Blockstream/Jade/blob/master/diy/esp32-wrover-cam/README.md)
-- **SeedSigner** · Raspberry Pi Zero · [零件清单和安装](https://github.com/SeedSigner/seedsigner#shopping-list) · [ESP32-P4 移植版](https://github.com/kdmukai/seedsigner-micropython-builder) *仅限测试资金。*
-- **ShieldSigner** · Raspberry Pi 或 Luckfox Pico · [组装方案](https://github.com/3rdIteration/seedsigner/blob/dev/docs/hardware.md) · [购物清单](https://github.com/3rdIteration/seedsigner/blob/dev/docs/shopping_list.md)
 - **Specter-DIY** · Discovery 开发板，已停售 · [ESP32-P4 移植版](https://github.com/sandman21vs/specter-diy/tree/esp32-p4-port) *非官方。仅限测试资金。*
+- **SeedSigner** · Raspberry Pi Zero · [零件清单和安装](https://github.com/SeedSigner/seedsigner#shopping-list) · [ESP32-P4 移植版](https://github.com/kdmukai/seedsigner-micropython-builder) *仅限测试资金。*
+- **Krux** · K210 开发板 · [用 Krux-Installer 安装](https://selfcustody.github.io/krux/getting-started/installing/from-gui/) · [ESP32-P4 移植版](https://github.com/kkdao/krux/tree/p4/port) *非官方。仅限测试资金。*
+- **ShieldSigner** · Raspberry Pi 或 Luckfox Pico · [组装方案](https://github.com/3rdIteration/seedsigner/blob/dev/docs/hardware.md) · [购物清单](https://github.com/3rdIteration/seedsigner/blob/dev/docs/shopping_list.md)
 - **Satochip-DIY** · Javacard · [图文指南](../javacards/) · [安装小程序](https://github.com/3rdIteration/Satochip-DIY#flashing-applets-to-javacards)
-- **Kern** · ESP32-P4 触摸屏开发板 · [刷写 Waveshare 3.5 英寸](#workshop)
-- **KISS Signer** · ESP32-P4 触摸屏开发板 · [刷写 Waveshare 3.5 英寸](#workshop)
-- **Goldfish** · Waveshare RP2350 2 英寸触摸屏开发板 · [准备零件](https://goldfish.getalby.com/parts/) · [在浏览器里刷写](https://goldfish.getalby.com/flasher/)
+- **Kern** · ESP32-P4 触摸屏开发板 · [刷写 Waveshare 3.5 英寸](#workshop) *研究项目。仅限测试资金。*
+- **KISS Signer** · ESP32-P4 触摸屏开发板 · [刷写 Waveshare 3.5 英寸](#workshop) *测试版。仅限测试资金。*
 - **PicoSigner** · Waveshare RP2350 2 英寸触摸屏开发板 · [从源码构建](https://github.com/musdom/picosigner) *开发中。仅限测试资金。*
+- **Goldfish** · Waveshare RP2350 2 英寸触摸屏开发板 · [准备零件](https://goldfish.getalby.com/parts/) · [在浏览器里刷写](https://goldfish.getalby.com/flasher/) *新项目。未经审计。*
 
 ### 刷写 Waveshare 3.5 英寸开发板
 
@@ -49,9 +49,9 @@
 
 ## 🛒 在哪里买
 
-购买链接跟着每块开发板，所以不管你刷哪个签名器，链接都一样。
+打开一个签名器，再点开发板名称或“购买”，就能看到在哪里买。黄色标记是警告。没有标记的也可能未经审计。
 
-**[打开实时列表](https://diybitcoin.github.io/guides/?lang=zh&page=signers#t5)**，开发板按芯片分组。
+**[打开实时列表](https://diybitcoin.github.io/guides/?lang=zh&page=signers#t5)**，开发板按签名器分组。
 
 <a id="workshop"></a>
 

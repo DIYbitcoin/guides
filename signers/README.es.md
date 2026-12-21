@@ -8,16 +8,16 @@ Signers de bitcoin de código abierto que montas tú mismo.
 
 Cada signer DIY de código abierto y cómo montarlo.
 
-- **Krux** · Placas K210 · [Instalar con Krux-Installer](https://selfcustody.github.io/krux/getting-started/installing/from-gui/) · [Adaptación para ESP32-P4](https://github.com/kkdao/krux/tree/p4/port) *No oficial. Solo fondos de prueba.*
 - **Jade DIY** · Placas ESP32 y ESP32-S3 · [Elige una placa y móntala](https://github.com/Blockstream/Jade/tree/master/diy) · [Ejemplo de cableado](https://github.com/Blockstream/Jade/blob/master/diy/esp32-wrover-cam/README.md)
-- **SeedSigner** · Raspberry Pi Zero · [Lista de piezas e instalación](https://github.com/SeedSigner/seedsigner#shopping-list) · [Adaptación para ESP32-P4](https://github.com/kdmukai/seedsigner-micropython-builder) *Solo fondos de prueba.*
-- **ShieldSigner** · Raspberry Pi o Luckfox Pico · [Opciones de montaje](https://github.com/3rdIteration/seedsigner/blob/dev/docs/hardware.md) · [Lista de compra](https://github.com/3rdIteration/seedsigner/blob/dev/docs/shopping_list.md)
 - **Specter-DIY** · Placa discovery, ya no se vende · [Adaptación para ESP32-P4](https://github.com/sandman21vs/specter-diy/tree/esp32-p4-port) *No oficial. Solo fondos de prueba.*
+- **SeedSigner** · Raspberry Pi Zero · [Lista de piezas e instalación](https://github.com/SeedSigner/seedsigner#shopping-list) · [Adaptación para ESP32-P4](https://github.com/kdmukai/seedsigner-micropython-builder) *Solo fondos de prueba.*
+- **Krux** · Placas K210 · [Instalar con Krux-Installer](https://selfcustody.github.io/krux/getting-started/installing/from-gui/) · [Adaptación para ESP32-P4](https://github.com/kkdao/krux/tree/p4/port) *No oficial. Solo fondos de prueba.*
+- **ShieldSigner** · Raspberry Pi o Luckfox Pico · [Opciones de montaje](https://github.com/3rdIteration/seedsigner/blob/dev/docs/hardware.md) · [Lista de compra](https://github.com/3rdIteration/seedsigner/blob/dev/docs/shopping_list.md)
 - **Satochip-DIY** · Javacard · [Guía ilustrada](../javacards/) · [Instalar el applet](https://github.com/3rdIteration/Satochip-DIY#flashing-applets-to-javacards)
-- **Kern** · Placas táctiles ESP32-P4 · [Flashear la Waveshare de 3,5″](#workshop)
-- **KISS Signer** · Placas táctiles ESP32-P4 · [Flashear la Waveshare de 3,5″](#workshop)
-- **Goldfish** · Placa táctil Waveshare RP2350 de 2″ · [Consigue las piezas](https://goldfish.getalby.com/parts/) · [Flashear en el navegador](https://goldfish.getalby.com/flasher/)
+- **Kern** · Placas táctiles ESP32-P4 · [Flashear la Waveshare de 3,5″](#workshop) *Proyecto de investigación. Solo fondos de prueba.*
+- **KISS Signer** · Placas táctiles ESP32-P4 · [Flashear la Waveshare de 3,5″](#workshop) *Beta. Solo fondos de prueba.*
 - **PicoSigner** · Placa táctil Waveshare RP2350 de 2″ · [Compilar desde el código](https://github.com/musdom/picosigner) *En desarrollo. Solo fondos de prueba.*
+- **Goldfish** · Placa táctil Waveshare RP2350 de 2″ · [Consigue las piezas](https://goldfish.getalby.com/parts/) · [Flashear en el navegador](https://goldfish.getalby.com/flasher/) *Nuevo. Sin auditar.*
 
 ### Flashear la placa Waveshare de 3,5 pulgadas
 
@@ -53,10 +53,11 @@ compilación.
 
 ## 🛒 Dónde comprar
 
-Los enlaces de compra están en cada placa, así que son los mismos sea
-cual sea el signer que le pongas.
+Abre un signer y usa el nombre de una placa o Comprar para ver dónde
+conseguirla. Una marca ámbar es una advertencia. Un signer sin marca
+también puede estar sin auditar.
 
-**[Abre la lista en vivo](https://diybitcoin.github.io/guides/?lang=es&page=signers#t5)** de placas, agrupadas por chip.
+**[Abre la lista en vivo](https://diybitcoin.github.io/guides/?lang=es&page=signers#t5)** de placas, por signer.
 
 <a id="workshop"></a>
 
