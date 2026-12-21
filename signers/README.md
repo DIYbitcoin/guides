@@ -9,9 +9,9 @@ Open source bitcoin signing devices you build yourself.
 Every open source DIY signer and how to build it.
 
 - **Jade DIY** · ESP32 and ESP32-S3 boards · [Pick a board and build it](https://github.com/Blockstream/Jade/tree/master/diy) · [Wiring example](https://github.com/Blockstream/Jade/blob/master/diy/esp32-wrover-cam/README.md)
-- **Specter-DIY** · Discovery board, no longer sold · [ESP32-P4 port](https://github.com/sandman21vs/specter-diy/tree/esp32-p4-port) *Unofficial. Test funds only.*
-- **SeedSigner** · Raspberry Pi Zero · [Parts list and install](https://github.com/SeedSigner/seedsigner#shopping-list) · [ESP32-P4 port](https://github.com/kdmukai/seedsigner-micropython-builder) *Test funds only.*
-- **Krux** · K210 boards · [Install with Krux-Installer](https://selfcustody.github.io/krux/getting-started/installing/from-gui/) · [ESP32-P4 port](https://github.com/kkdao/krux/tree/p4/port) *Unofficial. Test funds only.*
+- **Specter-DIY** · Discovery board, no longer sold · [ESP32-P4 port](https://github.com/sandman21vs/specter-diy/tree/esp32-p4-port) *The port is unofficial and for test funds only.*
+- **SeedSigner** · Raspberry Pi Zero · [Parts list and install](https://github.com/SeedSigner/seedsigner#shopping-list) · [ESP32-P4 port](https://github.com/kdmukai/seedsigner-micropython-builder) *The port is for test funds only.*
+- **Krux** · K210 boards · [Install with Krux-Installer](https://selfcustody.github.io/krux/getting-started/installing/from-gui/) · [ESP32-P4 port](https://github.com/kkdao/krux/tree/p4/port) *The port is unofficial and for test funds only.*
 - **ShieldSigner** · Raspberry Pi or Luckfox Pico · [Assembly options](https://github.com/3rdIteration/seedsigner/blob/dev/docs/hardware.md) · [Shopping list](https://github.com/3rdIteration/seedsigner/blob/dev/docs/shopping_list.md)
 - **Satochip-DIY** · Javacard · [Illustrated guide](../javacards/) · [Install the applet](https://github.com/3rdIteration/Satochip-DIY#flashing-applets-to-javacards)
 - **Kern** · ESP32-P4 touch boards · [Flash the Waveshare 3.5 inch](#workshop) *Research project. Test funds only.*

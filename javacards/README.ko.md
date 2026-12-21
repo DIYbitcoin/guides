@@ -20,13 +20,15 @@
 
 ## 🧰 준비물
 
-- 💳 **J3H145** 자바카드. 이 가이드에서 쓴 카드예요.
+- 💳 빈 **J3H145** 또는 **J3R180** 자바카드. 이 가이드는 J3H145로
+  만들었어요. J3R180에서는 아직 SeedKeeper만 테스트했어요.
   [Crypto Guide](https://cryptoguide.tips/shop/),
-  [Jikkey](https://jikkey.com/) 또는 직접 찾은 Alibaba 판매자에게서
-  사세요. 판매자를 찾는 데 도움이 필요하면
+  [XmrStreet](https://xmrstreet.store/product/smartcard-j3r180/)(J3R180만)
+  또는 직접 찾은 Alibaba 판매자에게서 사세요. EMV 종류가 아니라 SECID
+  종류를 사세요.
+  [Satochip](https://satochip.io/product/card-for-diy-project/)에서도
+  팔지만 더 비싸요. 판매자를 찾는 데 도움이 필요하면
   [DIYbitcoin 채팅방](https://t.me/DIYbitcoin)에서 물어보세요.
-  **J3R180** 자바카드도 쓸 수 있어요: SeedKeeper는 테스트했고, 다른 애플릿은
-  아직 테스트하지 않았어요.
 - 🔌 **USB 스마트카드 리더기**: 컴퓨터에 꽂고 카드를 칩 쪽부터 밀어 넣는
   작은 상자예요. 카드를 갖다 대는 NFC 리더기인 **ACS ACR122U**는 쓰지
   마세요: [Satochip-DIY 가이드](https://github.com/3rdIteration/Satochip-DIY#smartcard-readers)에서

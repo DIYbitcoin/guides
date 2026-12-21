@@ -20,13 +20,15 @@ The applets come from [Satochip](https://satochip.io) and
 
 ## 🧰 What you need
 
-- 💳 A **J3H145** javacard, the card used for this guide. Buy it from
+- 💳 A blank **J3H145** or **J3R180** javacard. This guide was made with a
+  J3H145. On a J3R180 only SeedKeeper has been tested so far. Buy one from
   [Crypto Guide](https://cryptoguide.tips/shop/),
-  [Jikkey](https://jikkey.com/), or from an Alibaba supplier you find
-  yourself. If you need help finding one, ask in the
+  [XmrStreet](https://xmrstreet.store/product/smartcard-j3r180/) (J3R180
+  only), or an Alibaba supplier you find yourself. Buy the SECID kind, not
+  the EMV kind.
+  [Satochip](https://satochip.io/product/card-for-diy-project/) sells them
+  too, but they cost more there. For help finding a supplier, ask in the
   [DIYbitcoin chat](https://t.me/DIYbitcoin).
-  A **J3R180** also works: SeedKeeper has been tested on one, the other
-  applets not yet.
 - 🔌 A **USB smartcard reader**: a small box you plug into your computer
   and slide the card into, chip first. Don't use the **ACS ACR122U**, an
   NFC reader you tap the card on: the

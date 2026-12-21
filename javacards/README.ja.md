@@ -15,7 +15,7 @@ javacard には **セキュアエレメント** があります。カードが�
 
 ## 🧰 必要なもの
 
-- 💳 **J3H145** の javacard。このガイドで使ったカードです。[Crypto Guide](https://cryptoguide.tips/shop/)、[Jikkey](https://jikkey.com/)、または自分で探した Alibaba の業者から購入できます。業者探しで困ったら、[DIYbitcoin チャット](https://t.me/DIYbitcoin)で聞いてください。 **J3R180** も使えます。SeedKeeper は試しましたが、ほかのアプレットはまだ試していません。
+- 💳 空の **J3H145** または **J3R180** の javacard。このガイドは J3H145 で作りました。J3R180 で試したのは、今のところ SeedKeeper だけです。[Crypto Guide](https://cryptoguide.tips/shop/)、[XmrStreet](https://xmrstreet.store/product/smartcard-j3r180/)（J3R180 のみ）、または自分で探した Alibaba の業者から購入できます。EMV タイプではなく SECID タイプを買いましょう。[Satochip](https://satochip.io/product/card-for-diy-project/) でも売っていますが、そちらのほうが高くなります。業者探しで困ったら、[DIYbitcoin チャット](https://t.me/DIYbitcoin)で聞いてください。
 - 🔌 **USB スマートカードリーダー**：パソコンにつないで、カードをチップ側から差し込む小さな箱です。カードをかざして使う NFC リーダーの **ACS ACR122U** は使わないでください。[Satochip-DIY のガイド](https://github.com/3rdIteration/Satochip-DIY#smartcard-readers)では、アプレットをインストールするときは動作が不安定で、カードを壊すおそれがあると注意しています。アプレットをインストールした後にカードを使うだけなら問題ありません。
 - 🛡️ [ShieldSigner](https://github.com/3rdIteration/seedsigner) を持っていますか？パソコンとリーダーの代わりに、ShieldSigner でもこれらのアプレットをカードにインストールできます。
 - 💻 **Mac**、**Linux**（Debian、Ubuntu、Raspberry Pi OS）または **Windows** のパソコン

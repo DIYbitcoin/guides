@@ -9,9 +9,9 @@ Signers de bitcoin de código abierto que montas tú mismo.
 Cada signer DIY de código abierto y cómo montarlo.
 
 - **Jade DIY** · Placas ESP32 y ESP32-S3 · [Elige una placa y móntala](https://github.com/Blockstream/Jade/tree/master/diy) · [Ejemplo de cableado](https://github.com/Blockstream/Jade/blob/master/diy/esp32-wrover-cam/README.md)
-- **Specter-DIY** · Placa discovery, ya no se vende · [Adaptación para ESP32-P4](https://github.com/sandman21vs/specter-diy/tree/esp32-p4-port) *No oficial. Solo fondos de prueba.*
-- **SeedSigner** · Raspberry Pi Zero · [Lista de piezas e instalación](https://github.com/SeedSigner/seedsigner#shopping-list) · [Adaptación para ESP32-P4](https://github.com/kdmukai/seedsigner-micropython-builder) *Solo fondos de prueba.*
-- **Krux** · Placas K210 · [Instalar con Krux-Installer](https://selfcustody.github.io/krux/getting-started/installing/from-gui/) · [Adaptación para ESP32-P4](https://github.com/kkdao/krux/tree/p4/port) *No oficial. Solo fondos de prueba.*
+- **Specter-DIY** · Placa Discovery, ya no se vende · [Adaptación para ESP32-P4](https://github.com/sandman21vs/specter-diy/tree/esp32-p4-port) *La adaptación no es oficial y es solo para fondos de prueba.*
+- **SeedSigner** · Raspberry Pi Zero · [Lista de piezas e instalación](https://github.com/SeedSigner/seedsigner#shopping-list) · [Adaptación para ESP32-P4](https://github.com/kdmukai/seedsigner-micropython-builder) *La adaptación es solo para fondos de prueba.*
+- **Krux** · Placas K210 · [Instalar con Krux-Installer](https://selfcustody.github.io/krux/getting-started/installing/from-gui/) · [Adaptación para ESP32-P4](https://github.com/kkdao/krux/tree/p4/port) *La adaptación no es oficial y es solo para fondos de prueba.*
 - **ShieldSigner** · Raspberry Pi o Luckfox Pico · [Opciones de montaje](https://github.com/3rdIteration/seedsigner/blob/dev/docs/hardware.md) · [Lista de compra](https://github.com/3rdIteration/seedsigner/blob/dev/docs/shopping_list.md)
 - **Satochip-DIY** · Javacard · [Guía ilustrada](../javacards/) · [Instalar el applet](https://github.com/3rdIteration/Satochip-DIY#flashing-applets-to-javacards)
 - **Kern** · Placas táctiles ESP32-P4 · [Flashear la Waveshare de 3,5″](#workshop) *Proyecto de investigación. Solo fondos de prueba.*

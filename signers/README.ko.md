@@ -9,15 +9,15 @@
 모든 오픈 소스 DIY 서명 장치와 만드는 방법이에요.
 
 - **Jade DIY** · ESP32, ESP32-S3 보드 · [보드를 골라 만들기](https://github.com/Blockstream/Jade/tree/master/diy) · [배선 예시](https://github.com/Blockstream/Jade/blob/master/diy/esp32-wrover-cam/README.md)
-- **Specter-DIY** · 디스커버리 보드, 판매 종료 · [ESP32-P4 포팅 버전](https://github.com/sandman21vs/specter-diy/tree/esp32-p4-port) *비공식. 테스트 자금만 쓰세요.*
-- **SeedSigner** · Raspberry Pi Zero · [부품 목록과 설치](https://github.com/SeedSigner/seedsigner#shopping-list) · [ESP32-P4 포팅 버전](https://github.com/kdmukai/seedsigner-micropython-builder) *테스트 자금만 쓰세요.*
-- **Krux** · K210 보드 · [Krux-Installer로 설치](https://selfcustody.github.io/krux/getting-started/installing/from-gui/) · [ESP32-P4 포팅 버전](https://github.com/kkdao/krux/tree/p4/port) *비공식. 테스트 자금만 쓰세요.*
+- **Specter-DIY** · 디스커버리 보드, 판매 종료 · [ESP32-P4 포팅 버전](https://github.com/sandman21vs/specter-diy/tree/esp32-p4-port) *포팅 버전은 비공식이에요. 테스트 자금만 쓰세요.*
+- **SeedSigner** · Raspberry Pi Zero · [부품 목록과 설치](https://github.com/SeedSigner/seedsigner#shopping-list) · [ESP32-P4 포팅 버전](https://github.com/kdmukai/seedsigner-micropython-builder) *포팅 버전에는 테스트 자금만 쓰세요.*
+- **Krux** · K210 보드 · [Krux-Installer로 설치](https://selfcustody.github.io/krux/getting-started/installing/from-gui/) · [ESP32-P4 포팅 버전](https://github.com/kkdao/krux/tree/p4/port) *포팅 버전은 비공식이에요. 테스트 자금만 쓰세요.*
 - **ShieldSigner** · Raspberry Pi 또는 Luckfox Pico · [구성과 조립 방법](https://github.com/3rdIteration/seedsigner/blob/dev/docs/hardware.md) · [쇼핑 목록](https://github.com/3rdIteration/seedsigner/blob/dev/docs/shopping_list.md)
 - **Satochip-DIY** · Javacard · [그림 가이드](../javacards/) · [애플릿 설치](https://github.com/3rdIteration/Satochip-DIY#flashing-applets-to-javacards)
 - **Kern** · ESP32-P4 터치 보드 · [Waveshare 3.5인치 플래싱](#workshop) *연구 프로젝트. 테스트 자금만 쓰세요.*
 - **KISS Signer** · ESP32-P4 터치 보드 · [Waveshare 3.5인치 플래싱](#workshop) *베타. 테스트 자금만 쓰세요.*
 - **PicoSigner** · Waveshare RP2350 2인치 터치 보드 · [소스에서 빌드](https://github.com/musdom/picosigner) *개발 중. 테스트 자금만 쓰세요.*
-- **Goldfish** · Waveshare RP2350 2인치 터치 보드 · [부품 구하기](https://goldfish.getalby.com/parts/) · [브라우저에서 플래싱](https://goldfish.getalby.com/flasher/) *새로 나옴. 감사받지 않음.*
+- **Goldfish** · Waveshare RP2350 2인치 터치 보드 · [부품 구하기](https://goldfish.getalby.com/parts/) · [브라우저에서 플래싱](https://goldfish.getalby.com/flasher/) *새로 나옴. 보안 감사를 받지 않음.*
 
 ### Waveshare 3.5인치 보드 플래싱
 
@@ -37,7 +37,7 @@
 ## 💬 코드와 도움 채팅방
 
 🦾 DIYbitcoin 채팅방 [t.me/DIYbitcoin](https://t.me/DIYbitcoin)에서는
-이 서명 장치 어느 것에 대해서든 질문할 수 있어요. 서명 장치마다 따로
+여기 나온 어떤 서명 장치에 대해서든 질문할 수 있어요. 서명 장치마다 따로
 있는 채팅방은 아래 목록에 있어요.
 
 **[실시간 목록 열기](https://diybitcoin.github.io/guides/?lang=ko&page=signers#t3)**. 서명 장치마다 코드와 채팅방이 나와 있어요.
@@ -52,8 +52,8 @@ Goldfish는 브라우저에서 돌아가요. 나머지 시뮬레이터는 내 �
 
 ## 🛒 구매처
 
-서명 장치를 열고 보드 이름이나 구매를 누르면 어디서 살 수 있는지 나와요.
-노란색 표시는 경고예요. 표시가 없는 서명 장치도 감사를 받지 않았을 수 있어요.
+서명 장치를 열고 보드 이름이나 '구매'를 누르면 어디서 살 수 있는지 나와요.
+노란색 표시는 경고예요. 표시가 없는 서명 장치도 보안 감사를 받지 않았을 수 있어요.
 
 **[실시간 목록 열기](https://diybitcoin.github.io/guides/?lang=ko&page=signers#t5)**. 보드가 서명 장치별로 묶여 있어요.
 

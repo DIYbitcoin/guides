@@ -3,7 +3,12 @@
   "chips": ["p4", "esp", "k210", "rp", "pi", "stm", "card"],
   "groupOf": {"linux": "pi"},
   "shops": {
-    "card": [{"name": "Crypto Guide", "url": "https://cryptoguide.tips/shop/"}, {"name": "Jikkey", "url": "https://jikkey.com/"}]
+    "card": {
+      "crypto": {"name": "Crypto Guide", "url": "https://cryptoguide.tips/shop/"},
+      "xmr": {"name": "XmrStreet", "url": "https://xmrstreet.store/product/smartcard-j3r180/"},
+      "satochip": {"name": "Satochip", "url": "https://satochip.io/product/card-for-diy-project/"},
+      "jikkey": {"name": "Jikkey", "url": "https://jikkey.com/en/product/9", "in": {"ko": "https://jikkey.com/ko/product/9", "ja": "https://jikkey.com/ja/product/9"}}
+    }
   },
   "boards": {
     "m5stickv": {"name": "M5StickV", "chip": "k210", "list": "https://selfcustody.github.io/krux/parts/#m5stickv"},
@@ -80,7 +85,7 @@
         "sim": "https://github.com/Blockstream/Jade#emulatorvirtualizer-qemu-in-docker", "simName": "Jade emulator", "simOn": "docker",
         "parts": "https://github.com/Blockstream/Jade/tree/master/diy"
       },
-      "source": {"name": "Blockstream/Jade diy", "url": "https://github.com/Blockstream/Jade/tree/master/diy"}, "checked": "2026-12-20",
+      "source": {"name": "Blockstream/Jade diy", "url": "https://github.com/Blockstream/Jade/tree/master/diy"}, "checked": "2026-12-21",
       "boards": [
         {"b": "ttgo-tdisplay"}, {"b": "ttgo-tdisplay-s3"}, {"b": "m5sticks3"}, {"b": "m5-basic"}, {"b": "m5-core2"}, {"b": "twatch-s3"},
         {"b": "tcamera-plus"}, {"b": "wrover-cam"}, {"b": "esp32-cam"}, {"b": "s3-devkitc"}, {"b": "m5-cores3"},
@@ -99,7 +104,7 @@
         "chat": "https://t.me/+VEinVSYkW5TUl5Ai", "chatName": "Specter-DIY chat",
         "sim": "https://github.com/cryptoadvance/specter-diy/blob/master/docs/simulator.md", "simName": "Specter-DIY simulator", "simOn": "unix"
       },
-      "source": {"name": "cryptoadvance/specter-diy", "url": "https://github.com/cryptoadvance/specter-diy/blob/master/docs/shopping.md"}, "checked": "2026-12-20",
+      "source": {"name": "cryptoadvance/specter-diy", "url": "https://github.com/cryptoadvance/specter-diy/blob/master/docs/shopping.md"}, "checked": "2026-12-21",
       "boards": [{"b": "disco"}],
       "watches": [
         {"k": "release", "repo": "cryptoadvance/specter-diy", "tag": "^v", "seen": ["release"]}
@@ -113,7 +118,7 @@
         "code": "https://github.com/sandman21vs/specter-diy/tree/esp32-p4-port", "repo": "sandman21vs/specter-diy",
         "warning": "https://github.com/sandman21vs/specter-diy/tree/esp32-p4-port#readme"
       },
-      "source": {"name": "sandman21vs/specter-diy", "url": "https://github.com/sandman21vs/specter-diy/tree/esp32-p4-port#what-you-need"}, "checked": "2026-12-20",
+      "source": {"name": "sandman21vs/specter-diy", "url": "https://github.com/sandman21vs/specter-diy/tree/esp32-p4-port#what-you-need"}, "checked": "2026-12-21",
       "boards": [{"b": "ws-p4-43", "rev": ["v1", "v3"]}],
       "watches": [
         {"k": "release", "repo": "sandman21vs/specter-diy", "tag": "^esp32p4-v[\\d.]+-alpha\\.\\d+$", "re": "^specter-diy-(\\w+?)-v", "seen": ["pre-release", "wave_43", "wave_43_v3"]}
@@ -129,7 +134,7 @@
         "sim": "https://github.com/enteropositivo/seedsigner-emulator", "simName": "SeedSigner emulator", "simNote": "community", "simOn": "computer",
         "parts": "https://github.com/SeedSigner/seedsigner#shopping-list"
       },
-      "source": {"name": "SeedSigner/seedsigner", "url": "https://github.com/SeedSigner/seedsigner#downloading-the-software"}, "checked": "2026-12-20",
+      "source": {"name": "SeedSigner/seedsigner", "url": "https://github.com/SeedSigner/seedsigner#downloading-the-software"}, "checked": "2026-12-21",
       "boards": [
         {"b": "pi-zero-13", "n": ["pick"]}, {"b": "pi-zero-w"}, {"b": "pi-zero-2w"}, {"b": "pi-1b", "n": ["hatmod"]},
         {"b": "pi-2b"}, {"b": "pi-3b"}, {"b": "pi-4b"}, {"b": "pi-400"},
@@ -150,9 +155,9 @@
         "warning": "https://github.com/kdmukai/seedsigner-micropython-builder#flash-a-prebuilt-image",
         "guide": "#seedsigner"
       },
-      "source": {"name": "kdmukai/seedsigner-micropython-builder", "url": "https://github.com/kdmukai/seedsigner-micropython-builder#supported-hardware"}, "checked": "2026-12-20",
+      "source": {"name": "kdmukai/seedsigner-micropython-builder", "url": "https://github.com/kdmukai/seedsigner-micropython-builder#supported-hardware"}, "checked": "2026-12-21",
       "boards": [
-        {"b": "ws-p4-43", "n": ["pick"]}, {"b": "guition-43"}, {"b": "ws-p4-35"},
+        {"b": "ws-p4-43", "rev": ["v1", "v3"], "n": ["pick"]}, {"b": "guition-43", "rev": ["v3"]}, {"b": "ws-p4-35", "rev": ["v1", "v3"]},
         {"b": "crowpanel-5", "s": "wip"}, {"b": "ws-p4-5", "s": "wip"}, {"b": "tab5", "s": "wip"},
         {"b": "ws-s3-35b", "s": "wip", "n": ["paused"]}
       ],
@@ -170,7 +175,7 @@
         "sim": "https://github.com/selfcustody/krux#run-the-device-simulator", "simName": "Krux device simulator", "simOn": "computer",
         "parts": "https://selfcustody.github.io/krux/parts/"
       },
-      "source": {"name": "Krux parts list", "url": "https://selfcustody.github.io/krux/parts/"}, "checked": "2026-12-20",
+      "source": {"name": "Krux parts list", "url": "https://selfcustody.github.io/krux/parts/"}, "checked": "2026-12-21",
       "boards": [
         {"b": "m5stickv"}, {"b": "dock", "n": ["solder"]}, {"b": "cube"}, {"b": "yahboom"}, {"b": "wondermv"}, {"b": "tzt"},
         {"b": "embedfire"}, {"b": "wonderk"}, {"b": "amigo"},
@@ -188,7 +193,7 @@
         "code": "https://github.com/kkdao/krux/tree/p4/port", "repo": "kkdao/krux",
         "warning": "https://github.com/kkdao/krux/tree/p4/port#readme"
       },
-      "source": {"name": "kkdao/krux", "url": "https://github.com/kkdao/krux/tree/p4/port#boards"}, "checked": "2026-12-20",
+      "source": {"name": "kkdao/krux", "url": "https://github.com/kkdao/krux/tree/p4/port#boards"}, "checked": "2026-12-21",
       "boards": [
         {"b": "ws-p4-35", "rev": ["v1"]}, {"b": "guition-43", "rev": ["v1"]},
         {"b": "ws-p4-5", "s": "wip", "n": ["neverrun"]}
@@ -207,7 +212,7 @@
         "sim": "https://github.com/3rdIteration/seedsigner/blob/dev/docs/desktop_simulation.md", "simName": "Desktop simulation guide", "simOn": "computer",
         "parts": "https://github.com/3rdIteration/seedsigner/blob/dev/docs/shopping_list.md"
       },
-      "source": {"name": "3rdIteration/seedsigner", "url": "https://github.com/3rdIteration/seedsigner/blob/dev/docs/shopping_list.md"}, "checked": "2026-12-20",
+      "source": {"name": "3rdIteration/seedsigner", "url": "https://github.com/3rdIteration/seedsigner/blob/dev/docs/shopping_list.md"}, "checked": "2026-12-21",
       "boards": [
         {"b": "pi-zero-13", "n": ["pick"]}, {"b": "pi-zero-w"}, {"b": "pi-zero-2w"},
         {"b": "luckfox-mini"}, {"b": "luckfox-max"}, {"b": "luckfox-pi", "n": ["emmc"]}
@@ -225,7 +230,7 @@
         "simOn": "none",
         "guide": "../javacards/"
       },
-      "source": {"name": "3rdIteration/Satochip-DIY", "url": "https://github.com/3rdIteration/Satochip-DIY#tested-and-working-javacards"}, "checked": "2026-12-20",
+      "source": {"name": "3rdIteration/Satochip-DIY", "url": "https://github.com/3rdIteration/Satochip-DIY#tested-and-working-javacards"}, "checked": "2026-12-21",
       "boards": [
         {"b": "j3r180", "n": ["pick"]}, {"b": "j3h145"}
       ],
@@ -245,11 +250,11 @@
         "warning": "https://github.com/odudex/Kern#readme",
         "guide": "#kern"
       },
-      "source": {"name": "odudex/Kern", "url": "https://github.com/odudex/Kern#hardware"}, "checked": "2026-12-20",
+      "source": {"name": "odudex/Kern", "url": "https://github.com/odudex/Kern#hardware"}, "checked": "2026-12-21",
       "boards": [
         {"b": "ws-p4-35", "rev": ["v1", "v3"]}, {"b": "ws-p4-43", "rev": ["v1", "v3"]},
         {"b": "ws-p4-4b", "rev": ["v1", "v3"], "n": ["nocam"]}, {"b": "ws-p4-5", "rev": ["v1", "v3"]},
-        {"b": "ws-p4-7b", "rev": ["v1", "v3"], "n": ["nocam"]}, {"b": "ws-p4-pico", "rev": ["v1", "v3"], "n": ["nocam"]},
+        {"b": "ws-p4-7b", "rev": ["v1", "v3"], "n": ["nocam"]}, {"b": "ws-p4-pico", "rev": ["v1", "v3"], "n": ["nokit"]},
         {"b": "crowpanel", "rev": ["v1", "v3"]}, {"b": "guition-43", "n": ["unreleased"]},
         {"b": "lilygo-tdisplay-p4", "s": "wip", "moved": "2026-08", "src": "https://github.com/odudex/Kern/pull/141"}
       ],
@@ -271,7 +276,7 @@
         "warning": "https://github.com/DIYbitcoin/kiss-signer#readme",
         "guide": "#kiss"
       },
-      "source": {"name": "DIYbitcoin/kiss-signer", "url": "https://github.com/DIYbitcoin/kiss-signer#readme"}, "checked": "2026-12-20",
+      "source": {"name": "DIYbitcoin/kiss-signer", "url": "https://github.com/DIYbitcoin/kiss-signer#readme"}, "checked": "2026-12-21",
       "boards": [
         {"b": "guition-43", "rev": ["v1"]}, {"b": "ws-p4-35", "rev": ["v1"]}, {"b": "guition-7", "rev": ["v1"]},
         {"b": "ws-p4-43", "s": "wip", "n": ["testbuild"], "moved": "2026-12", "src": "https://diybitcoin.github.io/kiss-signer/test/"},
@@ -291,7 +296,7 @@
         "sim": "https://github.com/musdom/picosigner#desktop-emulator", "simName": "PicoSigner desktop emulator", "simOn": "linux",
         "warning": "https://github.com/musdom/picosigner#security"
       },
-      "source": {"name": "musdom/picosigner", "url": "https://github.com/musdom/picosigner#hardware"}, "checked": "2026-12-20",
+      "source": {"name": "musdom/picosigner", "url": "https://github.com/musdom/picosigner#hardware"}, "checked": "2026-12-21",
       "boards": [{"b": "ws-rp-2c"}],
       "watches": [
         {"k": "file", "repo": "musdom/picosigner", "path": "README.md", "re": "\\[(Waveshare [^\\]]+)\\]", "seen": ["Waveshare RP2350-Touch-LCD-2"]},
@@ -308,7 +313,7 @@
         "sim": "https://goldfish.getalby.com/#plug", "simName": "Goldfish simulator", "simOn": "browser",
         "parts": "https://goldfish.getalby.com/parts/"
       },
-      "source": {"name": "getAlby/goldfish", "url": "https://github.com/getAlby/goldfish/tree/master/hardware"}, "checked": "2026-12-20",
+      "source": {"name": "getAlby/goldfish", "url": "https://github.com/getAlby/goldfish/tree/master/hardware"}, "checked": "2026-12-21",
       "boards": [
         {"b": "ws-rp-2c"},
         {"b": "ws-rp-35c", "s": "wip", "moved": "2026-12", "src": "https://github.com/getAlby/goldfish/pull/477"}

@@ -21,13 +21,15 @@ Applet'ler [Satochip](https://satochip.io) ve
 
 ## 🧰 İhtiyacın olanlar
 
-- 💳 Bir **J3H145** javacard, bu rehberde kullanılan kart.
-  [Crypto Guide](https://cryptoguide.tips/shop/),
-  [Jikkey](https://jikkey.com/) üzerinden ya da kendi bulduğun bir
-  Alibaba satıcısından al. Satıcı bulmak için yardıma ihtiyacın olursa
-  [DIYbitcoin sohbetinde](https://t.me/DIYbitcoin) sor.
-  Bir **J3R180** de çalışır: SeedKeeper onunla denendi, diğer applet'ler
-  henüz denenmedi.
+- 💳 Boş bir **J3H145** veya **J3R180** javacard. Bu rehber bir J3H145 ile
+  hazırlandı. J3R180 üzerinde şimdilik yalnızca SeedKeeper denendi.
+  [Crypto Guide](https://cryptoguide.tips/shop/) ya da
+  [XmrStreet](https://xmrstreet.store/product/smartcard-j3r180/) (yalnızca
+  J3R180) üzerinden veya kendi bulduğun bir Alibaba satıcısından al. EMV
+  türünü değil SECID türünü al.
+  [Satochip](https://satochip.io/product/card-for-diy-project/) de
+  satıyor ama orada daha pahalı. Satıcı bulmak için yardıma ihtiyacın
+  olursa [DIYbitcoin sohbetinde](https://t.me/DIYbitcoin) sor.
 - 🔌 Bir **USB akıllı kart okuyucu**: bilgisayarına taktığın ve kartı çip
   önde olacak şekilde içine sürdüğün küçük bir kutu. Kartı üzerine
   dokundurduğun bir NFC okuyucu olan **ACS ACR122U**'yu kullanma:

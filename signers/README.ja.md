@@ -9,15 +9,15 @@
 オープンソースの DIY 署名デバイスすべてと、その作り方。
 
 - **Jade DIY** · ESP32、ESP32-S3 ボード · [ボードを選んで作る](https://github.com/Blockstream/Jade/tree/master/diy) · [配線例](https://github.com/Blockstream/Jade/blob/master/diy/esp32-wrover-cam/README.md)
-- **Specter-DIY** · ディスカバリーボード（販売終了） · [ESP32-P4 移植版](https://github.com/sandman21vs/specter-diy/tree/esp32-p4-port) *非公式。テスト用の資金のみ。*
-- **SeedSigner** · Raspberry Pi Zero · [部品リストとインストール](https://github.com/SeedSigner/seedsigner#shopping-list) · [ESP32-P4 移植版](https://github.com/kdmukai/seedsigner-micropython-builder) *テスト用の資金のみ。*
-- **Krux** · K210 ボード · [Krux-Installer でインストール](https://selfcustody.github.io/krux/getting-started/installing/from-gui/) · [ESP32-P4 移植版](https://github.com/kkdao/krux/tree/p4/port) *非公式。テスト用の資金のみ。*
+- **Specter-DIY** · ディスカバリーボード（販売終了） · [ESP32-P4 移植版](https://github.com/sandman21vs/specter-diy/tree/esp32-p4-port) *移植版は非公式。テスト用の資金のみ。*
+- **SeedSigner** · Raspberry Pi Zero · [部品リストとインストール](https://github.com/SeedSigner/seedsigner#shopping-list) · [ESP32-P4 移植版](https://github.com/kdmukai/seedsigner-micropython-builder) *移植版はテスト用の資金のみ。*
+- **Krux** · K210 ボード · [Krux-Installer でインストール](https://selfcustody.github.io/krux/getting-started/installing/from-gui/) · [ESP32-P4 移植版](https://github.com/kkdao/krux/tree/p4/port) *移植版は非公式。テスト用の資金のみ。*
 - **ShieldSigner** · Raspberry Pi または Luckfox Pico · [構成と組み立て方](https://github.com/3rdIteration/seedsigner/blob/dev/docs/hardware.md) · [買い物リスト](https://github.com/3rdIteration/seedsigner/blob/dev/docs/shopping_list.md)
 - **Satochip-DIY** · Javacard · [図解ガイド](../javacards/) · [アプレットを書き込む](https://github.com/3rdIteration/Satochip-DIY#flashing-applets-to-javacards)
 - **Kern** · ESP32-P4 タッチボード · [Waveshare 3.5インチに書き込む](#workshop) *研究プロジェクト。テスト用の資金のみ。*
 - **KISS Signer** · ESP32-P4 タッチボード · [Waveshare 3.5インチに書き込む](#workshop) *ベータ版。テスト用の資金のみ。*
 - **PicoSigner** · Waveshare RP2350 2インチ タッチボード · [ソースからビルド](https://github.com/musdom/picosigner) *開発中。テスト用の資金のみ。*
-- **Goldfish** · Waveshare RP2350 2インチ タッチボード · [部品をそろえる](https://goldfish.getalby.com/parts/) · [ブラウザで書き込む](https://goldfish.getalby.com/flasher/) *新登場。未監査。*
+- **Goldfish** · Waveshare RP2350 2インチ タッチボード · [部品をそろえる](https://goldfish.getalby.com/parts/) · [ブラウザで書き込む](https://goldfish.getalby.com/flasher/) *新しいプロジェクト。未監査。*
 
 ### Waveshare 3.5インチボードに書き込む
 

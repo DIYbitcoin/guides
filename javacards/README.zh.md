@@ -17,7 +17,7 @@ javacard 里有一个**安全芯片**：这是一种专门用来保护机密信�
 
 ## 🧰 需要准备的东西
 
-- 💳 一张 **J3H145** javacard，本指南用的就是这款。可以从 [Crypto Guide](https://cryptoguide.tips/shop/)、[Jikkey](https://jikkey.com/) 购买，也可以自己在阿里巴巴上找供应商。如果需要帮忙找供应商，请到 [DIYbitcoin 群](https://t.me/DIYbitcoin)里问。 **J3R180** 也可以用：SeedKeeper 已在它上面测试过，其他小程序还没有。
+- 💳 一张空白的 **J3H145** 或 **J3R180** javacard。本指南用的是 J3H145。在 J3R180 上目前只测试过 SeedKeeper。可以从 [Crypto Guide](https://cryptoguide.tips/shop/) 或 [XmrStreet](https://xmrstreet.store/product/smartcard-j3r180/)（只有 J3R180）购买，也可以自己在阿里巴巴上找供应商。要买 SECID 类型，不要买 EMV 类型。[Satochip](https://satochip.io/product/card-for-diy-project/) 也卖，但价格更贵。如果需要帮忙找供应商，请到 [DIYbitcoin 群](https://t.me/DIYbitcoin)里问。
 - 🔌 一个 **USB 智能卡读卡器**：插在电脑上的小盒子，卡要芯片朝前插进去。不要用
   **ACS ACR122U**，它是一种把卡贴上去读取的 NFC
   读卡器：[Satochip-DIY 指南](https://github.com/3rdIteration/Satochip-DIY#smartcard-readers)提醒，用它安装

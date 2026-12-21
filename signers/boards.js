@@ -112,7 +112,11 @@ window.Boards = (() => {
     }
 
     /* Shops that sell every board of a kind, said once under its heading. */
-    const shops = c => m.shops[c] ? `<p class="bl-tip bl-shop">${fill(esc(L.shops[c]), {list: m.shops[c].map(x => a(x.url, x.name)).join(lang === 'zh' ? '、' : com), chat: a('https://t.me/DIYbitcoin', 'DIYbitcoin')})}</p>` : '';
+    const shops = c => {
+      if (!m.shops[c]) return '';
+      const to = Object.fromEntries(Object.entries(m.shops[c]).map(([k, x]) => [k, a((x.in || {})[lang] || x.url, x.name)]));
+      return L.shops[c].map(t => `<p class="bl-tip bl-shop">${fill(esc(t), {...to, chat: a('https://t.me/DIYbitcoin', 'DIYbitcoin')})}</p>`).join('');
+    };
 
     /* ---- one signer on the buying page: its boards, then its ports' ----
        A board with its own store link is a line. The others are names, each

@@ -23,13 +23,16 @@ Applet ini datang daripada [Satochip](https://satochip.io) dan
 
 ## 🧰 Apa yang anda perlukan
 
-- 💳 Javacard **J3H145**, kad yang digunakan untuk panduan ini. Beli
-  daripada [Crypto Guide](https://cryptoguide.tips/shop/),
-  [Jikkey](https://jikkey.com/), atau daripada pembekal Alibaba yang
-  anda cari sendiri. Jika anda perlukan bantuan mencarinya, tanya dalam
+- 💳 Javacard **J3H145** atau **J3R180** yang kosong. Panduan ini dibuat
+  dengan J3H145. Pada J3R180, hanya SeedKeeper yang telah diuji setakat
+  ini. Beli daripada [Crypto Guide](https://cryptoguide.tips/shop/),
+  [XmrStreet](https://xmrstreet.store/product/smartcard-j3r180/) (J3R180
+  sahaja), atau daripada pembekal Alibaba yang anda cari sendiri. Beli
+  jenis SECID, bukan jenis EMV.
+  [Satochip](https://satochip.io/product/card-for-diy-project/) juga
+  menjualnya, tetapi harganya lebih mahal di sana. Jika anda perlukan
+  bantuan mencari pembekal, tanya dalam
   [sembang DIYbitcoin](https://t.me/DIYbitcoin).
-  Javacard **J3R180** juga boleh digunakan: SeedKeeper telah diuji padanya,
-  applet lain belum.
 - 🔌 **Pembaca kad pintar USB**: kotak kecil yang anda sambungkan ke
   komputer, lalu masukkan kad ke dalamnya, bahagian cip dahulu. Jangan
   guna **ACS ACR122U**, pembaca NFC yang anda sentuhkan kad padanya:

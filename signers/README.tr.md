@@ -9,11 +9,11 @@ Kendin yaptığın açık kaynak bitcoin signer'ları.
 Her açık kaynak DIY signer ve nasıl yapılacağı.
 
 - **Jade DIY** · ESP32 ve ESP32-S3 kartları · [Bir kart seç ve yap](https://github.com/Blockstream/Jade/tree/master/diy) · [Bağlantı örneği](https://github.com/Blockstream/Jade/blob/master/diy/esp32-wrover-cam/README.md)
-- **Specter-DIY** · Discovery kartı, artık satılmıyor · [ESP32-P4 uyarlaması](https://github.com/sandman21vs/specter-diy/tree/esp32-p4-port) *Resmi değil. Yalnızca test fonları.*
-- **SeedSigner** · Raspberry Pi Zero · [Parça listesi ve kurulum](https://github.com/SeedSigner/seedsigner#shopping-list) · [ESP32-P4 uyarlaması](https://github.com/kdmukai/seedsigner-micropython-builder) *Yalnızca test fonları.*
-- **Krux** · K210 kartları · [Krux-Installer ile yükle](https://selfcustody.github.io/krux/getting-started/installing/from-gui/) · [ESP32-P4 uyarlaması](https://github.com/kkdao/krux/tree/p4/port) *Resmi değil. Yalnızca test fonları.*
+- **Specter-DIY** · Discovery kartı, artık satılmıyor · [ESP32-P4 uyarlaması](https://github.com/sandman21vs/specter-diy/tree/esp32-p4-port) *Uyarlama resmi değildir ve yalnızca test fonları içindir.*
+- **SeedSigner** · Raspberry Pi Zero · [Parça listesi ve kurulum](https://github.com/SeedSigner/seedsigner#shopping-list) · [ESP32-P4 uyarlaması](https://github.com/kdmukai/seedsigner-micropython-builder) *Uyarlama yalnızca test fonları içindir.*
+- **Krux** · K210 kartları · [Krux-Installer ile yükle](https://selfcustody.github.io/krux/getting-started/installing/from-gui/) · [ESP32-P4 uyarlaması](https://github.com/kkdao/krux/tree/p4/port) *Uyarlama resmi değildir ve yalnızca test fonları içindir.*
 - **ShieldSigner** · Raspberry Pi veya Luckfox Pico · [Montaj seçenekleri](https://github.com/3rdIteration/seedsigner/blob/dev/docs/hardware.md) · [Alışveriş listesi](https://github.com/3rdIteration/seedsigner/blob/dev/docs/shopping_list.md)
-- **Satochip-DIY** · Javacard · [Görsel kılavuz](../javacards/) · [JavaCard uygulamasını yükle](https://github.com/3rdIteration/Satochip-DIY#flashing-applets-to-javacards)
+- **Satochip-DIY** · Javacard · [Resimli rehber](../javacards/) · [Applet'i yükle](https://github.com/3rdIteration/Satochip-DIY#flashing-applets-to-javacards)
 - **Kern** · ESP32-P4 dokunmatik kartları · [Waveshare 3,5 inç kartı flaşla](#workshop) *Araştırma projesi. Yalnızca test fonları.*
 - **KISS Signer** · ESP32-P4 dokunmatik kartları · [Waveshare 3,5 inç kartı flaşla](#workshop) *Beta. Yalnızca test fonları.*
 - **PicoSigner** · Waveshare RP2350 2 inç dokunmatik kart · [Kaynaktan derle](https://github.com/musdom/picosigner) *Geliştirme aşamasında. Yalnızca test fonları.*
@@ -193,7 +193,7 @@ Bakiyesi olan bir cüzdanın anahtarlarını riske atma.
    ve [sorun giderme](#troubleshooting) bölümüne bak.
 
 ⚠️ **v3.x** için ayrı test sürümleri var. Bu sürümler imzasızdır ve
-bu kılavuzun kapsamı dışındadır.
+bu rehberin kapsamı dışındadır.
 
 <details id="linux-kiss">
 <summary><b>🐧 Linux adımı: tarayıcının kartla konuşmasına izin ver</b></summary>

@@ -9,10 +9,10 @@ Signer bitcoin open source che costruisci da te.
 Ogni signer DIY open source e come costruirlo.
 
 - **Jade DIY** · Schede ESP32 ed ESP32-S3 · [Scegli una scheda e montala](https://github.com/Blockstream/Jade/tree/master/diy) · [Esempio di cablaggio](https://github.com/Blockstream/Jade/blob/master/diy/esp32-wrover-cam/README.md)
-- **Specter-DIY** · Discovery, non più in vendita · [Porting per ESP32-P4](https://github.com/sandman21vs/specter-diy/tree/esp32-p4-port) *Non ufficiale. Solo fondi di prova.*
-- **SeedSigner** · Raspberry Pi Zero · [Componenti e installazione](https://github.com/SeedSigner/seedsigner#shopping-list) · [Porting per ESP32-P4](https://github.com/kdmukai/seedsigner-micropython-builder) *Solo fondi di prova.*
-- **Krux** · Schede K210 · [Installa con Krux-Installer](https://selfcustody.github.io/krux/getting-started/installing/from-gui/) · [Porting per ESP32-P4](https://github.com/kkdao/krux/tree/p4/port) *Non ufficiale. Solo fondi di prova.*
-- **ShieldSigner** · Raspberry Pi o Luckfox Pico · [Opzioni di montaggio](https://github.com/3rdIteration/seedsigner/blob/dev/docs/hardware.md) · [Lista della spesa](https://github.com/3rdIteration/seedsigner/blob/dev/docs/shopping_list.md)
+- **Specter-DIY** · Discovery, non più in vendita · [Porting per ESP32-P4](https://github.com/sandman21vs/specter-diy/tree/esp32-p4-port) *Il porting non è ufficiale ed è solo per fondi di prova.*
+- **SeedSigner** · Raspberry Pi Zero · [Componenti e installazione](https://github.com/SeedSigner/seedsigner#shopping-list) · [Porting per ESP32-P4](https://github.com/kdmukai/seedsigner-micropython-builder) *Il porting è solo per fondi di prova.*
+- **Krux** · Schede K210 · [Installa con Krux-Installer](https://selfcustody.github.io/krux/getting-started/installing/from-gui/) · [Porting per ESP32-P4](https://github.com/kkdao/krux/tree/p4/port) *Il porting non è ufficiale ed è solo per fondi di prova.*
+- **ShieldSigner** · Raspberry Pi o Luckfox Pico · [Opzioni di montaggio](https://github.com/3rdIteration/seedsigner/blob/dev/docs/hardware.md) · [Lista degli acquisti](https://github.com/3rdIteration/seedsigner/blob/dev/docs/shopping_list.md)
 - **Satochip-DIY** · Javacard · [Guida illustrata](../javacards/) · [Installa l’applet](https://github.com/3rdIteration/Satochip-DIY#flashing-applets-to-javacards)
 - **Kern** · Schede touch ESP32-P4 · [Flasha la Waveshare da 3,5″](#workshop) *Progetto di ricerca. Solo fondi di prova.*
 - **KISS Signer** · Schede touch ESP32-P4 · [Flasha la Waveshare da 3,5″](#workshop) *Beta. Solo fondi di prova.*
@@ -30,7 +30,7 @@ Metti Kern, KISS Signer o SeedSigner sulla scheda del workshop.
 ## 📟 Ogni signer e le sue schede
 
 Ogni signer, ogni scheda su cui funziona e come si installa. Le schede
-in lavorazione e quelle non più in vendita sono segnalate.
+in sviluppo e quelle non più in vendita sono segnalate.
 
 **[Apri l'elenco aggiornato](https://diybitcoin.github.io/guides/?lang=it&page=signers#t2)**, dove puoi cercare una scheda e filtrare per chip.
 

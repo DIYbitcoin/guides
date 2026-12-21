@@ -9,10 +9,10 @@ Signer bitcoin sumber terbuka yang anda bina sendiri.
 Setiap signer DIY sumber terbuka dan cara membinanya.
 
 - **Jade DIY** · Papan ESP32 dan ESP32-S3 · [Pilih papan dan bina](https://github.com/Blockstream/Jade/tree/master/diy) · [Contoh pendawaian](https://github.com/Blockstream/Jade/blob/master/diy/esp32-wrover-cam/README.md)
-- **Specter-DIY** · Discovery, tidak lagi dijual · [Versi ESP32-P4](https://github.com/sandman21vs/specter-diy/tree/esp32-p4-port) *Tidak rasmi. Dana ujian sahaja.*
-- **SeedSigner** · Raspberry Pi Zero · [Komponen dan pemasangan](https://github.com/SeedSigner/seedsigner#shopping-list) · [Versi ESP32-P4](https://github.com/kdmukai/seedsigner-micropython-builder) *Dana ujian sahaja.*
-- **Krux** · Papan K210 · [Pasang dengan Krux-Installer](https://selfcustody.github.io/krux/getting-started/installing/from-gui/) · [Versi ESP32-P4](https://github.com/kkdao/krux/tree/p4/port) *Tidak rasmi. Dana ujian sahaja.*
-- **ShieldSigner** · Raspberry Pi atau Luckfox Pico · [Pilihan pemasangan](https://github.com/3rdIteration/seedsigner/blob/dev/docs/hardware.md) · [Senarai beli-belah](https://github.com/3rdIteration/seedsigner/blob/dev/docs/shopping_list.md)
+- **Specter-DIY** · Discovery, tidak lagi dijual · [Versi adaptasi ESP32-P4](https://github.com/sandman21vs/specter-diy/tree/esp32-p4-port) *Versi adaptasi ini tidak rasmi dan untuk dana ujian sahaja.*
+- **SeedSigner** · Raspberry Pi Zero · [Komponen dan pemasangan](https://github.com/SeedSigner/seedsigner#shopping-list) · [Versi adaptasi ESP32-P4](https://github.com/kdmukai/seedsigner-micropython-builder) *Versi adaptasi ini untuk dana ujian sahaja.*
+- **Krux** · Papan K210 · [Pasang dengan Krux-Installer](https://selfcustody.github.io/krux/getting-started/installing/from-gui/) · [Versi adaptasi ESP32-P4](https://github.com/kkdao/krux/tree/p4/port) *Versi adaptasi ini tidak rasmi dan untuk dana ujian sahaja.*
+- **ShieldSigner** · Raspberry Pi atau Luckfox Pico · [Pilihan pemasangan perkakasan](https://github.com/3rdIteration/seedsigner/blob/dev/docs/hardware.md) · [Senarai beli-belah](https://github.com/3rdIteration/seedsigner/blob/dev/docs/shopping_list.md)
 - **Satochip-DIY** · Javacard · [Panduan bergambar](../javacards/) · [Pasang applet](https://github.com/3rdIteration/Satochip-DIY#flashing-applets-to-javacards)
 - **Kern** · Papan sentuh ESP32-P4 · [Flash Waveshare 3.5 inci](#workshop) *Projek penyelidikan. Dana ujian sahaja.*
 - **KISS Signer** · Papan sentuh ESP32-P4 · [Flash Waveshare 3.5 inci](#workshop) *Beta. Dana ujian sahaja.*
@@ -37,14 +37,14 @@ Papan yang sedang diusahakan dan papan yang tidak lagi dijual ditanda.
 ## 💬 Kod dan sembang bantuan
 
 Sembang 🦾 DIYbitcoin, [t.me/DIYbitcoin](https://t.me/DIYbitcoin),
-menerima soalan tentang mana-mana signer ini. Sembang setiap signer
-sendiri ada dalam senarai di bawah.
+menerima soalan tentang mana-mana signer ini. Sembang khusus bagi
+setiap signer ada dalam senarai di bawah.
 
 **[Buka senarai langsung](https://diybitcoin.github.io/guides/?lang=ms&page=signers#t3)** setiap signer dengan kod dan sembangnya.
 
 ## 🎮 Cuba sebelum membeli
 
-Main dengan skrin setiap signer sebelum membeli papan. KISS Signer dan
+Cuba skrin setiap signer sebelum membeli papan. KISS Signer dan
 Goldfish berjalan dalam pelayar. Simulator yang lain dipasang pada
 komputer anda, dan sesetengahnya perlukan alat binaan.
 
