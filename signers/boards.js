@@ -139,7 +139,7 @@ window.Boards = (() => {
           const own = rows.filter(r => r.board.buy), rest = rows.filter(r => !r.board.buy);
           const bare = rest.filter(r => !r.board.list && !r.board.sale), known = rest.filter(r => !bare.includes(r));
           const list = (rows, head) => rows.length ? `<div class="bl-rest">${head ? `<p class="bl-g">${esc(head)}</p>` : ''}<div class="bl-names">${rows.map(board).join('')}</div></div>` : '';
-          const tip = (L.buyTip[c] || L.tip[c]) && !told.has(c) ? `<p class="bl-tip">${esc(L.buyTip[c] || L.tip[c])}</p>` : '';
+          const tips = L.buyTip[c] ?? L.tip[c], tip = tips && !told.has(c) ? `<p class="bl-tip">${esc(tips)}</p>` : '';
           told.add(c);
           const old = rows.some(r => r.rev && r.rev.join('') === 'v1') ? `<p class="bl-tip bl-st-test">${esc(L.oldChip)}</p>` : '';
           return `<div class="bl-kind">${x.chips.length > 1 ? `<p class="bl-g">${esc(chipName(c))}</p>` : ''}${tip}${old}${own.map(board).join('')}${list(known)}${list(bare, L.noStore)}</div>`;
