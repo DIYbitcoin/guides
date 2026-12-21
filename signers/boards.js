@@ -38,7 +38,7 @@ window.Boards = (() => {
       const on = k => signers.flatMap(s => s.rows.filter(r => r.id === id && r.s === k).map(r => ({s, r}))).sort((x, y) => rank(x.s) - rank(y.s));
       return {...b, id, group: group(b.chip), works: on('works'), wip: on('wip'), dropped: on('dropped')};
     });
-    return {signers, boards, chips: data.chips, checked: data.checked};
+    return {signers, boards, shops: data.shops || {}, chips: data.chips, checked: data.checked};
   }
 
   function draw(kind, data, L, lang, page) {
@@ -111,6 +111,9 @@ window.Boards = (() => {
         `<p class="bl-foot">${fill(esc(L.checked), {d: esc(day(s.checked, lang)), src: a(s.source.url, nm(s.source.name))})}</p></div></details>`;
     }
 
+    /* Shops that sell every board of a kind, said once under its heading. */
+    const shops = c => m.shops[c] ? `<p class="bl-tip bl-shop">${fill(esc(L.shops[c]), {list: m.shops[c].map(x => a(x.url, x.name)).join(lang === 'zh' ? '、' : com), chat: a('https://t.me/DIYbitcoin', 'DIYbitcoin')})}</p>` : '';
+
     /* ---- one signer on the buying page: its boards, then its ports' ----
        A board with its own store link is a line. The others are names, each
        a link when the project has a place for just that board. Names with
@@ -137,12 +140,13 @@ window.Boards = (() => {
         const chip = c => {
           const rows = x.works.filter(r => r.board.chip === c).sort(soldFirst);
           const own = rows.filter(r => r.board.buy), rest = rows.filter(r => !r.board.buy);
-          const bare = rest.filter(r => !r.board.list && !r.board.sale), known = rest.filter(r => !bare.includes(r));
+          const bare = m.shops[c] ? [] : rest.filter(r => !r.board.list && !r.board.sale), known = rest.filter(r => !bare.includes(r));
           const list = (rows, head) => rows.length ? `<div class="bl-rest">${head ? `<p class="bl-g">${esc(head)}</p>` : ''}<div class="bl-names">${rows.map(board).join('')}</div></div>` : '';
           const tips = L.buyTip[c] ?? L.tip[c], tip = tips && !told.has(c) ? `<p class="bl-tip">${esc(tips)}</p>` : '';
+          const from = told.has(c) ? '' : shops(c);
           told.add(c);
           const old = rows.some(r => r.rev && r.rev.join('') === 'v1') ? `<p class="bl-tip bl-st-test">${esc(L.oldChip)}</p>` : '';
-          return `<div class="bl-kind">${x.chips.length > 1 ? `<p class="bl-g">${esc(chipName(c))}</p>` : ''}${tip}${old}${own.map(board).join('')}${list(known)}${list(bare, L.noStore)}</div>`;
+          return `<div class="bl-kind">${x.chips.length > 1 ? `<p class="bl-g">${esc(chipName(c))}</p>` : ''}${tip}${from}${old}${own.map(board).join('')}${list(known)}${list(bare, L.noStore)}</div>`;
         };
         const q = text([plain(x), x.by || '', x.parent ? x.links.repo : '', x.parent ? stateText(x) : mark(x)].join(' '));
         return `<div class="bl-sub" data-q="${esc(q)}">` +
@@ -175,7 +179,7 @@ window.Boards = (() => {
         }
         return `<button type="button" class="bl-jump" data-to="${esc(x.s.id)}">${esc(short(x.s))}</button>` + (extra.length ? `<span class="bl-x">${esc(par(extra.join(com)))}</span>` : '');
       };
-      return `<details class="bl-chip" data-group="${esc(c)}"><summary><span class="bl-n">${esc(L.chip[c])}</span><span class="bl-w">${esc(count(list.length, c === 'card'))}</span></summary><div class="bl-in">` + (L.tip[c] ? `<p class="bl-tip">${esc(L.tip[c])}</p>` : '') +
+      return `<details class="bl-chip" data-group="${esc(c)}"><summary><span class="bl-n">${esc(L.chip[c])}</span><span class="bl-w">${esc(count(list.length, c === 'card'))}</span></summary><div class="bl-in">` + (L.tip[c] ? `<p class="bl-tip">${esc(L.tip[c])}</p>` : '') + shops(c) +
         list.map(b => {
           const lines = [
             b.works.length ? `<p class="bl-on">${b.works.map(x => who(x, true)).join(' · ')}</p>` : '',
@@ -264,7 +268,7 @@ window.Boards = (() => {
             const n = sift(k, '.bl-b, .bl-nm', all, q);
             k.hidden = !n;
             k.querySelectorAll('.bl-rest').forEach(x => { x.hidden = !x.querySelector('.bl-nm:not([hidden])'); });
-            k.querySelectorAll('.bl-tip').forEach(x => { x.hidden = !!q; });
+            k.querySelectorAll('.bl-tip:not(.bl-shop)').forEach(x => { x.hidden = !!q; });
             shown += n;
           });
           p.hidden = !shown;

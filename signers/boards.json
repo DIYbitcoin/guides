@@ -2,6 +2,9 @@
   "checked": "2026-12-21",
   "chips": ["p4", "esp", "k210", "rp", "pi", "stm", "card"],
   "groupOf": {"linux": "pi"},
+  "shops": {
+    "card": [{"name": "Crypto Guide", "url": "https://cryptoguide.tips/shop/"}, {"name": "Jikkey", "url": "https://jikkey.com/"}]
+  },
   "boards": {
     "m5stickv": {"name": "M5StickV", "chip": "k210", "list": "https://selfcustody.github.io/krux/parts/#m5stickv"},
     "dock": {"name": "Maix Dock", "chip": "k210", "list": "https://selfcustody.github.io/krux/parts/#maix-dock"},
@@ -58,16 +61,11 @@
     "luckfox-mini": {"name": "Luckfox Pico Mini", "chip": "linux", "buy": "https://cryptoguide.tips/product/luckfox-pico-mini/"},
     "luckfox-max": {"name": "Luckfox Pico Pro/Max", "chip": "linux", "buy": "https://www.waveshare.com/luckfox-pico-pro.htm"},
     "luckfox-pi": {"name": "Luckfox Pico Pi", "chip": "linux", "buy": "https://www.waveshare.com/luckfox-pico-pi.htm"},
-    "lafrite": {"name": "Libre Computer La Frite", "model": "AML-S805X-AC", "chip": "linux", "buy": "https://libre.computer/products/aml-s805x-ac/"},
 
     "disco": {"name": "STM32F469 discovery board", "model": "STM32F469I-DISCO", "chip": "stm", "sale": "gone"},
 
-    "j3r180": {"name": "J3R180", "chip": "card", "buy": "https://satochip.io/product/card-for-diy-project/"},
-    "j3r110": {"name": "J3R110", "chip": "card"},
+    "j3r180": {"name": "J3R180", "chip": "card"},
     "j3h145": {"name": "J3H145", "chip": "card"},
-    "codewav": {"name": "CodeWav NFC Sticker Tag", "chip": "card"},
-    "thetakey-t101": {"name": "THETAKey T101", "chip": "card"},
-    "thetakey-t104": {"name": "THETAKey T104", "chip": "card"},
 
     "ws-rp-2c": {"name": "Waveshare RP2350 2 inch", "model": "RP2350-Touch-LCD-2-C", "chip": "rp", "buy": "https://www.waveshare.com/rp2350-touch-lcd-2.htm?sku=30718"},
     "ws-rp-35c": {"name": "Waveshare RP2350 3.5 inch", "model": "RP2350-Touch-LCD-3.5-C", "chip": "rp"}
@@ -211,9 +209,8 @@
       },
       "source": {"name": "3rdIteration/seedsigner", "url": "https://github.com/3rdIteration/seedsigner/blob/dev/docs/shopping_list.md"}, "checked": "2026-12-20",
       "boards": [
-        {"b": "pi-zero-13", "n": ["pick"]}, {"b": "pi-zero-w"}, {"b": "pi-zero-2w"}, {"b": "pi-1b", "n": ["hatmod"]},
-        {"b": "pi-2b"}, {"b": "pi-3b"}, {"b": "pi-4b"}, {"b": "pi-400"},
-        {"b": "luckfox-mini"}, {"b": "luckfox-max"}, {"b": "luckfox-pi", "n": ["emmc"]}, {"b": "lafrite"}
+        {"b": "pi-zero-13", "n": ["pick"]}, {"b": "pi-zero-w"}, {"b": "pi-zero-2w"},
+        {"b": "luckfox-mini"}, {"b": "luckfox-max"}, {"b": "luckfox-pi", "n": ["emmc"]}
       ],
       "watches": [
         {"k": "release", "repo": "3rdIteration/seedsigner", "tag": "^SeSi-.*B\\d+$", "re": "luckfox-pico-(\\w+)-(?:sd|nand|emmc)|_\\.(\\w+)-smartcard", "seen": ["lafrite", "max", "mini", "pi", "pi0", "pi02w", "pi2", "pi4", "release"]}
@@ -226,13 +223,11 @@
         "code": "https://github.com/3rdIteration/Satochip-DIY", "repo": "3rdIteration/Satochip-DIY",
         "chat": "https://t.me/+mp3CIjCQuk0yMjUx", "chatName": "Satochip_DIY chat",
         "simOn": "none",
-        "parts": "https://github.com/3rdIteration/Satochip-DIY#where-to-buy",
         "guide": "../javacards/"
       },
       "source": {"name": "3rdIteration/Satochip-DIY", "url": "https://github.com/3rdIteration/Satochip-DIY#tested-and-working-javacards"}, "checked": "2026-12-20",
       "boards": [
-        {"b": "j3r180", "n": ["pick"]}, {"b": "j3r110"}, {"b": "j3h145"},
-        {"b": "codewav", "n": ["tweaked"]}, {"b": "thetakey-t101", "n": ["tweaked"]}, {"b": "thetakey-t104", "n": ["tweaked"]}
+        {"b": "j3r180", "n": ["pick"]}, {"b": "j3h145"}
       ],
       "watches": [
         {"k": "file", "repo": "3rdIteration/Satochip-DIY", "path": "readme.md", "re": "^ +\\* (J3\\w+|CodeWav NFC Sticker Tag|THETAKey T\\d+)", "seen": ["CodeWav NFC Sticker Tag", "J3H145", "J3R110", "J3R180", "THETAKey T101", "THETAKey T104"]}

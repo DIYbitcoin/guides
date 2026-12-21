@@ -22,8 +22,11 @@ Los applets son de [Satochip](https://satochip.io) y
 
 ## 🧰 Qué necesitas
 
-- 💳 Una javacard **J3H145**. Si quieres comprar, estas son las que se
-  usaron para esta guía: [J3H145 en Alibaba](https://www.alibaba.com/x/B2cDpJ?ck=pdp)
+- 💳 Una javacard **J3H145**, la que se usó para esta guía. Cómprala en
+  [Crypto Guide](https://cryptoguide.tips/shop/),
+  [Jikkey](https://jikkey.com/), o a un proveedor de Alibaba que
+  encuentres tú. Si necesitas ayuda para encontrar uno, pregunta en el
+  [chat de DIYbitcoin](https://t.me/DIYbitcoin).
   Una **J3R180** también sirve: SeedKeeper se ha probado en una, los demás
   applets todavía no.
 - 🔌 Un **lector de tarjetas inteligentes USB**: una cajita que conectas

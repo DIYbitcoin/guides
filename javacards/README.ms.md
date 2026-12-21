@@ -23,8 +23,11 @@ Applet ini datang daripada [Satochip](https://satochip.io) dan
 
 ## 🧰 Apa yang anda perlukan
 
-- 💳 Javacard **J3H145**. Jika anda mahu membelinya, inilah kad yang
-  digunakan untuk panduan ini: [J3H145 di Alibaba](https://www.alibaba.com/x/B2cDpJ?ck=pdp)
+- 💳 Javacard **J3H145**, kad yang digunakan untuk panduan ini. Beli
+  daripada [Crypto Guide](https://cryptoguide.tips/shop/),
+  [Jikkey](https://jikkey.com/), atau daripada pembekal Alibaba yang
+  anda cari sendiri. Jika anda perlukan bantuan mencarinya, tanya dalam
+  [sembang DIYbitcoin](https://t.me/DIYbitcoin).
   Javacard **J3R180** juga boleh digunakan: SeedKeeper telah diuji padanya,
   applet lain belum.
 - 🔌 **Pembaca kad pintar USB**: kotak kecil yang anda sambungkan ke

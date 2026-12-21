@@ -20,8 +20,11 @@
 
 ## 🧰 준비물
 
-- 💳 **J3H145** 자바카드. 사고 싶다면 이 가이드에서 쓴 카드는 이거예요:
-  [Alibaba의 J3H145](https://www.alibaba.com/x/B2cDpJ?ck=pdp)
+- 💳 **J3H145** 자바카드. 이 가이드에서 쓴 카드예요.
+  [Crypto Guide](https://cryptoguide.tips/shop/),
+  [Jikkey](https://jikkey.com/) 또는 직접 찾은 Alibaba 판매자에게서
+  사세요. 판매자를 찾는 데 도움이 필요하면
+  [DIYbitcoin 채팅방](https://t.me/DIYbitcoin)에서 물어보세요.
   **J3R180** 자바카드도 쓸 수 있어요: SeedKeeper는 테스트했고, 다른 애플릿은
   아직 테스트하지 않았어요.
 - 🔌 **USB 스마트카드 리더기**: 컴퓨터에 꽂고 카드를 칩 쪽부터 밀어 넣는

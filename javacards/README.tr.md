@@ -21,8 +21,11 @@ Applet'ler [Satochip](https://satochip.io) ve
 
 ## 🧰 İhtiyacın olanlar
 
-- 💳 Bir **J3H145** javacard. Satın almak istersen, bu rehberde kullanılanlar
-  şunlar: [Alibaba'da J3H145](https://www.alibaba.com/x/B2cDpJ?ck=pdp)
+- 💳 Bir **J3H145** javacard, bu rehberde kullanılan kart.
+  [Crypto Guide](https://cryptoguide.tips/shop/),
+  [Jikkey](https://jikkey.com/) üzerinden ya da kendi bulduğun bir
+  Alibaba satıcısından al. Satıcı bulmak için yardıma ihtiyacın olursa
+  [DIYbitcoin sohbetinde](https://t.me/DIYbitcoin) sor.
   Bir **J3R180** de çalışır: SeedKeeper onunla denendi, diğer applet'ler
   henüz denenmedi.
 - 🔌 Bir **USB akıllı kart okuyucu**: bilgisayarına taktığın ve kartı çip
