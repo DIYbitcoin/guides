@@ -1,0 +1,66 @@
+{
+  "en": {
+    "validation": ["How a node checks a block", "A peer sends your node a block.", "Your node checks the proof of work and every transaction against Bitcoin’s rules.", "It accepts a valid block and rejects one that breaks a rule."],
+    "sync": ["Catching up with Bitcoin", "Your node gets block headers from peers to find the chain with the most work.", "It downloads the blocks that go with those headers.", "It checks the blocks in order until it reaches the tip of the chain."],
+    "transaction": ["How a payment is signed", "Your wallet prepares an unsigned transaction.", "Check the address, amount and fee on the signer before you sign.", "Your wallet broadcasts the signed transaction to the Bitcoin network."],
+    "qr": ["Signing by QR code", "Show the unsigned transaction as a QR code in your wallet.", "Scan it with the signer, review the payment and sign if it matches.", "Use your wallet to scan the signed QR code on the signer."],
+    "flash": ["Installing firmware", "Match the firmware to your board and chip revision, then verify the file.", "Write the file to the board and keep the power connected.", "Restart the board and check the first screen."],
+    "applet": ["Installing a JavaCard applet", "Check the card model and confirm the card is blank.", "Verify the applet file, then install it with the card in the reader.", "Run gp --list and look for SELECTABLE next to the new APP."]
+  },
+  "es": {
+    "validation": ["Cómo se valida un bloque", "Otro nodo le envía un bloque al tuyo.", "Tu nodo comprueba la prueba de trabajo y cada transacción según las reglas de Bitcoin.", "Acepta el bloque si es válido y lo rechaza si incumple alguna regla."],
+    "sync": ["Sincronizar el nodo", "Tu nodo recibe cabeceras de bloque para buscar la cadena con más trabajo acumulado.", "Descarga los bloques correspondientes a esas cabeceras.", "Verifica los bloques en orden hasta llegar al último de la cadena."],
+    "transaction": ["Cómo se firma un pago", "Tu cartera prepara una transacción sin firmar.", "Comprueba la dirección, el importe y la comisión en el signer antes de firmar.", "Tu cartera difunde la transacción firmada en la red Bitcoin."],
+    "qr": ["Firmar con códigos QR", "Muestra la transacción sin firmar como código QR en tu cartera.", "Escanea el QR con el signer, revisa el pago y firma si todo coincide.", "Con la cartera, escanea el QR de la transacción firmada que muestra el signer."],
+    "flash": ["Instalar el firmware", "Comprueba que el firmware sea para tu placa y revisión del chip, y verifica el archivo.", "Graba el archivo en la placa sin desconectar la alimentación.", "Reinicia la placa y comprueba la pantalla de inicio."],
+    "applet": ["Instalar un applet en una JavaCard", "Comprueba el modelo de tarjeta y confirma que esté en blanco.", "Verifica el archivo del applet e instálalo sin sacar la tarjeta del lector.", "Ejecuta gp --list y busca SELECTABLE junto a la nueva APP."]
+  },
+  "it": {
+    "validation": ["Come si convalida un blocco", "Un altro nodo invia un blocco al tuo nodo.", "Il tuo nodo verifica la prova di lavoro e ogni transazione secondo le regole di Bitcoin.", "Accetta il blocco se è valido e lo rifiuta se viola una regola."],
+    "sync": ["Sincronizzare il nodo", "Il nodo riceve le intestazioni dei blocchi dagli altri nodi per trovare la catena con più lavoro accumulato.", "Scarica i blocchi che corrispondono alle intestazioni.", "Verifica i blocchi in ordine fino all’ultimo della catena."],
+    "transaction": ["Come si firma un pagamento", "Il wallet prepara una transazione non firmata.", "Prima di firmare, controlla indirizzo, importo e commissione sul signer.", "Il wallet trasmette la transazione firmata alla rete Bitcoin."],
+    "qr": ["Firmare con i codici QR", "Mostra nel wallet il QR della transazione da firmare.", "Scansiona il QR con il signer, controlla il pagamento e firma se tutto coincide.", "Usa il wallet per leggere il QR della transazione firmata sullo schermo del signer."],
+    "flash": ["Installare il firmware", "Controlla che il firmware sia per la tua scheda e revisione del chip, poi verifica il file.", "Scrivi il file sulla scheda senza scollegare l’alimentazione.", "Riavvia la scheda e controlla la schermata di avvio."],
+    "applet": ["Installare un’applet su JavaCard", "Controlla il modello della carta e verifica che sia vuota.", "Verifica il file dell’applet e installala senza togliere la carta dal lettore.", "Esegui gp --list e cerca SELECTABLE accanto alla nuova APP."]
+  },
+  "ko": {
+    "validation": ["노드가 블록을 검증하는 법", "다른 노드가 내 노드로 블록을 보내요.", "내 노드는 작업 증명과 모든 거래가 비트코인 규칙에 맞는지 확인해요.", "유효한 블록은 받아들이고 규칙을 어긴 블록은 거부해요."],
+    "sync": ["노드 동기화", "노드가 다른 노드에서 블록 헤더를 받아 누적 작업량이 가장 많은 체인을 찾아요.", "그 헤더에 해당하는 블록을 내려받아요.", "체인의 최신 블록에 도달할 때까지 순서대로 검증해요."],
+    "transaction": ["결제에 서명하는 법", "지갑이 서명되지 않은 거래를 준비해요.", "서명 장치에서 주소, 금액, 수수료를 확인한 뒤 서명하세요.", "지갑이 서명된 거래를 비트코인 네트워크에 전파해요."],
+    "qr": ["QR 코드로 서명하기", "지갑에서 서명할 거래를 QR 코드로 표시하세요.", "서명 장치로 코드를 읽고 결제 내역이 맞으면 서명하세요.", "서명 장치에 뜬 서명된 거래의 QR 코드를 지갑으로 읽으세요."],
+    "flash": ["펌웨어 설치하기", "보드와 칩 리비전에 맞는 펌웨어인지 확인하고 파일을 검증하세요.", "전원을 연결한 채 보드에 파일을 쓰세요.", "보드를 다시 시작하고 첫 화면을 확인하세요."],
+    "applet": ["JavaCard 애플릿 설치하기", "카드 모델을 확인하고 빈 카드인지 살펴보세요.", "애플릿 파일을 검증한 뒤 카드를 리더기에 꽂은 채 설치하세요.", "gp --list 를 실행하고 새 APP 옆에 SELECTABLE이 표시되는지 보세요."]
+  },
+  "ms": {
+    "validation": ["Cara nod menyemak blok", "Nod lain menghantar satu blok kepada nod anda.", "Nod anda menyemak bukti kerja dan setiap transaksi mengikut peraturan Bitcoin.", "Nod menerima blok yang sah dan menolak blok yang melanggar peraturan."],
+    "sync": ["Menyegerakkan nod", "Nod anda menerima pengepala blok daripada nod lain untuk mencari rantaian dengan jumlah kerja tertinggi.", "Nod memuat turun blok yang sepadan dengan pengepala itu.", "Nod menyemak blok mengikut turutan sehingga blok terkini dalam rantaian."],
+    "transaction": ["Cara menandatangani bayaran", "Dompet anda menyediakan transaksi yang belum ditandatangani.", "Semak alamat, jumlah dan fi pada signer sebelum menandatangani transaksi.", "Dompet anda menyiarkan transaksi yang telah ditandatangani ke rangkaian Bitcoin."],
+    "qr": ["Tandatangan dengan kod QR", "Paparkan transaksi yang belum ditandatangani sebagai kod QR pada dompet.", "Imbas kod dengan signer, semak bayaran dan tandatangani jika semuanya betul.", "Gunakan dompet untuk mengimbas kod QR transaksi yang ditandatangani pada skrin signer."],
+    "flash": ["Pasang perisian tegar", "Pastikan perisian tegar sepadan dengan papan dan versi cip, kemudian sahkan fail.", "Tulis fail ke papan tanpa memutuskan bekalan kuasa.", "Mulakan semula papan dan semak skrin permulaan."],
+    "applet": ["Pasang applet JavaCard", "Semak model kad dan pastikan kad kosong.", "Sahkan fail applet, kemudian pasang tanpa mengeluarkan kad daripada pembaca.", "Jalankan gp --list dan cari SELECTABLE di sebelah APP baharu."]
+  },
+  "tr": {
+    "validation": ["Düğüm bloğu nasıl doğrular?", "Başka bir düğüm sizin düğümünüze bir blok gönderir.", "Düğümünüz iş ispatını ve her işlemi Bitcoin kurallarına göre denetler.", "Geçerli bloğu kabul eder, bir kuralı ihlal eden bloğu reddeder."],
+    "sync": ["Düğümü eşitleme", "Düğüm, diğer düğümlerden blok başlıklarını alıp toplam işi en fazla olan zinciri bulur.", "Bu başlıklara karşılık gelen blokları indirir.", "Zincirin son bloğuna ulaşana kadar blokları sırayla doğrular."],
+    "transaction": ["Ödeme nasıl imzalanır?", "Cüzdanın imzasız bir işlem hazırlar.", "İmzalamadan önce signer ekranında adresi, tutarı ve işlem ücretini kontrol et.", "Cüzdanın imzalı işlemi Bitcoin ağına yayınlar."],
+    "qr": ["QR koduyla imzalama", "Cüzdanında imzasız işlemi QR kodu olarak göster.", "Kodu signer ile tara, ödemeyi kontrol et ve bilgiler doğruysa imzala.", "Signer ekranındaki imzalı işlemin QR kodunu cüzdanınla tara."],
+    "flash": ["Aygıt yazılımını yükleme", "Yazılımın kartına ve çip sürümüne uygun olduğunu kontrol et, ardından dosyayı doğrula.", "Gücü kesmeden dosyayı karta yaz.", "Kartı yeniden başlat ve açılış ekranını kontrol et."],
+    "applet": ["JavaCard uygulaması yükleme", "Kartın modelini kontrol et ve kartın boş olduğundan emin ol.", "Applet dosyasını doğrula ve kartı okuyucudan çıkarmadan yükle.", "gp --list komutunu çalıştır ve yeni APP kaydının yanında SELECTABLE yazdığını kontrol et."]
+  },
+  "ja": {
+    "validation": ["ノードがブロックを検証する仕組み", "別のノードから自分のノードにブロックが届きます。", "作業証明と全ての取引がビットコインのルールに合うか検証します。", "有効なブロックは受け入れ、ルールに反するものは拒否します。"],
+    "sync": ["ノードの同期", "他のノードからブロックヘッダーを受け取り、累積作業量が最大のチェーンを探します。", "そのヘッダーに対応するブロックをダウンロードします。", "チェーンの先端に追いつくまでブロックを順番に検証します。"],
+    "transaction": ["送金に署名する仕組み", "ウォレットが未署名の取引を作ります。", "署名デバイスで宛先、金額、手数料を確認してから署名します。", "ウォレットが署名済みの取引をビットコインのネットワークに送ります。"],
+    "qr": ["QR コードを使った署名", "ウォレットで未署名の取引を QR コードとして表示します。", "署名デバイスで読み取り、送金内容に間違いがなければ署名します。", "署名デバイスに表示された署名済み取引の QR コードをウォレットで読み取ります。"],
+    "flash": ["ファームウェアのインストール", "ボードとチップのリビジョンに合うファームウェアを選び、ファイルを検証します。", "電源をつないだままボードに書き込みます。", "ボードを再起動し、最初の画面を確認します。"],
+    "applet": ["JavaCard アプレットの導入", "カードの型番を確認し、空のカードであることを確かめます。", "アプレットのファイルを検証し、カードをリーダーに挿したままインストールします。", "gp --list を実行し、新しい APP の横に SELECTABLE と出ることを確認します。"]
+  },
+  "zh": {
+    "validation": ["节点如何验证区块", "其他节点向你的节点发送一个区块。", "你的节点会按比特币规则检查工作量证明和每笔交易。", "节点接受有效区块，拒绝违反规则的区块。"],
+    "sync": ["同步节点", "节点从其他节点获取区块头，找出累计工作量最大的链。", "节点下载这些区块头对应的区块。", "节点按顺序验证区块，直到追上链的最新区块。"],
+    "transaction": ["如何为付款签名", "钱包创建一笔未签名的交易。", "在签名器上核对收款地址、金额和手续费，确认无误后再签名。", "钱包将已签名的交易广播到比特币网络。"],
+    "qr": ["用二维码签名", "在钱包中将未签名的交易显示为二维码。", "用签名器扫码，核对付款信息，无误后再签名。", "用钱包扫描签名器上显示的已签名交易二维码。"],
+    "flash": ["安装固件", "选择与开发板和芯片版本匹配的固件，并验证文件。", "将文件写入开发板，期间保持供电。", "重启开发板，检查启动画面。"],
+    "applet": ["安装 JavaCard 小程序", "核对卡片型号，确认卡片为空。", "验证小程序文件，然后安装，期间不要从读卡器中取出卡片。", "运行 gp --list，确认新 APP 旁显示 SELECTABLE。"]
+  }
+}

@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.000
+Conecta 5 V a PWR IN y espera a que arranque la Pi. Lee los avisos iniciales.
+
+00:00:09.000 --> 00:00:19.000
+En Settings, abre Advanced y confirma que esté activada la compatibilidad con tarjetas inteligentes.
+
+00:00:19.000 --> 00:00:28.000
+Vuelve al menú principal. Abre Tools y luego Smartcard Tools.
+
+00:00:28.000 --> 00:00:38.000
+Busca la opción DIY Tools. Vuelve sin seleccionar Install Applet.

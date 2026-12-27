@@ -1,0 +1,544 @@
+{
+  "seedsigner-pi": {
+    "board": "Raspberry Pi Zero 1.3",
+    "parts": [
+      "Pi Zero 1.3 dengan penyambung 40 pin siap dipasang",
+      "Waveshare 1.3″ LCD HAT (240 × 240)",
+      "Kamera OV5647 dengan kabel reben Pi Zero",
+      "Kad microSD ganti dan pembaca kad",
+      "Bekalan kuasa mikro-USB 5 V",
+      "Komputer dengan GPG dan balenaEtcher"
+    ],
+    "warning": "Menulis imej akan memadamkan kandungan pemacu yang dipilih. Gunakan kad ganti. Jangan gunakan frasa pemulihan atau dana sebenar dalam ujian ini.",
+    "source": "https://seedsigner.com/hardware/",
+    "install": "https://github.com/SeedSigner/seedsigner#software-installation",
+    "chapters": [
+      {
+        "title": "Pasang kamera dan skrin",
+        "steps": [
+          "Cabut kuasa Pi. Gelongsorkan kedua-dua hujung pengunci kamera sedikit ke luar.",
+          "Masukkan hujung reben yang sempit secara lurus. Halakan sentuhan logam menjauhi pengunci.",
+          "Pastikan reben rata dan tekan kedua-dua hujung pengunci kembali ke tempatnya.",
+          "Sejajarkan semua 40 pin dengan soket LCD. Tekan HAT ke bawah secara sekata tanpa menyepit reben."
+        ]
+      },
+      {
+        "title": "Tulis imej ke microSD",
+        "steps": [
+          "Muat turun keluaran pi0.img, senarai SHA-256 dan fail .sig yang sepadan. Jangan buka imej dahulu.",
+          "Ikuti semakan GPG projek. Sahkan cap jari kunci tandatangan dan padankan nilai cincang imej.",
+          "Dalam Etcher, pilih Flash from file dan buka imej yang disahkan. Pilih microSD ganti mengikut kapasiti.",
+          "Semak sasaran sekali lagi. Pilih Flash, tunggu sehingga pengesahan lulus dan keluarkan kad dengan selamat."
+        ]
+      },
+      {
+        "title": "Semak but pertama",
+        "steps": [
+          "Masukkan kad semasa Pi dimatikan. Sambungkan kuasa 5 V ke port bertanda PWR IN.",
+          "Tunggu kira-kira 45 saat sehingga logo SeedSigner muncul. Pilih bahasa jika diminta.",
+          "Cari Scan, Seeds, Tools dan Settings. Gerakkan kayu bedik untuk menyerlahkan Scan.",
+          "Tekan kayu bedik. Semak paparan kamera langsung dan kembali tanpa mengimbas maklumat sulit."
+        ]
+      }
+    ],
+    "trouble": "Skrin kosong? Cabut kuasa dan semak semua 40 pin serta HAT 240 × 240. Jika Scan gagal, matikan kuasa dan pasang semula reben kamera."
+  },
+  "kiss-fw": {
+    "board": "Waveshare ESP32-P4-WIFI6-Touch-LCD-3.5 · v1.x",
+    "parts": [
+      "Papan 3.5″ dengan kamera dan ESP32-P4 v1.x",
+      "Kabel data USB-C ke USB-C",
+      "Chrome pada komputer dan esptool 5.3+"
+    ],
+    "warning": "Versi beta untuk papan latihan kosong. Pemasangan memadamkan semuanya termasuk kunci. Berhenti jika cip tidak dikenali atau v3.x. Jangan gunakan dana sebenar.",
+    "source": "https://github.com/DIYbitcoin/kiss-signer#readme",
+    "install": "https://diybitcoin.github.io/kiss-signer/",
+    "chapters": [
+      {
+        "title": "Sahkan cip",
+        "steps": [
+          "Semak tanda 3.5″ pada label papan. Gunakan port USB-C bertanda UART.",
+          "Hidupkan papan dahulu. Jika KISS sudah dipasang, langkau proses menulis dan semak menu permainan.",
+          "Pastikan hanya papan ini disambungkan. Jalankan esptool chip-id dalam terminal.",
+          "Baca versi cip ESP32-P4. Teruskan hanya jika tertera v1.x."
+        ]
+      },
+      {
+        "title": "Pasang KISS Signer",
+        "steps": [
+          "Buka pemasang KISS Signer dalam Chrome. Pilih Waveshare 3.5in.",
+          "Baca amaran pemadaman. Tandakan kotak hanya jika tiada data pada papan yang perlu disimpan.",
+          "Pilih Connect and install, pilih port bersiri papan dan tekan Connect.",
+          "Sahkan Install KISS Signer (Waveshare 3.5in). Tandakan Erase device, kemudian pilih Next dan Install."
+        ]
+      },
+      {
+        "title": "Buka menu penandatangan",
+        "steps": [
+          "Biarkan USB terpasang sehingga pemasang memaparkan Installation complete!",
+          "Cabut kabel papan, tunggu tiga saat dan pasang semula.",
+          "Cari FRUIT ISLAND. Kekal pada menu permainan dan lukis huruf KISS pada skrin.",
+          "Semak bahawa menu penandatangan terbuka. Berhenti pada persediaan tanpa memasukkan frasa pemulihan sebenar."
+        ]
+      }
+    ],
+    "trouble": "Skrin hitam tidak menunjukkan jenis cip. Berhenti dan semak semula versi cip, model papan serta kabel UART sebelum mencuba pemasangan lain."
+  },
+  "kern-fw": {
+    "board": "Waveshare ESP32-P4-WIFI6-Touch-LCD-3.5 · v1.x / v3.x",
+    "parts": [
+      "Papan 3.5″ dengan kamera dan ESP32-P4 yang tidak dikunci",
+      "Kabel data USB-C",
+      "Chrome atau Edge pada komputer"
+    ],
+    "warning": "Binaan penyelidikan untuk testnet sahaja. Gunakan papan kosong yang tidak dikunci. Penulisan menggantikan perisian tegar. Biarkan Secure Boot dimatikan. Penguncian kekal.",
+    "source": "https://github.com/odudex/Kern#web-flasher",
+    "install": "https://odudex.github.io/Kern/flash/",
+    "chapters": [
+      {
+        "title": "Cari papan yang betul",
+        "steps": [
+          "Pastikan label papan sepadan dengan ESP32-P4-WIFI6-Touch-LCD-3.5. Semak kamera sudah dipasang.",
+          "Sambungkan kabel data ke UART. Jika Kern sudah berjalan, terus ke semakan menu.",
+          "Buka pemasang web Kern dalam pelayar komputer. Pilih Latest CI Build.",
+          "Pilih Waveshare ESP32-P4 3.5″ (320×480 SPI). Pilihan lalai mungkin untuk skrin lain."
+        ]
+      },
+      {
+        "title": "Sambung dan tulis",
+        "steps": [
+          "Klik Connect, pilih port bersiri baharu dan sahkan Connect dalam pelayar.",
+          "Cari ESP32-P4 dalam log. Biarkan pemasang memadankan cip v1.x atau v3.x.",
+          "Berhenti jika model atau versi cip tidak jelas. Jika sepadan, pilih Flash dan biarkan USB terpasang.",
+          "Tunggu mesej Device reset. Flash successful! sebelum mencabut kabel."
+        ]
+      },
+      {
+        "title": "Sahkan Kern bermula",
+        "steps": [
+          "Cabut kabel selama tiga saat dan sambungkan semula. Perhatikan logo Kern.",
+          "Baca amaran penyelidikan jika muncul. Berhenti jika diminta PIN yang tidak dikenali.",
+          "Semak menu KERN bertindak balas terhadap sentuhan. Jangan gunakan data dompet sebenar.",
+          "Biarkan Secure Boot dimatikan supaya perisian tegar papan latihan boleh ditukar."
+        ]
+      }
+    ],
+    "trouble": "Tiada port? Semak UART dan cuba kabel data yang diketahui berfungsi. Tutup aplikasi bersiri lain. Berhenti jika versi cip tidak disokong."
+  },
+  "seedsigner-p4": {
+    "board": "Waveshare ESP32-P4-WIFI6-Touch-LCD-3.5 · v1.x / v3.x",
+    "parts": [
+      "Papan ESP32-P4 3.5″ dengan kamera",
+      "Kabel data USB-C",
+      "Komputer dengan Python 3 + pySerial dan esptool 5.3+",
+      "Akaun GitHub untuk artifak Actions v3.x"
+    ],
+    "warning": "Versi percubaan MicroPython. Penulisan menggantikan perisian tegar dan boleh memadamkan data. Gunakan papan latihan kosong dan data ujian sahaja. Imej 4.3″ tidak serasi.",
+    "source": "https://github.com/kdmukai/seedsigner-micropython-builder#supported-hardware",
+    "install": "https://diybitcoin.github.io/guides/?page=signers#seedsigner",
+    "chapters": [
+      {
+        "title": "Kenal pasti cip",
+        "steps": [
+          "Cabut semua papan. Jalankan python -m serial.tools.list_ports -v (pada Windows guna py untuk python).",
+          "Sambung ke UART dan ulang. Ganti PORT dengan port baharu. Jika SeedSigner sudah berjalan, semak menu.",
+          "Jalankan esptool -p PORT chip-id. Pada Windows, guna py -m esptool untuk kedua-dua arahan esptool.",
+          "Cari ESP32-P4 dalam output. Catat v1.x atau v3.x. Berhenti jika versi lain atau tidak diketahui."
+        ]
+      },
+      {
+        "title": "Pilih satu imej",
+        "steps": [
+          "Untuk v1.x, dapatkan ZIP DIYbitcoin 3.5″ pre-rev3 touchfix. Padankan nilai SHA-256 yang diterbitkan.",
+          "Untuk v3.x, ambil artifak flashable-dist-waveshare-esp32-p4-35 daripada binaan main terbaharu yang berjaya.",
+          "Ekstrak fail yang sepadan. Buka terminal dalam folder yang mengandungi flash_args. Semak semula PORT.",
+          "Jalankan esptool --chip esp32p4 -p PORT write-flash \"@flash_args\". Kekalkan tanda petik dalam PowerShell."
+        ]
+      },
+      {
+        "title": "Uji sentuhan dan kamera",
+        "steps": [
+          "Biarkan papan bersambung sepanjang proses menulis dan menetapkan semula. Ini mengambil kira-kira empat minit.",
+          "Tunggu SeedSigner bermula, kemudian cari Scan, Seeds, Tools dan Settings.",
+          "Buka Settings. Leret untuk menatal dan pastikan tiada butang diaktifkan semasa menatal.",
+          "Kembali ke Scan dan semak imej langsung dengan objek kosong. Jauhkan data dompet daripada kamera."
+        ]
+      }
+    ],
+    "trouble": "Ralat versi cip? Berhenti dan bandingkan imej dengan hasil chip-id. Fail berakhir dengan 43 untuk skrin lain. Jangan paksa penulisan."
+  },
+  "krux-p4": {
+    "board": "Waveshare ESP32-P4-WIFI6-Touch-LCD-3.5 · v1.x",
+    "parts": [
+      "Papan ESP32-P4 v1.x 3.5″ dengan OV5647",
+      "Kabel data USB-C",
+      "Mac dengan Git, Docker dan uv"
+    ],
+    "warning": "Binaan ujian tidak rasmi. Penulisan menggantikan perisian tegar tetapi data lama mungkin kekal. Gunakan papan latihan kosong. Jangan gunakan frasa pemulihan atau dana sebenar mahupun kata yang dijana kamera.",
+    "source": "https://github.com/kkdao/krux/tree/p4/port#boards",
+    "install": "https://github.com/kkdao/krux/tree/p4/port#build",
+    "chapters": [
+      {
+        "title": "Semak papan dan alat",
+        "steps": [
+          "Sahkan model 3.5″ dan pasang kabel data USB pada UART. Cabut papan lain.",
+          "Cari port bersiri baharu. Gantikan PORT dalam uvx esptool -p PORT chip-id dan jalankan arahan itu.",
+          "Teruskan hanya dengan cip ESP32-P4 v1.x. Mulakan Docker.",
+          "Ikuti arahan Build untuk mengklon kkdao/krux pada cabang p4/port bersama semua submodul."
+        ]
+      },
+      {
+        "title": "Bina dan tulis Krux",
+        "steps": [
+          "Dalam krux-p4, jalankan ./firmware/esp32p4/build.sh KRUX_P4_WS35 dan tunggu sehingga berjaya.",
+          "Gunakan arahan cd dalam bahagian Flash untuk masuk ke folder build-KRUX_P4_WS35.",
+          "Salin arahan penuh uvx esptool daripada Flash. Gantikan PORT dengan port bersiri yang disahkan.",
+          "Kekalkan ketiga-tiga ofset fail. Jalankan sekali dan tunggu pengesahan serta penetapan semula."
+        ]
+      },
+      {
+        "title": "Pilih testnet dahulu",
+        "steps": [
+          "Semak menu sentuh Krux muncul. Rangkaian lalai ialah mainnet.",
+          "Buka Settings, kemudian Default Wallet dan Network.",
+          "Pilih Testnet. Buka Network semula dan sahkan pilihan sebelum menguji.",
+          "Kembali ke menu. Tamatkan semakan tanpa memuatkan dompet atau menjana frasa pemulihan."
+        ]
+      }
+    ],
+    "trouble": "Jika folder binaan tiada, semak Docker, submodul dan sasaran WS35. Jangan gunakan perisian tegar untuk skrin lain."
+  },
+  "jade": {
+    "board": "Waveshare ESP32-S3-Touch-LCD-2",
+    "parts": [
+      "ESP32-S3-Touch-LCD-2 2″ dengan kamera OV5640 siap dipasang",
+      "Kabel data USB-C",
+      "Komputer dengan Git dan alat ESP-IDF untuk Jade"
+    ],
+    "warning": "Gunakan data ujian sahaja. Pemasangan menggantikan perisian tegar. Gunakan papan ESP32-S3 simpanan. Jangan gunakan ESP32-P4, 3.5B atau Jade keluaran kilang. Bluetooth diaktifkan secara lalai dalam binaan DIY ini.",
+    "source": "https://github.com/Blockstream/Jade/tree/master/diy/waveshare",
+    "install": "https://github.com/Blockstream/Jade#set-up-the-build-environment",
+    "chapters": [
+      {
+        "title": "Sediakan papan S3",
+        "steps": [
+          "Semak label ESP32-S3-Touch-LCD-2. Pilih set 2″ yang sudah dipasang kamera OV5640.",
+          "Biarkan USB tercabut. Pastikan kamera dipasang kemas. Tiada pematerian atau bateri diperlukan.",
+          "Klon Blockstream/Jade bersama submodul. Ikut bahagian Local build environment untuk menyediakan ESP-IDF.",
+          "Dalam folder Jade yang baharu, salin profil dengan arahan seterusnya. Profil ini mengaktifkan Bluetooth."
+        ]
+      },
+      {
+        "title": "Bina perisian tegar untuk skrin",
+        "steps": [
+          "cp configs/sdkconfig_display_waveshares3_touch_lcd2.defaults sdkconfig.defaults",
+          "Jalankan idf.py set-target esp32s3 diikuti idf.py all. Tunggu binaan berjaya.",
+          "Tekan dan tahan BOOT semasa menyambungkan USB-C. Lepaskan dan cari port bersiri baharu.",
+          "Gantikan PORT dalam idf.py -p PORT flash dengan port itu. Jalankan arahan dan biarkan USB tersambung."
+        ]
+      },
+      {
+        "title": "Uji skrin sentuh",
+        "steps": [
+          "Selepas penulisan selesai, cabut USB dan sambungkan semula tanpa menekan BOOT.",
+          "Cari antara muka Jade. Pastikan semua label menu muat pada skrin.",
+          "Gunakan butang maya untuk memilih dan membuka Options. Semak tindak balas skrin terhadap sentuhan.",
+          "Kembali ke skrin utama. Tamatkan ujian tanpa memasangkan peranti Bluetooth atau memuatkan kunci."
+        ]
+      }
+    ],
+    "trouble": "Skrin kosong? Semak model dan profil lcd2. Bina daripada salinan baharu agar sdkconfig lama tidak digunakan. Jika sambungan gagal, semak kabel data dan tahan BOOT semasa menyambungkannya."
+  },
+  "shieldsigner": {
+    "board": "Raspberry Pi Zero 1.3 + SEC1210",
+    "parts": [
+      "Pi Zero 1.3 dengan penyambung 40 pin siap dipasang",
+      "Kamera Pi Zero dengan kabel reben",
+      "HAT kad pintar SEC1210 untuk Raspberry Pi dengan penyambung bertingkat",
+      "Waveshare 1.3″ LCD HAT (240 × 240)",
+      "microSD ganti, pembaca dan bekalan kuasa mikro-USB 5 V",
+      "Komputer dengan balenaEtcher"
+    ],
+    "warning": "Kandungan microSD yang dipilih akan dipadamkan. Gunakan kad ganti tanpa kunci sebenar. Anda boleh menyemak menu kad pintar tanpa menulis ke JavaCard.",
+    "source": "https://github.com/3rdIteration/seedsigner/blob/dev/docs/hardware.md",
+    "install": "https://github.com/3rdIteration/seedsigner/releases",
+    "chapters": [
+      {
+        "title": "Pasang dua HAT bertingkat",
+        "steps": [
+          "Cabut kuasa Pi. Buka pengunci kamera perlahan-lahan. Masukkan reben dengan sentuhan menjauhi pengunci.",
+          "Tutup pengunci dan pastikan reben lurus. Jauhkan reben daripada penyambung pin.",
+          "Sejajarkan pin 1 dan pasang HAT SEC1210 versi Raspberry Pi pada kesemua 40 pin.",
+          "Pasang LCD 240 × 240 pada penyambung bertingkat. Pastikan tiada pin bengkok atau terdedah."
+        ]
+      },
+      {
+        "title": "Tulis imej ShieldSigner",
+        "steps": [
+          "Buka halaman keluaran 3rdIteration. Cari arkib yang berakhir dengan .pi0-smartcard.img.zip.",
+          "Semak nilai cincang ZIP pada keluaran itu dan ekstrak .img. Abaikan imej pi02w dan pi0 biasa.",
+          "Buka imej dalam Etcher. Pilih microSD ganti dan sahkan kapasiti pemacu sebelum menulis.",
+          "Pilih Flash. Selepas pengesahan lulus, keluarkan kad dan masukkannya ke Pi yang dimatikan."
+        ]
+      },
+      {
+        "title": "Semak sokongan kad pintar",
+        "steps": [
+          "Sambungkan 5 V pada PWR IN dan tunggu Pi bermula. Baca sebarang notis permulaan.",
+          "Dalam Settings, buka Advanced dan pastikan sokongan kad pintar diaktifkan.",
+          "Kembali ke menu utama. Buka Tools, kemudian Smartcard Tools.",
+          "Pastikan pilihan DIY Tools muncul. Kembali tanpa memilih Install Applet."
+        ]
+      }
+    ],
+    "trouble": "Smartcard Tools tiada? Semak nama fail pi0-smartcard dan tetapan Advanced dahulu. Matikan kuasa sebelum memasang semula HAT. Menu sahaja tidak mengesahkan komunikasi dengan kad."
+  },
+  "picosigner": {
+    "board": "Waveshare RP2350-Touch-LCD-2-C",
+    "parts": [
+      "Papan RP2350 2″ dengan kamera OV5640",
+      "Kabel data USB-C",
+      "Komputer dengan Git, Rust, picotool dan just"
+    ],
+    "warning": "Perisian tegar pembangunan yang belum diaudit. But selamat dimatikan. Gunakan papan ganti sahaja tanpa dana atau frasa pemulihan sebenar.",
+    "source": "https://github.com/musdom/picosigner#hardware",
+    "install": "https://github.com/musdom/picosigner#toolchain-setup",
+    "chapters": [
+      {
+        "title": "Pasang kamera dan alat",
+        "steps": [
+          "Cabut kuasa papan 2″ dan biarkan di luar sarung. Jika OV5640 belum dipasang, angkat pengunci J1.",
+          "Masukkan reben dari sisi bertentangan, kanta ke atas, pin ke bawah. Kunci dan tanggalkan filem kanta.",
+          "Pasang Rust. Jalankan rustup target add thumbv8m.main-none-eabihf dalam terminal.",
+          "Pasang picotool dan semak dengan picotool version. Jalankan cargo install just."
+        ]
+      },
+      {
+        "title": "Bina dan muatkan PicoSigner",
+        "steps": [
+          "Jalankan git clone https://github.com/musdom/picosigner.git kemudian cd picosigner.",
+          "Tekan dan tahan BOOT pada papan tanpa sarung sambil memasang USB-C. Lepaskan apabila pemacu RP2350 muncul.",
+          "Dengan hanya papan sasaran disambungkan, jalankan just flash dalam folder projek.",
+          "Tunggu sehingga binaan keluaran, muat naik dan pengesahan picotool selesai. Biarkan kabel terpasang."
+        ]
+      },
+      {
+        "title": "Uji menu sentuh",
+        "steps": [
+          "Papan dimulakan semula selepas pengesahan. Cari skrin utama PicoSigner.",
+          "Buka Settings sebelum memuatkan dompet. Pastikan skrin bertindak balas terhadap sentuhan.",
+          "Pada pemasangan baharu, Enable USB bermaksud akses data sedang dimatikan. Biarkan begitu.",
+          "Kembali ke Home. Cabut dan pasang semula kabel tanpa menekan BOOT untuk menyemak permulaan biasa."
+        ]
+      }
+    ],
+    "trouble": "Tiada pemacu RP2350? Gunakan kabel data dan tahan BOOT sebelum menyambung. PicoSigner biasanya mematikan data USB semasa berjalan."
+  },
+  "krux": {
+    "board": "Yahboom K210 module",
+    "parts": [
+      "Yahboom K210 dengan kamera dan skrin sentuh",
+      "Kabel data mikro-USB",
+      "Komputer dengan Krux Installer"
+    ],
+    "warning": "Ini pemasangan pertama pada papan ganti. Penulisan menggantikan perisian tegar. Wipe device memadamkan data tersimpan. Jangan gunakan data dompet sebenar untuk ujian ini.",
+    "source": "https://selfcustody.github.io/krux/parts/#yahboom-k210-module",
+    "install": "https://selfcustody.github.io/krux/getting-started/installing/from-gui/",
+    "chapters": [
+      {
+        "title": "Sediakan Krux Installer",
+        "steps": [
+          "Semak label Yahboom K210 dan pastikan skrin serta kamera sudah dipasang.",
+          "Muat turun Krux Installer untuk sistem pengendalian anda daripada projek rasmi.",
+          "Ikuti bahagian Verify dalam panduan pemasangan. Semak cap jari kunci penandatangan, tandatangan dan nilai cincang fail.",
+          "Pasang dan buka aplikasi. Baca penafian dan pilih I understand."
+        ]
+      },
+      {
+        "title": "Tulis perisian tegar K210",
+        "steps": [
+          "Klik Device: select a new one. Pilih Yahboom K210.",
+          "Sambungkan papan melalui mikro-USB. Kekalkan bekalan kuasa dan benarkan akses bersiri jika diminta.",
+          "Semak semula label Device. Pilih Flash firmware. Jangan sentuh Wipe device.",
+          "Tunggu DONE sebelum mencabut kabel. Pemasang menyemak perisian tegar yang disertakan sebelum menulis."
+        ]
+      },
+      {
+        "title": "Periksa menu Krux",
+        "steps": [
+          "Jika perlu, sambungkan semula kuasa selepas DONE. Cari logo Krux.",
+          "Pada skrin sentuh, cari Load Mnemonic, New Mnemonic, Settings dan Tools.",
+          "Ketik Settings dan pastikan menu terbuka. Kembali tanpa mengubah tetapan dompet.",
+          "Ketik Tools, kemudian kembali ke menu awal. Semakan ini tidak memerlukan dompet."
+        ]
+      }
+    ],
+    "trouble": "Peranti yang dimalapkan tidak tersedia untuk versi pemasang itu. Jika penulisan tersekat, semak kabel data mikro-USB dan kebenaran bersiri sebelum mencuba lagi."
+  },
+  "satochip": {
+    "board": "J3H145 SECID JavaCard",
+    "parts": [
+      "Kad J3H145 SECID kosong dengan kunci pengurusan yang diketahui",
+      "Pembaca kad pintar USB jenis sentuh",
+      "Komputer dengan Java, GlobalPlatformPro dan Sparrow",
+      "SatoChip-v0.15-0.1.cap"
+    ],
+    "warning": "Gunakan kad ujian kosong sahaja. Pengesahan berulang boleh menguncinya secara kekal. Berhenti jika ada ralat kunci. Elakkan ACR122U untuk pemasangan. Jangan gunakan dana sebenar.",
+    "source": "https://github.com/3rdIteration/Satochip-DIY#flashing-applets-to-javacards",
+    "install": "https://diybitcoin.github.io/guides/?page=javacards",
+    "chapters": [
+      {
+        "title": "Periksa kad kosong",
+        "steps": [
+          "Pasang Java dan sediakan arahan gp untuk sistem anda mengikut panduan JavaCards.",
+          "Pasang satu pembaca USB jenis sentuh dan masukkan kad J3H145 kosong dengan bahagian cip dahulu.",
+          "Jalankan gp --list sekali. Berhenti jika pengesahan gagal. Jangan cuba semula kunci yang tidak diketahui.",
+          "Semak entri ISD dan entri kilang. Jika APP sudah dipasang, asingkan kad ini."
+        ]
+      },
+      {
+        "title": "Pasang aplet",
+        "steps": [
+          "Muat turun SatoChip-v0.15-0.1.cap daripada keluaran yang dipautkan dalam panduan JavaCards.",
+          "Bandingkan SHA-256 dengan nilai yang diterbitkan. Berhenti jika berbeza.",
+          "Dalam folder muat turun, jalankan gp --install SatoChip-v0.15-0.1.cap. Jangan gerakkan kad.",
+          "Selepas pemasangan berjaya, jalankan gp --list. Cari APP baharu bertanda SELECTABLE."
+        ]
+      },
+      {
+        "title": "Pastikan Sparrow mengesan kad",
+        "steps": [
+          "Biarkan kad di dalam pembaca. Buka Sparrow Wallet dan pilih New Wallet.",
+          "Namakan dompet ujian. Cari Keystores dalam tetapannya.",
+          "Pilih Connected Hardware Wallet dan tekan Scan.",
+          "Cari Satochip dalam hasil imbasan. Berhenti sebelum Import Keystore supaya kad kekal tanpa konfigurasi."
+        ]
+      }
+    ],
+    "trouble": "Jika kad tidak dikesan, semak pembaca dan perkhidmatan kad pintar. Jika pengesahan gagal, berhenti dan hubungi pembekal untuk mendapatkan kunci pengurusan."
+  },
+  "specter": {
+    "board": "STM32F469I-DISCO",
+    "parts": [
+      "Papan Discovery STM32F469I-DISCO",
+      "Kabel data Mini-USB",
+      "Komputer dengan GPG",
+      "Pengimbas kod bar Waveshare dan empat pin penyambung jika perlu"
+    ],
+    "warning": "Specter-DIY asal untuk pemilik papan ini. Gunakan papan kosong untuk pemasangan pertama. Penulisan perisian tegar boleh memadamkan data. Gunakan maklumat pengesahan ujian sahaja.",
+    "source": "https://github.com/cryptoadvance/specter-diy/blob/master/docs/assembly.md",
+    "install": "https://github.com/cryptoadvance/specter-diy/blob/master/docs/quickstart.md",
+    "chapters": [
+      {
+        "title": "Sediakan papan Discovery",
+        "steps": [
+          "Cabut kuasa dan semak tanda STM32F469I-DISCO pada papan. Cari pelompat kuasa.",
+          "Pengimbas pilihan. Cabut kuasa dan sambungkan VCC→5V, GND→GND, TX→D0 dan RX→D1. Semak kekutuban.",
+          "Tetapkan pelompat kuasa ke STLK. Sambungkan port Mini-USB atas terus ke komputer.",
+          "Pastikan pemacu boleh tanggal DIS_F469NI muncul. Biarkan failnya di tempat asal."
+        ]
+      },
+      {
+        "title": "Pasang perisian tegar awal",
+        "steps": [
+          "Muat turun initial_firmware_<version>.bin dan sha256.signed.txt daripada keluaran Specter-DIY yang sama.",
+          "Sahkan tandatangan GPG menggunakan cap jari kunci tandatangan dalam nota keluaran itu.",
+          "Padankan SHA-256 fail binari dengan entri bertandatangan. Berhenti jika mana-mana semakan gagal.",
+          "Salin fail perisian tegar awal yang disahkan sahaja ke aras teratas DIS_F469NI. Tunggu papan ditetapkan semula."
+        ]
+      },
+      {
+        "title": "Sahkan but pertama",
+        "steps": [
+          "Pemuat but menyemak perisian tegar dan memulakan Specter-DIY. Tunggu skrin tetapan PIN.",
+          "Pilih PIN latihan baharu untuk papan ujian kosong ini dan sahkannya. Jangan gunakan PIN sebenar.",
+          "Buka Device settings. Pastikan versi di bawah tajuk sepadan dengan keluaran anda.",
+          "Kembali ke menu tanpa mengimport dompet. Cabut kuasa sebelum mengalihkan pelompat."
+        ]
+      }
+    ],
+    "trouble": "Jika pemuat but tidak menemui perisian tegar, ikuti Upgrading firmware dalam Quickstart. Gunakan fail specter_upgrade bertandatangan pada kad FAT berkapasiti sehingga 32 GB."
+  },
+  "specter-p4": {
+    "board": "Waveshare ESP32-P4-WIFI6-Touch-LCD-4.3-C",
+    "parts": [
+      "Papan Waveshare ESP32-P4 4.3″ dengan kamera",
+      "Kabel data USB-C",
+      "Chrome, Edge atau Brave pada komputer"
+    ],
+    "warning": "Versi percubaan tidak rasmi untuk 4.3″ sahaja. Pemasang memadamkan semuanya. Secure Boot dan penyulitan flash dimatikan. Menurut pemasang, v3.x belum diuji. Data ujian sahaja.",
+    "source": "https://github.com/sandman21vs/specter-diy/tree/esp32-p4-port#what-you-need",
+    "install": "https://sandman21vs.github.io/specter-diy/",
+    "chapters": [
+      {
+        "title": "Kenal pasti model 4.3″",
+        "steps": [
+          "Semak tanda 4.3-C pada model Waveshare. Berhenti jika papan anda ialah model bengkel 3.5″.",
+          "Pastikan kamera dipasang. Jangan sambungkan aksesori pilihan semasa but pertama.",
+          "Sambungkan kabel data ke UART. Biarkan USB-OTG kosong.",
+          "Buka pemasang Specter-DIY tidak rasmi pada komputer. Pilih Latest release."
+        ]
+      },
+      {
+        "title": "Padankan cip dan tulis",
+        "steps": [
+          "Klik Connect dan pilih port bersiri papan. Baca versi cip yang dikesan.",
+          "Sahkan binaan v0.x / v1.x atau v3.x yang sepadan. Berhenti jika pengesanan automatik gagal.",
+          "Baca amaran percubaan. Sahkan hanya jika papan latihan kosong, kemudian klik Flash.",
+          "Biarkan USB terpasang sehingga log memaparkan Device reset. Flash successful!"
+        ]
+      },
+      {
+        "title": "Semak skrin Specter",
+        "steps": [
+          "Selepas penetapan semula, cari antara muka Specter pada skrin 4.3″.",
+          "Jika diminta, cipta dan sahkan PIN latihan baharu. Jangan gunakan semula PIN sebenar anda.",
+          "Pastikan antara muka bertindak balas terhadap sentuhan. Buka Device settings untuk menyemak versi.",
+          "Kembali ke menu awal. Jangan sentuh sebarang pilihan untuk memuatkan kunci."
+        ]
+      }
+    ],
+    "trouble": "Jika Connect gagal, tahan BOOT, tekan RST seketika, lepaskan BOOT dan cuba lagi. Berhenti jika versi cip tidak diketahui. Jangan gunakan perisian tegar STM32."
+  },
+  "jade-35": {
+    "board": "Waveshare ESP32-S3-Touch-LCD-3.5",
+    "parts": [
+      "ESP32-S3-Touch-LCD-3.5-C 3.5″ dengan kamera OV5640 siap dipasang",
+      "Kabel data USB-C",
+      "Komputer dengan Git dan alat ESP-IDF untuk Jade"
+    ],
+    "warning": "Gunakan data ujian sahaja. Pemasangan menggantikan perisian tegar. Gunakan papan ESP32-S3 simpanan. Jangan gunakan ESP32-P4, 3.5B atau Jade keluaran kilang. Bluetooth diaktifkan secara lalai dalam binaan DIY ini.",
+    "source": "https://github.com/Blockstream/Jade/tree/master/diy/waveshare",
+    "install": "https://github.com/Blockstream/Jade#set-up-the-build-environment",
+    "chapters": [
+      {
+        "title": "Sediakan papan S3",
+        "steps": [
+          "Pastikan modelnya ESP32-S3-Touch-LCD-3.5-C. Pengawal paparan model 3.5B tidak serasi.",
+          "Biarkan USB tercabut. Pastikan kamera dipasang kemas. Tiada pematerian atau bateri diperlukan.",
+          "Klon Blockstream/Jade bersama submodul. Ikut bahagian Local build environment untuk menyediakan ESP-IDF.",
+          "Dalam folder Jade yang baharu, salin profil dengan arahan seterusnya. Profil ini mengaktifkan Bluetooth."
+        ]
+      },
+      {
+        "title": "Bina perisian tegar untuk skrin",
+        "steps": [
+          "cp configs/sdkconfig_display_waveshares3_touch_lcd35.defaults sdkconfig.defaults",
+          "Jalankan idf.py set-target esp32s3 diikuti idf.py all. Tunggu binaan berjaya.",
+          "Tekan dan tahan BOOT semasa menyambungkan USB-C. Lepaskan dan cari port bersiri baharu.",
+          "Gantikan PORT dalam idf.py -p PORT flash dengan port itu. Jalankan arahan dan biarkan USB tersambung."
+        ]
+      },
+      {
+        "title": "Uji skrin sentuh",
+        "steps": [
+          "Selepas penulisan selesai, cabut USB dan sambungkan semula tanpa menekan BOOT.",
+          "Cari antara muka Jade. Pastikan semua label menu muat pada skrin.",
+          "Gunakan butang maya untuk memilih dan membuka Options. Semak tindak balas skrin terhadap sentuhan.",
+          "Kembali ke skrin utama. Tamatkan ujian tanpa memasangkan peranti Bluetooth atau memuatkan kunci."
+        ]
+      }
+    ],
+    "trouble": "Skrin kosong? Semak model dan profil lcd35. Bina daripada salinan baharu agar sdkconfig lama tidak digunakan. Jika sambungan gagal, semak kabel data dan tahan BOOT semasa menyambungkannya."
+  }
+}

@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:11.000
+El gestor de arranque comprueba el firmware e inicia Specter-DIY. Espera la pantalla de creación del PIN.
+
+00:00:11.000 --> 00:00:22.000
+Para esta placa vacía, elige y confirma un PIN de prueba nuevo. Nunca reutilices un PIN real.
+
+00:00:22.000 --> 00:00:32.000
+Abre Device settings. Confirma que la versión bajo el título coincida con la instalada.
+
+00:00:32.000 --> 00:00:43.000
+Vuelve al menú sin importar una cartera. Desconecta la alimentación antes de mover el puente.

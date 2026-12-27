@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000
+Scollega l’alimentazione e verifica la sigla STM32F469I-DISCO. Individua il ponticello di alimentazione.
+
+00:00:10.000 --> 00:00:20.000
+Lettore opzionale, a scheda spenta. Collega VCC→5V, GND→GND, TX→D0 e RX→D1. Ricontrolla la polarità.
+
+00:00:20.000 --> 00:00:30.000
+Posiziona il ponticello su STLK. Collega la porta mini-USB superiore direttamente al computer.
+
+00:00:30.000 --> 00:00:40.000
+Verifica che appaia l’unità rimovibile DIS_F469NI. Lascia i file al loro posto.

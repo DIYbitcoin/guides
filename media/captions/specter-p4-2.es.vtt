@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000
+Pulsa Connect y elige el puerto serie de la placa. Lee la revisión detectada.
+
+00:00:10.000 --> 00:00:20.000
+Confirma la versión correspondiente a v0.x / v1.x o v3.x. Detente si falla la detección automática.
+
+00:00:20.000 --> 00:00:31.000
+Lee el aviso experimental. Acéptalo solo en una placa de prueba vacía y pulsa Flash.
+
+00:00:31.000 --> 00:00:41.000
+Mantén el USB conectado hasta ver Device reset. Flash successful! en el registro.

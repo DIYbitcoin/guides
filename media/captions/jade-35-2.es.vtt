@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000
+cp configs/sdkconfig_display_waveshares3_touch_lcd35.defaults sdkconfig.defaults
+
+00:00:10.000 --> 00:00:20.000
+Ejecuta idf.py set-target esp32s3 y luego idf.py all. Espera a que termine sin errores.
+
+00:00:20.000 --> 00:00:30.000
+Mantén BOOT pulsado al conectar el USB-C. Suéltalo y localiza el nuevo puerto serie.
+
+00:00:30.000 --> 00:00:41.000
+En idf.py -p PORT flash sustituye PORT por ese puerto. Ejecuta el comando sin desconectar el USB.

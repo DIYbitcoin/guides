@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.000
+Click Device: select a new one. Pick the Yahboom K210 entry.
+
+00:00:09.000 --> 00:00:19.000
+Connect the board by Micro-USB. Keep it powered and allow serial access if prompted.
+
+00:00:19.000 --> 00:00:29.000
+Recheck the Device label. Choose Flash firmware. Leave Wipe device alone.
+
+00:00:29.000 --> 00:00:40.000
+Wait for DONE before disconnecting. The installer checks its bundled firmware before writing.

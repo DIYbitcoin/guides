@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000
+Desconecta la alimentación y comprueba el modelo STM32F469I-DISCO. Localiza el puente de alimentación.
+
+00:00:10.000 --> 00:00:20.000
+Lector opcional, sin alimentación. Conecta VCC→5V, GND→GND, TX→D0 y RX→D1. Revisa la polaridad.
+
+00:00:20.000 --> 00:00:30.000
+Coloca el puente en STLK. Conecta el puerto mini-USB superior directamente al ordenador.
+
+00:00:30.000 --> 00:00:40.000
+Confirma que aparezca la unidad extraíble DIS_F469NI. Conserva sus archivos.

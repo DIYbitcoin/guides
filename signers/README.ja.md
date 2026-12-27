@@ -8,18 +8,17 @@
 
 オープンソースの DIY 署名デバイスすべてと、その作り方。
 
-- **Jade DIY** · ESP32、ESP32-S3 ボード · [ボードを選んで作る](https://github.com/Blockstream/Jade/tree/master/diy) · [配線例](https://github.com/Blockstream/Jade/blob/master/diy/esp32-wrover-cam/README.md)
+- **Jade DIY** · [Waveshare ESP32-S3 2″](https://diybitcoin.github.io/guides/?page=signers#build-jade-1) · [Waveshare ESP32-S3 3.5″](https://diybitcoin.github.io/guides/?page=signers#build-jade-35-1) · [その他のボード](https://diybitcoin.github.io/guides/?page=signers#t2)
 - **Specter-DIY** · ディスカバリーボード（販売終了） · [ESP32-P4 移植版](https://github.com/sandman21vs/specter-diy/tree/esp32-p4-port) *移植版は非公式。テスト用の資金のみ。*
 - **SeedSigner** · Raspberry Pi Zero · [部品リストとインストール](https://github.com/SeedSigner/seedsigner#shopping-list) · [ESP32-P4 移植版](https://github.com/kdmukai/seedsigner-micropython-builder) *移植版はテスト用の資金のみ。*
 - **Krux** · K210 ボード · [Krux-Installer でインストール](https://selfcustody.github.io/krux/getting-started/installing/from-gui/) · [ESP32-P4 移植版](https://github.com/kkdao/krux/tree/p4/port) *移植版は非公式。テスト用の資金のみ。*
 - **ShieldSigner** · Raspberry Pi または Luckfox Pico · [構成と組み立て方](https://github.com/3rdIteration/seedsigner/blob/dev/docs/hardware.md) · [買い物リスト](https://github.com/3rdIteration/seedsigner/blob/dev/docs/shopping_list.md)
 - **Satochip-DIY** · Javacard · [図解ガイド](../javacards/) · [アプレットを書き込む](https://github.com/3rdIteration/Satochip-DIY#flashing-applets-to-javacards)
-- **Kern** · ESP32-P4 タッチボード · [Waveshare 3.5インチに書き込む](#workshop) *研究プロジェクト。テスト用の資金のみ。*
-- **KISS Signer** · ESP32-P4 タッチボード · [Waveshare 3.5インチに書き込む](#workshop) *ベータ版。テスト用の資金のみ。*
+- **Kern** · ESP32-P4 タッチボード · [Waveshare ESP32-P4 3.5インチに書き込む](#workshop) *研究プロジェクト。テスト用の資金のみ。*
+- **KISS Signer** · ESP32-P4 タッチボード · [Waveshare ESP32-P4 3.5インチに書き込む](#workshop) *ベータ版。テスト用の資金のみ。*
 - **PicoSigner** · Waveshare RP2350 2インチ タッチボード · [ソースからビルド](https://github.com/musdom/picosigner) *開発中。テスト用の資金のみ。*
-- **Goldfish** · Waveshare RP2350 2インチ タッチボード · [部品をそろえる](https://goldfish.getalby.com/parts/) · [ブラウザで書き込む](https://goldfish.getalby.com/flasher/) *新しいプロジェクト。未監査。*
 
-### Waveshare 3.5インチボードに書き込む
+### Waveshare ESP32-P4 3.5インチボードに書き込む
 
 ワークショップのボードに Kern、KISS Signer、SeedSigner のどれかを書き込みます。
 
@@ -41,7 +40,7 @@
 
 ## 🎮 買う前に試す
 
-ボードを買う前に、それぞれの署名デバイスの画面を試せます。KISS Signer と Goldfish はブラウザで動きます。ほかのシミュレーターはパソコンにインストールするもので、ビルドツールが必要なものもあります。
+ボードを買う前に、それぞれの署名デバイスの画面を試せます。KISS Signer はブラウザで動きます。ほかのシミュレーターはパソコンにインストールするもので、ビルドツールが必要なものもあります。
 
 **[最新の一覧を開く](https://diybitcoin.github.io/guides/?lang=ja&page=signers#t4)**。シミュレーターの一覧です。
 
@@ -53,7 +52,7 @@
 
 <a id="workshop"></a>
 
-## 🛠️ ワークショップ：Waveshare 3.5インチボード
+## 🛠️ ワークショップ：Waveshare ESP32-P4 3.5インチボード
 
 署名デバイスは、ビットコインの鍵を保管して取引に署名する、オフラインの小さな機器です。そのため、鍵がパソコンやスマートフォンに触れることはありません。このガイドでは、オープンソースの署名デバイスを
 [Waveshare ESP32-P4-WIFI6-Touch-LCD-3.5](https://www.waveshare.com/esp32-p4-wifi6-touch-lcd-3.5.htm)
@@ -67,7 +66,7 @@
 
 ### 🧰 必要なもの
 
-- 📟 Waveshare 3.5インチのボード
+- 📟 Waveshare ESP32-P4 3.5インチのボード
 - 🔌 データ通信ができる USB-C ケーブル。充電専用のケーブルでもボードに電源は入りますが、パソコンはボードをまったく認識しません。
 - 💻 パソコン：SeedSigner には Mac か Linux か Windows、Kern と KISS Signer には **Chrome** か **Brave** が入ったパソコンなら何でも大丈夫です
 
@@ -271,7 +270,25 @@ esptool version
 py -m esptool version
 ```
 
-**5.3 以上**と表示される必要があります。古いバージョンでは新しいチップに書き込めません：🍎 `brew upgrade esptool`、🐧 `pipx upgrade esptool`、🪟 `py -m pip install --upgrade esptool`。
+**5.3 以上**と表示される必要があります。古いバージョンでは新しいチップに書き込めません：
+
+🍎 Mac：
+
+```bash
+brew upgrade esptool
+```
+
+🐧 Linux：
+
+```bash
+pipx upgrade esptool
+```
+
+🪟 Windows：
+
+```powershell
+py -m pip install --upgrade esptool
+```
 
 次へ：[SeedSigner 2：ボードをつないでチップを確認する](#ss-chip)。
 
@@ -281,26 +298,44 @@ py -m esptool version
 
 このボードには2種類のチップのどちらかが入っています。古いボードは **v1.x**、新しいボードは **v3.x** で、それぞれ専用の SeedSigner ビルドが必要です。このページで、自分のチップがどちらかがわかります。
 
-1. USB-C ケーブルをボードの **UART** と書かれたポートに差し込み、反対側をパソコンにつなぎます。
-
-2. 自分のパソコンに合う行を実行します：
+1. ボードを外した状態で、下の OS 別のコマンドを実行します。このボードだけを USB-C データケーブルで **UART** に接続し、同じコマンドを再実行します。
 
    🍎 Mac：
 
    ```bash
-   esptool -p $(ls /dev/cu.usbmodem* | head -n 1) chip-id
+   find /dev -name 'cu.*' -print
    ```
 
    🐧 Linux：
 
    ```bash
-   esptool -p $(ls /dev/ttyACM* | head -n 1) chip-id
+   find /dev -name 'ttyACM[0-9]*' -o -name 'ttyUSB[0-9]*'
    ```
 
    🪟 Windows：
 
    ```powershell
-   py -m esptool chip-id
+   [System.IO.Ports.SerialPort]::GetPortNames()
+   ```
+
+2. **新しく増えたポートが1つ**なら名前を控えます。増えない、または特定できない場合は中止します。次のコマンドの `PORT` をその正確な名前に替えてから実行します。
+
+   🍎 Mac：
+
+   ```bash
+   esptool -p PORT chip-id
+   ```
+
+   🐧 Linux：
+
+   ```bash
+   esptool -p PORT chip-id
+   ```
+
+   🪟 Windows：
+
+   ```powershell
+   py -m esptool -p PORT chip-id
    ```
 
 3. `ESP32-P4 (revision ...)` と書かれた行を探します：
@@ -352,42 +387,44 @@ Keith のビルドは GitHub で作られていて、ダウンロードには無
 
 ## 💻 SeedSigner 4：展開して書き込む
 
-1. ボードは **UART** ポートにつないだままにします。自分のパソコンとチップに合う行を**1つだけ**実行します。ダウンロードフォルダに移動し、ビルドを展開して（ブラウザがすでに展開していればそのフォルダを使います）書き込みます。
+1. **UART** は接続したまま、対応する ZIP を新しい空のフォルダーに展開します。`flash_args` があるフォルダーで端末を開きます。ファイル名を [SeedSigner 3](#ss-download) と照合します。
+
+   OS とチップに合うコマンドだけを使い、`PORT` を [SeedSigner 2](#ss-chip) で確認したポート名に置き換えます。ボードをつなぎ直した場合は、先にポートを再確認します。
 
    🍎 Mac, v1.x チップ：
 
    ```bash
-   cd ~/Downloads && { [ -f seedsigner-waveshare-p4-35-pre-rev3-touchfix.zip ] && unzip -oq seedsigner-waveshare-p4-35-pre-rev3-touchfix.zip; cd seedsigner-waveshare-p4-35-pre-rev3-touchfix; } && esptool --chip esp32p4 -p $(ls /dev/cu.usbmodem* | head -n 1) write-flash @flash_args
+   esptool --chip esp32p4 -p PORT write-flash @flash_args
    ```
 
    🍎 Mac, v3.x チップ：
 
    ```bash
-   cd ~/Downloads && { [ -f flashable-dist-waveshare-esp32-p4-35.zip ] && unzip -oq flashable-dist-waveshare-esp32-p4-35.zip -d flashable-dist-waveshare-esp32-p4-35; cd flashable-dist-waveshare-esp32-p4-35; } && esptool --chip esp32p4 -p $(ls /dev/cu.usbmodem* | head -n 1) write-flash @flash_args
+   esptool --chip esp32p4 -p PORT write-flash @flash_args
    ```
 
    🐧 Linux, v1.x チップ：
 
    ```bash
-   cd ~/Downloads && { [ -f seedsigner-waveshare-p4-35-pre-rev3-touchfix.zip ] && unzip -oq seedsigner-waveshare-p4-35-pre-rev3-touchfix.zip; cd seedsigner-waveshare-p4-35-pre-rev3-touchfix; } && esptool --chip esp32p4 -p $(ls /dev/ttyACM* | head -n 1) write-flash @flash_args
+   esptool --chip esp32p4 -p PORT write-flash @flash_args
    ```
 
    🐧 Linux, v3.x チップ：
 
    ```bash
-   cd ~/Downloads && { [ -f flashable-dist-waveshare-esp32-p4-35.zip ] && unzip -oq flashable-dist-waveshare-esp32-p4-35.zip -d flashable-dist-waveshare-esp32-p4-35; cd flashable-dist-waveshare-esp32-p4-35; } && esptool --chip esp32p4 -p $(ls /dev/ttyACM* | head -n 1) write-flash @flash_args
+   esptool --chip esp32p4 -p PORT write-flash @flash_args
    ```
 
    🪟 Windows, v1.x チップ：
 
    ```powershell
-   cd ~\Downloads; Expand-Archive -Force seedsigner-waveshare-p4-35-pre-rev3-touchfix.zip .; cd seedsigner-waveshare-p4-35-pre-rev3-touchfix; py -m esptool --chip esp32p4 write-flash "@flash_args"
+   py -m esptool --chip esp32p4 -p PORT write-flash "@flash_args"
    ```
 
    🪟 Windows, v3.x チップ：
 
    ```powershell
-   cd ~\Downloads; Expand-Archive -Force flashable-dist-waveshare-esp32-p4-35.zip; cd flashable-dist-waveshare-esp32-p4-35; py -m esptool --chip esp32p4 write-flash "@flash_args"
+   py -m esptool --chip esp32p4 -p PORT write-flash "@flash_args"
    ```
 
    4分ほどかかるので、ボードを抜かないでください。最初に出るいくつかの `Deprecated` の警告は問題ありません。
@@ -402,7 +439,7 @@ Keith のビルドは GitHub で作られていて、ダウンロードには無
 
 ## 🔋 バッテリーを取り付ける
 
-ケース付きの Waveshare 3.5 インチモデルには、対応する 3.7 V のバッテリーと小さなドライバーを使います。写真の右下にあるのがバッテリー用ソケットです。
+ケース付きの Waveshare ESP32-P4 3.5 インチモデルには、対応する 3.7 V のバッテリーと小さなドライバーを使います。写真の右下にあるのがバッテリー用ソケットです。
 
 1. ボードの電源を切り、USBケーブルを抜きます。背面のネジカバーを4つ外します。
 2. ネジを4本外し、裏ぶたをそっと持ち上げます。スピーカーの線はまだつながっています。
@@ -411,7 +448,7 @@ Keith のビルドは GitHub で作られていて、ダウンロードには無
 5. プラグが奥まで入っているか確認し、両方の配線をケースの縁に挟まないようにします。
 6. 裏ぶたを戻し、ネジを締めます。PWRボタンを押し、画面が点灯するか確認します。
 
-![ケースを開けてバッテリーをつないだ Waveshare 3.5インチのボード](images/battery.jpg)
+![ケースを開けてバッテリーをつないだ Waveshare ESP32-P4 3.5インチのボード](images/battery.jpg)
 
 <a id="troubleshooting"></a>
 
@@ -421,14 +458,14 @@ Keith のビルドは GitHub で作られていて、ダウンロードには無
 |---|---|
 | ブラウザのウィンドウに選べるボードがない | **Chrome** か **Brave**、**UART** ポート、データ通信ができるケーブルを使ってください。🐧 [Kern](#linux-kern) か [KISS Signer](#linux-kiss) のページにある Linux の手順を行ってください。 |
 | `port is busy` または `could not open port` | Web 書き込みツールのタブと、ボードを使っているほかのターミナルを閉じてから、もう一度試してください。 |
-| 🍎 `no matches found: /dev/cu.usbmodem*` または 🐧 `No such file or directory` | パソコンがボードを認識していません：**UART** ポートと、データ通信ができるとわかっているケーブルを使ってください。 |
+| 新しいポートがない、または複数ある | 作業を止め、他のボードを外します。UART のデータケーブルを確認し、[SeedSigner 2](#ss-chip) をやり直します。 |
 | 🪟 ブラウザのウィンドウにボードがない、または esptool がボードを見つけられない | **デバイス マネージャー**を開き、**ポート (COM と LPT)** を見てください。ボードをつないでも新しいポートが出ない場合は、WCH の CH343 ドライバー（wch-ic.com の `CH343SER` パッケージ）をインストールしてください。 |
 | 🐧 `Permission denied`、またはブラウザがボードを開けない | ログアウトしてもう一度ログインするところまで含めて、Linux の手順を行ってください。 |
 | `Failed to connect` | ボードを使っているものを閉じ、ボードを抜いて差し直してから、もう一度試してください。 |
 | 🍎 `brew: command not found` | Homebrew のインストールが終わったときに表示された **Next steps** のコマンドを実行してください。 |
 | 🐧 `esptool: command not found` | ログアウトしてもう一度ログインし、新しいターミナルを開いてください。 |
-| `requires chip revision in range` | ビルドがチップに合っていません：[SeedSigner 2](#ss-chip) をやり直して、もう一方のビルドをダウンロードしてください。 |
-| `cd: no such file or directory: …` or `cd: …: No such file or directory` | ビルドがダウンロードフォルダにないか、もう一方のチップ用のビルドです：[SeedSigner 3](#ss-download) をやり直してください。 |
+| `requires chip revision in range` | 作業を止め、[SeedSigner 2](#ss-chip) でポートとリビジョンを確認し、[対応するビルド](#ss-download)と照合します。強制書き込みはしないでください。 |
+| `flash_args` がない | 展開先と[ダウンロード](#ss-download)を確認します。古いフォルダーからは書き込まないでください。 |
 | 書き込み後、画面に何も表示されない | 抜いて3秒待ってから差し直してください。ビルドがチップに合っているか確認してください。 |
 | `esptool` がチップに書き込めない | 5.3 以上が必要です：🍎 `brew upgrade esptool`、🐧 `pipx upgrade esptool`、🪟 `py -m pip install --upgrade esptool`。 |
 

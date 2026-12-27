@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.000
+Connect 5 V at PWR IN and let the Pi boot. Read any startup notices.
+
+00:00:09.000 --> 00:00:19.000
+In Settings, open Advanced and check that smartcard support is enabled.
+
+00:00:19.000 --> 00:00:28.000
+Return to the main menu. Open Tools, then Smartcard Tools.
+
+00:00:28.000 --> 00:00:38.000
+Confirm the DIY Tools entry appears. Go back without selecting Install Applet.

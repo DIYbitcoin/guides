@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.000
+Pulsa «Device: select a new one». Elige la opción Yahboom K210.
+
+00:00:09.000 --> 00:00:19.000
+Conecta la placa por micro-USB. Mantenla encendida y permite el acceso al puerto serie si se solicita.
+
+00:00:19.000 --> 00:00:29.000
+Vuelve a revisar Device. Pulsa Flash firmware. Evita Wipe device.
+
+00:00:29.000 --> 00:00:40.000
+Espera a ver DONE antes de desconectar. El instalador verifica el firmware incluido antes de escribir.

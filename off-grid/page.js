@@ -102,12 +102,12 @@ main.og{max-width:1120px}
   <a class="og-pill" href="${REL}"><i aria-hidden="true"></i><span data-ver>${X.pill}</span></a>
   <h1>${X.h1a}<br><span class="acc">${X.h1b}</span></h1>
   <p class="og-lead">${X.lead}</p>
+  <div class="og-warn" role="note"><span aria-hidden="true">⚠</span><span><b>${X.warnB}</b> ${X.warn}</span></div>
   <div class="og-btns">
     <a class="og-btn main" href="${REL}">${ico('download')}<span>${X.dl}</span></a>
     <a class="og-btn ghost" href="${REPO}">${ico('gh')}<span>${X.src}</span></a>
   </div>
   <p class="og-note">${X.note}</p>
-  <div class="og-warn" role="note"><span aria-hidden="true">⚠</span><span><b>${X.warnB}</b> ${X.warn}</span></div>
 </div>
 <div class="scene hero" role="img" aria-label="${X.scene}"></div>
 <ol class="og-steps" id="how">${X.steps.map(([h, p], k) => `<li data-step="${k + 1}" tabindex="0"><p class="n">${ico(STEP_ICONS[k])}0${k + 1}</p><h3>${h}</h3><p>${p}</p></li>`).join('')}</ol>

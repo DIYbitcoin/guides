@@ -8,18 +8,17 @@
 
 每一个开源 DIY 签名器，以及它的制作方法。
 
-- **Jade DIY** · ESP32 和 ESP32-S3 开发板 · [选一块开发板并制作](https://github.com/Blockstream/Jade/tree/master/diy) · [接线示例](https://github.com/Blockstream/Jade/blob/master/diy/esp32-wrover-cam/README.md)
+- **Jade DIY** · [Waveshare ESP32-S3 2″](https://diybitcoin.github.io/guides/?page=signers#build-jade-1) · [Waveshare ESP32-S3 3.5″](https://diybitcoin.github.io/guides/?page=signers#build-jade-35-1) · [其他开发板](https://diybitcoin.github.io/guides/?page=signers#t2)
 - **Specter-DIY** · Discovery 开发板，已停售 · [ESP32-P4 移植版](https://github.com/sandman21vs/specter-diy/tree/esp32-p4-port) *移植版为非官方版本，仅限测试资金。*
 - **SeedSigner** · Raspberry Pi Zero · [零件清单和安装](https://github.com/SeedSigner/seedsigner#shopping-list) · [ESP32-P4 移植版](https://github.com/kdmukai/seedsigner-micropython-builder) *移植版仅限测试资金。*
 - **Krux** · K210 开发板 · [用 Krux-Installer 安装](https://selfcustody.github.io/krux/getting-started/installing/from-gui/) · [ESP32-P4 移植版](https://github.com/kkdao/krux/tree/p4/port) *移植版为非官方版本，仅限测试资金。*
 - **ShieldSigner** · Raspberry Pi 或 Luckfox Pico · [组装方案](https://github.com/3rdIteration/seedsigner/blob/dev/docs/hardware.md) · [购物清单](https://github.com/3rdIteration/seedsigner/blob/dev/docs/shopping_list.md)
 - **Satochip-DIY** · Javacard · [图文指南](../javacards/) · [安装 applet](https://github.com/3rdIteration/Satochip-DIY#flashing-applets-to-javacards)
-- **Kern** · ESP32-P4 触摸屏开发板 · [刷写 Waveshare 3.5 英寸](#workshop) *研究项目。仅限测试资金。*
-- **KISS Signer** · ESP32-P4 触摸屏开发板 · [刷写 Waveshare 3.5 英寸](#workshop) *测试版。仅限测试资金。*
+- **Kern** · ESP32-P4 触摸屏开发板 · [刷写 Waveshare ESP32-P4 3.5 英寸](#workshop) *研究项目。仅限测试资金。*
+- **KISS Signer** · ESP32-P4 触摸屏开发板 · [刷写 Waveshare ESP32-P4 3.5 英寸](#workshop) *测试版。仅限测试资金。*
 - **PicoSigner** · Waveshare RP2350 2 英寸触摸屏开发板 · [从源码构建](https://github.com/musdom/picosigner) *开发中。仅限测试资金。*
-- **Goldfish** · Waveshare RP2350 2 英寸触摸屏开发板 · [准备零件](https://goldfish.getalby.com/parts/) · [在浏览器里刷写](https://goldfish.getalby.com/flasher/) *新项目。未经审计。*
 
-### 刷写 Waveshare 3.5 英寸开发板
+### 刷写 Waveshare ESP32-P4 3.5 英寸开发板
 
 把 Kern、KISS Signer 或 SeedSigner 刷到工作坊的开发板上。
 
@@ -42,7 +41,7 @@
 
 ## 🎮 买之前先试试
 
-在买开发板之前，先试玩每个签名器的画面。KISS Signer 和 Goldfish 能在浏览器里运行。
+在买开发板之前，先试玩每个签名器的画面。KISS Signer 能在浏览器里运行。
 其他模拟器要安装到你的电脑上，有些还需要构建工具。
 
 **[打开实时列表](https://diybitcoin.github.io/guides/?lang=zh&page=signers#t4)**，查看模拟器。
@@ -55,7 +54,7 @@
 
 <a id="workshop"></a>
 
-## 🛠️ 工作坊：Waveshare 3.5 英寸开发板
+## 🛠️ 工作坊：Waveshare ESP32-P4 3.5 英寸开发板
 
 签名器是一种不联网的小设备，用来保存你的比特币密钥并签署交易，这样你的密钥永远不会接触电脑或手机。本指南会把一个开源签名器安装（也就是“刷写”）到
 [Waveshare ESP32-P4-WIFI6-Touch-LCD-3.5](https://www.waveshare.com/esp32-p4-wifi6-touch-lcd-3.5.htm)
@@ -70,7 +69,7 @@ Sparrow 这类钱包应用配对，签署交易也是用同样的方式。
 
 ### 🧰 你需要准备
 
-- 📟 Waveshare 3.5 英寸开发板
+- 📟 Waveshare ESP32-P4 3.5 英寸开发板
 - 🔌 一根能传数据的 USB-C 线。只能充电的线可以给开发板供电，但电脑完全识别不到它。
 - 💻 一台电脑：SeedSigner 需要 Mac、Linux 或 Windows；Kern 和 KISS Signer 只要电脑上有 **Chrome** 或 **Brave** 就行
 
@@ -274,7 +273,25 @@ esptool version
 py -m esptool version
 ```
 
-必须显示 **5.3 或更新**。旧版本刷不了新的芯片：🍎 `brew upgrade esptool`，🐧 `pipx upgrade esptool`，🪟 `py -m pip install --upgrade esptool`。
+必须显示 **5.3 或更新**。旧版本刷不了新的芯片：
+
+🍎 Mac：
+
+```bash
+brew upgrade esptool
+```
+
+🐧 Linux：
+
+```bash
+pipx upgrade esptool
+```
+
+🪟 Windows：
+
+```powershell
+py -m pip install --upgrade esptool
+```
 
 下一步：[SeedSigner 2：插上开发板并查看芯片](#ss-chip)。
 
@@ -284,26 +301,44 @@ py -m esptool version
 
 这块开发板的芯片有两个版本：旧板子是 **v1.x**，新板子是 **v3.x**，每个版本需要各自的 SeedSigner 版本。这一页告诉你自己的是哪一种。
 
-1. 把 USB-C 线插到开发板上标有 **UART** 的接口，另一头插到电脑上。
-
-2. 运行适合你电脑的那一行：
+1. 先拔下开发板，运行下方适用于你系统的命令。用 USB-C 数据线连接这块板的 **UART** 接口，不要连接其他开发板，再运行一次相同的命令。
 
    🍎 Mac：
 
    ```bash
-   esptool -p $(ls /dev/cu.usbmodem* | head -n 1) chip-id
+   find /dev -name 'cu.*' -print
    ```
 
    🐧 Linux：
 
    ```bash
-   esptool -p $(ls /dev/ttyACM* | head -n 1) chip-id
+   find /dev -name 'ttyACM[0-9]*' -o -name 'ttyUSB[0-9]*'
    ```
 
    🪟 Windows：
 
    ```powershell
-   py -m esptool chip-id
+   [System.IO.Ports.SerialPort]::GetPortNames()
+   ```
+
+2. 记下**唯一新增的串口**。如果没有新增串口或无法确定，请停止。把下方命令中的 `PORT` 换成该串口的完整名称后再运行。
+
+   🍎 Mac：
+
+   ```bash
+   esptool -p PORT chip-id
+   ```
+
+   🐧 Linux：
+
+   ```bash
+   esptool -p PORT chip-id
+   ```
+
+   🪟 Windows：
+
+   ```powershell
+   py -m esptool -p PORT chip-id
    ```
 
 3. 找到写着 `ESP32-P4 (revision ...)` 的那一行：
@@ -355,42 +390,44 @@ Keith 的版本是在 GitHub 上构建的，下载需要一个免费的 GitHub �
 
 ## 💻 SeedSigner 4：解压并刷写
 
-1. 开发板保持插在 **UART** 接口上。只运行适合你电脑和芯片的**那一行**。它会进入下载文件夹，解压版本（如果浏览器已经解压好，就直接用那个文件夹），然后刷写。
+1. 保持 **UART** 连接。把匹配的 ZIP 解压到新的空文件夹中。在包含 `flash_args` 的文件夹内打开终端。对照 [SeedSigner 3](#ss-download) 核对文件名。
+
+   只运行适合你的系统和芯片的命令。把 `PORT` 替换为在 [SeedSigner 2](#ss-chip) 中确认的串口名。如果重新连接过开发板，请先重新确认串口。
 
    🍎 Mac, v1.x 芯片：
 
    ```bash
-   cd ~/Downloads && { [ -f seedsigner-waveshare-p4-35-pre-rev3-touchfix.zip ] && unzip -oq seedsigner-waveshare-p4-35-pre-rev3-touchfix.zip; cd seedsigner-waveshare-p4-35-pre-rev3-touchfix; } && esptool --chip esp32p4 -p $(ls /dev/cu.usbmodem* | head -n 1) write-flash @flash_args
+   esptool --chip esp32p4 -p PORT write-flash @flash_args
    ```
 
    🍎 Mac, v3.x 芯片：
 
    ```bash
-   cd ~/Downloads && { [ -f flashable-dist-waveshare-esp32-p4-35.zip ] && unzip -oq flashable-dist-waveshare-esp32-p4-35.zip -d flashable-dist-waveshare-esp32-p4-35; cd flashable-dist-waveshare-esp32-p4-35; } && esptool --chip esp32p4 -p $(ls /dev/cu.usbmodem* | head -n 1) write-flash @flash_args
+   esptool --chip esp32p4 -p PORT write-flash @flash_args
    ```
 
    🐧 Linux, v1.x 芯片：
 
    ```bash
-   cd ~/Downloads && { [ -f seedsigner-waveshare-p4-35-pre-rev3-touchfix.zip ] && unzip -oq seedsigner-waveshare-p4-35-pre-rev3-touchfix.zip; cd seedsigner-waveshare-p4-35-pre-rev3-touchfix; } && esptool --chip esp32p4 -p $(ls /dev/ttyACM* | head -n 1) write-flash @flash_args
+   esptool --chip esp32p4 -p PORT write-flash @flash_args
    ```
 
    🐧 Linux, v3.x 芯片：
 
    ```bash
-   cd ~/Downloads && { [ -f flashable-dist-waveshare-esp32-p4-35.zip ] && unzip -oq flashable-dist-waveshare-esp32-p4-35.zip -d flashable-dist-waveshare-esp32-p4-35; cd flashable-dist-waveshare-esp32-p4-35; } && esptool --chip esp32p4 -p $(ls /dev/ttyACM* | head -n 1) write-flash @flash_args
+   esptool --chip esp32p4 -p PORT write-flash @flash_args
    ```
 
    🪟 Windows, v1.x 芯片：
 
    ```powershell
-   cd ~\Downloads; Expand-Archive -Force seedsigner-waveshare-p4-35-pre-rev3-touchfix.zip .; cd seedsigner-waveshare-p4-35-pre-rev3-touchfix; py -m esptool --chip esp32p4 write-flash "@flash_args"
+   py -m esptool --chip esp32p4 -p PORT write-flash "@flash_args"
    ```
 
    🪟 Windows, v3.x 芯片：
 
    ```powershell
-   cd ~\Downloads; Expand-Archive -Force flashable-dist-waveshare-esp32-p4-35.zip; cd flashable-dist-waveshare-esp32-p4-35; py -m esptool --chip esp32p4 write-flash "@flash_args"
+   py -m esptool --chip esp32p4 -p PORT write-flash "@flash_args"
    ```
 
    大约需要 4 分钟，所以不要拔开发板。开头出现几条 `Deprecated` 警告没关系。
@@ -405,7 +442,7 @@ Keith 的版本是在 GitHub 上构建的，下载需要一个免费的 GitHub �
 
 ## 🔋 安装电池
 
-带外壳的 Waveshare 3.5 英寸型号需要配套的 3.7 V 电池和一把小螺丝刀。照片右下角是电池插座。
+带外壳的 Waveshare ESP32-P4 3.5 英寸型号需要配套的 3.7 V 电池和一把小螺丝刀。照片右下角是电池插座。
 
 1. 关闭开发板电源，拔掉 USB 线。取下背面的四个螺丝盖。
 2. 拧下四颗螺丝，轻轻抬起后盖。扬声器的连线还接着，别拉扯。
@@ -414,7 +451,7 @@ Keith 的版本是在 GitHub 上构建的，下载需要一个免费的 GitHub �
 5. 确认插头已完全插入。把两组线整理好，避免被外壳边缘夹住。
 6. 装回后盖并拧紧螺丝。按下 PWR 键，确认屏幕亮起。
 
-![打开外壳、插好电池的 Waveshare 3.5 英寸开发板](images/battery.jpg)
+![打开外壳、插好电池的 Waveshare ESP32-P4 3.5 英寸开发板](images/battery.jpg)
 
 <a id="troubleshooting"></a>
 
@@ -424,14 +461,14 @@ Keith 的版本是在 GitHub 上构建的，下载需要一个免费的 GitHub �
 |---|---|
 | 浏览器窗口里没有可以选的开发板 | 用 **Chrome** 或 **Brave**、**UART** 接口和能传数据的线。🐧 做 [Kern](#linux-kern) 或 [KISS Signer](#linux-kiss) 页面上的 Linux 步骤。 |
 | `port is busy` 或 `could not open port` | 关掉网页刷写工具的标签页，以及其他正在用开发板的终端，然后再试。 |
-| 🍎 `no matches found: /dev/cu.usbmodem*` 或 🐧 `No such file or directory` | 电脑没识别到开发板：用 **UART** 接口和确定能传数据的线。 |
+| 没有新增串口或出现多个新串口 | 请停止操作。断开其他开发板，检查 UART 数据线，重做 [SeedSigner 2](#ss-chip)。 |
 | 🪟 浏览器窗口里没有开发板，或 esptool 找不到开发板 | 打开**设备管理器**，看**端口 (COM 和 LPT)**。如果插上开发板后没有出现新端口，就安装 WCH 的 CH343 驱动，也就是 wch-ic.com 上的 `CH343SER` 安装包。 |
 | 🐧 `Permission denied`，或者浏览器打不开开发板 | 做 Linux 步骤，包括注销再重新登录。 |
 | `Failed to connect` | 关掉所有正在用开发板的程序，拔下开发板再插回去，然后再试。 |
 | 🍎 `brew: command not found` | 运行 Homebrew 装完时显示的 **Next steps** 命令。 |
 | 🐧 `esptool: command not found` | 注销再重新登录，然后打开一个新终端。 |
-| `requires chip revision in range` | 版本和芯片不匹配：重做 [SeedSigner 2](#ss-chip)，下载另一个版本。 |
-| `cd: no such file or directory: …` or `cd: …: No such file or directory` | 下载文件夹里没有这个版本，或者它是另一种芯片的版本：重做 [SeedSigner 3](#ss-download)。 |
+| `requires chip revision in range` | 请停止操作。在 [SeedSigner 2](#ss-chip) 中核对串口和芯片版本，再[核对固件](#ss-download)。不要强制刷写。 |
+| 找不到 `flash_args` 文件 | 检查解压文件夹和[下载的文件](#ss-download)，不要从旧文件夹刷写。 |
 | 刷写后屏幕上什么都没有 | 拔下来，等 3 秒，再插回去。检查版本和芯片是否匹配。 |
 | `esptool` 刷不了芯片 | 必须是 5.3 或更新：🍎 `brew upgrade esptool`，🐧 `pipx upgrade esptool`，🪟 `py -m pip install --upgrade esptool`。 |
 

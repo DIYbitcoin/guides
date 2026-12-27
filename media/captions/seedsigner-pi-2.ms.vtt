@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:11.000
+Muat turun keluaran pi0.img, senarai SHA-256 dan fail .sig yang sepadan. Jangan buka imej dahulu.
+
+00:00:11.000 --> 00:00:22.000
+Ikuti semakan GPG projek. Sahkan cap jari kunci tandatangan dan padankan nilai cincang imej.
+
+00:00:22.000 --> 00:00:33.000
+Dalam Etcher, pilih Flash from file dan buka imej yang disahkan. Pilih microSD ganti mengikut kapasiti.
+
+00:00:33.000 --> 00:00:43.000
+Semak sasaran sekali lagi. Pilih Flash, tunggu sehingga pengesahan lulus dan keluarkan kad dengan selamat.

@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:11.000
+Sürümden pi0.img dosyasını, SHA-256 listesini ve ilgili .sig dosyasını indir. Kalıbı açma.
+
+00:00:11.000 --> 00:00:22.000
+Projenin GPG doğrulama adımlarını izle. İmza anahtarının parmak izini ve kalıbın özetini doğrula.
+
+00:00:22.000 --> 00:00:33.000
+Etcher’da Flash from file ile doğrulanmış kalıbı aç. Yedek microSD kartı kapasitesine göre seç.
+
+00:00:33.000 --> 00:00:43.000
+Hedefi yeniden kontrol et. Flash’a bas. Doğrulama başarılı olunca kartı güvenle çıkar.

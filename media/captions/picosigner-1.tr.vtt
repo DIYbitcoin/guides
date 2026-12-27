@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000
+Kılıfsız 2″ kartın gücünü kes. OV5640 bağlı değilse J1 mandalını yukarı kaldır.
+
+00:00:10.000 --> 00:00:21.000
+Şeridi mandalın karşısından lens yukarı, kontaklar aşağı bakacak şekilde tak. Kapat, lens filmini çıkar.
+
+00:00:21.000 --> 00:00:31.000
+Rust’ı kur. Terminalde rustup target add thumbv8m.main-none-eabihf komutunu çalıştır.
+
+00:00:31.000 --> 00:00:40.000
+picotool’u kur ve picotool version ile kontrol et. cargo install just komutunu çalıştır.

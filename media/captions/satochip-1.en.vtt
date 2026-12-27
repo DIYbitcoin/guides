@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000
+Install Java and set up the gp command for your system using the JavaCards guide.
+
+00:00:10.000 --> 00:00:20.000
+Plug in one USB contact reader and insert the blank J3H145 chip first.
+
+00:00:20.000 --> 00:00:30.000
+Run gp --list once. Stop on any authentication error. Do not retry unknown keys.
+
+00:00:30.000 --> 00:00:40.000
+Check for ISD and factory entries. If an APP is already installed, set this card aside.

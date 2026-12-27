@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:11.000
+Muat turun initial_firmware_&lt;version>.bin dan sha256.signed.txt daripada keluaran Specter-DIY yang sama.
+
+00:00:11.000 --> 00:00:22.000
+Sahkan tandatangan GPG menggunakan cap jari kunci tandatangan dalam nota keluaran itu.
+
+00:00:22.000 --> 00:00:32.000
+Padankan SHA-256 fail binari dengan entri bertandatangan. Berhenti jika mana-mana semakan gagal.
+
+00:00:32.000 --> 00:00:43.000
+Salin fail perisian tegar awal yang disahkan sahaja ke aras teratas DIS_F469NI. Tunggu papan ditetapkan semula.

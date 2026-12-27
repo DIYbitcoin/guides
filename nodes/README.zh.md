@@ -1,126 +1,89 @@
 # 🖥️ 运行你自己的比特币节点
 
-你自己的节点会亲自检查每一条比特币规则，这样你就不用信任任何其他人的服务器。这些指南帮你在家里搭建一个节点。
+用自己的节点核实收款、广播交易。你可以先了解原理，也可以直接动手搭建。
 
-有两份指南可以选：
+<div class="node-paths">
+  <a href="#understand-node"><strong>节点如何工作</strong> <span>验证、存储和首次同步</span></a>
+  <a href="#node-software"><strong>选择节点软件</strong> <span>比较四份官方安装指南</span></a>
+  <a href="#odroid"><strong>搭建 ODROID-M1 节点</strong> <span>Debian、Bitcoin Core、Tor 和 electrs</span></a>
+  <a href="#after-install"><strong>安装之后</strong> <span>检查同步状态并连接 Sparrow</span></a>
+</div>
 
-- 🛠️ [在 ODROID-M1 上搭建节点](#odroid)：在一块小小的 ARM 板上一步步装好 Debian 12、Bitcoin Core、Tor 和 electrs。内容来自 [Satoshi Spritz](https://satoshispritz.it/) 比特币聚会的节点讲座（见[致谢](#credits)）。
-- 🧱 [MiniBolt](#minibolt)：用一台装有 Intel 或 AMD 处理器的迷你主机搭建节点。
+<a id="understand-node"></a>
 
-先是两份指南都适用的概览：为什么要运行节点、节点软件和硬件。
-## 🤔 为什么要运行比特币节点？
+## 节点如何工作
 
-- 亲自验证整条比特币区块链
-- 不靠第三方查看钱包余额
-- 自己广播自己的交易
-- 最高的隐私，不用信任外部服务
+节点会按照比特币规则检查收到的区块和交易。把钱包连到自己的节点，就可以查询余额，无需把地址发给别人的服务器。
 
-## 📦 节点软件
+- **存档节点**保留所有区块。ODROID-M1 教程采用这种模式，因为 [electrs](https://github.com/romanz/electrs/blob/master/doc/config.md) 需要完整的历史数据。
+- **裁剪节点**也会验证区块链，再删除较早的区块以节省空间。恢复旧钱包时，可能需要重新下载这些区块。
 
-现成方案：
+### 首次同步
 
-| 软件 | 价格 | 特点 |
-|---|---|---|
-| Umbrel | 软件免费，硬件 100 到 300 € | 最容易上手，应用市场，Apple 风格 |
-| MyNode | 免费 / 79 € 高级版 / 成品 399 到 599 € | 节点 + Lightning + Electrum + 区块浏览器 |
-| Start9 | 即插即用 699 到 899 € / DIY 软件免费 | 开源，内置 Tor，无遥测 |
+你的节点会从其他节点下载区块并逐一验证。这个过程可能需要几天，请保持通电和联网。Electrum 服务器还需要时间建立索引。
 
-共同需求：
+[选择硬件](#node-hardware) · [深入了解全节点](https://bitcoin.org/en/full-node)
 
-- 区块链：约 670 GB 以上（2025 年），每隔几天增长约 1 GB
-- 至少 4 GB 内存，1 TB SSD（推荐 2 TB）
-- 首次同步：2 到 7 天
+<a id="node-software"></a>
 
-**现成方案：** 安装快，有图形界面，但 Docker、脚本和安全检查都被藏起来了，额外的软件也很难看清。
+## 选择节点软件
 
-**DIY（手动）：** 软件越少，攻击面越小；每个部分都由你完全掌控，还能学会怎么维护。
+展开项目查看官方说明。难度评级仅供参考。安装可能会清空目标盘，请在写入镜像前备份。
 
-## 🔧 选择硬件
+<div class="node-list">
+  <details>
+    <summary><strong>myNode</strong> <span>迷你主机 · Raspberry Pi 5</span> <small>入门</small></summary>
+    <p>想在同一个面板管理比特币和闪电网络，可以把 myNode OS 镜像写入 U 盘，再单独接一块固态硬盘存储数据。打开指南后选择 Build Your Own Device。</p>
+    <div class="node-guides">
+      <a href="https://docs.mynodebtc.com/intro/getting-started">搭建 myNode</a>
+    </div>
+  </details>
+  <details>
+    <summary><strong>RaspiBlitz</strong> <span>Raspberry Pi 4 / 5</span> <small>中级</small></summary>
+    <p>要把树莓派用作比特币和闪电网络专用节点，请装好固态硬盘。将 FATPACK 镜像写入 microSD 卡，即可使用网页界面进行设置。</p>
+    <div class="node-guides">
+      <a href="https://docs.raspiblitz.org/docs/setup/get-hardware">配件清单</a>
+      <a href="https://docs.raspiblitz.org/docs/setup/software-setup/download">写入镜像</a>
+    </div>
+  </details>
+  <details>
+    <summary><strong>Umbrel</strong> <span>迷你主机 · Raspberry Pi 4 / 5</span> <small>入门</small></summary>
+    <p>想搭建带应用商店的家庭服务器，先安装与你的硬件匹配的 umbrelOS，再安装并打开 Bitcoin Node 应用开始同步。</p>
+    <div class="node-guides">
+      <a href="https://umbrel.com/downloads">安装 umbrelOS</a>
+      <a href="https://umbrel.com/support/bitcoin/running-a-bitcoin-node">设置 Bitcoin Node</a>
+    </div>
+  </details>
+  <details>
+    <summary><strong>Start9</strong> <span>x86_64 · Raspberry Pi 4</span> <small>中级</small></summary>
+    <p>要管理服务与备份，可以用 U 盘在电脑上安装 StartOS，或使用树莓派专用镜像。完成初始设置后，从 Marketplace 安装 Bitcoin。</p>
+    <div class="node-guides">
+      <a href="https://docs.start9.com/start-os/installing-startos.html">安装 StartOS</a>
+      <a href="https://docs.start9.com/start-os/initial-setup.html">初始设置</a>
+      <a href="https://docs.start9.com/bitcoin-guides/">比特币服务</a>
+    </div>
+  </details>
+</div>
 
-最低要求：
+<small class="node-check">官方指南核查日期 · <time datetime="2026-12-23">2026-12-23</time></small>
 
-- 至少 2 GB 内存（推荐 4 GB）
-- 至少 1 TB 硬盘（推荐 2 TB）
-- 多核 CPU（任何较新的 CPU 都行）
+<a id="node-hardware"></a>
 
-选择：
+## 选择硬件
 
-- **旧电脑：** 零成本；如果是笔记本，把电池拆掉
-- **Raspberry Pi：** 贵，而且 USB 硬盘不太稳定
-- **ODROID-M1：** ARM，内置 SSD 插槽
-- **瘦客户机（30 到 100 €）：** Fujitsu Futro S920、HP t620
+可以从带内置固态硬盘的迷你主机开始。如果已有树莓派，请对照项目的配件清单核实具体型号、电源和存储方案。
 
-自定义配置可以选择 Debian 13。[MiniBolt](#minibolt) 使用 Ubuntu Server 22.04.5 LTS，[ODROID-M1](#odroid) 使用 Debian 12。
+要保存全部区块和索引，2 TB 固态硬盘能为数据增长留出空间。还要为应用预留容量。请查看项目的内存要求，尽量使用有线网络。
 
-更新所有软件包，安装 `tor` 和 `ssh` 以便远程维护，并推荐配一台 UPS（不间断电源）。
-
-<a id="minibolt"></a>
-
-## 🧱 MiniBolt · 安装 Ubuntu Server
-
-使用 [MiniBolt](https://minibolt.minibolt.info/) 时，可以直接用配备 64 位 Intel 或 AMD 处理器的迷你主机成品，无需自己组装。前一节介绍了 Debian，这里使用 MiniBolt 测试过的 **Ubuntu Server 22.04.5 LTS（amd64）**。
-
-[准备好](https://github.com/minibolt-guide/minibolt/blob/main/index-1/preparations.md#hardware-requirements)一块专供节点使用的空白内置固态硬盘（建议至少 2 TB）、有线网络、键盘、显示器，以及一个可以清空的 4 GB 或更大容量的 U 盘。只运行比特币节点至少需要 2 GB 内存，同时运行闪电网络建议至少 4 GB。用平时的电脑制作安装盘，稍后再用它远程连接迷你主机。
-
-### 1. 制作安装 U 盘
-
-1. 用平时的电脑从 [Ubuntu 发布页面](https://releases.ubuntu.com/22.04.5/)下载 `ubuntu-22.04.5-live-server-amd64.iso`。按照 [Ubuntu 官方说明](https://ubuntu.com/tutorials/how-to-verify-ubuntu)验证签名并核对 ISO 校验和。验证失败就停下。
-2. 插入 U 盘，打开 [balenaEtcher](https://etcher.balena.io/)，点击 **Flash from file**，选中刚才下载的 ISO 文件。
-3. 点击 **Select target**，核对 U 盘的名称和容量。**所选设备上的数据会全部清除。** 确认无误后点击 **Flash!**，等待写入和验证完成，再安全弹出 U 盘。
-
-### 2. 从 U 盘启动一次
-
-1. 将 U 盘、键盘、显示器和网线接到迷你主机上。开机后立即按启动菜单键。不同机型的按键不同，常见的有 **F12** 和 **Esc**。
-2. 在一次性启动菜单中选择 U 盘，再选择 **Try or Install Ubuntu Server**，按 **Enter**。
-
-### 3. 安装 Ubuntu Server
-
-示例截图来自 MiniBolt 的虚拟机。实际的菜单和磁盘名称可能不同。
-
-1. 选择语言、键盘布局和 **Ubuntu Server**。用方向键移动，按空格键勾选或取消勾选，按 **Enter** 确认。
-2. 有线网络保留自动配置（DHCP），记下显示的局域网 IP 地址。通常可以留空代理设置，使用默认镜像站。
-
-   <img loading="lazy" src="../media/extra/network.webp" width="664" height="214" alt="Ubuntu 有线网络设置中，DHCP 分配的示例地址为 192.168.1.105/24。">
-
-3. **固态硬盘上的所有数据都会被清除。** 先备份重要数据，再核对硬盘型号和容量。如果有多块内置硬盘，或无法确认目标硬盘，请先停下。
-4. 只有在主机内仅装了一块专用空白硬盘时，才选择 **Use an entire disk**，并取消勾选 **Set up this disk as an LVM group**。核对更改后，依次选择 **Done** 和 **Continue**。
-
-   图中的 VBOX_HARDDISK 和 10 GB 容量仅为虚拟机示例。请核对自己固态硬盘的名称和容量。
-
-   <img loading="lazy" src="../media/extra/storage.webp" width="664" height="330" alt="已选择使用整块虚拟磁盘，LVM 选项未勾选。">
-
-5. 如果出现 Ubuntu Pro 选项，请跳过。姓名和用户名都填 `temp`，服务器名称填 `minibolt`。设置一个从未在其他地方用过的强密码，勾选 **Install OpenSSH server**。跳过附加软件。
-
-   <img loading="lazy" src="../media/extra/openssh.webp" width="664" height="264" alt="SSH Setup 页面已勾选 Install OpenSSH server。">
-
-6. 安装结束后选择 **Reboot Now**。看到提示时拔出 U 盘，再按 **Enter**。
-
-### 4. 从同一局域网首次通过 SSH 连接
-
-1. 在迷你主机上用 `temp` 登录，运行 `hostname -I`，确认当前的局域网 IP 地址。先别拔掉显示器。
-2. 在同一局域网内平时使用的电脑上打开终端。把下面示例中的 `192.168.1.105` 换成迷你主机的实际 IP 地址。
-
-   ```bash
-   ssh temp@192.168.1.105
-   ```
-
-3. 如果 SSH 显示的主机密钥类型是 **ED25519**，请直接在迷你主机上运行以下命令，逐一核对两个屏幕上以 `SHA256:` 开头的密钥指纹。
-
-   ```bash
-   ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
-   ```
-
-4. 只有指纹完全一致时才输入 `yes`，然后输入 `temp` 的密码。如果指纹不同或无法确认密钥类型，请取消连接。
-
-### 5. 运行比特币节点
-
-目前运行的只有 Ubuntu Server。接下来请依次完成 MiniBolt 的[系统配置](https://github.com/minibolt-guide/minibolt/blob/main/index-1/configuration.md)、[安全设置](https://github.com/minibolt-guide/minibolt/blob/main/index-1/security.md)和 [Bitcoin Core 安装与同步](https://github.com/minibolt-guide/minibolt/blob/main/bitcoin/bitcoin/bitcoin-core.md)。
+[选择节点软件](#node-software) · [搭建 ODROID-M1 节点](#odroid)
 
 <a id="odroid"></a>
 
 # 🛠️ 在 ODROID-M1 上搭建节点
 
 ## 🧰 需要准备
+
+> 教程中的版本号仅为示例。安装前请查看 [Bitcoin Core](https://bitcoincore.org/en/download/) 和 [electrs](https://github.com/romanz/electrs/releases) 的当前版本，并相应更改命令中的文件名。
 
 - ODROID-M1
 - NVMe SSD（最好 2 TB）
@@ -725,7 +688,23 @@ electrs 是用 Rust 编程语言写的 Electrum 服务器，所以设备上需�
 
 # 📚 更多
 
-## ➕ 下一步
+<a id="after-install"></a>
+
+## 安装之后
+
+### 检查同步状态
+
+在 Bitcoin Core 中运行 `bitcoin-cli getblockchaininfo`。查看 `initialblockdownload` 是否为 `false`，以及 `blocks` 是否已追上 `headers`。如果使用集成系统，可直接查看面板。还要等 Electrum 索引更新完毕。
+
+### 通过 Tor 连接 Sparrow
+
+本教程的 ODROID-M1 需要保持 electrs 运行。在 Sparrow 中打开 **Settings → Server → Private Electrum**，填入第 17 步获得的 electrs `.onion` 地址和端口 `50001`。仅对此处的 Tor 服务关闭 SSL，点击 **Test Connection**。其他系统请按节点提供的端口和 SSL 设置连接。
+
+### 维护与故障排查
+
+同步停滞时，检查磁盘余量、对等节点连接和系统时钟。Sparrow 无法连接时，检查 Tor、onion 地址和 electrs 日志。不要把 RPC 端口暴露到公网。更新前检查备份并阅读发行说明。重启后，再次检查同步状态并测试连接。
+
+### 其他服务
 
 - **Core Lightning (CLN)：** 用于支付的闪电网络，在另外的课程里设置。
 - **Mempool.space：** 自己托管的区块浏览器，使用 MariaDB、Node.js、后端和前端，用 `pm2` 管理进程。

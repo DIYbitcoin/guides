@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000
+Unplug power and match STM32F469I-DISCO on the board. Locate the power jumper.
+
+00:00:10.000 --> 00:00:20.000
+Optional scanner, power off. Connect VCC→5V, GND→GND, TX→D0 and RX→D1. Recheck polarity.
+
+00:00:20.000 --> 00:00:30.000
+Set the power jumper to STLK. Connect the top Mini-USB port directly to the computer.
+
+00:00:30.000 --> 00:00:40.000
+Check that the removable drive DIS_F469NI appears. Leave its files in place.

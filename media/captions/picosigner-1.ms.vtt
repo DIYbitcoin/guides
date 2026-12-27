@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000
+Cabut kuasa papan 2″ dan biarkan di luar sarung. Jika OV5640 belum dipasang, angkat pengunci J1.
+
+00:00:10.000 --> 00:00:21.000
+Masukkan reben dari sisi bertentangan, kanta ke atas, pin ke bawah. Kunci dan tanggalkan filem kanta.
+
+00:00:21.000 --> 00:00:31.000
+Pasang Rust. Jalankan rustup target add thumbv8m.main-none-eabihf dalam terminal.
+
+00:00:31.000 --> 00:00:40.000
+Pasang picotool dan semak dengan picotool version. Jalankan cargo install just.

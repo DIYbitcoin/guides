@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000
+Conferma il modello da 3,5″ e collega il cavo dati a UART. Scollega tutte le altre schede.
+
+00:00:10.000 --> 00:00:20.000
+Trova la nuova porta seriale. Sostituisci PORT in uvx esptool -p PORT chip-id ed esegui il comando.
+
+00:00:20.000 --> 00:00:29.000
+Continua solo con un chip ESP32-P4 v1.x. Avvia Docker.
+
+00:00:29.000 --> 00:00:39.000
+Segui la sezione Build per clonare il ramo p4/port di kkdao/krux con tutti i sottomoduli.

@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.000
+Buka pemasang KISS Signer dalam Chrome. Pilih Waveshare 3.5in.
+
+00:00:09.000 --> 00:00:19.000
+Baca amaran pemadaman. Tandakan kotak hanya jika tiada data pada papan yang perlu disimpan.
+
+00:00:19.000 --> 00:00:29.000
+Pilih Connect and install, pilih port bersiri papan dan tekan Connect.
+
+00:00:29.000 --> 00:00:40.000
+Sahkan Install KISS Signer (Waveshare 3.5in). Tandakan Erase device, kemudian pilih Next dan Install.

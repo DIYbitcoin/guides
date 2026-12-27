@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000
+Connect’e bas ve kartın seri bağlantı noktasını seç. Algılanan revizyonu oku.
+
+00:00:10.000 --> 00:00:20.000
+Eşleşen v0.x / v1.x veya v3.x sürümünü doğrula. Otomatik algılama başarısızsa dur.
+
+00:00:20.000 --> 00:00:31.000
+Deneysel sürüm uyarısını oku. Yalnızca boş deneme kartı kullanıyorsan onayla ve Flash’a bas.
+
+00:00:31.000 --> 00:00:41.000
+Günlükte Device reset. Flash successful! yazana kadar USB’yi çıkarma.

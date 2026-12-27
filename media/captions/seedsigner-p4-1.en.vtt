@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:11.000
+Unplug all boards. Run python -m serial.tools.list_ports -v (use py instead of python on Windows).
+
+00:00:11.000 --> 00:00:22.000
+Connect at UART and repeat. Use the new port for PORT below. If SeedSigner runs, skip to its menu check.
+
+00:00:22.000 --> 00:00:32.000
+Run esptool -p PORT chip-id. On Windows use py -m esptool for both esptool commands.
+
+00:00:32.000 --> 00:00:42.000
+Find ESP32-P4 in the output. Note v1.x or v3.x. Stop for any other or unknown revision.

@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.000
+PWR IN’e 5 V bağla ve Pi’nin açılmasını bekle. Başlangıç uyarılarını oku.
+
+00:00:09.000 --> 00:00:19.000
+Settings içinde Advanced’i aç. Akıllı kart desteğinin açık olduğunu doğrula.
+
+00:00:19.000 --> 00:00:28.000
+Ana menüye dön. Tools’u, sonra Smartcard Tools’u aç.
+
+00:00:28.000 --> 00:00:38.000
+DIY Tools seçeneğini gör. Install Applet’i seçmeden geri dön.

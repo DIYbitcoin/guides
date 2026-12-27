@@ -1,0 +1,629 @@
+{
+  "revision": "build-guides-1",
+  "clips": {
+    "seedsigner-pi-1": {
+      "times": [
+        0,
+        9,
+        19,
+        28,
+        38
+      ],
+      "bytes": 728495,
+      "images": [
+        "media/hardware/pi-camera-latch.webp",
+        "media/hardware/pi-camera-ribbon.webp",
+        "media/hardware/pi-camera-seated.webp",
+        "media/hardware/pi-lcd.webp"
+      ]
+    },
+    "seedsigner-pi-2": {
+      "times": [
+        0,
+        11,
+        22,
+        33,
+        43
+      ],
+      "bytes": 359085,
+      "images": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "seedsigner-pi-3": {
+      "times": [
+        0,
+        10,
+        20,
+        30,
+        41
+      ],
+      "bytes": 524975,
+      "images": [
+        "media/hardware/pi-parts.webp",
+        "media/hardware/pi-logo.webp",
+        "media/hardware/pi-home.webp",
+        "media/hardware/pi-home.webp"
+      ]
+    },
+    "kiss-fw-1": {
+      "times": [
+        0,
+        9,
+        19,
+        28,
+        37
+      ],
+      "bytes": 708738,
+      "images": [
+        "media/stills/usb-2.webp",
+        "media/hardware/kiss-fruit-island.webp",
+        "signers/images/battery.jpg",
+        "signers/images/battery.jpg"
+      ]
+    },
+    "kiss-fw-2": {
+      "times": [
+        0,
+        9,
+        19,
+        29,
+        40
+      ],
+      "bytes": 558084,
+      "images": [
+        "media/source/picked.png",
+        "media/source/warning.png",
+        "media/source/ready.png",
+        "signers/images/battery.jpg"
+      ]
+    },
+    "kiss-fw-3": {
+      "times": [
+        0,
+        10,
+        19,
+        29,
+        39
+      ],
+      "bytes": 716378,
+      "images": [
+        "signers/images/battery.jpg",
+        "media/stills/usb-2.webp",
+        "media/hardware/kiss-fruit-island.webp",
+        "media/hardware/kiss-fruit-island.webp"
+      ]
+    },
+    "kern-fw-1": {
+      "times": [
+        0,
+        10,
+        20,
+        30,
+        40
+      ],
+      "bytes": 586250,
+      "images": [
+        "signers/images/battery.jpg",
+        "media/stills/usb-2.webp",
+        "media/source/kernStart.png",
+        "media/source/kernPicked.png"
+      ]
+    },
+    "kern-fw-2": {
+      "times": [
+        0,
+        10,
+        20,
+        30,
+        39
+      ],
+      "bytes": 620491,
+      "images": [
+        "media/source/kernConnect.png",
+        "signers/images/battery.jpg",
+        "signers/images/battery.jpg",
+        "signers/images/battery.jpg"
+      ]
+    },
+    "kern-fw-3": {
+      "times": [
+        0,
+        9,
+        19,
+        28,
+        37
+      ],
+      "bytes": 390863,
+      "images": [
+        "media/stills/usb-2.webp",
+        "media/hardware/kern-login.webp",
+        "media/hardware/kern-login.webp",
+        "media/hardware/kern-login.webp"
+      ]
+    },
+    "seedsigner-p4-1": {
+      "times": [
+        0,
+        11,
+        22,
+        32,
+        42
+      ],
+      "bytes": 819972,
+      "images": [
+        "signers/images/battery.jpg",
+        "media/stills/usb-2.webp",
+        "signers/images/battery.jpg",
+        "signers/images/battery.jpg"
+      ]
+    },
+    "seedsigner-p4-2": {
+      "times": [
+        0,
+        10,
+        21,
+        31,
+        42
+      ],
+      "bytes": 634045,
+      "images": [
+        "media/stills/port-3.webp",
+        "media/source/workflow.png",
+        "signers/images/battery.jpg",
+        "signers/images/battery.jpg"
+      ]
+    },
+    "seedsigner-p4-3": {
+      "times": [
+        0,
+        10,
+        19,
+        29,
+        40
+      ],
+      "bytes": 829257,
+      "images": [
+        "signers/images/battery.jpg",
+        "signers/images/battery.jpg",
+        "signers/images/battery.jpg",
+        "signers/images/battery.jpg"
+      ]
+    },
+    "krux-p4-1": {
+      "times": [
+        0,
+        10,
+        20,
+        29,
+        39
+      ],
+      "bytes": 713277,
+      "images": [
+        "media/stills/usb-2.webp",
+        "signers/images/battery.jpg",
+        "signers/images/battery.jpg",
+        "signers/images/battery.jpg"
+      ]
+    },
+    "krux-p4-2": {
+      "times": [
+        0,
+        10,
+        20,
+        31,
+        41
+      ],
+      "bytes": 788463,
+      "images": [
+        "signers/images/battery.jpg",
+        "signers/images/battery.jpg",
+        "media/stills/usb-2.webp",
+        "signers/images/battery.jpg"
+      ]
+    },
+    "krux-p4-3": {
+      "times": [
+        0,
+        10,
+        18,
+        28,
+        38
+      ],
+      "bytes": 325064,
+      "images": [
+        "media/hardware/krux-p4-start.webp",
+        "media/hardware/krux-p4-start.webp",
+        "media/hardware/krux-p4-start.webp",
+        "media/hardware/krux-p4-start.webp"
+      ]
+    },
+    "jade-1": {
+      "times": [
+        0,
+        11,
+        21,
+        31,
+        42
+      ],
+      "bytes": 522337,
+      "images": [
+        "media/hardware/jade-2.webp",
+        "media/hardware/jade-2.webp",
+        "media/hardware/jade-2.webp",
+        "media/hardware/jade-2.webp"
+      ]
+    },
+    "jade-2": {
+      "times": [
+        0,
+        10,
+        20,
+        30,
+        41
+      ],
+      "bytes": 530259,
+      "images": [
+        "media/hardware/jade-2.webp",
+        "media/hardware/jade-2.webp",
+        "media/hardware/jade-2.webp",
+        "media/hardware/jade-2.webp"
+      ]
+    },
+    "jade-3": {
+      "times": [
+        0,
+        10,
+        20,
+        30,
+        40
+      ],
+      "bytes": 496509,
+      "images": [
+        "media/hardware/jade-2.webp",
+        "media/hardware/jade-2.webp",
+        "media/hardware/jade-2.webp",
+        "media/hardware/jade-2.webp"
+      ]
+    },
+    "shieldsigner-1": {
+      "times": [
+        0,
+        11,
+        21,
+        31,
+        41
+      ],
+      "bytes": 692277,
+      "images": [
+        "media/hardware/pi-camera-ribbon.webp",
+        "media/hardware/pi-camera-seated.webp",
+        "media/hardware/shield-sec1210.webp",
+        "media/hardware/pi-lcd.webp"
+      ]
+    },
+    "shieldsigner-2": {
+      "times": [
+        0,
+        10,
+        21,
+        32,
+        43
+      ],
+      "bytes": 463852,
+      "images": [
+        "media/hardware/shield-readers.webp",
+        null,
+        null,
+        null
+      ]
+    },
+    "shieldsigner-3": {
+      "times": [
+        0,
+        9,
+        19,
+        28,
+        38
+      ],
+      "bytes": 426548,
+      "images": [
+        "media/hardware/shield-sec1210.webp",
+        "media/hardware/shield-smartcard-tools.webp",
+        "media/hardware/shield-smartcard-tools.webp",
+        "media/hardware/shield-smartcard-tools.webp"
+      ]
+    },
+    "picosigner-1": {
+      "times": [
+        0,
+        10,
+        21,
+        31,
+        40
+      ],
+      "bytes": 713716,
+      "images": [
+        "media/hardware/rp2350-board.webp",
+        "media/hardware/rp2350-board.webp",
+        "media/hardware/rp2350-board.webp",
+        "media/hardware/rp2350-board.webp"
+      ]
+    },
+    "picosigner-2": {
+      "times": [
+        0,
+        10,
+        21,
+        31,
+        41
+      ],
+      "bytes": 623799,
+      "images": [
+        "media/hardware/rp2350-board.webp",
+        "media/hardware/rp2350-board.webp",
+        "media/hardware/rp2350-board.webp",
+        "media/hardware/rp2350-board.webp"
+      ]
+    },
+    "picosigner-3": {
+      "times": [
+        0,
+        10,
+        20,
+        30,
+        40
+      ],
+      "bytes": 402324,
+      "images": [
+        "media/hardware/picosigner-welcome.webp",
+        "media/hardware/picosigner-welcome.webp",
+        "media/hardware/picosigner-device.webp",
+        "media/hardware/picosigner-device.webp"
+      ]
+    },
+    "krux-1": {
+      "times": [
+        0,
+        10,
+        20,
+        31,
+        41
+      ],
+      "bytes": 303820,
+      "images": [
+        "media/hardware/krux-yahboom.webp",
+        "media/hardware/krux-installer.webp",
+        "media/hardware/krux-installer.webp",
+        "media/hardware/krux-installer.webp"
+      ]
+    },
+    "krux-2": {
+      "times": [
+        0,
+        9,
+        19,
+        29,
+        40
+      ],
+      "bytes": 306849,
+      "images": [
+        "media/hardware/krux-yahboom.webp",
+        "media/hardware/krux-installer.webp",
+        "media/hardware/krux-installer.webp",
+        "media/hardware/krux-installer.webp"
+      ]
+    },
+    "krux-3": {
+      "times": [
+        0,
+        9,
+        19,
+        29,
+        39
+      ],
+      "bytes": 314055,
+      "images": [
+        "media/hardware/krux-logo.webp",
+        "media/hardware/krux-logo.webp",
+        "media/hardware/krux-logo.webp",
+        "media/hardware/krux-logo.webp"
+      ]
+    },
+    "satochip-1": {
+      "times": [
+        0,
+        10,
+        20,
+        30,
+        40
+      ],
+      "bytes": 628701,
+      "images": [
+        "media/hardware/usb-smartcard.webp",
+        "media/hardware/usb-smartcard.webp",
+        "media/hardware/usb-smartcard.webp",
+        "media/hardware/usb-smartcard.webp"
+      ]
+    },
+    "satochip-2": {
+      "times": [
+        0,
+        10,
+        20,
+        30,
+        40
+      ],
+      "bytes": 643569,
+      "images": [
+        "media/hardware/usb-smartcard.webp",
+        "media/hardware/usb-smartcard.webp",
+        "media/hardware/usb-smartcard.webp",
+        "media/hardware/usb-smartcard.webp"
+      ]
+    },
+    "satochip-3": {
+      "times": [
+        0,
+        9,
+        18,
+        26,
+        37
+      ],
+      "bytes": 403077,
+      "images": [
+        "media/hardware/usb-smartcard.webp",
+        "javacards/images/sparrow-1-scan.webp",
+        "javacards/images/sparrow-1-scan.webp",
+        "javacards/images/sparrow-2-found.webp"
+      ]
+    },
+    "specter-1": {
+      "times": [
+        0,
+        10,
+        20,
+        30,
+        40
+      ],
+      "bytes": 684625,
+      "images": [
+        "media/hardware/specter-scanner.webp",
+        "media/hardware/specter-scanner.webp",
+        "media/hardware/specter-scanner.webp",
+        "media/hardware/specter-scanner.webp"
+      ]
+    },
+    "specter-2": {
+      "times": [
+        0,
+        11,
+        22,
+        32,
+        43
+      ],
+      "bytes": 720182,
+      "images": [
+        "media/hardware/specter-scanner.webp",
+        "media/hardware/specter-scanner.webp",
+        "media/hardware/specter-scanner.webp",
+        "media/hardware/specter-scanner.webp"
+      ]
+    },
+    "specter-3": {
+      "times": [
+        0,
+        11,
+        22,
+        32,
+        43
+      ],
+      "bytes": 704813,
+      "images": [
+        "media/hardware/specter-scanner.webp",
+        "media/hardware/specter-scanner.webp",
+        "media/hardware/specter-scanner.webp",
+        "media/hardware/specter-scanner.webp"
+      ]
+    },
+    "specter-p4-1": {
+      "times": [
+        0,
+        10,
+        20,
+        28,
+        38
+      ],
+      "bytes": 342573,
+      "images": [
+        "media/hardware/specter-p4-connect.webp",
+        "media/hardware/specter-p4-connect.webp",
+        "media/hardware/specter-p4-connect.webp",
+        "media/hardware/specter-p4-connect.webp"
+      ]
+    },
+    "specter-p4-2": {
+      "times": [
+        0,
+        10,
+        20,
+        31,
+        41
+      ],
+      "bytes": 492426,
+      "images": [
+        "media/hardware/specter-p4-connect.webp",
+        "media/hardware/specter-p4-revision.webp",
+        "media/hardware/specter-p4-warning.webp",
+        "media/hardware/specter-p4-connect.webp"
+      ]
+    },
+    "specter-p4-3": {
+      "times": [
+        0,
+        9,
+        19,
+        29,
+        38
+      ],
+      "bytes": 504186,
+      "images": [
+        "media/hardware/specter-p4-connect.webp",
+        "media/hardware/specter-p4-warning.webp",
+        "media/hardware/specter-p4-revision.webp",
+        "media/hardware/specter-p4-warning.webp"
+      ]
+    },
+    "jade-35-1": {
+      "times": [
+        0,
+        10,
+        20,
+        30,
+        41
+      ],
+      "bytes": 534018,
+      "images": [
+        "media/hardware/jade-35.webp",
+        "media/hardware/jade-35.webp",
+        "media/hardware/jade-35.webp",
+        "media/hardware/jade-35.webp"
+      ]
+    },
+    "jade-35-2": {
+      "times": [
+        0,
+        10,
+        20,
+        30,
+        41
+      ],
+      "bytes": 541246,
+      "images": [
+        "media/hardware/jade-35.webp",
+        "media/hardware/jade-35.webp",
+        "media/hardware/jade-35.webp",
+        "media/hardware/jade-35.webp"
+      ]
+    },
+    "jade-35-3": {
+      "times": [
+        0,
+        10,
+        20,
+        30,
+        40
+      ],
+      "bytes": 509461,
+      "images": [
+        "media/hardware/jade-35.webp",
+        "media/hardware/jade-35.webp",
+        "media/hardware/jade-35.webp",
+        "media/hardware/jade-35.webp"
+      ]
+    }
+  }
+}

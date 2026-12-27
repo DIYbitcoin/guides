@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.000
+Abre el instalador de KISS Signer en Chrome. Elige Waveshare 3.5in.
+
+00:00:09.000 --> 00:00:19.000
+Lee el aviso de borrado. Marca la casilla solo si no hay nada que conservar en la placa.
+
+00:00:19.000 --> 00:00:29.000
+Pulsa Connect and install, elige el puerto serie de la placa y pulsa Connect.
+
+00:00:29.000 --> 00:00:40.000
+Confirma Install KISS Signer (Waveshare 3.5in). Marca Erase device y pulsa Next e Install.

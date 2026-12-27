@@ -1,138 +1,89 @@
 # 🖥️ Run your own bitcoin node
 
-Your own node checks every bitcoin rule itself, so you don't have to trust
-anyone else's server. These guides help you set one up at home.
+Use your own node to check payments and send transactions. Start with the basics or go straight to a build.
 
-There are two guides to choose from:
+<div class="node-paths">
+  <a href="#understand-node"><strong>How a node works</strong> <span>Validation, storage and first sync</span></a>
+  <a href="#node-software"><strong>Choose node software</strong> <span>Compare four official setup guides</span></a>
+  <a href="#odroid"><strong>Build a node on ODROID-M1</strong> <span>Debian, Bitcoin Core, Tor and electrs</span></a>
+  <a href="#after-install"><strong>After installation</strong> <span>Check sync and connect Sparrow</span></a>
+</div>
 
-- 🛠️ [Build a node on an ODROID-M1](#odroid): a small ARM board
-  running Debian 12, Bitcoin Core, Tor and electrs, step by step. It comes
-  from the node talks of the [Satoshi Spritz](https://satoshispritz.it/)
-  bitcoin meetups (see [Credits](#credits)).
-- 🧱 [MiniBolt](#minibolt): build a node on a mini PC with an Intel or
-  AMD processor.
+<a id="understand-node"></a>
 
-First comes an overview that fits both: why run a node, the node
-software and the hardware.
+## How a node works
 
-## 🤔 Why run a bitcoin node?
+A node checks the blocks and transactions it receives against Bitcoin’s rules. Point your wallet at your node to check balances without sending your addresses to someone else’s server.
 
-- Check the whole bitcoin blockchain yourself
-- Check your wallets' balances without third parties
-- Broadcast your own transactions
-- The most privacy, no trust in outside services
+- **Archival** nodes keep every block. Use this for the ODROID-M1 guide because [electrs](https://github.com/romanz/electrs/blob/master/doc/config.md) needs the full history.
+- **Pruned** nodes still validate the chain. They delete older blocks to save disk space. Recovering an old wallet may require downloading those blocks again.
 
-## 📦 Node software
+### First sync
 
-Ready made options:
+Your node downloads blocks from other nodes and verifies them. This can take days. Leave it powered and connected. An Electrum server may need more time to index the chain.
 
-| Software | Price | Features |
-|---|---|---|
-| Umbrel | Software free, hardware 100 to 300 € | The most user friendly, app marketplace, Apple style |
-| MyNode | Free / 79 € premium / 399 to 599 € pre built | Node + Lightning + Electrum + block explorer |
-| Start9 | 699 to 899 € plug and play / software free for DIY | Open source, Tor built in, no telemetry |
+[Choose hardware](#node-hardware) · [More about full nodes](https://bitcoin.org/en/full-node)
 
-What they all need:
+<a id="node-software"></a>
 
-- Blockchain: about 670+ GB (2025), growing about 1 GB every few days
-- At least 4 GB RAM, 1 TB SSD (2 TB recommended)
-- First sync: 2 to 7 days
+## Choose node software
 
-**Ready made:** quick setup and a graphical interface, but Docker,
-scripts and security checks are hidden from you, and the extra software
-is hard to keep an eye on.
+Open a project for its official instructions. The difficulty is our estimate. Back up the target drive before writing an image. Installation can erase it.
 
-**DIY (manual):** less software means less attack surface, full control
-over every part, and you learn how to look after it.
+<div class="node-list">
+  <details>
+    <summary><strong>myNode</strong> <span>Mini PC · Raspberry Pi 5</span> <small>Beginner</small></summary>
+    <p>For Bitcoin and Lightning in one dashboard, flash the myNode OS image to a USB drive and connect a separate SSD for data. Choose Build Your Own Device in the guide.</p>
+    <div class="node-guides">
+      <a href="https://docs.mynodebtc.com/intro/getting-started">Build with myNode</a>
+    </div>
+  </details>
+  <details>
+    <summary><strong>RaspiBlitz</strong> <span>Raspberry Pi 4 / 5</span> <small>Intermediate</small></summary>
+    <p>For a dedicated Bitcoin and Lightning node, assemble the Pi with an SSD. Write the FATPACK image to a microSD card to start with the web interface.</p>
+    <div class="node-guides">
+      <a href="https://docs.raspiblitz.org/docs/setup/get-hardware">Parts</a>
+      <a href="https://docs.raspiblitz.org/docs/setup/software-setup/download">Write the image</a>
+    </div>
+  </details>
+  <details>
+    <summary><strong>Umbrel</strong> <span>Mini PC · Raspberry Pi 4 / 5</span> <small>Beginner</small></summary>
+    <p>For a home server with an app store, install umbrelOS for your hardware. Then install and open the Bitcoin Node app to start syncing.</p>
+    <div class="node-guides">
+      <a href="https://umbrel.com/downloads">Install umbrelOS</a>
+      <a href="https://umbrel.com/support/bitcoin/running-a-bitcoin-node">Set up Bitcoin Node</a>
+    </div>
+  </details>
+  <details>
+    <summary><strong>Start9</strong> <span>x86_64 · Raspberry Pi 4</span> <small>Intermediate</small></summary>
+    <p>For a server with managed services and backups, install StartOS from USB on a PC or use the Pi image. Complete setup and install Bitcoin from the Marketplace.</p>
+    <div class="node-guides">
+      <a href="https://docs.start9.com/start-os/installing-startos.html">Install StartOS</a>
+      <a href="https://docs.start9.com/start-os/initial-setup.html">Initial setup</a>
+      <a href="https://docs.start9.com/bitcoin-guides/">Bitcoin services</a>
+    </div>
+  </details>
+</div>
 
-## 🔧 Choosing hardware
+<small class="node-check">Official guides checked · <time datetime="2026-12-23">2026-12-23</time></small>
 
-Minimum:
+<a id="node-hardware"></a>
 
-- At least 2 GB RAM (4 GB recommended)
-- A disk of at least 1 TB (2 TB recommended)
-- A multi core CPU (any recent CPU)
+## Choose hardware
 
-Options:
+A mini PC with an internal SSD is a good starting point. Already have a Raspberry Pi? Check the exact model, power supply and storage options in the project’s parts list.
 
-- **Old PC:** costs nothing; take the battery out if it's a laptop
-- **Raspberry Pi:** expensive, and a USB disk is less stable
-- **ODROID-M1:** ARM, with an internal slot for the SSD
-- **Thin client (30 to 100 €):** Fujitsu Futro S920, HP t620
+For a full archive and indexes, a 2 TB SSD gives room to grow. Allow space for apps too. Check the project’s RAM requirements and use Ethernet when possible.
 
-For a custom setup, Debian 13 is one option. Use Ubuntu Server 22.04.5 LTS for [MiniBolt](#minibolt) and Debian 12 for the [ODROID-M1](#odroid).
-
-Update all packages, install `tor` and `ssh` to look after the node
-remotely, and a UPS (backup battery) is recommended.
-
-<a id="minibolt"></a>
-
-## 🧱 MiniBolt · Install Ubuntu Server
-
-Use a **prebuilt 64-bit Intel or AMD mini PC** with one empty SSD dedicated to the node (2 TB recommended). No assembly is needed. Allow at least 2 GB of RAM for Bitcoin alone, or 4 GB or more for Lightning and extras. Have an Ethernet cable, a monitor, a keyboard and a spare USB drive of at least 4 GB ready. Check [MiniBolt’s hardware requirements](https://github.com/minibolt-guide/minibolt/blob/main/index-1/preparations.md#hardware-requirements).
-
-[MiniBolt](https://minibolt.minibolt.info/) uses **Ubuntu Server 22.04.5 LTS (amd64)** for this setup. Skip the general Debian instructions and the ODROID-M1 steps. The example screens come from a MiniBolt virtual machine. Your menus and disk names may differ.
-
-### 1. Create the USB installer
-
-1. On your usual computer, download `ubuntu-22.04.5-live-server-amd64.iso` from [Ubuntu](https://releases.ubuntu.com/22.04.5/). Follow [Ubuntu’s verification instructions](https://ubuntu.com/tutorials/how-to-verify-ubuntu) for that file. Stop if verification fails.
-2. Back up the USB drive. Open [balenaEtcher](https://etcher.balena.io/), choose **Flash from file** and select the ISO you verified.
-3. Click **Select target**. Check the USB drive’s name and capacity. **Flashing erases the selected drive.** If you’re sure it’s the spare USB drive, click **Flash!** Wait for validation to finish, then eject it.
-
-### 2. Boot the mini PC from USB
-
-1. With the mini PC off, connect the keyboard and monitor. Connect the mini PC to your router by Ethernet. Insert the USB drive.
-2. Turn it on and open the one-time boot menu. The key varies by model, often **F12** or **Esc**. Choose the USB drive for this boot only.
-3. Select **Try or Install Ubuntu Server** and press **Enter**.
-
-### 3. Install Ubuntu Server
-
-1. Choose your language and keyboard layout. Keep **Ubuntu Server** selected. Use the arrow keys to move, **Space** to tick boxes and **Enter** to confirm.
-2. Use wired Ethernet with automatic addressing (DHCP). Write down the local IP address assigned by your router. Keep the default proxy and mirror settings unless your network requires changes.
-
-   <img loading="lazy" src="../media/extra/network.webp" width="664" height="214" alt="Ubuntu shows a wired connection with the example DHCP address 192.168.1.105/24.">
-
-3. **Back up anything you need first. Installing erases the whole SSD.** Check its model and capacity. Stop if you see more than one internal disk, the SSD isn’t empty or you’re unsure which disk to use.
-4. For the single dedicated SSD, choose **Use an entire disk**. Uncheck **Set up this disk as an LVM group**. Review the disk again before choosing **Done** and **Continue**.
-
-   The 10 GB VBOX_HARDDISK is only an example from the virtual machine. Check the name and capacity of your own SSD.
-
-   <img loading="lazy" src="../media/extra/storage.webp" width="664" height="330" alt="The entire virtual disk is selected and the LVM box is unchecked.">
-
-5. Skip Ubuntu Pro if offered. Enter `temp` for your name and username, `minibolt` for the server name and a strong, unique password. Select **Install OpenSSH server**. Skip extra software.
-
-   <img loading="lazy" src="../media/extra/openssh.webp" width="664" height="264" alt="Install OpenSSH server is checked on the SSH Setup screen.">
-
-6. When installation finishes, choose **Reboot Now**. Remove the USB drive when prompted and press **Enter**.
-
-### 4. Connect with SSH
-
-1. On the mini PC, log in as `temp`. Run `hostname -I` to check its current local IP address.
-2. On another computer on the same network, open a terminal. Replace the example address with the mini PC’s address and run:
-
-   ```bash
-   ssh temp@192.168.1.105
-   ```
-
-3. If SSH shows an **ED25519** fingerprint, run this on the mini PC itself:
-
-   ```bash
-   ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
-   ```
-
-4. Compare the full `SHA256:` fingerprints. Stop if they differ or you can’t verify the key type. Only if they match, type `yes` on the other computer and enter the password you set. You should see a prompt starting with `temp@minibolt`.
-
-### 5. Continue with MiniBolt
-
-Ubuntu is ready. You still need to set up the Bitcoin node. Follow MiniBolt’s [configuration](https://github.com/minibolt-guide/minibolt/blob/main/index-1/configuration.md), [security](https://github.com/minibolt-guide/minibolt/blob/main/index-1/security.md) and [Bitcoin Core](https://github.com/minibolt-guide/minibolt/blob/main/bitcoin/bitcoin/bitcoin-core.md) guides in order to finish setup and start syncing.
-
-💬 Found in the Malaga 2140 Telegram chat.
+[Choose node software](#node-software) · [Build a node on ODROID-M1](#odroid)
 
 <a id="odroid"></a>
 
 # 🛠️ Build a node on an ODROID-M1
 
 ## 🧰 What you need
+
+> The workshop commands use example versions. Check the current releases of [Bitcoin Core](https://bitcoincore.org/en/download/) and [electrs](https://github.com/romanz/electrs/releases) and adapt filenames before installing.
 
 - ODROID-M1
 - NVMe SSD (2 TB is best)
@@ -801,7 +752,23 @@ so you need Rust on the device.
 
 # 📚 More
 
-## ➕ Next steps
+<a id="after-install"></a>
+
+## After installation
+
+### Check sync
+
+On Bitcoin Core, run `bitcoin-cli getblockchaininfo`. Look for `initialblockdownload` set to `false` and `blocks` caught up to `headers`. On a packaged node, check its dashboard. Wait for the Electrum index to catch up too.
+
+### Connect Sparrow via Tor
+
+For this ODROID-M1 setup, keep electrs running. In Sparrow, open **Settings → Server → Private Electrum**. Enter the electrs `.onion` address from step 17, port `50001`, with SSL off for this Tor service. Select **Test Connection**. On other systems use the port and SSL settings provided by your node.
+
+### If it stops working
+
+If sync stalls, check free disk space, peers and the system clock. If Sparrow fails, check Tor, the onion address and electrs logs. Never forward the RPC port to the internet. Before updating, check backups and read the project’s release notes. After restarting, check sync and test the connection again.
+
+### Other services
 
 - **Core Lightning (CLN):** the Lightning Network for payments, set up
   in separate lessons.

@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.000
+Check the board label for 3.5″. Use the USB-C port marked UART.
+
+00:00:09.000 --> 00:00:19.000
+Power up first. If KISS is already installed, skip the write and check the game menu.
+
+00:00:19.000 --> 00:00:28.000
+With only this board connected, run esptool chip-id in a terminal.
+
+00:00:28.000 --> 00:00:37.000
+Read the ESP32-P4 revision. Continue only if it says v1.x.

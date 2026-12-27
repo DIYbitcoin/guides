@@ -8,18 +8,17 @@
 
 모든 오픈 소스 DIY 서명 장치와 만드는 방법이에요.
 
-- **Jade DIY** · ESP32, ESP32-S3 보드 · [보드를 골라 만들기](https://github.com/Blockstream/Jade/tree/master/diy) · [배선 예시](https://github.com/Blockstream/Jade/blob/master/diy/esp32-wrover-cam/README.md)
+- **Jade DIY** · [Waveshare ESP32-S3 2″](https://diybitcoin.github.io/guides/?page=signers#build-jade-1) · [Waveshare ESP32-S3 3.5″](https://diybitcoin.github.io/guides/?page=signers#build-jade-35-1) · [다른 보드](https://diybitcoin.github.io/guides/?page=signers#t2)
 - **Specter-DIY** · 디스커버리 보드, 판매 종료 · [ESP32-P4 포팅 버전](https://github.com/sandman21vs/specter-diy/tree/esp32-p4-port) *포팅 버전은 비공식이에요. 테스트 자금만 쓰세요.*
 - **SeedSigner** · Raspberry Pi Zero · [부품 목록과 설치](https://github.com/SeedSigner/seedsigner#shopping-list) · [ESP32-P4 포팅 버전](https://github.com/kdmukai/seedsigner-micropython-builder) *포팅 버전에는 테스트 자금만 쓰세요.*
 - **Krux** · K210 보드 · [Krux-Installer로 설치](https://selfcustody.github.io/krux/getting-started/installing/from-gui/) · [ESP32-P4 포팅 버전](https://github.com/kkdao/krux/tree/p4/port) *포팅 버전은 비공식이에요. 테스트 자금만 쓰세요.*
 - **ShieldSigner** · Raspberry Pi 또는 Luckfox Pico · [구성과 조립 방법](https://github.com/3rdIteration/seedsigner/blob/dev/docs/hardware.md) · [쇼핑 목록](https://github.com/3rdIteration/seedsigner/blob/dev/docs/shopping_list.md)
 - **Satochip-DIY** · Javacard · [그림 가이드](../javacards/) · [애플릿 설치](https://github.com/3rdIteration/Satochip-DIY#flashing-applets-to-javacards)
-- **Kern** · ESP32-P4 터치 보드 · [Waveshare 3.5인치 플래싱](#workshop) *연구 프로젝트. 테스트 자금만 쓰세요.*
-- **KISS Signer** · ESP32-P4 터치 보드 · [Waveshare 3.5인치 플래싱](#workshop) *베타. 테스트 자금만 쓰세요.*
+- **Kern** · ESP32-P4 터치 보드 · [Waveshare ESP32-P4 3.5인치 플래싱](#workshop) *연구 프로젝트. 테스트 자금만 쓰세요.*
+- **KISS Signer** · ESP32-P4 터치 보드 · [Waveshare ESP32-P4 3.5인치 플래싱](#workshop) *베타. 테스트 자금만 쓰세요.*
 - **PicoSigner** · Waveshare RP2350 2인치 터치 보드 · [소스에서 빌드](https://github.com/musdom/picosigner) *개발 중. 테스트 자금만 쓰세요.*
-- **Goldfish** · Waveshare RP2350 2인치 터치 보드 · [부품 구하기](https://goldfish.getalby.com/parts/) · [브라우저에서 플래싱](https://goldfish.getalby.com/flasher/) *새로 나옴. 보안 감사를 받지 않음.*
 
-### Waveshare 3.5인치 보드 플래싱
+### Waveshare ESP32-P4 3.5인치 보드 플래싱
 
 워크숍 보드에 Kern, KISS Signer 또는 SeedSigner를 설치해요.
 
@@ -44,8 +43,7 @@
 
 ## 🎮 사기 전에 써 보기
 
-보드를 사기 전에 각 서명 장치의 화면을 직접 만져 보세요. KISS Signer와
-Goldfish는 브라우저에서 돌아가요. 나머지 시뮬레이터는 내 컴퓨터에
+보드를 사기 전에 각 서명 장치의 화면을 직접 만져 보세요. KISS Signer는 브라우저에서 돌아가요. 나머지 시뮬레이터는 내 컴퓨터에
 설치해야 하고, 일부는 빌드 도구가 필요해요.
 
 **[실시간 목록 열기](https://diybitcoin.github.io/guides/?lang=ko&page=signers#t4)**. 시뮬레이터 목록이에요.
@@ -59,7 +57,7 @@ Goldfish는 브라우저에서 돌아가요. 나머지 시뮬레이터는 내 �
 
 <a id="workshop"></a>
 
-## 🛠️ 워크숍: Waveshare 3.5인치 보드
+## 🛠️ 워크숍: Waveshare ESP32-P4 3.5인치 보드
 
 서명 장치는 비트코인 키를 보관하고 거래에 서명하는 작은 오프라인 장치예요.
 그래서 키가 컴퓨터나 휴대폰에 절대 닿지 않아요. 이 가이드에서는 오픈 소스
@@ -77,7 +75,7 @@ QR 코드를 스캔해서 Sparrow 같은 지갑 앱과 연결하고, 거래 서�
 
 ### 🧰 필요한 것
 
-- 📟 Waveshare 3.5인치 보드
+- 📟 Waveshare ESP32-P4 3.5인치 보드
 - 🔌 데이터 전송이 되는 USB-C 케이블. 충전 전용 케이블은 보드에 전원은
   들어가지만 컴퓨터가 보드를 전혀 인식하지 못해요.
 - 💻 컴퓨터: SeedSigner는 Mac이나 Linux나 Windows, Kern과 KISS Signer는
@@ -319,8 +317,24 @@ py -m esptool version
 ```
 
 **5.3 이상**이 나와야 해요. 더 오래된 버전은 새 칩을 플래싱하지 못해요:
-🍎 `brew upgrade esptool`, 🐧 `pipx upgrade esptool`,
-🪟 `py -m pip install --upgrade esptool`.
+
+🍎 Mac:
+
+```bash
+brew upgrade esptool
+```
+
+🐧 Linux:
+
+```bash
+pipx upgrade esptool
+```
+
+🪟 Windows:
+
+```powershell
+py -m pip install --upgrade esptool
+```
 
 다음: [SeedSigner 2: 보드 꽂고 칩 확인하기](#ss-chip).
 
@@ -332,27 +346,44 @@ py -m esptool version
 **v1.x**, 새 보드는 **v3.x**이고, 버전마다 SeedSigner 빌드가 따로
 필요해요. 이 페이지에서 내 칩이 어느 쪽인지 알 수 있어요.
 
-1. USB-C 케이블을 보드의 **UART** 포트에 꽂고, 반대쪽을 컴퓨터에
-   꽂아요.
-
-2. 내 컴퓨터에 맞는 줄을 실행해요:
+1. 보드를 뽑고 내 운영체제에 맞는 아래 명령을 실행하세요. USB-C 데이터 케이블로 이 보드의 **UART** 포트만 연결한 뒤 같은 명령을 다시 실행하세요.
 
    🍎 Mac:
 
    ```bash
-   esptool -p $(ls /dev/cu.usbmodem* | head -n 1) chip-id
+   find /dev -name 'cu.*' -print
    ```
 
    🐧 Linux:
 
    ```bash
-   esptool -p $(ls /dev/ttyACM* | head -n 1) chip-id
+   find /dev -name 'ttyACM[0-9]*' -o -name 'ttyUSB[0-9]*'
    ```
 
    🪟 Windows:
 
    ```powershell
-   py -m esptool chip-id
+   [System.IO.Ports.SerialPort]::GetPortNames()
+   ```
+
+2. **새 포트가 하나만** 나타나면 이름을 적으세요. 보이지 않거나 어떤 포트인지 확실하지 않으면 중단하세요. 아래 명령의 `PORT`를 정확한 포트 이름으로 바꿔 실행하세요.
+
+   🍎 Mac:
+
+   ```bash
+   esptool -p PORT chip-id
+   ```
+
+   🐧 Linux:
+
+   ```bash
+   esptool -p PORT chip-id
+   ```
+
+   🪟 Windows:
+
+   ```powershell
+   py -m esptool -p PORT chip-id
    ```
 
 3. `ESP32-P4 (revision ...)`라고 나온 줄을 찾아요:
@@ -414,44 +445,44 @@ Keith의 빌드는 GitHub에서 나와서, 내려받으려면 무료 GitHub 계�
 
 ## 💻 SeedSigner 4: 압축 풀고 플래싱하기
 
-1. 보드는 **UART** 포트에 꽂아 둔 채로 두세요. 내 컴퓨터와 칩에 맞는 줄
-   **하나**만 실행해요. 다운로드 폴더로 가서 빌드 압축을 풀고(브라우저가
-   이미 풀었다면 그 폴더를 써요) 플래싱해요.
+1. **UART** 연결을 유지하세요. 해당 ZIP을 새 빈 폴더에 풀고 `flash_args`가 있는 폴더에서 터미널을 여세요. [SeedSigner 3](#ss-download)에서 파일 이름을 대조하세요.
+
+   운영체제와 칩에 맞는 명령 하나만 쓰세요. `PORT`를 [SeedSigner 2](#ss-chip)에서 확인한 포트 이름으로 바꾸세요. 보드를 다시 연결했다면 포트부터 다시 확인하세요.
 
    🍎 Mac, v1.x 칩:
 
    ```bash
-   cd ~/Downloads && { [ -f seedsigner-waveshare-p4-35-pre-rev3-touchfix.zip ] && unzip -oq seedsigner-waveshare-p4-35-pre-rev3-touchfix.zip; cd seedsigner-waveshare-p4-35-pre-rev3-touchfix; } && esptool --chip esp32p4 -p $(ls /dev/cu.usbmodem* | head -n 1) write-flash @flash_args
+   esptool --chip esp32p4 -p PORT write-flash @flash_args
    ```
 
    🍎 Mac, v3.x 칩:
 
    ```bash
-   cd ~/Downloads && { [ -f flashable-dist-waveshare-esp32-p4-35.zip ] && unzip -oq flashable-dist-waveshare-esp32-p4-35.zip -d flashable-dist-waveshare-esp32-p4-35; cd flashable-dist-waveshare-esp32-p4-35; } && esptool --chip esp32p4 -p $(ls /dev/cu.usbmodem* | head -n 1) write-flash @flash_args
+   esptool --chip esp32p4 -p PORT write-flash @flash_args
    ```
 
    🐧 Linux, v1.x 칩:
 
    ```bash
-   cd ~/Downloads && { [ -f seedsigner-waveshare-p4-35-pre-rev3-touchfix.zip ] && unzip -oq seedsigner-waveshare-p4-35-pre-rev3-touchfix.zip; cd seedsigner-waveshare-p4-35-pre-rev3-touchfix; } && esptool --chip esp32p4 -p $(ls /dev/ttyACM* | head -n 1) write-flash @flash_args
+   esptool --chip esp32p4 -p PORT write-flash @flash_args
    ```
 
    🐧 Linux, v3.x 칩:
 
    ```bash
-   cd ~/Downloads && { [ -f flashable-dist-waveshare-esp32-p4-35.zip ] && unzip -oq flashable-dist-waveshare-esp32-p4-35.zip -d flashable-dist-waveshare-esp32-p4-35; cd flashable-dist-waveshare-esp32-p4-35; } && esptool --chip esp32p4 -p $(ls /dev/ttyACM* | head -n 1) write-flash @flash_args
+   esptool --chip esp32p4 -p PORT write-flash @flash_args
    ```
 
    🪟 Windows, v1.x 칩:
 
    ```powershell
-   cd ~\Downloads; Expand-Archive -Force seedsigner-waveshare-p4-35-pre-rev3-touchfix.zip .; cd seedsigner-waveshare-p4-35-pre-rev3-touchfix; py -m esptool --chip esp32p4 write-flash "@flash_args"
+   py -m esptool --chip esp32p4 -p PORT write-flash "@flash_args"
    ```
 
    🪟 Windows, v3.x 칩:
 
    ```powershell
-   cd ~\Downloads; Expand-Archive -Force flashable-dist-waveshare-esp32-p4-35.zip; cd flashable-dist-waveshare-esp32-p4-35; py -m esptool --chip esp32p4 write-flash "@flash_args"
+   py -m esptool --chip esp32p4 -p PORT write-flash "@flash_args"
    ```
 
    4분쯤 걸리니까 보드를 뽑지 마세요. 처음에 나오는 `Deprecated`
@@ -470,7 +501,7 @@ Keith의 빌드는 GitHub에서 나와서, 내려받으려면 무료 GitHub 계�
 
 ## 🔋 배터리 넣기
 
-케이스가 있는 Waveshare 3.5인치 모델에는 호환되는 3.7V 배터리와 작은 드라이버를 사용하세요. 사진에서 배터리 소켓은 오른쪽 아래에 있어요.
+케이스가 있는 Waveshare ESP32-P4 3.5인치 모델에는 호환되는 3.7V 배터리와 작은 드라이버를 사용하세요. 사진에서 배터리 소켓은 오른쪽 아래에 있어요.
 
 1. 보드 전원을 끄고 USB 케이블을 뽑으세요. 뒷면의 나사 덮개 4개를 빼세요.
 2. 나사 4개를 풀고 뒷판을 살짝 들어 올리세요. 스피커 선이 아직 연결돼 있어요.
@@ -479,7 +510,7 @@ Keith의 빌드는 GitHub에서 나와서, 내려받으려면 무료 GitHub 계�
 5. 플러그가 끝까지 들어갔는지 확인하세요. 두 선 모두 케이스 가장자리에 끼지 않게 정리하세요.
 6. 뒷판을 덮고 나사를 조이세요. PWR 버튼을 눌러 화면이 켜지는지 확인하세요.
 
-![케이스를 열고 배터리를 꽂은 Waveshare 3.5인치 보드](images/battery.jpg)
+![케이스를 열고 배터리를 꽂은 Waveshare ESP32-P4 3.5인치 보드](images/battery.jpg)
 
 <a id="troubleshooting"></a>
 
@@ -489,14 +520,14 @@ Keith의 빌드는 GitHub에서 나와서, 내려받으려면 무료 GitHub 계�
 |---|---|
 | 브라우저 창에 고를 보드가 없어요 | **Chrome**이나 **Brave**, **UART** 포트, 데이터 케이블을 쓰세요. 🐧 [Kern](#linux-kern)이나 [KISS Signer](#linux-kiss) 페이지의 Linux 단계를 하세요. |
 | `port is busy` 또는 `could not open port` | 웹 플래셔 탭과 보드를 쓰는 다른 터미널을 닫고 다시 해 보세요. |
-| 🍎 `no matches found: /dev/cu.usbmodem*` 또는 🐧 `No such file or directory` | 컴퓨터가 보드를 못 찾고 있어요: **UART** 포트와 데이터 전송이 되는 케이블을 쓰세요. |
+| 새 포트가 없거나 여러 개 보임 | 중단하세요. 다른 보드를 분리하고 UART 데이터 케이블을 확인한 뒤 [SeedSigner 2](#ss-chip)를 다시 진행하세요. |
 | 🪟 브라우저 창에 보드가 없거나 esptool이 보드를 못 찾아요 | **장치 관리자**를 열고 **포트(COM & LPT)** 아래를 보세요. 보드를 꽂아도 새 포트가 안 나오면 WCH의 CH343 드라이버(wch-ic.com의 `CH343SER` 패키지)를 설치하세요. |
 | 🐧 `Permission denied`, 또는 브라우저가 보드를 열지 못해요 | 로그아웃했다가 다시 로그인하는 것까지 포함해서 Linux 단계를 하세요. |
 | `Failed to connect` | 보드를 쓰는 다른 프로그램을 닫고, 보드를 뽑았다가 다시 꽂은 다음 다시 해 보세요. |
 | 🍎 `brew: command not found` | Homebrew 설치가 끝날 때 나온 **Next steps** 명령어를 실행하세요. |
 | 🐧 `esptool: command not found` | 로그아웃했다가 다시 로그인한 다음, 새 터미널을 여세요. |
-| `requires chip revision in range` | 빌드가 칩과 맞지 않아요: [SeedSigner 2](#ss-chip)를 다시 하고 다른 빌드를 내려받으세요. |
-| `cd: no such file or directory: …` or `cd: …: No such file or directory` | 빌드가 다운로드 폴더에 없거나 다른 칩용 빌드예요: [SeedSigner 3](#ss-download)을 다시 하세요. |
+| `requires chip revision in range` | 중단하세요. [SeedSigner 2](#ss-chip)에서 포트와 리비전을 다시 확인하고 [빌드를 대조하세요](#ss-download). 강제로 쓰지 마세요. |
+| `flash_args` 파일이 없음 | 압축을 푼 폴더와 [다운로드](#ss-download)를 확인하세요. 예전 폴더에서 쓰지 마세요. |
 | 플래싱 후 화면에 아무것도 안 나와요 | 뽑고 3초 기다린 다음 다시 꽂으세요. 빌드가 칩과 맞는지 확인하세요. |
 | `esptool`이 칩을 플래싱하지 못해요 | 5.3 이상이어야 해요: 🍎 `brew upgrade esptool`, 🐧 `pipx upgrade esptool`, 🪟 `py -m pip install --upgrade esptool`. |
 

@@ -55,28 +55,6 @@ window.BuildGuideCopy = {
         "Look for Petitboot on the monitor. If the screen stays blank, check power and the HDMI input."
       ]
     },
-    "flashdrive": {
-      "title": "Create the MiniBolt USB installer",
-      "cues": [
-        "On your everyday computer, download the Ubuntu Server 22.04.5 LTS amd64 ISO.",
-        "Follow Ubuntu’s instructions to verify the ISO before writing it.",
-        "In balenaEtcher, click “Flash from file” and select that ISO.",
-        "Insert a spare USB drive of at least 4 GB. Everything on it will be erased.",
-        "Click “Select target”. Check the USB drive’s name and size. Never pick your backup disk.",
-        "Click “Flash!” and wait for validation to finish before ejecting the USB drive."
-      ]
-    },
-    "boot": {
-      "title": "Boot the mini PC from USB",
-      "cues": [
-        "With the mini PC off, connect Ethernet, the monitor and the keyboard.",
-        "Plug the installer USB into the mini PC. Leave other removable drives disconnected.",
-        "Power on and tap the boot menu key. Check your model’s key, often F12 or Esc.",
-        "In the one-time boot menu, pick the USB drive by name. Menus vary by model.",
-        "Select “Try or Install Ubuntu Server” and press Enter.",
-        "Choose your language. Follow the guide to check the installation disk before erasing anything."
-      ]
-    },
     "kern": {
       "title": "Select the Waveshare board in Kern",
       "cues": [
@@ -153,28 +131,6 @@ window.BuildGuideCopy = {
         "Conecta un extremo del cable Ethernet al puerto de red y el otro al router.",
         "Por último, conecta la fuente de alimentación del ODROID-M1 a la toma de corriente DC.",
         "Debería aparecer Petitboot. Si la pantalla sigue en negro, revisa la alimentación y la entrada HDMI."
-      ]
-    },
-    "flashdrive": {
-      "title": "Crea el USB de instalación de MiniBolt",
-      "cues": [
-        "En tu ordenador habitual, descarga la ISO de Ubuntu Server 22.04.5 LTS para amd64.",
-        "Antes de grabar la ISO, verifícala siguiendo las instrucciones de Ubuntu.",
-        "En balenaEtcher, haz clic en “Flash from file” y elige esa ISO.",
-        "Conecta una memoria USB de al menos 4 GB que puedas borrar. Se borrará todo su contenido.",
-        "Pulsa “Select target”. Comprueba el nombre y tamaño del USB. Nunca elijas el disco de copias de seguridad.",
-        "Pulsa “Flash!” y espera a que termine la validación antes de expulsar el USB."
-      ]
-    },
-    "boot": {
-      "title": "Arranca el mini PC desde el USB",
-      "cues": [
-        "Con el mini PC apagado, conecta el cable Ethernet, el monitor y el teclado.",
-        "Conecta el USB de instalación al mini PC. Deja las demás unidades extraíbles desconectadas.",
-        "Enciende el equipo y pulsa la tecla del menú de arranque. Consulta la de tu modelo, suele ser F12 o Esc.",
-        "En el menú de arranque temporal, elige el USB por su nombre. El menú varía según el modelo.",
-        "Elige “Try or Install Ubuntu Server” y pulsa Enter.",
-        "Elige tu idioma. Antes de borrar nada, sigue la guía para comprobar el disco de instalación."
       ]
     },
     "kern": {
@@ -255,28 +211,6 @@ window.BuildGuideCopy = {
         "Sul monitor dovrebbe apparire Petitboot. Se resta nero, controlla l’alimentazione e l’ingresso HDMI."
       ]
     },
-    "flashdrive": {
-      "title": "Crea la chiavetta USB di installazione di MiniBolt",
-      "cues": [
-        "Sul computer che usi di solito, scarica la ISO di Ubuntu Server 22.04.5 LTS per amd64.",
-        "Prima di scrivere la ISO, verificala seguendo le istruzioni di Ubuntu.",
-        "In balenaEtcher, fai clic su “Flash from file” e seleziona quella ISO.",
-        "Inserisci una chiavetta USB da almeno 4 GB che puoi svuotare. Tutti i dati verranno cancellati.",
-        "Fai clic su “Select target”. Controlla nome e capacità della chiavetta. Non scegliere mai il disco di backup.",
-        "Fai clic su “Flash!” e attendi la fine della verifica prima di espellere la chiavetta."
-      ]
-    },
-    "boot": {
-      "title": "Avvia il mini PC dalla chiavetta USB",
-      "cues": [
-        "A mini PC spento, collega il cavo Ethernet, il monitor e la tastiera.",
-        "Inserisci la chiavetta di installazione nel mini PC. Lascia scollegate le altre unità rimovibili.",
-        "Accendi il PC e premi il tasto del menu di avvio. Controlla quello del tuo modello, spesso F12 o Esc.",
-        "Nel menu di avvio temporaneo, scegli la chiavetta per nome. Il menu varia in base al modello.",
-        "Seleziona “Try or Install Ubuntu Server” e premi Enter.",
-        "Scegli la lingua. Prima di cancellare dati, segui la guida per verificare il disco di destinazione."
-      ]
-    },
     "kern": {
       "title": "Seleziona la scheda Waveshare in Kern",
       "cues": [
@@ -353,28 +287,6 @@ window.BuildGuideCopy = {
         "Ethernet kablosunun bir ucunu ağ bağlantı noktasına, diğer ucunu yönlendiricine tak.",
         "En son ODROID-M1’in güç adaptörünü DC girişine tak.",
         "Monitörde Petitboot görünmeli. Ekran boş kalırsa gücü ve HDMI girişini kontrol et."
-      ]
-    },
-    "flashdrive": {
-      "title": "MiniBolt kurulum USB’sini hazırlayın",
-      "cues": [
-        "Günlük kullandığınız bilgisayara Ubuntu Server 22.04.5 LTS amd64 ISO dosyasını indirin.",
-        "ISO dosyasını USB’ye yazmadan önce Ubuntu’nun talimatlarına göre doğrulayın.",
-        "balenaEtcher’da “Flash from file”a tıklayıp indirdiğiniz ISO dosyasını seçin.",
-        "En az 4 GB’lık yedek bir USB bellek takın. İçindeki her şey silinecek.",
-        "“Select target”a tıklayın. USB belleğin adını ve boyutunu kontrol edin. Yedekleme diskinizi asla seçmeyin.",
-        "“Flash!”a tıklayın ve USB belleği çıkarmadan önce doğrulamanın bitmesini bekleyin."
-      ]
-    },
-    "boot": {
-      "title": "Mini PC’yi USB’den başlatın",
-      "cues": [
-        "Mini PC kapalıyken Ethernet kablosunu, monitörü ve klavyeyi bağlayın.",
-        "Kurulum USB’sini mini PC’ye takın. Diğer çıkarılabilir sürücüleri bağlamayın.",
-        "PC’yi açıp önyükleme menüsü tuşuna basın. Modelinizin tuşunu kontrol edin, genelde F12 veya Esc’dir.",
-        "Tek seferlik önyükleme menüsünde USB belleği adıyla seçin. Menü modele göre değişir.",
-        "“Try or Install Ubuntu Server” seçeneğini seçip Enter’a basın.",
-        "Dilinizi seçin. Bir şey silmeden önce kılavuzdan kurulum yapılacak diski kontrol edin."
       ]
     },
     "kern": {
@@ -455,28 +367,6 @@ window.BuildGuideCopy = {
         "모니터에 Petitboot가 뜨는지 확인하세요. 화면이 나오지 않으면 전원과 HDMI 입력을 확인하세요."
       ]
     },
-    "flashdrive": {
-      "title": "MiniBolt 설치용 USB 만들기",
-      "cues": [
-        "평소 쓰는 컴퓨터에서 Ubuntu Server 22.04.5 LTS amd64 ISO를 다운로드하세요.",
-        "USB에 쓰기 전에 Ubuntu 안내에 따라 ISO를 검증하세요.",
-        "balenaEtcher에서 “Flash from file”을 클릭하고 받은 ISO를 선택하세요.",
-        "여분의 4 GB 이상 USB 드라이브를 연결하세요. 안의 데이터는 모두 지워집니다.",
-        "“Select target”을 클릭하고 USB의 이름과 용량을 확인하세요. 백업 디스크는 절대 선택하지 마세요.",
-        "“Flash!”를 클릭하고 검증이 끝난 뒤 USB를 안전하게 꺼내세요."
-      ]
-    },
-    "boot": {
-      "title": "USB로 미니 PC 부팅하기",
-      "cues": [
-        "미니 PC를 끈 상태에서 이더넷 케이블, 모니터, 키보드를 연결하세요.",
-        "설치용 USB를 미니 PC에 꽂으세요. 다른 이동식 드라이브는 연결하지 마세요.",
-        "전원을 켜고 부팅 메뉴 키를 누르세요. 보통 F12 또는 Esc이지만 모델별로 확인하세요.",
-        "일회성 부팅 메뉴에서 이름을 보고 USB를 선택하세요. 메뉴는 모델에 따라 다릅니다.",
-        "“Try or Install Ubuntu Server”를 선택하고 Enter를 누르세요.",
-        "언어를 선택하세요. 데이터를 지우기 전에 가이드에 따라 설치 대상 디스크를 확인하세요."
-      ]
-    },
     "kern": {
       "title": "Kern에서 Waveshare 보드 선택하기",
       "cues": [
@@ -553,28 +443,6 @@ window.BuildGuideCopy = {
         "Sambungkan satu hujung kabel Ethernet ke port rangkaian dan hujung yang satu lagi ke penghala.",
         "Akhir sekali, sambungkan penyesuai kuasa ODROID-M1 ke bicu DC.",
         "Pastikan Petitboot muncul pada monitor. Jika skrin kekal kosong, semak bekalan kuasa dan input HDMI."
-      ]
-    },
-    "flashdrive": {
-      "title": "Cipta USB pemasangan MiniBolt",
-      "cues": [
-        "Pada komputer yang biasa anda gunakan, muat turun ISO Ubuntu Server 22.04.5 LTS amd64.",
-        "Ikut arahan Ubuntu untuk mengesahkan ISO sebelum menulisnya ke USB.",
-        "Dalam balenaEtcher, klik “Flash from file” dan pilih ISO tadi.",
-        "Masukkan pemacu USB tambahan sekurang-kurangnya 4 GB. Semua isinya akan dipadam.",
-        "Klik “Select target”. Semak nama dan saiz pemacu USB. Jangan sekali-kali pilih cakera sandaran.",
-        "Klik “Flash!” dan tunggu pengesahan selesai sebelum mengeluarkan pemacu USB."
-      ]
-    },
-    "boot": {
-      "title": "But PC mini daripada USB",
-      "cues": [
-        "Semasa PC mini dimatikan, sambungkan kabel Ethernet, monitor dan papan kekunci.",
-        "Pasang USB pemasangan pada PC mini. Biarkan pemacu boleh tanggal lain tidak bersambung.",
-        "Hidupkan PC dan tekan kekunci menu but. Semak kekunci untuk model anda, biasanya F12 atau Esc.",
-        "Dalam menu but sekali sahaja, pilih USB mengikut nama. Menu berbeza mengikut model.",
-        "Pilih “Try or Install Ubuntu Server” dan tekan Enter.",
-        "Pilih bahasa anda. Ikut panduan untuk menyemak cakera sasaran sebelum memadam apa-apa."
       ]
     },
     "kern": {
@@ -655,28 +523,6 @@ window.BuildGuideCopy = {
         "モニターにPetitbootが表示されるか確認します。何も映らなければ電源とHDMI入力を確認します。"
       ]
     },
-    "flashdrive": {
-      "title": "MiniBolt のインストール用 USB を作成する",
-      "cues": [
-        "普段使っているパソコンで Ubuntu Server 22.04.5 LTS の amd64 用 ISO をダウンロードします。",
-        "USB に書き込む前に、Ubuntu の手順に従って ISO を検証します。",
-        "balenaEtcher で「Flash from file」をクリックし、入手した ISO を選びます。",
-        "空いている 4 GB 以上の USB メモリを挿します。中のデータはすべて消去されます。",
-        "「Select target」をクリックし、USB の名前と容量を確認します。バックアップ用ディスクは絶対に選ばないでください。",
-        "「Flash!」をクリックし、検証が終わってから USB メモリを取り出します。"
-      ]
-    },
-    "boot": {
-      "title": "USB からミニ PC を起動する",
-      "cues": [
-        "ミニ PC の電源を切った状態で、LAN ケーブル、モニター、キーボードを接続します。",
-        "インストール用 USB をミニ PC に挿します。他の外付けドライブは接続しないでください。",
-        "電源を入れ、起動メニューのキーを押します。多くは F12 か Esc ですが、機種ごとに確認してください。",
-        "一時起動メニューで名前を確認して USB を選びます。メニューは機種によって異なります。",
-        "「Try or Install Ubuntu Server」を選び、Enter を押します。",
-        "言語を選びます。消去する前に、ガイドに従ってインストール先のディスクを確認してください。"
-      ]
-    },
     "kern": {
       "title": "Kern で Waveshare ボードを選ぶ",
       "cues": [
@@ -753,28 +599,6 @@ window.BuildGuideCopy = {
         "将网线一端插入主板的网口，另一端连接路由器。",
         "最后，将 ODROID-M1 的电源适配器接到直流电源插孔。",
         "查看显示器上是否出现 Petitboot 界面。如果屏幕一直不亮，请检查电源和 HDMI 输入源。"
-      ]
-    },
-    "flashdrive": {
-      "title": "制作 MiniBolt 安装 U 盘",
-      "cues": [
-        "在常用电脑上下载 Ubuntu Server 22.04.5 LTS 的 amd64 版 ISO 镜像。",
-        "写入前，按 Ubuntu 的说明验证 ISO 镜像。",
-        "在 balenaEtcher 中点击“Flash from file”，选择刚下载的 ISO 镜像。",
-        "插入一个容量至少为 4 GB 的闲置 U 盘。盘内所有数据都将被清除。",
-        "点击“Select target”，核对 U 盘的名称和容量。切勿选择备份盘。",
-        "点击“Flash!”，等验证完成后再弹出 U 盘。"
-      ]
-    },
-    "boot": {
-      "title": "从 U 盘启动迷你电脑",
-      "cues": [
-        "在迷你电脑关机时，接好网线、显示器和键盘。",
-        "将安装 U 盘插入迷你电脑。其他移动存储设备都不要连接。",
-        "开机后按启动菜单键。请查阅机型说明，常用键为 F12 或 Esc。",
-        "在一次性启动菜单中按名称选择 U 盘。不同机型的菜单可能不同。",
-        "选择“Try or Install Ubuntu Server”，然后按 Enter 键。",
-        "选择语言。清除任何数据前，请按指南仔细核对安装目标磁盘。"
       ]
     },
     "kern": {

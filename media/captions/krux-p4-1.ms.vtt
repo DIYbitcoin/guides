@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000
+Sahkan model 3.5″ dan pasang kabel data USB pada UART. Cabut papan lain.
+
+00:00:10.000 --> 00:00:20.000
+Cari port bersiri baharu. Gantikan PORT dalam uvx esptool -p PORT chip-id dan jalankan arahan itu.
+
+00:00:20.000 --> 00:00:29.000
+Teruskan hanya dengan cip ESP32-P4 v1.x. Mulakan Docker.
+
+00:00:29.000 --> 00:00:39.000
+Ikuti arahan Build untuk mengklon kkdao/krux pada cabang p4/port bersama semua submodul.

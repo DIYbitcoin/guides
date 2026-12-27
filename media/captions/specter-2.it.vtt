@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:11.000
+Scarica initial_firmware_&lt;version>.bin e sha256.signed.txt dalla stessa release di Specter-DIY.
+
+00:00:11.000 --> 00:00:22.000
+Verifica la firma GPG usando l’impronta del firmatario indicata nelle note di quella release.
+
+00:00:22.000 --> 00:00:32.000
+Confronta lo SHA-256 del binario con il valore firmato. Fermati se una delle verifiche fallisce.
+
+00:00:32.000 --> 00:00:43.000
+Copia solo il firmware iniziale verificato nella radice di DIS_F469NI. Lascia che la scheda si riavvii.

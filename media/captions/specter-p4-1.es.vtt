@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000
+Busca 4.3-C en el modelo de Waveshare. Detente si tienes la placa de taller de 3,5″.
+
+00:00:10.000 --> 00:00:20.000
+Comprueba que la cámara esté instalada. Deja los accesorios opcionales desconectados al arrancar.
+
+00:00:20.000 --> 00:00:28.000
+Conecta el cable de datos a UART. Deja USB-OTG libre.
+
+00:00:28.000 --> 00:00:38.000
+Abre el instalador no oficial de Specter-DIY en el ordenador. Elige Latest release.

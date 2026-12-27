@@ -1,126 +1,89 @@
 # 🖥️ 自分のビットコインノードを動かす
 
-自分のノードはビットコインのルールをすべて自ら確認するので、他人のサーバーを信頼する必要がありません。これらのガイドを使えば、自宅でノードを立ち上げられます。
+自分のノードで入金を確認し、取引を送信できます。仕組みを学ぶか、すぐに組み立てを始めましょう。
 
-選べるガイドは2つあります。
+<div class="node-paths">
+  <a href="#understand-node"><strong>ノードの仕組み</strong> <span>検証、保存方法、初回同期</span></a>
+  <a href="#node-software"><strong>ノード用ソフトを選ぶ</strong> <span>4 つの公式手順を比較</span></a>
+  <a href="#odroid"><strong>ODROID-M1 で構築する</strong> <span>Debian、Bitcoin Core、Tor、electrs</span></a>
+  <a href="#after-install"><strong>インストール後の作業</strong> <span>同期を確認して Sparrow を接続</span></a>
+</div>
 
-- 🛠️ [ODROID-M1 でノードを組み立てる](#odroid)：小さな ARM ボードに Debian 12、Bitcoin Core、Tor、electrs を順番に入れていきます。[Satoshi Spritz](https://satoshispritz.it/) のビットコインミートアップでのノードの発表がもとになっています（[クレジット](#credits)を参照）。
-- 🧱 [MiniBolt](#minibolt)：Intel または AMD のプロセッサを積んだミニ PC で、ノードを組み立てます。
+<a id="understand-node"></a>
 
-まず、どちらにも共通の概要があります：なぜノードを動かすのか、ノードのソフトウェア、ハードウェア。
-## 🤔 なぜビットコインノードを動かすのか
+## ノードの仕組み
 
-- ビットコインのブロックチェーン全体を自分で検証する
-- 第三者なしでウォレットの残高を確認する
-- 自分の取引を自分でブロードキャストする
-- 最大限のプライバシー、外部サービスを信頼しなくていい
+ノードは、受け取ったブロックと取引がビットコインのルールに従っているかを検証します。ウォレットを自分のノードに接続すると、第三者のサーバーにアドレスを送らずに残高を確認できます。
 
-## 📦 ノード用ソフトウェア
+- **アーカイブノード**はすべてのブロックを保存します。ODROID-M1 の手順では、[electrs](https://github.com/romanz/electrs/blob/master/doc/config.md) がすべての履歴を必要とするため、この方式を使います。
+- **プルーニングノード**もチェーンを検証します。古いブロックを削除して容量を節約するため、古いウォレットの復元時に再ダウンロードが必要になることがあります。
 
-完成品のソリューション：
+### 初回同期
 
-| ソフトウェア | 価格 | 特徴 |
-|---|---|---|
-| Umbrel | ソフトウェアは無料、ハードウェアは 100〜300 € | いちばん使いやすい、アプリマーケット、Apple 風 |
-| MyNode | 無料 / 79 € プレミアム / 組み立て済み 399〜599 € | ノード + Lightning + Electrum + ブロックエクスプローラー |
-| Start9 | 挿すだけで使える 699〜899 € / DIY ならソフトウェアは無料 | オープンソース、Tor 内蔵、テレメトリーなし |
+他のノードからブロックをダウンロードして検証します。数日かかることがあるため、電源とネットワークはつないだままにします。Electrum サーバーのインデックス作成にはさらに時間がかかる場合があります。
 
-共通の要件：
+[ハードウェアを選ぶ](#node-hardware) · [フルノードの詳細](https://bitcoin.org/en/full-node)
 
-- ブロックチェーン：約 670 GB 以上（2025年）、数日ごとに約 1 GB 増える
-- 最低 4 GB RAM、1 TB SSD（2 TB を推奨）
-- 最初の同期：2〜7日
+<a id="node-software"></a>
 
-**完成品：** すぐに設定できてグラフィカルな画面があるが、Docker、スクリプト、セキュリティチェックが見えないところに隠れ、追加ソフトウェアは把握しにくい。
+## ノード用ソフトを選ぶ
 
-**DIY（手動）：** ソフトウェアが少ないほど攻撃面が小さく、すべての部分を自分で管理でき、保守のしかたも身につく。
+各項目を開くと公式の手順を確認できます。難易度は目安です。インストールでデータが消えることがあるため、イメージを書き込む前に対象ドライブをバックアップしてください。
 
-## 🔧 ハードウェアの選び方
+<div class="node-list">
+  <details>
+    <summary><strong>myNode</strong> <span>ミニ PC · Raspberry Pi 5</span> <small>初級</small></summary>
+    <p>ビットコインと Lightning を同じ画面で管理できます。myNode OS のイメージを USB メモリに書き込み、データ用の SSD を別途接続します。ガイドでは Build Your Own Device を選びます。</p>
+    <div class="node-guides">
+      <a href="https://docs.mynodebtc.com/intro/getting-started">myNode を組み立てる</a>
+    </div>
+  </details>
+  <details>
+    <summary><strong>RaspiBlitz</strong> <span>Raspberry Pi 4 / 5</span> <small>中級</small></summary>
+    <p>ビットコインと Lightning の専用ノードを作るには、Pi に SSD を取り付けます。FATPACK イメージを microSD カードに書き込むと、ウェブ画面で設定を始められます。</p>
+    <div class="node-guides">
+      <a href="https://docs.raspiblitz.org/docs/setup/get-hardware">部品表</a>
+      <a href="https://docs.raspiblitz.org/docs/setup/software-setup/download">イメージを書き込む</a>
+    </div>
+  </details>
+  <details>
+    <summary><strong>Umbrel</strong> <span>ミニ PC · Raspberry Pi 4 / 5</span> <small>初級</small></summary>
+    <p>アプリストア付きのホームサーバーを作るには、機種に対応する umbrelOS をインストールします。次に Bitcoin Node アプリをインストールして開くと同期が始まります。</p>
+    <div class="node-guides">
+      <a href="https://umbrel.com/downloads">umbrelOS を導入</a>
+      <a href="https://umbrel.com/support/bitcoin/running-a-bitcoin-node">Bitcoin Node を設定</a>
+    </div>
+  </details>
+  <details>
+    <summary><strong>Start9</strong> <span>x86_64 · Raspberry Pi 4</span> <small>中級</small></summary>
+    <p>サービスやバックアップを管理できます。PC には USB メモリから StartOS をインストールし、Pi には専用イメージを使います。初期設定後、Marketplace から Bitcoin をインストールします。</p>
+    <div class="node-guides">
+      <a href="https://docs.start9.com/start-os/installing-startos.html">StartOS を導入</a>
+      <a href="https://docs.start9.com/start-os/initial-setup.html">初期設定</a>
+      <a href="https://docs.start9.com/bitcoin-guides/">Bitcoin サービス</a>
+    </div>
+  </details>
+</div>
 
-最低限：
+<small class="node-check">公式ガイドの確認日 · <time datetime="2026-12-23">2026-12-23</time></small>
 
-- 最低 2 GB RAM（4 GB を推奨）
-- 最低 1 TB のディスク（2 TB を推奨）
-- マルチコア CPU（最近の CPU ならどれでも）
+<a id="node-hardware"></a>
 
-選択肢：
+## ハードウェアを選ぶ
 
-- **古い PC：** 費用ゼロ。ノート PC ならバッテリーを外す
-- **Raspberry Pi：** 高価で、USB ディスクは安定性が低い
-- **ODROID-M1：** ARM、SSD 用の内部スロットあり
-- **シンクライアント（30〜100 €）：** Fujitsu Futro S920、HP t620
+初めてなら SSD 内蔵のミニ PC が便利です。Raspberry Pi を持っている場合は、プロジェクトの部品表で機種、電源、対応するストレージを確認します。
 
-独自に構成する場合は Debian 13 も選択肢です。[MiniBolt](#minibolt) では Ubuntu Server 22.04.5 LTS、[ODROID-M1](#odroid) では Debian 12 を使います。
+全ブロックとインデックスを保存するなら、2 TB の SSD があれば容量に余裕ができます。アプリの分も確保してください。必要なメモリを確認し、可能なら有線 LAN を使います。
 
-すべてのパッケージを更新し、リモートで保守するために `tor` と `ssh` を入れ、UPS（無停電電源装置）を推奨します。
-
-<a id="minibolt"></a>
-
-## 🧱 MiniBolt · Ubuntu Server のインストール
-
-[MiniBolt](https://minibolt.minibolt.info/) なら、組み立て済みの 64 ビット Intel / AMD ミニ PC をそのまま使えます。ここでは前の項で紹介した Debian ではなく、MiniBolt が動作を確認した **Ubuntu Server 22.04.5 LTS（amd64）** を使います。
-
-[必要なもの](https://github.com/minibolt-guide/minibolt/blob/main/index-1/preparations.md#hardware-requirements)は、ノード専用の空の内蔵 SSD 1 台（2 TB 以上を推奨）、有線 LAN、キーボード、モニター、消去してもよい 4 GB 以上の USB メモリです。RAM はビットコインだけなら 2 GB 以上、Lightning も使うなら 4 GB 以上を推奨します。USB メモリの作成とリモート操作には普段のパソコンを使います。
-
-### 1. インストール用 USB メモリを作る
-
-1. 普段のパソコンで [Ubuntu の配布ページ](https://releases.ubuntu.com/22.04.5/)から `ubuntu-22.04.5-live-server-amd64.iso` をダウンロードします。[Ubuntu の手順](https://ubuntu.com/tutorials/how-to-verify-ubuntu)に従い、署名と ISO のチェックサムを確認します。検証に失敗したら作業を止めます。
-2. USB メモリを挿し、[balenaEtcher](https://etcher.balena.io/) の **Flash from file** でその ISO を選びます。
-3. **Select target** で USB メモリの名前と容量を確認します。**選んだドライブのデータはすべて消えます。** 間違いがなければ **Flash!** を押し、書き込みと検証が終わったら安全に取り外します。
-
-### 2. USB メモリから一度だけ起動する
-
-1. ミニ PC に USB メモリ、キーボード、モニター、LAN ケーブルを接続します。電源を入れたらすぐに起動メニューのキーを押します。機種によって **F12** や **Esc** などが使われます。
-2. 今回だけ USB メモリから起動するように選び、**Try or Install Ubuntu Server** を選んで **Enter** を押します。
-
-### 3. Ubuntu Server をインストールする
-
-画面例は MiniBolt の仮想マシンのものです。メニューやディスク名は実機と異なることがあります。
-
-1. 言語、キーボード配列、**Ubuntu Server** を選びます。 矢印キーで移動し、**Space** でチェックを切り替え、**Enter** で決定します。
-2. 有線 LAN は自動設定（DHCP）にし、表示されたローカル IP アドレスを控えます。通常はプロキシ欄を空にし、ミラーは初期設定のまま進みます。
-
-   <img loading="lazy" src="../media/extra/network.webp" width="664" height="214" alt="Ubuntu の有線 LAN 設定画面。DHCP で割り当てられたアドレスの例は 192.168.1.105/24 です。">
-
-3. **SSD のデータはすべて消えます。** 必要なデータは先にバックアップし、型番と容量を確認します。内蔵ディスクが複数ある場合や、対象が分からない場合はここで止めます。
-4. 空の専用 SSD が 1 台だけなら **Use an entire disk** を選び、**Set up this disk as an LVM group** のチェックを外します。変更内容を確認してから **Done**、**Continue** と進みます。
-
-   画面の 10 GB の VBOX_HARDDISK は仮想マシンの例です。実際に使う SSD の名前と容量を確認してください。
-
-   <img loading="lazy" src="../media/extra/storage.webp" width="664" height="330" alt="仮想ディスク全体が選択され、LVM のチェックが外れています。">
-
-5. Ubuntu Pro が表示されたらスキップします。 名前とユーザー名は `temp`、サーバー名は `minibolt` にします。ほかで使っていない強いパスワードを設定し、**Install OpenSSH server** にチェックを入れます。 追加ソフトウェアの選択はスキップします。
-
-   <img loading="lazy" src="../media/extra/openssh.webp" width="664" height="264" alt="SSH Setup で Install OpenSSH server にチェックが入っています。">
-
-6. インストールが終わったら **Reboot Now** を選びます。指示が出たら USB メモリを抜き、**Enter** を押します。
-
-### 4. 同じネットワークから初めて SSH で接続する
-
-1. ミニ PC で `temp` としてログインし、`hostname -I` で現在の LAN 側の IP アドレスを確認します。モニターはまだ外さないでください。
-2. 同じネットワーク上の普段のパソコンでターミナルを開きます。次の例の `192.168.1.105` は実際のアドレスに置き換えます。
-
-   ```bash
-   ssh temp@192.168.1.105
-   ```
-
-3. 接続先の鍵が **ED25519** なら、ミニ PC 本体で次のコマンドを実行し、両方の画面に表示された `SHA256:` で始まる指紋を照合します。
-
-   ```bash
-   ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
-   ```
-
-4. 一致したときだけ `yes` と入力し、続いて `temp` のパスワードを入力します。指紋が違う場合や鍵の種類を確認できない場合は、接続を中止します。
-
-### 5. ビットコインノードを起動するには
-
-ここまでで動くのは Ubuntu Server です。続いて MiniBolt の[システム設定](https://github.com/minibolt-guide/minibolt/blob/main/index-1/configuration.md)、[セキュリティ設定](https://github.com/minibolt-guide/minibolt/blob/main/index-1/security.md)、[Bitcoin Core のインストールと同期](https://github.com/minibolt-guide/minibolt/blob/main/bitcoin/bitcoin/bitcoin-core.md)の順に進みます。
+[ノード用ソフトを選ぶ](#node-software) · [ODROID-M1 で構築する](#odroid)
 
 <a id="odroid"></a>
 
 # 🛠️ ODROID-M1 でノードを組み立てる
 
 ## 🧰 必要なもの
+
+> 講習で使用したバージョンは一例です。インストール前に [Bitcoin Core](https://bitcoincore.org/en/download/) と [electrs](https://github.com/romanz/electrs/releases) の現行版を確認し、コマンドのファイル名を合わせてください。
 
 - ODROID-M1
 - NVMe SSD（2 TB がおすすめ）
@@ -725,7 +688,23 @@ electrs は Rust というプログラミング言語で書かれた Electrum �
 
 # 📚 さらに
 
-## ➕ 次のステップ
+<a id="after-install"></a>
+
+## インストール後の作業
+
+### 同期を確認する
+
+Bitcoin Core で `bitcoin-cli getblockchaininfo` を実行します。`initialblockdownload` が `false` で、`blocks` が `headers` に追いついたことを確認します。パッケージ版では管理画面を確認します。Electrum のインデックス作成が追いつくまで待ちます。
+
+### Tor 経由で Sparrow を接続する
+
+この ODROID-M1 では electrs を起動したままにします。Sparrow で **Settings → Server → Private Electrum** を開き、手順 17 で得た electrs の `.onion` アドレスとポート `50001` を入力します。この Tor サービスでは SSL をオフにし、**Test Connection** を押します。他の構成ではノード指定のポートと SSL 設定に従います。
+
+### 問題が起きたとき
+
+同期が止まったら空き容量、ピア接続、システム時計を確認します。Sparrow がつながらなければ Tor、onion アドレス、electrs のログを確認します。RPC ポートをインターネットに公開しないでください。更新前にバックアップとリリースノートを確認し、再起動後に同期と接続を再確認します。
+
+### その他のサービス
 
 - **Core Lightning (CLN)：** 支払いのための Lightning Network。設定は別の講座で扱います。
 - **Mempool.space：** 自分でホストするブロックエクスプローラー。MariaDB、Node.js、バックエンドとフロントエンドを使い、`pm2` でプロセスを管理します。

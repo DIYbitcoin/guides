@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:11.000
+Desconecta la Pi. Desliza el seguro de la cámara e inserta la cinta con los contactos hacia el lado opuesto.
+
+00:00:11.000 --> 00:00:21.000
+Cierra el seguro y comprueba que la cinta esté recta. Mantenla fuera de los pines.
+
+00:00:21.000 --> 00:00:31.000
+Alinea el pin 1 y coloca la placa SEC1210 para Raspberry Pi sobre los 40 pines.
+
+00:00:31.000 --> 00:00:41.000
+Monta la pantalla de 240 × 240 en el conector apilable. Revisa que no haya pines doblados ni fuera del conector.

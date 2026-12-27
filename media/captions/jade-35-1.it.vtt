@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000
+Cerca la sigla ESP32-S3-Touch-LCD-3.5-C. Il modello 3.5B usa un controller dello schermo incompatibile.
+
+00:00:10.000 --> 00:00:20.000
+Con USB scollegata, verifica che la fotocamera sia ben inserita. Non servono saldature né batteria.
+
+00:00:20.000 --> 00:00:30.000
+Clona Blockstream/Jade con i sottomoduli. Segui Local build environment per configurare ESP-IDF.
+
+00:00:30.000 --> 00:00:41.000
+Nella copia pulita di Jade, copia il profilo con il comando successivo. Il Bluetooth sarà attivo.

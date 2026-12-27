@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:11.000
+Unplug the Pi. Slide the camera latch out gently. Insert the ribbon contacts away from the latch.
+
+00:00:11.000 --> 00:00:21.000
+Close the latch and check that the ribbon is square. Keep it clear of the header.
+
+00:00:21.000 --> 00:00:31.000
+Line up pin 1 and seat the Raspberry Pi version of the SEC1210 HAT over all 40 pins.
+
+00:00:31.000 --> 00:00:41.000
+Fit the 240 × 240 LCD on the stacking header. Check for bent or exposed pins.

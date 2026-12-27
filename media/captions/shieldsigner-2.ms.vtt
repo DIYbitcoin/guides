@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000
+Buka halaman keluaran 3rdIteration. Cari arkib yang berakhir dengan .pi0-smartcard.img.zip.
+
+00:00:10.000 --> 00:00:21.000
+Semak nilai cincang ZIP pada keluaran itu dan ekstrak .img. Abaikan imej pi02w dan pi0 biasa.
+
+00:00:21.000 --> 00:00:32.000
+Buka imej dalam Etcher. Pilih microSD ganti dan sahkan kapasiti pemacu sebelum menulis.
+
+00:00:32.000 --> 00:00:43.000
+Pilih Flash. Selepas pengesahan lulus, keluarkan kad dan masukkannya ke Pi yang dimatikan.

@@ -1,0 +1,544 @@
+{
+  "seedsigner-pi": {
+    "board": "Raspberry Pi Zero 1.3",
+    "parts": [
+      "40핀 헤더가 달린 Pi Zero 1.3",
+      "Waveshare 1.3인치 LCD HAT(240 × 240)",
+      "Pi Zero용 리본 케이블이 달린 OV5647 카메라",
+      "여분의 microSD 카드와 카드 리더기",
+      "5 V Micro-USB 전원 어댑터",
+      "GPG와 balenaEtcher가 설치된 컴퓨터"
+    ],
+    "warning": "이미지를 쓰면 선택한 드라이브의 데이터가 모두 지워져요. 여분의 카드를 쓰고 실제 시드 단어나 자금은 사용하지 마세요.",
+    "source": "https://seedsigner.com/hardware/",
+    "install": "https://github.com/SeedSigner/seedsigner#software-installation",
+    "chapters": [
+      {
+        "title": "카메라와 화면 장착하기",
+        "steps": [
+          "Pi의 전원을 분리하고 카메라 단자의 잠금쇠 양끝을 살짝 당기세요.",
+          "금속 접점이 잠금쇠 반대쪽을 향하도록 리본의 좁은 쪽을 똑바로 밀어 넣으세요.",
+          "리본을 평평하게 잡고 잠금쇠 양끝을 다시 밀어 넣으세요.",
+          "40핀 모두를 LCD 소켓에 맞추고 리본이 끼지 않게 HAT를 고르게 누르세요."
+        ]
+      },
+      {
+        "title": "microSD에 이미지 쓰기",
+        "steps": [
+          "릴리스에서 pi0.img와 SHA-256 목록, 해당 .sig 파일을 받으세요. 이미지는 열지 마세요.",
+          "공식 GPG 검증 절차에 따라 서명 키의 지문을 확인하고 이미지 해시를 대조하세요.",
+          "Etcher의 Flash from file에서 검증한 이미지를 열고 용량을 보고 여분의 microSD를 선택하세요.",
+          "대상을 다시 확인하고 Flash를 누르세요. 검증이 끝나고 이상이 없으면 카드를 꺼내세요."
+        ]
+      },
+      {
+        "title": "첫 부팅 확인하기",
+        "steps": [
+          "전원을 끈 Pi에 카드를 넣고 PWR IN 단자에 5 V 전원을 연결하세요.",
+          "SeedSigner 로고가 나올 때까지 약 45초 기다리세요. 언어 선택 창이 뜨면 설정하세요.",
+          "Scan, Seeds, Tools, Settings가 보이면 조이스틱으로 Scan에 강조 표시를 옮기세요.",
+          "조이스틱을 눌러 실시간 카메라 화면을 확인하세요. 비밀 정보는 스캔하지 말고 돌아가세요."
+        ]
+      }
+    ],
+    "trouble": "화면이 안 나오면 전원을 분리하고 40핀과 240 × 240 HAT를 확인하세요. Scan이 안 되면 전원을 끈 뒤 카메라 리본을 다시 꽂으세요."
+  },
+  "kiss-fw": {
+    "board": "Waveshare ESP32-P4-WIFI6-Touch-LCD-3.5 · v1.x",
+    "parts": [
+      "카메라와 ESP32-P4 v1.x 칩이 달린 3.5인치 보드",
+      "USB-C to USB-C 데이터 케이블",
+      "컴퓨터용 Chrome과 esptool 5.3 이상"
+    ],
+    "warning": "비어 있는 연습용 보드에 쓰는 베타판이에요. 설치하면 키를 포함해 모든 데이터가 지워져요. 칩 버전을 모르거나 v3.x이면 중단하세요. 실제 자금을 쓰지 마세요.",
+    "source": "https://github.com/DIYbitcoin/kiss-signer#readme",
+    "install": "https://diybitcoin.github.io/kiss-signer/",
+    "chapters": [
+      {
+        "title": "칩 확인하기",
+        "steps": [
+          "보드에 3.5인치라고 적혀 있는지 확인하세요. UART라고 표시된 USB-C 단자를 쓰세요.",
+          "먼저 전원을 켜세요. KISS가 이미 설치돼 있으면 쓰기를 건너뛰고 게임 메뉴를 확인하세요.",
+          "이 보드만 연결한 상태에서 터미널에 esptool chip-id 를 입력해 실행하세요.",
+          "ESP32-P4 리비전을 읽고 v1.x일 때만 계속하세요."
+        ]
+      },
+      {
+        "title": "KISS Signer 설치하기",
+        "steps": [
+          "Chrome에서 KISS Signer 설치 페이지를 열고 Waveshare 3.5in을 선택하세요.",
+          "삭제 경고를 읽고 보드에 보관할 데이터가 없을 때만 체크하세요.",
+          "Connect and install을 누르고 보드의 직렬 포트를 선택한 뒤 Connect를 누르세요.",
+          "Install KISS Signer (Waveshare 3.5in)을 확인하세요. Erase device에 체크하고 Next, Install을 차례로 누르세요."
+        ]
+      },
+      {
+        "title": "서명 장치 화면 열기",
+        "steps": [
+          "설치 프로그램에 Installation complete!가 뜰 때까지 USB 연결을 유지하세요.",
+          "보드에서 케이블을 뽑고 3초 뒤 다시 꽂으세요.",
+          "FRUIT ISLAND 게임 메뉴에서 화면에 손가락으로 KISS 네 글자를 쓰세요.",
+          "서명 기능이 열리는지 확인하세요. 실제 시드 단어는 입력하지 말고 설정 화면에서 멈추세요."
+        ]
+      }
+    ],
+    "trouble": "화면이 검다는 것만으로는 칩을 식별할 수 없어요. 설치를 다시 시도하기 전에 리비전과 보드 모델, UART 케이블을 확인하세요."
+  },
+  "kern-fw": {
+    "board": "Waveshare ESP32-P4-WIFI6-Touch-LCD-3.5 · v1.x / v3.x",
+    "parts": [
+      "카메라와 잠기지 않은 ESP32-P4 칩이 달린 3.5인치 보드",
+      "USB-C 데이터 케이블",
+      "컴퓨터용 Chrome 또는 Edge"
+    ],
+    "warning": "테스트넷 전용 연구용 빌드예요. 잠기지 않은 빈 보드를 쓰세요. 쓰면 기존 펌웨어가 교체돼요. 잠금은 되돌릴 수 없으니 Secure Boot를 꺼 두세요.",
+    "source": "https://github.com/odudex/Kern#web-flasher",
+    "install": "https://odudex.github.io/Kern/flash/",
+    "chapters": [
+      {
+        "title": "맞는 보드 찾기",
+        "steps": [
+          "보드에 ESP32-P4-WIFI6-Touch-LCD-3.5라고 적혀 있고 카메라가 달려 있는지 확인하세요.",
+          "데이터 케이블을 UART에 꽂으세요. 이미 Kern이 실행되면 메뉴 확인으로 넘어가세요.",
+          "컴퓨터 브라우저에서 Kern 웹 플래셔를 열고 Latest CI Build를 선택하세요.",
+          "Waveshare ESP32-P4 3.5″ (320×480 SPI)를 선택하세요. 기본값은 다른 화면일 수 있어요."
+        ]
+      },
+      {
+        "title": "연결하고 펌웨어 쓰기",
+        "steps": [
+          "Connect를 누르고 새 직렬 포트를 선택한 뒤 브라우저에서 Connect를 누르세요.",
+          "로그에 ESP32-P4가 뜨는지 보세요. 플래셔가 v1.x 또는 v3.x 칩에 맞는 파일을 고를 때까지 기다리세요.",
+          "모델이나 리비전이 불확실하면 중단하세요. 확인됐으면 Flash를 누르고 USB 연결을 유지하세요.",
+          "Device reset. Flash successful!이 뜨기 전에는 케이블을 뽑지 마세요."
+        ]
+      },
+      {
+        "title": "Kern 시작 확인하기",
+        "steps": [
+          "케이블을 뽑고 3초 뒤 다시 연결하세요. Kern 로고가 뜨는지 보세요.",
+          "연구용 버전 경고가 뜨면 읽으세요. 모르는 PIN을 요구하면 중단하세요.",
+          "KERN 메뉴가 터치에 반응하는지 확인하세요. 실제 지갑 데이터는 쓰지 마세요.",
+          "연습용 보드의 펌웨어를 바꿀 수 있도록 Secure Boot를 꺼 두세요."
+        ]
+      }
+    ],
+    "trouble": "포트가 안 보이면 UART를 확인하고 데이터 통신이 되는 케이블을 써 보세요. 다른 직렬 통신 앱은 닫으세요. 지원하지 않는 리비전이면 중단하세요."
+  },
+  "seedsigner-p4": {
+    "board": "Waveshare ESP32-P4-WIFI6-Touch-LCD-3.5 · v1.x / v3.x",
+    "parts": [
+      "카메라가 달린 3.5인치 ESP32-P4 보드",
+      "USB-C 데이터 케이블",
+      "Python 3 + pySerial과 esptool 5.3 이상이 설치된 컴퓨터",
+      "v3.x용 Actions 빌드 결과물을 받을 GitHub 계정"
+    ],
+    "warning": "실험용 MicroPython 포팅 버전이에요. 쓰면 기존 펌웨어가 바뀌고 데이터가 지워질 수 있어요. 빈 연습용 보드와 테스트 데이터만 쓰세요. 4.3인치 이미지는 호환되지 않아요.",
+    "source": "https://github.com/kdmukai/seedsigner-micropython-builder#supported-hardware",
+    "install": "https://diybitcoin.github.io/guides/?page=signers#seedsigner",
+    "chapters": [
+      {
+        "title": "칩 식별하기",
+        "steps": [
+          "모든 보드를 빼고 python -m serial.tools.list_ports -v 를 실행하세요. Windows에서는 python 대신 py를 쓰세요.",
+          "UART에 연결하고 다시 실행하세요. 새 포트 이름으로 PORT를 바꾸세요. SeedSigner가 이미 실행되면 메뉴 확인으로 가세요.",
+          "esptool -p PORT chip-id 를 실행하세요. Windows에서는 두 esptool 명령 모두 py -m esptool 을 사용하세요.",
+          "출력에서 ESP32-P4를 찾으세요. v1.x인지 v3.x인지 기록하세요. 다른 버전이거나 알 수 없으면 중단하세요."
+        ]
+      },
+      {
+        "title": "이미지 하나만 고르기",
+        "steps": [
+          "v1.x라면 DIYbitcoin의 3.5인치 pre-rev3 touchfix ZIP을 받아 공개된 SHA-256과 대조하세요.",
+          "v3.x라면 최근 성공한 main 빌드에서 flashable-dist-waveshare-esp32-p4-35 파일을 받으세요.",
+          "일치하는 파일을 풀고 flash_args 파일이 있는 폴더에서 터미널을 여세요. PORT를 다시 확인하세요.",
+          "esptool --chip esp32p4 -p PORT write-flash \"@flash_args\" 를 실행하세요. PowerShell에서는 따옴표를 유지하세요."
+        ]
+      },
+      {
+        "title": "터치와 카메라 확인하기",
+        "steps": [
+          "쓰기와 재시작이 끝날 때까지 보드 연결을 유지하세요. 약 4분 걸릴 수 있어요.",
+          "SeedSigner가 뜨면 Scan, Seeds, Tools, Settings를 확인하세요.",
+          "Settings를 여세요. 손가락으로 쓸어 스크롤할 때 버튼이 눌리지 않는지 확인하세요.",
+          "Scan으로 돌아가 무늬 없는 물체를 비춰 실시간 화면을 확인하세요. 지갑 데이터는 비추지 마세요."
+        ]
+      }
+    ],
+    "trouble": "리비전 오류가 뜨면 중단하고 이미지와 chip-id 출력을 대조하세요. 이름이 43으로 끝나는 파일은 다른 화면용이에요. 강제로 쓰지 마세요."
+  },
+  "krux-p4": {
+    "board": "Waveshare ESP32-P4-WIFI6-Touch-LCD-3.5 · v1.x",
+    "parts": [
+      "OV5647이 달린 3.5인치 ESP32-P4 v1.x 보드",
+      "USB-C 데이터 케이블",
+      "Git, Docker, uv가 설치된 Mac"
+    ],
+    "warning": "비공식 테스트 빌드예요. 펌웨어가 교체돼도 이전 데이터가 남을 수 있어요. 빈 연습용 보드를 쓰세요. 실제 시드나 자금, 카메라로 생성한 단어는 쓰지 마세요.",
+    "source": "https://github.com/kkdao/krux/tree/p4/port#boards",
+    "install": "https://github.com/kkdao/krux/tree/p4/port#build",
+    "chapters": [
+      {
+        "title": "보드와 도구 확인하기",
+        "steps": [
+          "3.5인치 모델인지 확인하고 USB 데이터 케이블을 UART에 꽂으세요. 다른 보드는 분리하세요.",
+          "새 직렬 포트를 찾으세요. uvx esptool -p PORT chip-id 의 PORT를 포트 이름으로 바꿔 실행하세요.",
+          "ESP32-P4 v1.x일 때만 계속하세요. Docker를 시작하세요.",
+          "Build 안내에 따라 kkdao/krux의 p4/port 브랜치와 모든 서브모듈을 복제하세요."
+        ]
+      },
+      {
+        "title": "Krux 빌드하고 쓰기",
+        "steps": [
+          "krux-p4에서 ./firmware/esp32p4/build.sh KRUX_P4_WS35 를 실행하고 성공할 때까지 기다리세요.",
+          "Flash 항목의 cd 명령으로 build-KRUX_P4_WS35 폴더에 들어가세요.",
+          "Flash에서 uvx esptool 명령 전체를 복사하세요. PORT를 확인한 직렬 포트 이름으로 바꾸세요.",
+          "파일 3개의 오프셋을 그대로 두세요. 한 번만 실행하고 검증과 재시작이 끝날 때까지 기다리세요."
+        ]
+      },
+      {
+        "title": "먼저 테스트넷 선택하기",
+        "steps": [
+          "Krux 터치 메뉴가 뜨는지 보세요. 기본 네트워크는 메인넷이에요.",
+          "Settings, Default Wallet, Network 순서로 여세요.",
+          "Testnet을 고르세요. 테스트 전에 Network를 다시 열어 선택한 값을 확인하세요.",
+          "메뉴로 돌아가세요. 지갑을 불러오거나 시드를 생성하지 말고 확인을 마치세요."
+        ]
+      }
+    ],
+    "trouble": "빌드 폴더가 없으면 Docker, 서브모듈, WS35 대상 설정을 확인하세요. 다른 화면용 펌웨어를 대신 쓰지 마세요."
+  },
+  "jade": {
+    "board": "Waveshare ESP32-S3-Touch-LCD-2",
+    "parts": [
+      "OV5640 카메라가 장착된 2인치 ESP32-S3-Touch-LCD-2",
+      "USB-C 데이터 케이블",
+      "Git과 Jade용 ESP-IDF 도구가 설치된 컴퓨터"
+    ],
+    "warning": "테스트 데이터만 사용하세요. 설치 시 기존 펌웨어가 교체됩니다. 여분의 ESP32-S3 보드를 사용하세요. ESP32-P4, 3.5B 또는 시판 Jade에는 절대 설치하지 마세요. 이 DIY 빌드는 기본적으로 블루투스가 켜집니다.",
+    "source": "https://github.com/Blockstream/Jade/tree/master/diy/waveshare",
+    "install": "https://github.com/Blockstream/Jade#set-up-the-build-environment",
+    "chapters": [
+      {
+        "title": "S3 보드 준비",
+        "steps": [
+          "ESP32-S3-Touch-LCD-2 라벨을 확인하세요. OV5640 카메라가 장착된 2인치 세트를 선택하세요.",
+          "USB를 연결하지 않은 상태에서 카메라가 잘 고정됐는지 확인하세요. 납땜이나 배터리는 필요 없습니다.",
+          "하위 모듈을 포함해 Blockstream/Jade를 복제하세요. Local build environment에 따라 ESP-IDF를 설정하세요.",
+          "새로 복제한 Jade 폴더에서 다음 명령으로 맞는 프로필을 복사하세요. 이 설정은 블루투스를 켭니다."
+        ]
+      },
+      {
+        "title": "화면에 맞는 펌웨어 빌드",
+        "steps": [
+          "cp configs/sdkconfig_display_waveshares3_touch_lcd2.defaults sdkconfig.defaults",
+          "idf.py set-target esp32s3 다음에 idf.py all을 실행하세요. 빌드가 성공할 때까지 기다리세요.",
+          "BOOT를 누른 채 USB-C를 연결하세요. 버튼을 놓고 새로 나타난 직렬 포트를 찾으세요.",
+          "idf.py -p PORT flash에서 PORT를 해당 포트로 바꾸세요. 명령을 실행하고 USB 연결을 유지하세요."
+        ]
+      },
+      {
+        "title": "터치스크린 확인",
+        "steps": [
+          "쓰기가 끝나면 USB를 뽑고 BOOT를 누르지 않은 상태로 다시 연결하세요.",
+          "Jade 화면이 나타나면 메뉴의 모든 글자가 잘리지 않고 표시되는지 확인하세요.",
+          "가상 버튼으로 Options를 선택해 여세요. 화면이 터치에 반응하는지 확인하세요.",
+          "홈 화면으로 돌아가세요. 블루투스 페어링이나 키 불러오기 없이 테스트를 마치세요."
+        ]
+      }
+    ],
+    "trouble": "화면이 안 나오나요? 모델과 lcd2 프로필을 확인하세요. 이전 sdkconfig가 남지 않도록 새로 복제한 폴더에서 빌드하세요. 연결에 문제가 있으면 데이터 케이블을 확인하고 BOOT를 누른 채 연결하세요."
+  },
+  "shieldsigner": {
+    "board": "Raspberry Pi Zero 1.3 + SEC1210",
+    "parts": [
+      "40핀 헤더가 달린 Pi Zero 1.3",
+      "리본 케이블이 달린 Pi Zero 카메라",
+      "적층 헤더가 달린 Raspberry Pi용 SEC1210 스마트카드 HAT",
+      "Waveshare 1.3인치 LCD HAT(240 × 240)",
+      "여분의 microSD, 리더기, 5 V Micro-USB 전원 어댑터",
+      "balenaEtcher가 설치된 컴퓨터"
+    ],
+    "warning": "선택한 microSD의 데이터가 지워져요. 여분의 카드를 쓰고 실제 키는 사용하지 마세요. JavaCard에 쓰지 않고도 스마트카드 메뉴를 확인할 수 있어요.",
+    "source": "https://github.com/3rdIteration/seedsigner/blob/dev/docs/hardware.md",
+    "install": "https://github.com/3rdIteration/seedsigner/releases",
+    "chapters": [
+      {
+        "title": "HAT 두 장 겹쳐 꽂기",
+        "steps": [
+          "Pi 전원을 분리하세요. 카메라 잠금쇠를 살짝 당기고 접점이 잠금쇠 반대쪽을 향하게 리본을 꽂으세요.",
+          "잠금쇠를 닫고 리본이 똑바로 들어갔는지 확인하세요. 헤더에 끼지 않게 하세요.",
+          "1번 핀을 맞추고 Raspberry Pi용 SEC1210 HAT를 40핀 모두에 끼우세요.",
+          "적층 헤더에 240 × 240 LCD를 끼우세요. 휘거나 노출된 핀이 없는지 확인하세요."
+        ]
+      },
+      {
+        "title": "ShieldSigner 이미지 쓰기",
+        "steps": [
+          "3rdIteration 릴리스에서 이름이 .pi0-smartcard.img.zip 으로 끝나는 파일을 찾으세요.",
+          "ZIP의 릴리스 해시를 확인하고 .img를 꺼내세요. pi02w와 일반 pi0 이미지는 쓰지 마세요.",
+          "Etcher에서 이미지를 여세요. 여분의 microSD를 선택하고 쓰기 전에 용량을 확인하세요.",
+          "Flash를 누르세요. 검증에 통과하면 카드를 꺼내 전원을 끈 Pi에 꽂으세요."
+        ]
+      },
+      {
+        "title": "스마트카드 지원 확인하기",
+        "steps": [
+          "PWR IN에 5 V 전원을 연결하고 부팅을 기다리세요. 시작 안내가 뜨면 읽으세요.",
+          "Settings의 Advanced에서 스마트카드 기능이 켜져 있는지 확인하세요.",
+          "메인 메뉴로 돌아가 Tools, Smartcard Tools 순서로 여세요.",
+          "DIY Tools 항목이 보이는지 확인하세요. Install Applet은 선택하지 말고 돌아가세요."
+        ]
+      }
+    ],
+    "trouble": "Smartcard Tools가 안 보이면 pi0-smartcard 파일명과 Advanced 설정부터 확인하세요. HAT는 전원을 끈 뒤 다시 꽂으세요. 메뉴만으로는 카드 통신 여부를 알 수 없어요."
+  },
+  "picosigner": {
+    "board": "Waveshare RP2350-Touch-LCD-2-C",
+    "parts": [
+      "OV5640 카메라가 달린 2인치 RP2350 보드",
+      "USB-C 데이터 케이블",
+      "Git, Rust, picotool, just가 설치된 컴퓨터"
+    ],
+    "warning": "감사를 받지 않은 개발용 펌웨어예요. 보안 부팅은 꺼져 있어요. 여분의 보드에만 쓰고 실제 자금이나 시드 단어를 쓰지 마세요.",
+    "source": "https://github.com/musdom/picosigner#hardware",
+    "install": "https://github.com/musdom/picosigner#toolchain-setup",
+    "chapters": [
+      {
+        "title": "카메라와 도구 준비하기",
+        "steps": [
+          "케이스를 씌우지 않은 2인치 보드의 전원을 빼세요. OV5640이 분리된 경우 J1 걸쇠를 위로 올리세요.",
+          "렌즈는 위로, 접점은 아래로 향하게 하고 걸쇠 반대쪽에서 케이블을 넣으세요. 걸쇠를 닫고 렌즈 보호 필름을 떼세요.",
+          "Rust를 설치하고 터미널에서 rustup target add thumbv8m.main-none-eabihf 를 실행하세요.",
+          "picotool을 설치하고 picotool version 으로 확인하세요. cargo install just 를 실행하세요."
+        ]
+      },
+      {
+        "title": "PicoSigner 빌드하고 쓰기",
+        "steps": [
+          "git clone https://github.com/musdom/picosigner.git 을 실행한 뒤 cd picosigner 로 이동하세요.",
+          "케이스를 씌우기 전 BOOT를 누른 채 USB-C를 꽂으세요. RP2350 드라이브가 보이면 버튼을 놓으세요.",
+          "대상 보드만 연결한 상태로 프로젝트 폴더에서 just flash 를 실행하세요.",
+          "릴리스 빌드, 전송, picotool 검증이 끝날 때까지 케이블을 뽑지 마세요."
+        ]
+      },
+      {
+        "title": "터치 메뉴 확인하기",
+        "steps": [
+          "검증 후 보드가 다시 시작해요. PicoSigner 홈 화면이 뜨는지 보세요.",
+          "지갑을 불러오기 전에 Settings를 열어 터치가 되는지 확인하세요.",
+          "처음 설치했을 때 Enable USB가 보이면 데이터 통신이 꺼져 있다는 뜻이에요. 그대로 두세요.",
+          "Home으로 돌아가세요. USB를 뽑은 뒤 BOOT를 누르지 않고 다시 연결해 정상 부팅을 확인하세요."
+        ]
+      }
+    ],
+    "trouble": "RP2350 드라이브가 안 보이면 데이터 케이블을 쓰고 연결 전부터 BOOT를 누르세요. PicoSigner는 보통 실행 중에 USB 데이터 통신을 꺼 둬요."
+  },
+  "krux": {
+    "board": "Yahboom K210 module",
+    "parts": [
+      "카메라와 터치스크린이 달린 Yahboom K210",
+      "Micro-USB 데이터 케이블",
+      "Krux Installer가 설치된 컴퓨터"
+    ],
+    "warning": "여분의 보드에 처음 설치하는 절차예요. 기존 펌웨어가 교체돼요. Wipe device는 저장된 데이터를 지워요. 실제 지갑 데이터는 테스트에 쓰지 마세요.",
+    "source": "https://selfcustody.github.io/krux/parts/#yahboom-k210-module",
+    "install": "https://selfcustody.github.io/krux/getting-started/installing/from-gui/",
+    "chapters": [
+      {
+        "title": "Krux Installer 준비하기",
+        "steps": [
+          "Yahboom K210 표기와 화면, 카메라가 연결돼 있는지 확인하세요.",
+          "공식 프로젝트에서 운영체제에 맞는 Krux Installer를 받으세요.",
+          "설치 가이드의 Verify에 따라 서명 키의 지문, 서명, 파일 해시를 확인하세요.",
+          "앱을 설치하고 여세요. 면책 조항을 읽고 I understand를 선택하세요."
+        ]
+      },
+      {
+        "title": "K210에 펌웨어 쓰기",
+        "steps": [
+          "Device: select a new one을 누르고 Yahboom K210 항목을 선택하세요.",
+          "Micro-USB로 보드를 연결하세요. 전원을 켠 채 요청이 뜨면 직렬 통신을 허용하세요.",
+          "Device 이름을 다시 확인하고 Flash firmware를 선택하세요. Wipe device는 누르지 마세요.",
+          "DONE이 뜨기 전에 연결을 끊지 마세요. 설치 프로그램이 쓰기 전에 내장 펌웨어를 검증해요."
+        ]
+      },
+      {
+        "title": "Krux 메뉴 확인하기",
+        "steps": [
+          "DONE이 뜬 뒤 필요하면 전원을 다시 연결하세요. Krux 로고가 뜨는지 보세요.",
+          "터치 화면에서 Load Mnemonic, New Mnemonic, Settings, Tools를 찾으세요.",
+          "Settings를 눌러 열리는지 확인하세요. 지갑 설정은 바꾸지 말고 돌아가세요.",
+          "Tools를 눌렀다가 첫 메뉴로 돌아오세요. 이 확인에는 지갑이 필요 없어요."
+        ]
+      }
+    ],
+    "trouble": "흐리게 표시된 장치는 해당 설치 프로그램 버전에서 쓸 수 없어요. 쓰기가 멈추면 Micro-USB 데이터 케이블과 직렬 통신 권한을 확인한 뒤 다시 시도하세요."
+  },
+  "satochip": {
+    "board": "J3H145 SECID JavaCard",
+    "parts": [
+      "관리 키를 알고 있는 빈 J3H145 SECID 카드",
+      "USB 접촉식 스마트카드 리더기",
+      "Java, GlobalPlatformPro, Sparrow가 설치된 컴퓨터",
+      "SatoChip-v0.15-0.1.cap"
+    ],
+    "warning": "빈 테스트 카드만 쓰세요. 인증을 반복하면 카드가 영구 잠길 수 있어요. 키 오류가 뜨면 중단하세요. 설치 시 ACR122U는 피하고 실제 자금은 쓰지 마세요.",
+    "source": "https://github.com/3rdIteration/Satochip-DIY#flashing-applets-to-javacards",
+    "install": "https://diybitcoin.github.io/guides/?page=javacards",
+    "chapters": [
+      {
+        "title": "빈 카드 확인하기",
+        "steps": [
+          "JavaCards 가이드를 보고 Java를 설치한 뒤 운영체제에 맞게 gp 명령을 설정하세요.",
+          "USB 접촉식 리더기 하나를 연결하고 빈 J3H145 카드의 칩 쪽부터 넣으세요.",
+          "gp --list 를 한 번만 실행하세요. 인증 오류가 나면 중단하세요. 모르는 키로 다시 시도하지 마세요.",
+          "ISD와 출고 시 항목을 확인하세요. 이미 APP이 설치된 카드는 따로 두세요."
+        ]
+      },
+      {
+        "title": "애플릿 설치하기",
+        "steps": [
+          "JavaCards 가이드가 안내하는 릴리스에서 SatoChip-v0.15-0.1.cap 파일을 받으세요.",
+          "SHA-256을 공개된 값과 대조하세요. 다르면 중단하세요.",
+          "다운로드 폴더에서 gp --install SatoChip-v0.15-0.1.cap 을 실행하세요. 카드를 움직이지 마세요.",
+          "설치에 성공하면 gp --list 를 실행하세요. 새 APP에 SELECTABLE 표시가 있는지 확인하세요."
+        ]
+      },
+      {
+        "title": "Sparrow에서 인식 확인하기",
+        "steps": [
+          "카드를 꽂은 채 Sparrow Wallet을 열고 New Wallet을 선택하세요.",
+          "테스트 지갑에 이름을 붙이고 설정에서 Keystores를 찾으세요.",
+          "Connected Hardware Wallet을 선택하고 Scan을 누르세요.",
+          "결과에서 Satochip을 찾으세요. 카드를 미설정 상태로 두려면 Import Keystore를 누르기 전에 멈추세요."
+        ]
+      }
+    ],
+    "trouble": "카드가 안 보이면 리더기와 스마트카드 서비스를 확인하세요. 인증 오류가 뜨면 중단하고 공급업체에 관리 키를 문의하세요."
+  },
+  "specter": {
+    "board": "STM32F469I-DISCO",
+    "parts": [
+      "STM32F469I-DISCO Discovery 보드",
+      "Mini-USB 데이터 케이블",
+      "GPG가 설치된 컴퓨터",
+      "선택 사항인 Waveshare 바코드 스캐너와 헤더 핀 4개"
+    ],
+    "warning": "기존 보드 소유자를 위한 원본 Specter-DIY예요. 펌웨어를 쓰면 데이터가 지워질 수 있으니 처음엔 빈 보드를 쓰세요. 테스트용 인증 정보만 사용하세요.",
+    "source": "https://github.com/cryptoadvance/specter-diy/blob/master/docs/assembly.md",
+    "install": "https://github.com/cryptoadvance/specter-diy/blob/master/docs/quickstart.md",
+    "chapters": [
+      {
+        "title": "Discovery 보드 준비하기",
+        "steps": [
+          "전원을 분리하고 보드의 STM32F469I-DISCO 표기를 확인하세요. 전원 점퍼를 찾으세요.",
+          "스캐너를 쓴다면 전원을 끄고 VCC→5V, GND→GND, TX→D0, RX→D1로 연결하세요. 극성을 다시 확인하세요.",
+          "전원 점퍼를 STLK에 맞추세요. 위쪽 Mini-USB 단자를 컴퓨터에 직접 연결하세요.",
+          "이동식 드라이브 DIS_F469NI가 보이는지 확인하세요. 안에 있는 파일은 그대로 두세요."
+        ]
+      },
+      {
+        "title": "최초 설치용 펌웨어 쓰기",
+        "steps": [
+          "같은 Specter-DIY 릴리스에서 initial_firmware_<version>.bin 과 sha256.signed.txt 를 받으세요.",
+          "해당 릴리스 노트에 적힌 서명 키의 지문을 확인하고 GPG 서명을 검증하세요.",
+          "바이너리의 SHA-256을 서명된 목록과 대조하세요. 둘 중 하나라도 검증에 실패하면 중단하세요.",
+          "검증한 최초 설치용 펌웨어 파일만 DIS_F469NI 최상위에 복사하고 보드 재시작을 기다리세요."
+        ]
+      },
+      {
+        "title": "첫 부팅 확인하기",
+        "steps": [
+          "부트로더가 펌웨어를 확인하고 Specter-DIY를 시작해요. PIN 설정 화면이 뜰 때까지 기다리세요.",
+          "빈 테스트 보드에 쓸 새 연습용 PIN을 정하고 다시 입력하세요. 실제 PIN은 재사용하지 마세요.",
+          "Device settings를 열어 제목 아래 버전이 선택한 릴리스와 일치하는지 확인하세요.",
+          "지갑을 가져오지 말고 메뉴로 돌아가세요. 점퍼를 옮기기 전에 전원을 분리하세요."
+        ]
+      }
+    ],
+    "trouble": "부트로더에 펌웨어가 없다고 뜨면 32 GB 이하의 FAT 카드와 서명된 specter_upgrade 파일로 Quickstart의 Upgrading firmware 절차를 따르세요."
+  },
+  "specter-p4": {
+    "board": "Waveshare ESP32-P4-WIFI6-Touch-LCD-4.3-C",
+    "parts": [
+      "카메라가 달린 Waveshare 4.3인치 ESP32-P4 보드",
+      "USB-C 데이터 케이블",
+      "컴퓨터용 Chrome, Edge 또는 Brave"
+    ],
+    "warning": "4.3인치 전용 비공식 실험판이에요. 설치 시 모든 데이터가 지워져요. Secure Boot와 플래시 암호화가 꺼져 있어요. 플래셔는 v3.x를 미테스트로 표시해요. 테스트 데이터만 쓰세요.",
+    "source": "https://github.com/sandman21vs/specter-diy/tree/esp32-p4-port#what-you-need",
+    "install": "https://sandman21vs.github.io/specter-diy/",
+    "chapters": [
+      {
+        "title": "4.3인치 모델 확인하기",
+        "steps": [
+          "Waveshare 모델명에서 4.3-C를 확인하세요. 워크숍용 3.5인치 보드면 중단하세요.",
+          "카메라가 달렸는지 확인하세요. 첫 부팅에는 추가 장치를 연결하지 마세요.",
+          "데이터 케이블을 UART에 꽂으세요. USB-OTG에는 아무것도 꽂지 마세요.",
+          "컴퓨터에서 비공식 Specter-DIY 플래셔를 열고 Latest release를 선택하세요."
+        ]
+      },
+      {
+        "title": "칩 확인 후 펌웨어 쓰기",
+        "steps": [
+          "Connect를 누르고 보드의 직렬 포트를 선택하세요. 감지된 리비전을 읽으세요.",
+          "v0.x / v1.x용인지 v3.x용인지 확인하세요. 자동 감지가 실패하면 중단하세요.",
+          "실험판 경고를 읽고 빈 연습용 보드일 때만 동의한 뒤 Flash를 누르세요.",
+          "로그에 Device reset. Flash successful!이 뜰 때까지 USB 연결을 유지하세요."
+        ]
+      },
+      {
+        "title": "Specter 화면 확인하기",
+        "steps": [
+          "재시작 후 4.3인치 패널에서 Specter 화면을 확인하세요.",
+          "필요하면 새 연습용 PIN을 정하고 다시 입력하세요. 실제 PIN은 재사용하지 마세요.",
+          "터치에 반응하는지 확인하고 Device settings를 열어 버전을 확인하세요.",
+          "첫 메뉴로 돌아가세요. 키를 불러오는 항목은 건드리지 마세요."
+        ]
+      }
+    ],
+    "trouble": "연결이 안 되면 BOOT를 누른 채 RST를 짧게 누르고 BOOT를 놓은 다음 다시 시도하세요. 리비전을 모를 때 강행하거나 STM32 펌웨어로 대체하지 마세요."
+  },
+  "jade-35": {
+    "board": "Waveshare ESP32-S3-Touch-LCD-3.5",
+    "parts": [
+      "OV5640 카메라가 장착된 3.5인치 ESP32-S3-Touch-LCD-3.5-C",
+      "USB-C 데이터 케이블",
+      "Git과 Jade용 ESP-IDF 도구가 설치된 컴퓨터"
+    ],
+    "warning": "테스트 데이터만 사용하세요. 설치 시 기존 펌웨어가 교체됩니다. 여분의 ESP32-S3 보드를 사용하세요. ESP32-P4, 3.5B 또는 시판 Jade에는 절대 설치하지 마세요. 이 DIY 빌드는 기본적으로 블루투스가 켜집니다.",
+    "source": "https://github.com/Blockstream/Jade/tree/master/diy/waveshare",
+    "install": "https://github.com/Blockstream/Jade#set-up-the-build-environment",
+    "chapters": [
+      {
+        "title": "S3 보드 준비",
+        "steps": [
+          "ESP32-S3-Touch-LCD-3.5-C인지 확인하세요. 3.5B는 디스플레이 컨트롤러가 달라 호환되지 않습니다.",
+          "USB를 연결하지 않은 상태에서 카메라가 잘 고정됐는지 확인하세요. 납땜이나 배터리는 필요 없습니다.",
+          "하위 모듈을 포함해 Blockstream/Jade를 복제하세요. Local build environment에 따라 ESP-IDF를 설정하세요.",
+          "새로 복제한 Jade 폴더에서 다음 명령으로 맞는 프로필을 복사하세요. 이 설정은 블루투스를 켭니다."
+        ]
+      },
+      {
+        "title": "화면에 맞는 펌웨어 빌드",
+        "steps": [
+          "cp configs/sdkconfig_display_waveshares3_touch_lcd35.defaults sdkconfig.defaults",
+          "idf.py set-target esp32s3 다음에 idf.py all을 실행하세요. 빌드가 성공할 때까지 기다리세요.",
+          "BOOT를 누른 채 USB-C를 연결하세요. 버튼을 놓고 새로 나타난 직렬 포트를 찾으세요.",
+          "idf.py -p PORT flash에서 PORT를 해당 포트로 바꾸세요. 명령을 실행하고 USB 연결을 유지하세요."
+        ]
+      },
+      {
+        "title": "터치스크린 확인",
+        "steps": [
+          "쓰기가 끝나면 USB를 뽑고 BOOT를 누르지 않은 상태로 다시 연결하세요.",
+          "Jade 화면이 나타나면 메뉴의 모든 글자가 잘리지 않고 표시되는지 확인하세요.",
+          "가상 버튼으로 Options를 선택해 여세요. 화면이 터치에 반응하는지 확인하세요.",
+          "홈 화면으로 돌아가세요. 블루투스 페어링이나 키 불러오기 없이 테스트를 마치세요."
+        ]
+      }
+    ],
+    "trouble": "화면이 안 나오나요? 모델과 lcd35 프로필을 확인하세요. 이전 sdkconfig가 남지 않도록 새로 복제한 폴더에서 빌드하세요. 연결에 문제가 있으면 데이터 케이블을 확인하고 BOOT를 누른 채 연결하세요."
+  }
+}

@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000
+Verifica che appaia il menu tattile di Krux. La rete predefinita è mainnet.
+
+00:00:10.000 --> 00:00:18.000
+Apri Settings, poi Default Wallet e Network.
+
+00:00:18.000 --> 00:00:28.000
+Scegli Testnet. Riapri Network e conferma la selezione prima di procedere.
+
+00:00:28.000 --> 00:00:38.000
+Torna al menu. Termina la verifica senza caricare un wallet o generare un seed.

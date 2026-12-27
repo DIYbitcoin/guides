@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.000
+让卡片留在读卡器中。打开 Sparrow Wallet 并选择 New Wallet。
+
+00:00:09.000 --> 00:00:18.000
+为测试钱包命名。在其设置中找到 Keystores。
+
+00:00:18.000 --> 00:00:26.000
+选择 Connected Hardware Wallet 并点 Scan。
+
+00:00:26.000 --> 00:00:37.000
+确认结果中有 Satochip。在 Import Keystore 之前停止，以免配置卡片。

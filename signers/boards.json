@@ -72,8 +72,7 @@
     "j3r180": {"name": "J3R180", "chip": "card"},
     "j3h145": {"name": "J3H145", "chip": "card"},
 
-    "ws-rp-2c": {"name": "Waveshare RP2350 2 inch", "model": "RP2350-Touch-LCD-2-C", "chip": "rp", "buy": "https://www.waveshare.com/rp2350-touch-lcd-2.htm?sku=30718"},
-    "ws-rp-35c": {"name": "Waveshare RP2350 3.5 inch", "model": "RP2350-Touch-LCD-3.5-C", "chip": "rp"}
+    "ws-rp-2c": {"name": "Waveshare RP2350 2 inch", "model": "RP2350-Touch-LCD-2-C", "chip": "rp", "buy": "https://www.waveshare.com/rp2350-touch-lcd-2.htm?sku=30718"}
   },
   "signers": [
     {
@@ -301,27 +300,6 @@
       "watches": [
         {"k": "file", "repo": "musdom/picosigner", "path": "README.md", "re": "\\[(Waveshare [^\\]]+)\\]", "seen": ["Waveshare RP2350-Touch-LCD-2"]},
         {"k": "release", "repo": "musdom/picosigner", "tag": ".", "seen": ["no release"]}
-      ]
-    },
-    {
-      "id": "goldfish", "name": "Goldfish", "by": "Alby", "state": "early", "install": "web",
-      "links": {
-        "install": "https://goldfish.getalby.com/flasher/",
-        "releases": "https://github.com/getAlby/goldfish/releases",
-        "code": "https://github.com/getAlby/goldfish", "repo": "getAlby/goldfish",
-        "chat": "https://community.goldfish.getalby.com", "chatName": "Goldfish community",
-        "sim": "https://goldfish.getalby.com/#plug", "simName": "Goldfish simulator", "simOn": "browser",
-        "parts": "https://goldfish.getalby.com/parts/"
-      },
-      "source": {"name": "getAlby/goldfish", "url": "https://github.com/getAlby/goldfish/tree/master/hardware"}, "checked": "2026-12-21",
-      "boards": [
-        {"b": "ws-rp-2c"},
-        {"b": "ws-rp-35c", "s": "wip", "moved": "2026-12", "src": "https://github.com/getAlby/goldfish/pull/477"}
-      ],
-      "watches": [
-        {"k": "file", "repo": "getAlby/goldfish", "path": "firmware/platformio.ini", "re": "^\\[env:(\\w+)\\]", "seen": ["camdump", "rp2350_touch_lcd_2", "sim", "test"]},
-        {"k": "release", "repo": "getAlby/goldfish", "tag": "^v", "seen": ["release"]},
-        {"k": "pr", "repo": "getAlby/goldfish", "n": 477, "seen": ["open"]}
       ]
     }
   ]

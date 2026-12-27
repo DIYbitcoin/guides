@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000
+Pulsa Connect, selecciona el nuevo puerto serie y confirma con Connect en el navegador.
+
+00:00:10.000 --> 00:00:20.000
+Busca ESP32-P4 en el registro. Deja que el instalador detecte la revisión v1.x o v3.x.
+
+00:00:20.000 --> 00:00:30.000
+Si hay dudas sobre el modelo o revisión, detente. Si coinciden, pulsa Flash y mantén conectado el USB.
+
+00:00:30.000 --> 00:00:39.000
+Espera a ver Device reset. Flash successful! antes de desconectar.

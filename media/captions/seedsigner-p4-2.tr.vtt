@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000
+v1.x için DIYbitcoin 3.5″ pre-rev3 touchfix ZIP dosyasını indir. SHA-256 özetini yayımlanan değerle karşılaştır.
+
+00:00:10.000 --> 00:00:21.000
+v3.x için main dalındaki son başarılı derlemenin flashable-dist-waveshare-esp32-p4-35 çıktısını al.
+
+00:00:21.000 --> 00:00:31.000
+Eşleşen dosyayı çıkar. flash_args dosyasının bulunduğu klasörde terminal aç. PORT değerini tekrar kontrol et.
+
+00:00:31.000 --> 00:00:42.000
+esptool --chip esp32p4 -p PORT write-flash "@flash_args" komutunu çalıştır. PowerShell’de tırnakları koru.

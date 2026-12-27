@@ -192,7 +192,7 @@ window.Boards = (() => {
             b.guide ? `<p class="bl-on">${a(b.guide, L.link.guide)}</p>` : ''
           ].join('');
           const q = text(`${names(b)} ${L.chip[c]} ${lines} ${b.sale ? L.sale[b.sale] : ''}`);
-          return `<div class="bl-bd${b.sale ? ' bl-off' : ''}" data-q="${esc(q)}"><p class="bl-bh"><span class="bl-name">${names(b)}${sale(b)}</span><span class="bl-go-to">${store(b)}</span></p>${lines}</div>`;
+          return `<div class="bl-bd${b.sale ? ' bl-off' : ''}" data-board="${esc(b.id)}" data-q="${esc(q)}"><p class="bl-bh"><span class="bl-name">${names(b)}${sale(b)}</span><span class="bl-go-to">${store(b)}</span></p>${lines}</div>`;
         }).join('') + `</div></details>`;
     }
 
@@ -243,6 +243,9 @@ window.Boards = (() => {
       `<p class="bl-none" hidden>${esc(L.none)}</p>`;
 
     const find = el.querySelector('.bl-find');
+    const results = document.createElement('output');
+    results.className = 'matches';
+    find.after(results);
     const save = () => { try { sessionStorage.setItem(key, JSON.stringify(state)); } catch (e) {} };
     /* A row the filter opened shuts again when the filter goes. One the
        reader opened stays as they left it. */
@@ -303,6 +306,9 @@ window.Boards = (() => {
         if (shown && state.view === 'board') any = true;
       });
       el.querySelector('.bl-none').hidden = any;
+      const matches = el.querySelectorAll(state.view === 'board' ? '.bl-bd:not([hidden])' : '.bl-s:not([hidden])').length;
+      results.textContent = matches + ' / ' + (state.view === 'board' ? m.boards.length : (both ? m.signers.length : el.querySelectorAll('.bl-s').length));
+      results.hidden = !q && !state.chip;
     }
     find.addEventListener('input', apply);
     el.addEventListener('click', e => {

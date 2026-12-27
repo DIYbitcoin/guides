@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:11.000
+Comprueba la etiqueta ESP32-S3-Touch-LCD-2. Elige el kit de 2″ con cámara OV5640 ya instalada.
+
+00:00:11.000 --> 00:00:21.000
+Sin conectar el USB, comprueba que la cámara esté bien colocada. No hace falta soldar ni usar batería.
+
+00:00:21.000 --> 00:00:31.000
+Clona Blockstream/Jade con sus submódulos. Sigue Local build environment para preparar ESP-IDF.
+
+00:00:31.000 --> 00:00:42.000
+En la copia limpia de Jade, usa el siguiente comando para copiar el perfil adecuado. Activa Bluetooth.

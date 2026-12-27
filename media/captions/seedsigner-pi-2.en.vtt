@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:11.000
+Download the pi0.img release, its SHA-256 list and the matching .sig. Leave the image unopened.
+
+00:00:11.000 --> 00:00:22.000
+Follow the project’s GPG check. Confirm the signing fingerprint and match the image hash.
+
+00:00:22.000 --> 00:00:33.000
+In Etcher, pick Flash from file and open the verified image. Select the spare microSD by size.
+
+00:00:33.000 --> 00:00:43.000
+Check the target again. Choose Flash, wait for validation to pass and eject the card.

@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:11.000
+Check the ESP32-S3-Touch-LCD-2 label. Choose the 2″ bundle with the OV5640 camera installed.
+
+00:00:11.000 --> 00:00:21.000
+Leave USB unplugged. Check that the camera is seated. No soldering or battery is needed.
+
+00:00:21.000 --> 00:00:31.000
+Clone Blockstream/Jade recursively. Follow Local build environment to set up ESP-IDF.
+
+00:00:31.000 --> 00:00:42.000
+In the fresh Jade folder, copy the matching profile with the next command. It enables Bluetooth.

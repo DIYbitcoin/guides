@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.000
+Keep the card seated. Open Sparrow Wallet and choose New Wallet.
+
+00:00:09.000 --> 00:00:18.000
+Give the test wallet a name. Find Keystores in its settings.
+
+00:00:18.000 --> 00:00:26.000
+Select Connected Hardware Wallet and press Scan.
+
+00:00:26.000 --> 00:00:37.000
+Check for Satochip in the results. Stop before Import Keystore to leave the card unconfigured.

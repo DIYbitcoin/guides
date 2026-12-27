@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000
+Waveshare modelinde 4.3-C yazdığını kontrol et. Elinde 3,5″ atölye kartı varsa dur.
+
+00:00:10.000 --> 00:00:20.000
+Kameranın takılı olduğunu doğrula. İlk açılışta isteğe bağlı ek parçaları bağlama.
+
+00:00:20.000 --> 00:00:28.000
+Veri kablosunu UART’a tak. USB-OTG boş kalsın.
+
+00:00:28.000 --> 00:00:38.000
+Bilgisayarda resmî olmayan Specter-DIY yükleyicisini aç. Latest release’i seç.

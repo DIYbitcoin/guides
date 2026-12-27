@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000
+Cabut kuasa dan semak tanda STM32F469I-DISCO pada papan. Cari pelompat kuasa.
+
+00:00:10.000 --> 00:00:20.000
+Pengimbas pilihan. Cabut kuasa dan sambungkan VCC→5V, GND→GND, TX→D0 dan RX→D1. Semak kekutuban.
+
+00:00:20.000 --> 00:00:30.000
+Tetapkan pelompat kuasa ke STLK. Sambungkan port Mini-USB atas terus ke komputer.
+
+00:00:30.000 --> 00:00:40.000
+Pastikan pemacu boleh tanggal DIS_F469NI muncul. Biarkan failnya di tempat asal.

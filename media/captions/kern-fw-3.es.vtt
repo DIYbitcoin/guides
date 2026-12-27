@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.000
+Desconecta la placa tres segundos y vuelve a conectarla. Busca el logo de Kern.
+
+00:00:09.000 --> 00:00:19.000
+Lee el aviso de investigación si aparece. Detente si se solicita un PIN que desconoces.
+
+00:00:19.000 --> 00:00:28.000
+Comprueba que el menú KERN responde al tacto. No uses datos de una cartera real.
+
+00:00:28.000 --> 00:00:37.000
+Deja Secure Boot desactivado para poder cambiar el firmware de la placa de prueba.

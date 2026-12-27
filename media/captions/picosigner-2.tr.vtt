@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000
+Önce git clone https://github.com/musdom/picosigner.git ardından cd picosigner komutunu çalıştır.
+
+00:00:10.000 --> 00:00:21.000
+Kasasız kartta BOOT’a basılı tutarak USB-C’yi tak. RP2350 sürücüsü görününce bırak.
+
+00:00:21.000 --> 00:00:31.000
+Yalnızca hedef kart bağlıyken proje klasöründen just flash komutunu çalıştır.
+
+00:00:31.000 --> 00:00:41.000
+Sürümün derlenmesini, yüklenmesini ve picotool ile doğrulanmasını bekle. Kabloyu çıkarma.

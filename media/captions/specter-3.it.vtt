@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:11.000
+Il bootloader verifica il firmware e avvia Specter-DIY. Attendi la schermata di impostazione del PIN.
+
+00:00:11.000 --> 00:00:22.000
+Sulla scheda vuota, scegli e conferma un nuovo PIN di prova. Non riutilizzare mai un PIN reale.
+
+00:00:22.000 --> 00:00:32.000
+Apri Device settings. Controlla che la versione sotto il titolo corrisponda alla release scelta.
+
+00:00:32.000 --> 00:00:43.000
+Torna al menu senza importare un wallet. Scollega l’alimentazione prima di spostare il ponticello.

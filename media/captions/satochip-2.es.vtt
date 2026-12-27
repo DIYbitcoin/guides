@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000
+Descarga SatoChip-v0.15-0.1.cap desde la versión enlazada en la guía de JavaCards.
+
+00:00:10.000 --> 00:00:20.000
+Compara el SHA-256 con el valor publicado. Si difieren, detente.
+
+00:00:20.000 --> 00:00:30.000
+En la carpeta de descarga ejecuta gp --install SatoChip-v0.15-0.1.cap. No muevas la tarjeta.
+
+00:00:30.000 --> 00:00:40.000
+Tras una instalación correcta, ejecuta gp --list. Busca la nueva APP marcada SELECTABLE.

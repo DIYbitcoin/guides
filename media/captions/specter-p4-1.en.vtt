@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000
+Check for 4.3-C on the Waveshare model. Stop if you have the 3.5″ workshop board.
+
+00:00:10.000 --> 00:00:20.000
+Make sure the camera is fitted. Leave optional add-ons disconnected for the first boot.
+
+00:00:20.000 --> 00:00:28.000
+Connect the data cable to UART. Leave USB-OTG empty.
+
+00:00:28.000 --> 00:00:38.000
+Open the unofficial Specter-DIY flasher on desktop. Choose Latest release.

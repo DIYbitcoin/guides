@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.000
+Busca 3,5″ en la etiqueta de la placa. Usa el puerto USB-C marcado UART.
+
+00:00:09.000 --> 00:00:19.000
+Enciende primero la placa. Si ya tiene KISS, pasa directamente a comprobar el menú del juego.
+
+00:00:19.000 --> 00:00:28.000
+Conecta solo esta placa y ejecuta esptool chip-id en una terminal.
+
+00:00:28.000 --> 00:00:37.000
+Lee la revisión del ESP32-P4. Continúa solo si indica v1.x.

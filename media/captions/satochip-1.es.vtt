@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000
+Instala Java y configura el comando gp para tu sistema siguiendo la guía de JavaCards.
+
+00:00:10.000 --> 00:00:20.000
+Conecta un solo lector USB de contacto e inserta la J3H145 vacía con el chip por delante.
+
+00:00:20.000 --> 00:00:30.000
+Ejecuta gp --list una vez. Si falla la autenticación, detente. No pruebes claves desconocidas.
+
+00:00:30.000 --> 00:00:40.000
+Busca ISD y las entradas de fábrica. Si ya aparece una APP, aparta la tarjeta.

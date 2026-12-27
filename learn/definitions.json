@@ -1,0 +1,402 @@
+{
+  "en": [
+    [
+      "Firmware",
+      "Software on the board that controls its screen, camera and other hardware."
+    ],
+    [
+      "Bootloader",
+      "A small program that starts the firmware when you turn on the device. Some bootloaders also check updates."
+    ],
+    [
+      "Air gap",
+      "Keeping a signer disconnected from the computer and network. QR codes or a memory card carry the data across."
+    ],
+    [
+      "PSBT",
+      "A Bitcoin transaction file that a wallet sends to a signer to review and sign."
+    ],
+    [
+      "QR code",
+      "A square pattern that lets a camera read data from a screen or paper."
+    ],
+    [
+      "Digital signature",
+      "Data a signer creates with a private key so others can check what that key authorized."
+    ],
+    [
+      "Full node",
+      "Software that independently checks blocks and transactions against Bitcoin’s rules."
+    ],
+    [
+      "Pruning",
+      "Deleting old block files after verifying them to save disk space. A pruned node can still be a full node."
+    ],
+    [
+      "Initial sync",
+      "The first time a node downloads and checks the blockchain to catch up to the latest block."
+    ],
+    [
+      "microSD",
+      "A tiny removable memory card that can carry software, updates or transaction files."
+    ],
+    [
+      "Testnet",
+      "A separate Bitcoin network for practice. Its coins are for testing and cannot be spent on mainnet."
+    ],
+    [
+      "JavaCard applet",
+      "A small program installed on a compatible smartcard. Satochip, for example, can sign Bitcoin transactions."
+    ]
+  ],
+  "es": [
+    [
+      "Firmware",
+      "Software de la placa que controla la pantalla, la cámara y otros componentes."
+    ],
+    [
+      "Gestor de arranque (bootloader)",
+      "Pequeño programa que inicia el firmware al encender el dispositivo. Algunos también verifican las actualizaciones."
+    ],
+    [
+      "Aislamiento físico (air gap)",
+      "El firmador se mantiene desconectado del ordenador y de la red. Los datos pasan mediante códigos QR o una tarjeta de memoria."
+    ],
+    [
+      "PSBT",
+      "Archivo de una transacción de Bitcoin que la cartera envía al firmador para revisarla y firmarla."
+    ],
+    [
+      "Código QR",
+      "Patrón cuadrado que permite a una cámara leer datos de una pantalla o del papel."
+    ],
+    [
+      "Firma digital",
+      "Datos que el firmador genera con una clave privada para que otros comprueben qué autorizó esa clave."
+    ],
+    [
+      "Nodo completo",
+      "Software que comprueba por su cuenta que los bloques y las transacciones cumplan las reglas de Bitcoin."
+    ],
+    [
+      "Poda (pruning)",
+      "Borrado de archivos de bloques antiguos tras verificarlos para ahorrar espacio. Un nodo podado puede seguir siendo un nodo completo."
+    ],
+    [
+      "Sincronización inicial",
+      "Primera descarga y comprobación de la cadena de bloques por parte de un nodo hasta alcanzar el bloque más reciente."
+    ],
+    [
+      "microSD",
+      "Pequeña tarjeta de memoria extraíble que permite transportar software, actualizaciones o archivos de transacciones."
+    ],
+    [
+      "Testnet",
+      "Red de Bitcoin separada para hacer pruebas. Sus monedas no se pueden gastar en la red principal."
+    ],
+    [
+      "Applet de JavaCard",
+      "Programa pequeño que se instala en una tarjeta inteligente compatible. Por ejemplo, Satochip puede firmar transacciones de Bitcoin."
+    ]
+  ],
+  "it": [
+    [
+      "Firmware",
+      "Software sulla scheda che controlla lo schermo, la fotocamera e gli altri componenti."
+    ],
+    [
+      "Bootloader",
+      "Piccolo programma che avvia il firmware all’accensione del dispositivo. Alcuni bootloader verificano anche gli aggiornamenti."
+    ],
+    [
+      "Isolamento fisico (air gap)",
+      "Il signer resta scollegato dal computer e dalla rete. I dati passano tramite codici QR o una scheda di memoria."
+    ],
+    [
+      "PSBT",
+      "File di una transazione Bitcoin che il wallet invia al signer per il controllo e la firma."
+    ],
+    [
+      "Codice QR",
+      "Schema quadrato che permette alla fotocamera di leggere dati da uno schermo o da un foglio."
+    ],
+    [
+      "Firma digitale",
+      "Dati generati dal signer con una chiave privata per consentire ad altri di verificare cosa ha autorizzato quella chiave."
+    ],
+    [
+      "Nodo completo",
+      "Software che verifica autonomamente che i blocchi e le transazioni rispettino le regole di Bitcoin."
+    ],
+    [
+      "Potatura (pruning)",
+      "Eliminazione dei vecchi file dei blocchi dopo la verifica per risparmiare spazio. Il nodo può restare un nodo completo."
+    ],
+    [
+      "Sincronizzazione iniziale",
+      "Primo scaricamento e verifica della blockchain da parte del nodo fino al blocco più recente."
+    ],
+    [
+      "microSD",
+      "Piccola scheda di memoria rimovibile per trasferire software, aggiornamenti o file di transazioni."
+    ],
+    [
+      "Testnet",
+      "Rete Bitcoin separata usata per le prove. Le sue monete non si possono spendere sulla rete principale."
+    ],
+    [
+      "Applet JavaCard",
+      "Piccolo programma installato su una smartcard compatibile. Satochip, per esempio, può firmare transazioni Bitcoin."
+    ]
+  ],
+  "ko": [
+    [
+      "펌웨어 (firmware)",
+      "보드에서 화면, 카메라 등의 하드웨어를 제어하는 소프트웨어입니다."
+    ],
+    [
+      "부트로더 (bootloader)",
+      "기기를 켜면 펌웨어를 실행하는 작은 프로그램입니다. 일부 부트로더는 업데이트도 검증합니다."
+    ],
+    [
+      "물리적 격리 (air gap)",
+      "서명기를 컴퓨터와 네트워크에 연결하지 않고 QR 코드나 메모리 카드로 데이터를 주고받는 방식입니다."
+    ],
+    [
+      "PSBT",
+      "지갑에서 서명기로 보내 검토하고 서명할 수 있는 비트코인 거래 파일입니다."
+    ],
+    [
+      "QR 코드",
+      "카메라로 화면이나 종이에 있는 데이터를 읽을 수 있게 만든 정사각형 무늬입니다."
+    ],
+    [
+      "디지털 서명",
+      "서명기가 개인 키로 만든 데이터입니다. 다른 사람이 해당 키로 무엇을 승인했는지 확인할 수 있습니다."
+    ],
+    [
+      "풀 노드",
+      "블록과 거래가 비트코인 규칙을 따르는지 독립적으로 확인하는 소프트웨어입니다."
+    ],
+    [
+      "가지치기 (pruning)",
+      "디스크 공간을 아끼기 위해 검증이 끝난 오래된 블록 파일을 삭제하는 기능입니다. 이렇게 설정한 노드도 풀 노드일 수 있습니다."
+    ],
+    [
+      "초기 동기화",
+      "노드가 처음으로 블록체인을 내려받고 최신 블록까지 검증하는 과정입니다."
+    ],
+    [
+      "microSD",
+      "소프트웨어, 업데이트 또는 거래 파일을 옮길 수 있는 작은 이동식 메모리 카드입니다."
+    ],
+    [
+      "테스트넷 (testnet)",
+      "연습용으로 분리된 비트코인 네트워크입니다. 테스트용 코인은 메인넷에서 쓸 수 없습니다."
+    ],
+    [
+      "JavaCard 애플릿",
+      "호환되는 스마트카드에 설치하는 작은 프로그램입니다. 예를 들어 Satochip은 비트코인 거래에 서명할 수 있습니다."
+    ]
+  ],
+  "ms": [
+    [
+      "Perisian tegar (firmware)",
+      "Perisian pada papan yang mengawal skrin, kamera dan perkakasan lain."
+    ],
+    [
+      "Pemuat but (bootloader)",
+      "Program kecil yang memulakan perisian tegar apabila peranti dihidupkan. Ada juga yang menyemak kemas kini."
+    ],
+    [
+      "Pengasingan fizikal (air gap)",
+      "Peranti penandatangan kekal terputus daripada komputer dan rangkaian. Data dipindahkan melalui kod QR atau kad memori."
+    ],
+    [
+      "PSBT",
+      "Fail transaksi Bitcoin yang dihantar oleh dompet kepada peranti penandatangan untuk disemak dan ditandatangani."
+    ],
+    [
+      "Kod QR",
+      "Corak segi empat sama yang membolehkan kamera membaca data daripada skrin atau kertas."
+    ],
+    [
+      "Tandatangan digital",
+      "Data yang dihasilkan dengan kunci peribadi supaya pihak lain boleh menyemak perkara yang diluluskan dengan kunci itu."
+    ],
+    [
+      "Nod penuh",
+      "Perisian yang menyemak sendiri sama ada blok dan transaksi mematuhi peraturan Bitcoin."
+    ],
+    [
+      "Pemangkasan (pruning)",
+      "Pemadaman fail blok lama selepas pengesahan untuk menjimatkan ruang cakera. Nod yang dipangkas masih boleh menjadi nod penuh."
+    ],
+    [
+      "Penyegerakan awal",
+      "Proses pertama kali nod memuat turun dan menyemak rantaian blok sehingga mencapai blok terkini."
+    ],
+    [
+      "microSD",
+      "Kad memori kecil yang boleh ditanggalkan untuk memindahkan perisian, kemas kini atau fail transaksi."
+    ],
+    [
+      "Testnet",
+      "Rangkaian Bitcoin yang berasingan untuk latihan. Syiling ujian ini tidak boleh dibelanjakan di rangkaian utama."
+    ],
+    [
+      "Aplet JavaCard",
+      "Program kecil pada kad pintar yang serasi. Contohnya, Satochip boleh menandatangani transaksi Bitcoin."
+    ]
+  ],
+  "tr": [
+    [
+      "Aygıt yazılımı (firmware)",
+      "Karttaki ekranı, kamerayı ve diğer donanımları yöneten yazılım."
+    ],
+    [
+      "Önyükleyici (bootloader)",
+      "Cihazı açtığında aygıt yazılımını başlatan küçük program. Bazı önyükleyiciler güncellemeleri de doğrular."
+    ],
+    [
+      "Fiziksel yalıtım (air gap)",
+      "İmzalayıcıyı bilgisayara ve ağa bağlamadan kullanma yöntemi. Veriler QR kodları veya bellek kartıyla aktarılır."
+    ],
+    [
+      "PSBT",
+      "Cüzdanın incelenip imzalanması için imzalayıcıya gönderdiği Bitcoin işlem dosyası."
+    ],
+    [
+      "QR kodu",
+      "Kameranın ekrandan veya kâğıttan veri okumasını sağlayan kare biçimli desen."
+    ],
+    [
+      "Dijital imza",
+      "İmzalayıcının özel anahtarla ürettiği veri. Başkaları o anahtarla neye onay verildiğini doğrulayabilir."
+    ],
+    [
+      "Tam düğüm",
+      "Blokların ve işlemlerin Bitcoin kurallarına uygunluğunu bağımsız olarak denetleyen yazılım."
+    ],
+    [
+      "Budama (pruning)",
+      "Diskte yer açmak için eski blok dosyalarının doğrulandıktan sonra silinmesi. Budanmış bir düğüm yine de tam düğüm olabilir."
+    ],
+    [
+      "İlk eşitleme",
+      "Düğümün blok zincirini ilk kez indirip en son bloğa kadar doğrulama süreci."
+    ],
+    [
+      "microSD",
+      "Yazılım, güncelleme veya işlem dosyalarını taşıyabilen küçük, çıkarılabilir bellek kartı."
+    ],
+    [
+      "Testnet",
+      "Deneme amaçlı ayrı bir Bitcoin ağı. Test paraları ana ağda harcanamaz."
+    ],
+    [
+      "JavaCard uygulamacığı",
+      "Uyumlu bir akıllı karta yüklenen küçük program. Örneğin Satochip, Bitcoin işlemlerini imzalayabilir."
+    ]
+  ],
+  "ja": [
+    [
+      "ファームウェア（firmware）",
+      "ボード上で画面やカメラなどのハードウェアを制御するソフトウェアです。"
+    ],
+    [
+      "ブートローダー（bootloader）",
+      "電源を入れたときにファームウェアを起動する小さなプログラムです。更新の検証も行うものがあります。"
+    ],
+    [
+      "エアギャップ（air gap）",
+      "署名端末をパソコンやネットワークから切り離し、QR コードやメモリーカードでデータをやり取りする方法です。"
+    ],
+    [
+      "PSBT",
+      "ウォレットから署名端末に渡して内容を確認し、署名するためのビットコイン取引ファイルです。"
+    ],
+    [
+      "QR コード",
+      "画面や紙にあるデータをカメラで読み取れるようにした正方形の模様です。"
+    ],
+    [
+      "デジタル署名",
+      "署名端末が秘密鍵を使って作るデータです。その鍵で何を承認したかを他の人が検証できます。"
+    ],
+    [
+      "フルノード",
+      "ブロックや取引がビットコインのルールを守っているかを独立して検証するソフトウェアです。"
+    ],
+    [
+      "プルーニング（pruning）",
+      "ディスク容量を節約するため、検証済みの古いブロックファイルを削除する機能です。利用中もフルノードとして動作できます。"
+    ],
+    [
+      "初期同期",
+      "ノードが初めてブロックチェーンをダウンロードし、最新のブロックまで検証する処理です。"
+    ],
+    [
+      "microSD",
+      "ソフトウェアや更新ファイル、取引ファイルを持ち運べる小型の取り外し可能なメモリーカードです。"
+    ],
+    [
+      "テストネット（testnet）",
+      "練習用に分かれたビットコインのネットワークです。テスト用のコインはメインネットでは使えません。"
+    ],
+    [
+      "JavaCard アプレット",
+      "対応するスマートカードにインストールする小さなプログラムです。例えば Satochip はビットコイン取引に署名できます。"
+    ]
+  ],
+  "zh": [
+    [
+      "固件（firmware）",
+      "在开发板上控制屏幕、摄像头和其他硬件的软件。"
+    ],
+    [
+      "引导程序（bootloader）",
+      "设备通电时启动固件的小程序。有些引导程序还会验证更新。"
+    ],
+    [
+      "物理隔离（air gap）",
+      "让签名器与电脑和网络断开连接，通过二维码或存储卡传输数据。"
+    ],
+    [
+      "PSBT",
+      "钱包发送给签名器的比特币交易文件，供用户核对交易内容并签名。"
+    ],
+    [
+      "二维码（QR）",
+      "让摄像头能从屏幕或纸上读取数据的方形图案。"
+    ],
+    [
+      "数字签名",
+      "签名器用私钥生成的数据。其他人可据此验证该密钥授权了哪些内容。"
+    ],
+    [
+      "全节点",
+      "独立检查区块和交易是否符合比特币规则的软件。"
+    ],
+    [
+      "区块裁剪（pruning）",
+      "验证完成后删除较旧的区块文件，以节省磁盘空间。开启裁剪后仍可运行全节点。"
+    ],
+    [
+      "初始同步",
+      "节点首次下载并验证区块链，直到追上最新区块的过程。"
+    ],
+    [
+      "microSD",
+      "可移除的小型存储卡，可用于传输软件、更新或交易文件。"
+    ],
+    [
+      "测试网（testnet）",
+      "用于练习的独立比特币网络。测试币不能在主网上使用。"
+    ],
+    [
+      "JavaCard 小程序",
+      "安装在兼容智能卡上的小程序。例如 Satochip 可以为比特币交易签名。"
+    ]
+  ]
+}

@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000
+Semak tanda 4.3-C pada model Waveshare. Berhenti jika papan anda ialah model bengkel 3.5″.
+
+00:00:10.000 --> 00:00:20.000
+Pastikan kamera dipasang. Jangan sambungkan aksesori pilihan semasa but pertama.
+
+00:00:20.000 --> 00:00:28.000
+Sambungkan kabel data ke UART. Biarkan USB-OTG kosong.
+
+00:00:28.000 --> 00:00:38.000
+Buka pemasang Specter-DIY tidak rasmi pada komputer. Pilih Latest release.

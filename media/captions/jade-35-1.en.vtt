@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000
+Check for ESP32-S3-Touch-LCD-3.5-C. The 3.5B uses an incompatible display controller.
+
+00:00:10.000 --> 00:00:20.000
+Leave USB unplugged. Check that the camera is seated. No soldering or battery is needed.
+
+00:00:20.000 --> 00:00:30.000
+Clone Blockstream/Jade recursively. Follow Local build environment to set up ESP-IDF.
+
+00:00:30.000 --> 00:00:41.000
+In the fresh Jade folder, copy the matching profile with the next command. It enables Bluetooth.

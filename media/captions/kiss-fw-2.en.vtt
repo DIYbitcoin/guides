@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.000
+Open the KISS Signer installer in Chrome. Choose Waveshare 3.5in.
+
+00:00:09.000 --> 00:00:19.000
+Read the erase warning. Tick the box only if the board has nothing to lose.
+
+00:00:19.000 --> 00:00:29.000
+Choose Connect and install, select the board’s serial port and press Connect.
+
+00:00:29.000 --> 00:00:40.000
+Confirm Install KISS Signer (Waveshare 3.5in). Tick Erase device, then choose Next and Install.

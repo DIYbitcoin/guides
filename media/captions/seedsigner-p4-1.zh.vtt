@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:11.000
+断开所有开发板，运行 python -m serial.tools.list_ports -v。在 Windows 上用 py 代替 python。
+
+00:00:11.000 --> 00:00:22.000
+连接 UART 后再运行一次。用新出现的串口名替换下文的 PORT。若 SeedSigner 已运行，请跳到菜单检查。
+
+00:00:22.000 --> 00:00:32.000
+运行 esptool -p PORT chip-id。在 Windows 上，两条 esptool 命令都用 py -m esptool 开头。
+
+00:00:32.000 --> 00:00:42.000
+在输出中找到 ESP32-P4。记下 v1.x 或 v3.x。如果版本不同或未知，请停止。

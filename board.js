@@ -133,6 +133,7 @@ body.t>nav{z-index:2}
   function tabRail(col, nb) {
     const old = nav.querySelector('.tabrail');
     if (old) old.remove();
+    if (matchMedia("(max-width: 990px)").matches) return;
     const tabs = [...nav.querySelectorAll(':scope > a, :scope > .navdrop > summary')];
     if (!tabs.length) return;
     nav.style.position = 'relative';

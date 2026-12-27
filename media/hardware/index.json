@@ -1,0 +1,152 @@
+{
+  "jade": [
+    {
+      "file": "jade-2.webp",
+      "description": "Jade DIY on the Waveshare ESP32-S3-Touch-LCD-2 in portrait orientation."
+    }
+  ],
+  "jade-35": [
+    {
+      "file": "jade-35.webp",
+      "description": "Jade DIY setup screen on the Waveshare ESP32-S3-Touch-LCD-3.5 in landscape orientation."
+    }
+  ],
+  "specter": [
+    {
+      "file": "specter-scanner.webp",
+      "description": "Specter-DIY wiring diagram for the Waveshare scanner and STM32F469I-DISCO. The diagram marks the power jumper and USB ports."
+    }
+  ],
+  "specter-p4": [
+    {
+      "file": "specter-p4-warning.webp",
+      "description": "Unofficial Specter-DIY 4.3-inch flasher warning about experimental firmware, test data and erasing the device."
+    },
+    {
+      "file": "specter-p4-revision.webp",
+      "description": "Unofficial flasher with the 4.3-inch board name and automatic chip detection selected."
+    },
+    {
+      "file": "specter-p4-connect.webp",
+      "description": "Unofficial flasher with the acknowledgement unchecked and Flash disabled before connection."
+    }
+  ],
+  "seedsigner-pi": [
+    {
+      "file": "pi-parts.webp",
+      "description": "Pi Zero 1.3, LCD HAT and camera. The loose pins and printed Push Case pieces belong to a separate soldered build."
+    },
+    {
+      "file": "pi-camera-latch.webp",
+      "description": "The two ends of the Pi Zero camera latch slide out a short distance. This close-up uses the optional Push Case jig."
+    },
+    {
+      "file": "pi-camera-ribbon.webp",
+      "description": "The narrow end of the camera ribbon lines up with the unlocked Pi Zero camera socket."
+    },
+    {
+      "file": "pi-camera-seated.webp",
+      "description": "The camera ribbon sits square in the connector as the latch closes."
+    },
+    {
+      "file": "pi-lcd.webp",
+      "description": "The reverse of the Waveshare display shows the black GPIO socket. The grey support is part of the Push Case jig."
+    },
+    {
+      "file": "pi-logo.webp",
+      "description": "SeedSigner startup logo artwork. This is a reference image, not a boot test."
+    },
+    {
+      "file": "pi-home.webp",
+      "description": "SeedSigner running on a finished Mini Pill next to the Pi, camera and display. The optional enclosure is shown for context."
+    }
+  ],
+  "seedsigner-p4": [
+    {
+      "file": "../../signers/images/battery.jpg",
+      "description": "The 3.5-inch Waveshare workshop board, camera and battery in the opened enclosure."
+    },
+    {
+      "file": "../source/workflow.png",
+      "description": "An example SeedSigner MicroPython build workflow page. Use the current project for the matching artifact."
+    }
+  ],
+  "krux": [
+    {
+      "file": "krux-installer.webp",
+      "description": "Krux Installer main screen with the device still to be selected."
+    },
+    {
+      "file": "krux-yahboom.webp",
+      "description": "Krux Installer list with yahboom between bit and cube."
+    },
+    {
+      "file": "krux-logo.webp",
+      "description": "Yahboom simulator view of the Krux startup logo."
+    }
+  ],
+  "krux-p4": [
+    {
+      "file": "../../signers/images/battery.jpg",
+      "description": "The 3.5-inch Waveshare workshop board, camera and battery in the opened enclosure."
+    },
+    {
+      "file": "krux-p4-start.webp",
+      "description": "The opening menu from the unofficial Krux ESP32-P4 port documentation. Settings appears below New Mnemonic."
+    }
+  ],
+  "shieldsigner": [
+    {
+      "file": "shield-readers.webp",
+      "description": "ShieldSigner project photograph of several Raspberry Pi smartcard HATs. Revisions and headers differ."
+    },
+    {
+      "file": "shield-sec1210.webp",
+      "description": "ShieldSigner CAD rendering of the smartcard HAT showing the slot and header position."
+    },
+    {
+      "file": "shield-smartcard-tools.webp",
+      "description": "ShieldSigner Smartcard Tools menu with the applet options."
+    }
+  ],
+  "satochip": [
+    {
+      "file": "usb-smartcard.webp",
+      "description": "USB smartcard readers and a contact card. The picture illustrates reader styles and does not identify the card model."
+    },
+    {
+      "file": "../../javacards/images/sparrow-1-scan.webp",
+      "description": "Sparrow shows Scan for a connected hardware wallet."
+    },
+    {
+      "file": "../../javacards/images/sparrow-2-found.webp",
+      "description": "Sparrow detects the Satochip card and offers Import Keystore."
+    }
+  ],
+  "kern-fw": [
+    {
+      "file": "kern-login.webp",
+      "description": "Kern simulator for wave_35 showing Scan, Load Mnemonic, New Mnemonic and Settings."
+    }
+  ],
+  "kiss-fw": [
+    {
+      "file": "kiss-fruit-island.webp",
+      "description": "KISS Signer simulator showing the FRUIT ISLAND menu. The reference view uses an 800 × 480 display."
+    }
+  ],
+  "picosigner": [
+    {
+      "file": "rp2350-board.webp",
+      "description": "PicoSigner project photograph of the 2-inch Waveshare RP2350 with the camera attached."
+    },
+    {
+      "file": "picosigner-welcome.webp",
+      "description": "PicoSigner emulator welcome screen before a wallet has been loaded."
+    },
+    {
+      "file": "picosigner-device.webp",
+      "description": "The PicoSigner menu on the 2-inch RP2350 in a printed enclosure."
+    }
+  ]
+}

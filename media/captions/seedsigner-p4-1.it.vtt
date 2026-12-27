@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:11.000
+Scollega le schede. Esegui python -m serial.tools.list_ports -v (su Windows usa py al posto di python).
+
+00:00:11.000 --> 00:00:22.000
+Collega a UART e ripeti. Sostituisci PORT con la nuova porta. Se SeedSigner è già attivo, verifica il menu.
+
+00:00:22.000 --> 00:00:32.000
+Esegui esptool -p PORT chip-id. Su Windows usa py -m esptool per entrambi i comandi esptool.
+
+00:00:32.000 --> 00:00:42.000
+Cerca ESP32-P4 nell’output. Annota v1.x o v3.x. Fermati se la revisione è diversa o sconosciuta.

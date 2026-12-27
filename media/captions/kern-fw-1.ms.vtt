@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000
+Pastikan label papan sepadan dengan ESP32-P4-WIFI6-Touch-LCD-3.5. Semak kamera sudah dipasang.
+
+00:00:10.000 --> 00:00:20.000
+Sambungkan kabel data ke UART. Jika Kern sudah berjalan, terus ke semakan menu.
+
+00:00:20.000 --> 00:00:30.000
+Buka pemasang web Kern dalam pelayar komputer. Pilih Latest CI Build.
+
+00:00:30.000 --> 00:00:40.000
+Pilih Waveshare ESP32-P4 3.5″ (320×480 SPI). Pilihan lalai mungkin untuk skrin lain.

@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000
+Verifica che il modello sia ESP32-P4-WIFI6-Touch-LCD-3.5 e che la fotocamera sia montata.
+
+00:00:10.000 --> 00:00:20.000
+Collega il cavo dati a UART. Se Kern è già in esecuzione, passa alla verifica del menu.
+
+00:00:20.000 --> 00:00:30.000
+Apri l’installer web di Kern dal computer. Seleziona Latest CI Build.
+
+00:00:30.000 --> 00:00:40.000
+Scegli Waveshare ESP32-P4 3.5″ (320×480 SPI). Il display predefinito potrebbe essere diverso.

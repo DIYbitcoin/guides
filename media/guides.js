@@ -1,8 +1,6 @@
 /* A topic gets one viewer. Load its first frame on entry and the clip only on request. */
 (() => {
   const frames = {
-    flashdrive: ['diagram', 'diagram', 'diagram', 'photo', 'diagram', 'diagram'],
-    boot: ['photo', 'photo', 'photo', 'diagram', 'screen', 'screen'],
     kern: ['photo', 'photo', 'screen', 'screen', 'screen', 'screen'],
     port: ['photo', 'diagram', 'diagram', 'screen', 'diagram', 'diagram'],
     battery: ['diagram', 'photo', 'photo', 'diagram', 'photo', 'diagram'],
@@ -11,6 +9,7 @@
     cables: ['photo', 'photo', 'photo', 'photo', 'photo', 'diagram']
   };
   let active, copy;
+  const positions=new Map();
 
   window.BuildGuides = (target, page, lang, languages, labels) => {
     if (active && active.topic !== target) {
@@ -18,7 +17,6 @@
       active = null;
     }
     const ids = page === 'nodes' && target.querySelector('#odroid-assembly') ? ['nvme', 'cables']
-      : page === 'nodes' && target.querySelector('#minibolt') ? ['flashdrive', 'boot']
       : page === 'signers' && target.querySelector('#kern') ? ['kern']
       : page === 'signers' && target.querySelector('#seedsigner') ? ['port']
       : page === 'signers' && target.querySelector('#battery') ? ['battery']
@@ -26,7 +24,7 @@
     if (!ids) return false;
     // A hash link to a written step in this topic leaves the viewer in place.
     if (active) return true;
-    copy ||= import('./copy.js?v=2');
+    copy ||= import('./copy.js?v=3');
     copy.then(() => {
       if (active || !target.isConnected || target.hidden) return;
       active = viewer(target, ids, window.BuildGuideCopy[lang], lang, languages, labels);
@@ -62,6 +60,8 @@
     const toggle = find('.build-toggle'), stills = find('.build-stills');
     const img = find('img'), caption = find('figcaption'), numbers = find('.build-numbers');
     const prev = find('.build-back'), next = find('.build-next');
+    img.tabIndex=0;img.setAttribute('role','button');
+    img.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();img.click()}};
     const [mp4, vtt] = panel.querySelectorAll('a');
     prev.setAttribute('aria-label', labels.prev);
     next.setAttribute('aria-label', labels.next);
@@ -77,6 +77,7 @@
       const list = frames[id];
       if (index < 0 || index >= list.length) return;
       step = index;
+      positions.set(ids[0],{id,step});
       const count = `${step + 1} / ${list.length}`;
       type.textContent = text[list[step]];
       img.src = `media/stills/${id}-${step + 1}.webp`;
@@ -105,6 +106,7 @@
       if (!video) return;
       languagesMenu.remove();
       transcript.remove();
+      positions.set(ids[0],{id,step:Math.min(frames[id].length-1,Math.floor(video.currentTime/7.5))});
       video.pause();
       video.removeAttribute('src');
       video.replaceChildren();
@@ -201,7 +203,8 @@
         button.onclick = () => show(i);
         numbers.append(button);
       });
-      openSteps(0);
+      const remembered=positions.get(ids[0]);
+      openSteps(remembered?.id===key?remembered.step:0);
     }
     if (ids.length === 1) {
       topics.textContent = text[ids[0]].title;
@@ -215,42 +218,17 @@
       });
       const credit = document.createElement('small');
       credit.className = 'build-credit';
-      if (ids[0] === 'flashdrive') {
-        const file = 'https://commons.wikimedia.org/wiki/File:';
-        const cc = 'https://creativecommons.org/licenses/';
-        const add = (name, href) => {
-          const link = document.createElement('a');
-          link.href = href;
-          link.textContent = name;
-          credit.append(link);
-        };
-        credit.append(text.photo + ' · ');
-        add('Kent Madsen', file + 'IntelNUC-002.jpg');
-        credit.append(' (');
-        add('CC BY-SA 4.0', cc + 'by-sa/4.0/');
-        credit.append('), ');
-        add('scsibug', file + 'Intel_NUC_setup_-_18544295225.jpg');
-        credit.append(' (');
-        add('CC BY 2.0', cc + 'by/2.0/');
-        credit.append('), ');
-        add('ゴスロリ', file + 'Usb_flash_8gb.jpg');
-        credit.append(' (CC0) · ' + text.screen + ' · ');
-        add('MiniBolt', 'https://github.com/minibolt-guide/minibolt');
-        credit.append(' (MIT) · ' + text.boot.title + ' · ');
-        add('CC BY-SA 4.0', cc + 'by-sa/4.0/');
-      } else {
-        const source = 'https://commons.wikimedia.org/wiki/File:Odroid_M1_with_Samsung_970_EVO_Plus_NVME_drive.jpg';
-        text.credit.split(/(Wikimedia Commons|维基共享资源|CC BY-SA 4\.0)/).forEach((part, i) => {
-          if (i % 2 === 0) return credit.append(part);
-          const link = document.createElement('a');
-          link.href = part === 'CC BY-SA 4.0' ? 'https://creativecommons.org/licenses/by-sa/4.0/' : source;
-          link.textContent = part;
-          credit.append(link);
-        });
-      }
+      const source = 'https://commons.wikimedia.org/wiki/File:Odroid_M1_with_Samsung_970_EVO_Plus_NVME_drive.jpg';
+      text.credit.split(/(Wikimedia Commons|维基共享资源|CC BY-SA 4\.0)/).forEach((part, i) => {
+        if (i % 2 === 0) return credit.append(part);
+        const link = document.createElement('a');
+        link.href = part === 'CC BY-SA 4.0' ? 'https://creativecommons.org/licenses/by-sa/4.0/' : source;
+        link.textContent = part;
+        credit.append(link);
+      });
       panel.append(credit);
     }
-    select(ids[0]);
+    select(positions.get(ids[0])?.id||ids[0]);
     topic.querySelector(':scope > h1, :scope > h2').after(panel);
     return {topic, close() { stop(); panel.remove(); }};
   }

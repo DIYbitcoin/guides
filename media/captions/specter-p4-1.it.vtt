@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000
+Cerca 4.3-C nel modello Waveshare. Fermati se hai la scheda da 3,5″ del workshop.
+
+00:00:10.000 --> 00:00:20.000
+Verifica che la fotocamera sia montata. Lascia scollegati gli accessori facoltativi al primo avvio.
+
+00:00:20.000 --> 00:00:28.000
+Collega il cavo dati alla porta UART. Lascia libera USB-OTG.
+
+00:00:28.000 --> 00:00:38.000
+Apri l’installer non ufficiale di Specter-DIY dal computer. Scegli Latest release.

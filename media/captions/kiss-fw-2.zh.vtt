@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.000
+在 Chrome 中打开 KISS Signer 安装页。选择 Waveshare 3.5in。
+
+00:00:09.000 --> 00:00:19.000
+阅读清空数据的警告。确认开发板上没有需要保留的内容后再勾选。
+
+00:00:19.000 --> 00:00:29.000
+点 Connect and install，选择开发板的串口，再点 Connect。
+
+00:00:29.000 --> 00:00:40.000
+确认 Install KISS Signer (Waveshare 3.5in)。勾选 Erase device，依次点 Next 和 Install。

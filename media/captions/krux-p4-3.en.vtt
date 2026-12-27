@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000
+Check that the Krux touch menu appears. The default network is mainnet.
+
+00:00:10.000 --> 00:00:18.000
+Open Settings, then Default Wallet and Network.
+
+00:00:18.000 --> 00:00:28.000
+Choose Testnet. Reopen Network and confirm the selection before testing.
+
+00:00:28.000 --> 00:00:38.000
+Return to the menu. End the check without loading a wallet or generating a seed.

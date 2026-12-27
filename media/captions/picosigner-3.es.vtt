@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000
+La placa se reinicia tras la verificación. Busca la pantalla de inicio de PicoSigner.
+
+00:00:10.000 --> 00:00:20.000
+Antes de cargar una cartera, abre Settings. Comprueba que la pantalla táctil responda.
+
+00:00:20.000 --> 00:00:30.000
+En una instalación nueva, Enable USB indica que el acceso a datos está desactivado. Déjalo así.
+
+00:00:30.000 --> 00:00:40.000
+Vuelve a Home. Desconecta y reconecta sin pulsar BOOT para comprobar el arranque normal.

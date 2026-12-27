@@ -8,18 +8,17 @@ Open source bitcoin signing devices you build yourself.
 
 Every open source DIY signer and how to build it.
 
-- **Jade DIY** · ESP32 and ESP32-S3 boards · [Pick a board and build it](https://github.com/Blockstream/Jade/tree/master/diy) · [Wiring example](https://github.com/Blockstream/Jade/blob/master/diy/esp32-wrover-cam/README.md)
+- **Jade DIY** · [Waveshare ESP32-S3 2″](https://diybitcoin.github.io/guides/?page=signers#build-jade-1) · [Waveshare ESP32-S3 3.5″](https://diybitcoin.github.io/guides/?page=signers#build-jade-35-1) · [Other boards](https://diybitcoin.github.io/guides/?page=signers#t2)
 - **Specter-DIY** · Discovery board, no longer sold · [ESP32-P4 port](https://github.com/sandman21vs/specter-diy/tree/esp32-p4-port) *The port is unofficial and for test funds only.*
 - **SeedSigner** · Raspberry Pi Zero · [Parts list and install](https://github.com/SeedSigner/seedsigner#shopping-list) · [ESP32-P4 port](https://github.com/kdmukai/seedsigner-micropython-builder) *The port is for test funds only.*
 - **Krux** · K210 boards · [Install with Krux-Installer](https://selfcustody.github.io/krux/getting-started/installing/from-gui/) · [ESP32-P4 port](https://github.com/kkdao/krux/tree/p4/port) *The port is unofficial and for test funds only.*
 - **ShieldSigner** · Raspberry Pi or Luckfox Pico · [Assembly options](https://github.com/3rdIteration/seedsigner/blob/dev/docs/hardware.md) · [Shopping list](https://github.com/3rdIteration/seedsigner/blob/dev/docs/shopping_list.md)
 - **Satochip-DIY** · Javacard · [Illustrated guide](../javacards/) · [Install the applet](https://github.com/3rdIteration/Satochip-DIY#flashing-applets-to-javacards)
-- **Kern** · ESP32-P4 touch boards · [Flash the Waveshare 3.5 inch](#workshop) *Research project. Test funds only.*
-- **KISS Signer** · ESP32-P4 touch boards · [Flash the Waveshare 3.5 inch](#workshop) *Beta. Test funds only.*
+- **Kern** · ESP32-P4 touch boards · [Flash the Waveshare ESP32-P4 3.5 inch](#workshop) *Research project. Test funds only.*
+- **KISS Signer** · ESP32-P4 touch boards · [Flash the Waveshare ESP32-P4 3.5 inch](#workshop) *Beta. Test funds only.*
 - **PicoSigner** · Waveshare RP2350 2 inch touch board · [Build from source](https://github.com/musdom/picosigner) *In development. Test funds only.*
-- **Goldfish** · Waveshare RP2350 2 inch touch board · [Get the parts](https://goldfish.getalby.com/parts/) · [Flash in the browser](https://goldfish.getalby.com/flasher/) *New. Not audited.*
 
-### Flash the Waveshare 3.5 inch board
+### Flash the Waveshare ESP32-P4 3.5 inch board
 
 Put Kern, KISS Signer or SeedSigner on the workshop board.
 
@@ -44,8 +43,7 @@ in the list below.
 
 ## 🎮 Try it before you buy
 
-Play with each signer's screens before buying a board. KISS Signer and
-Goldfish run in the browser. The other simulators install on your
+Play with each signer's screens before buying a board. KISS Signer runs in the browser. The other simulators install on your
 computer, and some need build tools.
 
 **[Open the live list](https://diybitcoin.github.io/guides/?page=signers#t4)** of simulators.
@@ -59,7 +57,7 @@ amber mark is a warning. A signer without a mark may still be unaudited.
 
 <a id="workshop"></a>
 
-## 🛠️ Workshop: Waveshare 3.5 inch board
+## 🛠️ Workshop: Waveshare ESP32-P4 3.5 inch board
 
 A signer is a small offline device that holds your bitcoin keys and signs
 transactions, so your keys never touch a computer or phone. This guide
@@ -83,7 +81,7 @@ These screens help identify the app. They can’t prove the firmware is genuine 
 
 ### 🧰 What you need
 
-- 📟 The Waveshare 3.5 inch board
+- 📟 The Waveshare ESP32-P4 3.5 inch board
 - 🔌 A USB-C data cable. For KISS Signer, use USB-C at both ends.
 - 💻 A computer: a Mac, Linux or Windows one for SeedSigner; any computer with
   **Chrome** or **Brave** for Kern and KISS Signer
@@ -220,7 +218,7 @@ Next: [🔋 install the battery](#battery), or
 
 ## 💻 SeedSigner 1: prepare your computer for the experimental port
 
-This is [kdmukai’s experimental MicroPython port](https://github.com/kdmukai/seedsigner-micropython-builder) for the Waveshare 3.5-inch board. Use test data only. The official Raspberry Pi version uses different software.
+This is [kdmukai’s experimental MicroPython port](https://github.com/kdmukai/seedsigner-micropython-builder) for the Waveshare ESP32-P4 3.5-inch board. Use test data only. The official Raspberry Pi version uses different software.
 
 Run the commands in the **Terminal** with `esptool`, the chip maker’s tool. Use the **copy** button, paste each command and press **Enter**.
 
@@ -327,8 +325,24 @@ py -m esptool version
 ```
 
 It must print **5.3 or newer**. An older one can't flash the newer chips:
-🍎 `brew upgrade esptool`, 🐧 `pipx upgrade esptool`,
-🪟 `py -m pip install --upgrade esptool`.
+
+🍎 Mac:
+
+```bash
+brew upgrade esptool
+```
+
+🐧 Linux:
+
+```bash
+pipx upgrade esptool
+```
+
+🪟 Windows:
+
+```powershell
+py -m pip install --upgrade esptool
+```
 
 Next: [SeedSigner 2: plug in and check your chip](#ss-chip).
 
@@ -340,27 +354,44 @@ The board ships with one of two versions of its chip, **v1.x** on older
 boards or **v3.x** on newer ones, and each needs its own SeedSigner
 build. This page tells you which one you have.
 
-1. Plug the USB-C cable into the port on the board marked **UART**, and
-   the other end into your computer.
-
-2. Run the line for your computer:
+1. Unplug the board. Run your system’s command below. Connect just this board with a USB-C data cable at **UART**, then run the same command again.
 
    🍎 Mac:
 
    ```bash
-   esptool -p $(ls /dev/cu.usbmodem* | head -n 1) chip-id
+   find /dev -name 'cu.*' -print
    ```
 
    🐧 Linux:
 
    ```bash
-   esptool -p $(ls /dev/ttyACM* | head -n 1) chip-id
+   find /dev -name 'ttyACM[0-9]*' -o -name 'ttyUSB[0-9]*'
    ```
 
    🪟 Windows:
 
    ```powershell
-   py -m esptool chip-id
+   [System.IO.Ports.SerialPort]::GetPortNames()
+   ```
+
+2. Note the **one new port**. Stop if none appears or the result is ambiguous. Replace `PORT` in the command below with that exact name before running it.
+
+   🍎 Mac:
+
+   ```bash
+   esptool -p PORT chip-id
+   ```
+
+   🐧 Linux:
+
+   ```bash
+   esptool -p PORT chip-id
+   ```
+
+   🪟 Windows:
+
+   ```powershell
+   py -m esptool -p PORT chip-id
    ```
 
 3. Find the line that says `ESP32-P4 (revision ...)`:
@@ -422,45 +453,44 @@ Next: [SeedSigner 4: unzip and flash](#ss-flash).
 
 ## 💻 SeedSigner 4: unzip and flash
 
-1. Keep the board plugged into the **UART** port. Run the **one** line for
-   your computer and chip. It goes to your Downloads folder, unzips the
-   build (or uses the folder if your browser already unzipped it) and
-   flashes it.
+1. Keep **UART** connected. Extract the matching ZIP into a new, empty folder. Open a terminal in the folder containing `flash_args`. Check the filename against [SeedSigner 3](#ss-download).
+
+   Choose only the command for your system and chip. Replace `PORT` with the port you verified in [SeedSigner 2](#ss-chip). If you reconnected the board, repeat that check first.
 
    🍎 Mac, v1.x chip:
 
    ```bash
-   cd ~/Downloads && { [ -f seedsigner-waveshare-p4-35-pre-rev3-touchfix.zip ] && unzip -oq seedsigner-waveshare-p4-35-pre-rev3-touchfix.zip; cd seedsigner-waveshare-p4-35-pre-rev3-touchfix; } && esptool --chip esp32p4 -p $(ls /dev/cu.usbmodem* | head -n 1) write-flash @flash_args
+   esptool --chip esp32p4 -p PORT write-flash @flash_args
    ```
 
    🍎 Mac, v3.x chip:
 
    ```bash
-   cd ~/Downloads && { [ -f flashable-dist-waveshare-esp32-p4-35.zip ] && unzip -oq flashable-dist-waveshare-esp32-p4-35.zip -d flashable-dist-waveshare-esp32-p4-35; cd flashable-dist-waveshare-esp32-p4-35; } && esptool --chip esp32p4 -p $(ls /dev/cu.usbmodem* | head -n 1) write-flash @flash_args
+   esptool --chip esp32p4 -p PORT write-flash @flash_args
    ```
 
    🐧 Linux, v1.x chip:
 
    ```bash
-   cd ~/Downloads && { [ -f seedsigner-waveshare-p4-35-pre-rev3-touchfix.zip ] && unzip -oq seedsigner-waveshare-p4-35-pre-rev3-touchfix.zip; cd seedsigner-waveshare-p4-35-pre-rev3-touchfix; } && esptool --chip esp32p4 -p $(ls /dev/ttyACM* | head -n 1) write-flash @flash_args
+   esptool --chip esp32p4 -p PORT write-flash @flash_args
    ```
 
    🐧 Linux, v3.x chip:
 
    ```bash
-   cd ~/Downloads && { [ -f flashable-dist-waveshare-esp32-p4-35.zip ] && unzip -oq flashable-dist-waveshare-esp32-p4-35.zip -d flashable-dist-waveshare-esp32-p4-35; cd flashable-dist-waveshare-esp32-p4-35; } && esptool --chip esp32p4 -p $(ls /dev/ttyACM* | head -n 1) write-flash @flash_args
+   esptool --chip esp32p4 -p PORT write-flash @flash_args
    ```
 
    🪟 Windows, v1.x chip:
 
    ```powershell
-   cd ~\Downloads; Expand-Archive -Force seedsigner-waveshare-p4-35-pre-rev3-touchfix.zip .; cd seedsigner-waveshare-p4-35-pre-rev3-touchfix; py -m esptool --chip esp32p4 write-flash "@flash_args"
+   py -m esptool --chip esp32p4 -p PORT write-flash "@flash_args"
    ```
 
    🪟 Windows, v3.x chip:
 
    ```powershell
-   cd ~\Downloads; Expand-Archive -Force flashable-dist-waveshare-esp32-p4-35.zip; cd flashable-dist-waveshare-esp32-p4-35; py -m esptool --chip esp32p4 write-flash "@flash_args"
+   py -m esptool --chip esp32p4 -p PORT write-flash "@flash_args"
    ```
 
    It takes about 4 minutes, so don't unplug the board. A few
@@ -479,7 +509,7 @@ Next: [🔋 install the battery](#battery), or
 
 ## 🔋 Install the battery
 
-For the enclosed Waveshare 3.5″ model, use the matching 3.7 V battery and a small screwdriver. The photo shows the battery socket at the bottom right.
+For the enclosed Waveshare ESP32-P4 3.5″ model, use the matching 3.7 V battery and a small screwdriver. The photo shows the battery socket at the bottom right.
 
 1. Turn off the board and unplug USB. Remove the four screw covers on the back.
 2. Undo the four screws. Lift the back gently. The speaker wire is still attached.
@@ -488,7 +518,7 @@ For the enclosed Waveshare 3.5″ model, use the matching 3.7 V battery and a sm
 5. Check that the plug is fully seated. Keep both wires clear of the case edges.
 6. Refit the back and screws. Press PWR and check that the screen turns on.
 
-![Waveshare 3.5 inch board with the case open and the battery plugged in](images/battery.jpg)
+![Waveshare ESP32-P4 3.5 inch board with the case open and the battery plugged in](images/battery.jpg)
 
 <a id="troubleshooting"></a>
 
@@ -498,14 +528,14 @@ For the enclosed Waveshare 3.5″ model, use the matching 3.7 V battery and a sm
 |---|---|
 | The browser window lists no board to pick | Use **Chrome** or **Brave**, the **UART** port and a data cable. 🐧 Do the Linux step on the [Kern](#linux-kern) or [KISS Signer](#linux-kiss) page. |
 | `port is busy` or `could not open port` | Close the browser flasher tab and any other Terminal using the board, then try again. |
-| 🍎 `no matches found: /dev/cu.usbmodem*` or 🐧 `No such file or directory` | The computer doesn't see the board: use the **UART** port and a cable you know carries data. |
+| No new port or several new ports | Stop. Disconnect other boards, check the UART data cable and repeat [SeedSigner 2](#ss-chip). |
 | 🪟 No board in the browser window, or esptool finds no board | Open **Device Manager** and look under **Ports (COM & LPT)**. If no new port appears when you plug the board in, install WCH's CH343 driver, the `CH343SER` package from wch-ic.com. |
 | 🐧 `Permission denied`, or the browser can't open the board | Do the Linux step, including logging out and back in. |
 | `Failed to connect` | Close anything else using the board, unplug it, plug it back in and try again. |
 | 🍎 `brew: command not found` | Run the **Next steps** commands Homebrew printed when it finished installing. |
 | 🐧 `esptool: command not found` | Log out and back in, then open a new Terminal. |
-| `requires chip revision in range` | The build doesn't match your chip: redo [SeedSigner 2](#ss-chip) and download the other build. |
-| `cd: no such file or directory: …` or `cd: …: No such file or directory` | The build isn't in your Downloads folder, or it's the other chip's build: redo [SeedSigner 3](#ss-download). |
+| `requires chip revision in range` | Stop. Confirm the port and revision in [SeedSigner 2](#ss-chip) and [match the build](#ss-download). Never force a write. |
+| No `flash_args` file | Check the extracted folder and [download](#ss-download). Do not flash from an older folder. |
 | Nothing on screen after flashing | Unplug, wait 3 seconds, plug back in. Check the build matches your chip. |
 | `esptool` can't flash the chip | It must be 5.3 or newer: 🍎 `brew upgrade esptool`, 🐧 `pipx upgrade esptool`, 🪟 `py -m pip install --upgrade esptool`. |
 

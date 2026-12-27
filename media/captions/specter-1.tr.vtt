@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000
+Gücü kes ve kartta STM32F469I-DISCO yazdığını doğrula. Güç köprüsünü bul.
+
+00:00:10.000 --> 00:00:20.000
+İsteğe bağlı tarayıcıyı güç kesikken bağla. VCC→5V, GND→GND, TX→D0 ve RX→D1. Kutupları tekrar kontrol et.
+
+00:00:20.000 --> 00:00:30.000
+Güç köprüsünü STLK’ye al. Üstteki Mini USB girişini doğrudan bilgisayara bağla.
+
+00:00:30.000 --> 00:00:40.000
+DIS_F469NI çıkarılabilir sürücüsünün göründüğünü kontrol et. İçindeki dosyalara dokunma.

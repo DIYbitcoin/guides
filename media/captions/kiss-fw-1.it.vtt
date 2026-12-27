@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.000
+Cerca la misura 3,5″ sull’etichetta della scheda. Usa la porta USB-C contrassegnata UART.
+
+00:00:09.000 --> 00:00:19.000
+Accendi prima la scheda. Se KISS è già installato, passa alla verifica del menu del gioco.
+
+00:00:19.000 --> 00:00:28.000
+Collega solo questa scheda ed esegui esptool chip-id in un terminale.
+
+00:00:28.000 --> 00:00:37.000
+Leggi la revisione dell’ESP32-P4. Prosegui solo se indica v1.x.

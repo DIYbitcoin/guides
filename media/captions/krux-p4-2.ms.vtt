@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000
+Dalam krux-p4, jalankan ./firmware/esp32p4/build.sh KRUX_P4_WS35 dan tunggu sehingga berjaya.
+
+00:00:10.000 --> 00:00:20.000
+Gunakan arahan cd dalam bahagian Flash untuk masuk ke folder build-KRUX_P4_WS35.
+
+00:00:20.000 --> 00:00:31.000
+Salin arahan penuh uvx esptool daripada Flash. Gantikan PORT dengan port bersiri yang disahkan.
+
+00:00:31.000 --> 00:00:41.000
+Kekalkan ketiga-tiga ofset fail. Jalankan sekali dan tunggu pengesahan serta penetapan semula.

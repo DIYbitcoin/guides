@@ -8,18 +8,17 @@ Signer bitcoin sumber terbuka yang anda bina sendiri.
 
 Setiap signer DIY sumber terbuka dan cara membinanya.
 
-- **Jade DIY** · Papan ESP32 dan ESP32-S3 · [Pilih papan dan bina](https://github.com/Blockstream/Jade/tree/master/diy) · [Contoh pendawaian](https://github.com/Blockstream/Jade/blob/master/diy/esp32-wrover-cam/README.md)
+- **Jade DIY** · [Waveshare ESP32-S3 2″](https://diybitcoin.github.io/guides/?page=signers#build-jade-1) · [Waveshare ESP32-S3 3.5″](https://diybitcoin.github.io/guides/?page=signers#build-jade-35-1) · [Papan lain](https://diybitcoin.github.io/guides/?page=signers#t2)
 - **Specter-DIY** · Discovery, tidak lagi dijual · [Versi adaptasi ESP32-P4](https://github.com/sandman21vs/specter-diy/tree/esp32-p4-port) *Versi adaptasi ini tidak rasmi dan untuk dana ujian sahaja.*
 - **SeedSigner** · Raspberry Pi Zero · [Komponen dan pemasangan](https://github.com/SeedSigner/seedsigner#shopping-list) · [Versi adaptasi ESP32-P4](https://github.com/kdmukai/seedsigner-micropython-builder) *Versi adaptasi ini untuk dana ujian sahaja.*
 - **Krux** · Papan K210 · [Pasang dengan Krux-Installer](https://selfcustody.github.io/krux/getting-started/installing/from-gui/) · [Versi adaptasi ESP32-P4](https://github.com/kkdao/krux/tree/p4/port) *Versi adaptasi ini tidak rasmi dan untuk dana ujian sahaja.*
 - **ShieldSigner** · Raspberry Pi atau Luckfox Pico · [Pilihan pemasangan perkakasan](https://github.com/3rdIteration/seedsigner/blob/dev/docs/hardware.md) · [Senarai beli-belah](https://github.com/3rdIteration/seedsigner/blob/dev/docs/shopping_list.md)
 - **Satochip-DIY** · Javacard · [Panduan bergambar](../javacards/) · [Pasang applet](https://github.com/3rdIteration/Satochip-DIY#flashing-applets-to-javacards)
-- **Kern** · Papan sentuh ESP32-P4 · [Flash Waveshare 3.5 inci](#workshop) *Projek penyelidikan. Dana ujian sahaja.*
-- **KISS Signer** · Papan sentuh ESP32-P4 · [Flash Waveshare 3.5 inci](#workshop) *Beta. Dana ujian sahaja.*
+- **Kern** · Papan sentuh ESP32-P4 · [Flash Waveshare ESP32-P4 3.5 inci](#workshop) *Projek penyelidikan. Dana ujian sahaja.*
+- **KISS Signer** · Papan sentuh ESP32-P4 · [Flash Waveshare ESP32-P4 3.5 inci](#workshop) *Beta. Dana ujian sahaja.*
 - **PicoSigner** · Papan sentuh Waveshare RP2350 2 inci · [Bina daripada kod sumber](https://github.com/musdom/picosigner) *Dalam pembangunan. Dana ujian sahaja.*
-- **Goldfish** · Papan sentuh Waveshare RP2350 2 inci · [Dapatkan komponen](https://goldfish.getalby.com/parts/) · [Flash dalam pelayar](https://goldfish.getalby.com/flasher/) *Baharu. Belum diaudit.*
 
-### Flash papan Waveshare 3.5 inci
+### Flash papan Waveshare ESP32-P4 3.5 inci
 
 Pasang Kern, KISS Signer atau SeedSigner pada papan bengkel.
 
@@ -44,8 +43,7 @@ setiap signer ada dalam senarai di bawah.
 
 ## 🎮 Cuba sebelum membeli
 
-Cuba skrin setiap signer sebelum membeli papan. KISS Signer dan
-Goldfish berjalan dalam pelayar. Simulator yang lain dipasang pada
+Cuba skrin setiap signer sebelum membeli papan. KISS Signer berjalan dalam pelayar. Simulator yang lain dipasang pada
 komputer anda, dan sesetengahnya perlukan alat binaan.
 
 **[Buka senarai langsung](https://diybitcoin.github.io/guides/?lang=ms&page=signers#t4)** simulator.
@@ -60,7 +58,7 @@ belum diaudit.
 
 <a id="workshop"></a>
 
-## 🛠️ Bengkel: papan Waveshare 3.5 inci
+## 🛠️ Bengkel: papan Waveshare ESP32-P4 3.5 inci
 
 Signer ialah peranti kecil luar talian yang menyimpan kunci bitcoin anda dan
 menandatangani transaksi, jadi kunci anda tidak pernah menyentuh komputer
@@ -78,7 +76,7 @@ Flash semula akan menggantikan perisian tegar semasa dan mungkin memadamkan data
 
 ### 🧰 Apa yang anda perlukan
 
-- 📟 Papan Waveshare 3.5 inci
+- 📟 Papan Waveshare ESP32-P4 3.5 inci
 - 🔌 Kabel USB-C yang boleh membawa data. Kabel cas sahaja menghidupkan
   papan, tetapi komputer tidak nampak apa-apa.
 - 💻 Komputer: Mac, Linux atau Windows untuk SeedSigner; mana-mana komputer dengan
@@ -322,9 +320,25 @@ py -m esptool version
 ```
 
 Ia mesti memaparkan **5.3 atau lebih baharu**. Versi lama tidak boleh
-flash cip yang lebih baharu: 🍎 `brew upgrade esptool`,
-🐧 `pipx upgrade esptool`,
-🪟 `py -m pip install --upgrade esptool`.
+flash cip yang lebih baharu:
+
+🍎 Mac:
+
+```bash
+brew upgrade esptool
+```
+
+🐧 Linux:
+
+```bash
+pipx upgrade esptool
+```
+
+🪟 Windows:
+
+```powershell
+py -m pip install --upgrade esptool
+```
 
 Seterusnya: [SeedSigner 2: sambungkan papan dan semak cip anda](#ss-chip).
 
@@ -336,27 +350,44 @@ Papan ini datang dengan salah satu daripada dua versi cip, **v1.x** pada
 papan lama atau **v3.x** pada papan baharu, dan setiap satu perlukan
 binaan SeedSigner sendiri. Halaman ini memberitahu yang mana anda ada.
 
-1. Pasang kabel USB-C ke port pada papan yang bertanda **UART**, dan
-   hujung satu lagi ke komputer anda.
-
-2. Jalankan baris untuk komputer anda:
+1. Cabut papan dan jalankan arahan di bawah untuk sistem anda. Sambungkan papan ini sahaja pada port **UART** dengan kabel data USB-C dan ulang arahan yang sama.
 
    🍎 Mac:
 
    ```bash
-   esptool -p $(ls /dev/cu.usbmodem* | head -n 1) chip-id
+   find /dev -name 'cu.*' -print
    ```
 
    🐧 Linux:
 
    ```bash
-   esptool -p $(ls /dev/ttyACM* | head -n 1) chip-id
+   find /dev -name 'ttyACM[0-9]*' -o -name 'ttyUSB[0-9]*'
    ```
 
    🪟 Windows:
 
    ```powershell
-   py -m esptool chip-id
+   [System.IO.Ports.SerialPort]::GetPortNames()
+   ```
+
+2. Catat nama **satu-satunya port baharu**. Berhenti jika tiada port baharu atau anda ragu-ragu. Gantikan `PORT` dengan nama port yang tepat sebelum menjalankan arahan di bawah.
+
+   🍎 Mac:
+
+   ```bash
+   esptool -p PORT chip-id
+   ```
+
+   🐧 Linux:
+
+   ```bash
+   esptool -p PORT chip-id
+   ```
+
+   🪟 Windows:
+
+   ```powershell
+   py -m esptool -p PORT chip-id
    ```
 
 3. Cari baris yang berbunyi `ESP32-P4 (revision ...)`:
@@ -418,45 +449,44 @@ Seterusnya: [SeedSigner 4: nyahzip dan flash](#ss-flash).
 
 ## 💻 SeedSigner 4: nyahzip dan flash
 
-1. Biarkan papan bersambung ke port **UART**. Jalankan **satu** baris
-   sahaja, untuk komputer dan cip anda. Ia pergi ke folder Downloads,
-   menyahzip binaan (atau guna folder itu jika pelayar sudah menyahzipnya)
-   dan flash.
+1. Kekalkan sambungan **UART**. Ekstrak ZIP yang sesuai ke folder baharu yang kosong. Buka terminal dalam folder yang mengandungi `flash_args`. Semak nama fail dengan [SeedSigner 3](#ss-download).
+
+   Pilih arahan untuk sistem dan cip anda sahaja. Gantikan `PORT` dengan port yang disahkan dalam [SeedSigner 2](#ss-chip). Jika anda menyambung semula papan, ulang semakan itu dahulu.
 
    🍎 Mac, v1.x cip:
 
    ```bash
-   cd ~/Downloads && { [ -f seedsigner-waveshare-p4-35-pre-rev3-touchfix.zip ] && unzip -oq seedsigner-waveshare-p4-35-pre-rev3-touchfix.zip; cd seedsigner-waveshare-p4-35-pre-rev3-touchfix; } && esptool --chip esp32p4 -p $(ls /dev/cu.usbmodem* | head -n 1) write-flash @flash_args
+   esptool --chip esp32p4 -p PORT write-flash @flash_args
    ```
 
    🍎 Mac, v3.x cip:
 
    ```bash
-   cd ~/Downloads && { [ -f flashable-dist-waveshare-esp32-p4-35.zip ] && unzip -oq flashable-dist-waveshare-esp32-p4-35.zip -d flashable-dist-waveshare-esp32-p4-35; cd flashable-dist-waveshare-esp32-p4-35; } && esptool --chip esp32p4 -p $(ls /dev/cu.usbmodem* | head -n 1) write-flash @flash_args
+   esptool --chip esp32p4 -p PORT write-flash @flash_args
    ```
 
    🐧 Linux, v1.x cip:
 
    ```bash
-   cd ~/Downloads && { [ -f seedsigner-waveshare-p4-35-pre-rev3-touchfix.zip ] && unzip -oq seedsigner-waveshare-p4-35-pre-rev3-touchfix.zip; cd seedsigner-waveshare-p4-35-pre-rev3-touchfix; } && esptool --chip esp32p4 -p $(ls /dev/ttyACM* | head -n 1) write-flash @flash_args
+   esptool --chip esp32p4 -p PORT write-flash @flash_args
    ```
 
    🐧 Linux, v3.x cip:
 
    ```bash
-   cd ~/Downloads && { [ -f flashable-dist-waveshare-esp32-p4-35.zip ] && unzip -oq flashable-dist-waveshare-esp32-p4-35.zip -d flashable-dist-waveshare-esp32-p4-35; cd flashable-dist-waveshare-esp32-p4-35; } && esptool --chip esp32p4 -p $(ls /dev/ttyACM* | head -n 1) write-flash @flash_args
+   esptool --chip esp32p4 -p PORT write-flash @flash_args
    ```
 
    🪟 Windows, v1.x cip:
 
    ```powershell
-   cd ~\Downloads; Expand-Archive -Force seedsigner-waveshare-p4-35-pre-rev3-touchfix.zip .; cd seedsigner-waveshare-p4-35-pre-rev3-touchfix; py -m esptool --chip esp32p4 write-flash "@flash_args"
+   py -m esptool --chip esp32p4 -p PORT write-flash "@flash_args"
    ```
 
    🪟 Windows, v3.x cip:
 
    ```powershell
-   cd ~\Downloads; Expand-Archive -Force flashable-dist-waveshare-esp32-p4-35.zip; cd flashable-dist-waveshare-esp32-p4-35; py -m esptool --chip esp32p4 write-flash "@flash_args"
+   py -m esptool --chip esp32p4 -p PORT write-flash "@flash_args"
    ```
 
    Ia mengambil kira-kira 4 minit, jadi jangan cabut papan. Beberapa
@@ -475,7 +505,7 @@ Seterusnya: [🔋 pasang bateri](#battery), atau
 
 ## 🔋 Pasang bateri
 
-Untuk model Waveshare 3.5 inci bersarung, gunakan bateri 3.7 V yang sepadan dan pemutar skru kecil. Dalam foto, soket bateri berada di sudut kanan bawah.
+Untuk model Waveshare ESP32-P4 3.5 inci bersarung, gunakan bateri 3.7 V yang sepadan dan pemutar skru kecil. Dalam foto, soket bateri berada di sudut kanan bawah.
 
 1. Matikan papan dan cabut kabel USB. Tanggalkan empat penutup skru di belakang.
 2. Buka empat skru. Angkat penutup belakang perlahan-lahan. Wayar pembesar suara masih bersambung.
@@ -484,7 +514,7 @@ Untuk model Waveshare 3.5 inci bersarung, gunakan bateri 3.7 V yang sepadan dan 
 5. Pastikan palam masuk sepenuhnya. Jauhkan kedua-dua wayar daripada tepi sarung supaya tidak tersepit.
 6. Pasang semula penutup belakang dan skru. Tekan PWR dan pastikan skrin menyala.
 
-![Papan Waveshare 3.5 inci dengan sarung terbuka dan bateri dipasang](images/battery.jpg)
+![Papan Waveshare ESP32-P4 3.5 inci dengan sarung terbuka dan bateri dipasang](images/battery.jpg)
 
 <a id="troubleshooting"></a>
 
@@ -494,14 +524,14 @@ Untuk model Waveshare 3.5 inci bersarung, gunakan bateri 3.7 V yang sepadan dan 
 |---|---|
 | Tetingkap pelayar tidak menyenaraikan papan untuk dipilih | Gunakan **Chrome** atau **Brave**, port **UART** dan kabel data. 🐧 Buat langkah Linux di halaman [Kern](#linux-kern) atau [KISS Signer](#linux-kiss). |
 | `port is busy` atau `could not open port` | Tutup tab pemancar web dan Terminal lain yang menggunakan papan, kemudian cuba lagi. |
-| 🍎 `no matches found: /dev/cu.usbmodem*` atau 🐧 `No such file or directory` | Komputer tidak nampak papan: gunakan port **UART** dan kabel yang anda tahu membawa data. |
+| Tiada port baharu atau lebih daripada satu port baharu | Berhenti. Cabut papan lain, periksa kabel data UART dan ulang [SeedSigner 2](#ss-chip). |
 | 🪟 Tiada papan dalam tetingkap pelayar, atau esptool tidak jumpa papan | Buka **Device Manager** dan lihat di bawah **Ports (COM & LPT)**. Jika tiada port baharu muncul apabila anda sambungkan papan, pasang pemacu CH343 daripada WCH, pakej `CH343SER` dari wch-ic.com. |
 | 🐧 `Permission denied`, atau pelayar tidak boleh membuka papan | Buat langkah Linux, termasuk log keluar dan log masuk semula. |
 | `Failed to connect` | Tutup apa-apa yang menggunakan papan, cabut, pasang semula dan cuba lagi. |
 | 🍎 `brew: command not found` | Jalankan arahan **Next steps** yang Homebrew paparkan apabila selesai dipasang. |
 | 🐧 `esptool: command not found` | Log keluar dan log masuk semula, kemudian buka Terminal baharu. |
-| `requires chip revision in range` | Binaan tidak sepadan dengan cip anda: ulang [SeedSigner 2](#ss-chip) dan muat turun binaan yang satu lagi. |
-| `cd: no such file or directory: …` or `cd: …: No such file or directory` | Binaan tiada dalam folder Downloads, atau ia binaan untuk cip yang satu lagi: ulang [SeedSigner 3](#ss-download). |
+| `requires chip revision in range` | Berhenti. Sahkan port dan versi cip dalam [SeedSigner 2](#ss-chip), kemudian [semak binaan](#ss-download). Jangan paksa penulisan. |
+| Fail `flash_args` tiada | Semak folder yang diekstrak dan [muat turun](#ss-download). Jangan tulis daripada folder lama. |
 | Tiada apa-apa pada skrin selepas flash | Cabut, tunggu 3 saat, pasang semula. Semak binaan sepadan dengan cip anda. |
 | `esptool` tidak boleh flash cip | Ia mesti 5.3 atau lebih baharu: 🍎 `brew upgrade esptool`, 🐧 `pipx upgrade esptool`, 🪟 `py -m pip install --upgrade esptool`. |
 

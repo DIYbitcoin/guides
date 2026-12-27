@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.000
+Premi «Device: select a new one». Scegli la voce Yahboom K210.
+
+00:00:09.000 --> 00:00:19.000
+Collega la scheda tramite micro-USB. Tienila accesa e consenti l’accesso alla porta seriale se richiesto.
+
+00:00:19.000 --> 00:00:29.000
+Ricontrolla il modello in Device. Scegli Flash firmware. Non selezionare Wipe device.
+
+00:00:29.000 --> 00:00:40.000
+Attendi DONE prima di scollegare. L’installer controlla il firmware incluso prima della scrittura.

@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.000
+Semak tanda 3.5″ pada label papan. Gunakan port USB-C bertanda UART.
+
+00:00:09.000 --> 00:00:19.000
+Hidupkan papan dahulu. Jika KISS sudah dipasang, langkau proses menulis dan semak menu permainan.
+
+00:00:19.000 --> 00:00:28.000
+Pastikan hanya papan ini disambungkan. Jalankan esptool chip-id dalam terminal.
+
+00:00:28.000 --> 00:00:37.000
+Baca versi cip ESP32-P4. Teruskan hanya jika tertera v1.x.

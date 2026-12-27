@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:11.000
+Download initial_firmware_&lt;version>.bin and sha256.signed.txt from the same Specter-DIY release.
+
+00:00:11.000 --> 00:00:22.000
+Verify the GPG signature using the signing fingerprint identified in that release’s notes.
+
+00:00:22.000 --> 00:00:32.000
+Match the binary’s SHA-256 to its signed entry. Stop if either check fails.
+
+00:00:32.000 --> 00:00:43.000
+Copy only the verified initial firmware file to the top level of DIS_F469NI. Let the board reset.

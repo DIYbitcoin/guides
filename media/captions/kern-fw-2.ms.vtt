@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000
+Klik Connect, pilih port bersiri baharu dan sahkan Connect dalam pelayar.
+
+00:00:10.000 --> 00:00:20.000
+Cari ESP32-P4 dalam log. Biarkan pemasang memadankan cip v1.x atau v3.x.
+
+00:00:20.000 --> 00:00:30.000
+Berhenti jika model atau versi cip tidak jelas. Jika sepadan, pilih Flash dan biarkan USB terpasang.
+
+00:00:30.000 --> 00:00:39.000
+Tunggu mesej Device reset. Flash successful! sebelum mencabut kabel.

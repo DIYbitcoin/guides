@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.000
+Kartın etiketinde 3,5″ yazdığını kontrol et. UART yazılı USB-C girişini kullan.
+
+00:00:09.000 --> 00:00:19.000
+Önce kartı aç. KISS zaten kuruluysa yazma adımlarını atla ve oyun menüsünü kontrol et.
+
+00:00:19.000 --> 00:00:28.000
+Yalnızca bu kart bağlıyken terminalde esptool chip-id komutunu çalıştır.
+
+00:00:28.000 --> 00:00:37.000
+ESP32-P4 revizyonunu oku. Yalnızca v1.x yazıyorsa devam et.

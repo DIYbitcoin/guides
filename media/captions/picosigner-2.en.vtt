@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000
+Run git clone https://github.com/musdom/picosigner.git then cd picosigner.
+
+00:00:10.000 --> 00:00:21.000
+Hold BOOT on the bare board as you plug in USB-C. Release it when the RP2350 drive appears.
+
+00:00:21.000 --> 00:00:31.000
+With only the intended board connected, run just flash from the project folder.
+
+00:00:31.000 --> 00:00:41.000
+Wait for the release build, upload and picotool verification. Keep the cable connected.

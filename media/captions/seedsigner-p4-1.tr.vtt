@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:11.000
+Tüm kartları çıkar. python -m serial.tools.list_ports -v komutunu çalıştır. Windows’ta python yerine py kullan.
+
+00:00:11.000 --> 00:00:22.000
+UART’a bağlayıp tekrarla. PORT yerine yeni bağlantı noktasını yaz. SeedSigner çalışıyorsa menü kontrolüne geç.
+
+00:00:22.000 --> 00:00:32.000
+esptool -p PORT chip-id komutunu çalıştır. Windows’ta iki esptool komutunda da py -m esptool kullan.
+
+00:00:32.000 --> 00:00:42.000
+Çıktıda ESP32-P4’ü bul. v1.x veya v3.x değerini not et. Başka bir revizyonda veya emin değilsen dur.

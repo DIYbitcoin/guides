@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000
+cp configs/sdkconfig_display_waveshares3_touch_lcd35.defaults sdkconfig.defaults
+
+00:00:10.000 --> 00:00:20.000
+idf.py set-target esp32s3 다음에 idf.py all을 실행하세요. 빌드가 성공할 때까지 기다리세요.
+
+00:00:20.000 --> 00:00:30.000
+BOOT를 누른 채 USB-C를 연결하세요. 버튼을 놓고 새로 나타난 직렬 포트를 찾으세요.
+
+00:00:30.000 --> 00:00:41.000
+idf.py -p PORT flash에서 PORT를 해당 포트로 바꾸세요. 명령을 실행하고 USB 연결을 유지하세요.

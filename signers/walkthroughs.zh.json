@@ -1,0 +1,544 @@
+{
+  "seedsigner-pi": {
+    "board": "Raspberry Pi Zero 1.3",
+    "parts": [
+      "已焊接 40 针排针的 Pi Zero 1.3",
+      "Waveshare 1.3 英寸 LCD HAT（240 × 240）",
+      "OV5647 摄像头和 Pi Zero 专用排线",
+      "备用 microSD 卡和读卡器",
+      "5 V Micro-USB 电源",
+      "装有 GPG 和 balenaEtcher 的电脑"
+    ],
+    "warning": "写入镜像会清空所选磁盘。请使用备用卡。测试时切勿使用真实助记词或资金。",
+    "source": "https://seedsigner.com/hardware/",
+    "install": "https://github.com/SeedSigner/seedsigner#software-installation",
+    "chapters": [
+      {
+        "title": "安装摄像头和屏幕",
+        "steps": [
+          "断开树莓派电源。将摄像头接口卡扣的两端轻轻向外拉开一点。",
+          "将排线较窄的一端平直插入，金属触点背向卡扣。",
+          "按住排线使其保持平整，再将卡扣两端推回锁紧。",
+          "将液晶屏插座与全部 40 根排针对齐。均匀按下扩展板，避免压住排线。"
+        ]
+      },
+      {
+        "title": "写入 microSD 卡",
+        "steps": [
+          "下载 pi0.img 镜像、SHA-256 清单和对应的 .sig 文件。先不要打开镜像。",
+          "按项目的 GPG 验证说明操作。核对签名者的密钥指纹和镜像哈希值。",
+          "在 Etcher 中点 Flash from file，打开已验证的镜像。按容量找到备用 microSD 卡。",
+          "再次核对目标磁盘。点 Flash，等待校验通过，再弹出卡片。"
+        ]
+      },
+      {
+        "title": "检查首次启动",
+        "steps": [
+          "在树莓派断电时插入卡片。将 5 V 电源接到标有 PWR IN 的接口。",
+          "等待约 45 秒，直到出现 SeedSigner 标志。如提示选择语言，按提示操作。",
+          "找到 Scan、Seeds、Tools 和 Settings。移动摇杆选中 Scan。",
+          "按下摇杆，确认摄像头有实时画面。不要扫描任何隐私信息，直接返回。"
+        ]
+      }
+    ],
+    "trouble": "屏幕不亮？断电后检查 40 根排针和 240 × 240 屏幕扩展板。如果 Scan 无法使用，在断电状态下重新插好摄像头排线。"
+  },
+  "kiss-fw": {
+    "board": "Waveshare ESP32-P4-WIFI6-Touch-LCD-3.5 · v1.x",
+    "parts": [
+      "带摄像头和 ESP32-P4 v1.x 芯片的 3.5 英寸开发板",
+      "两端均为 USB-C 的数据线",
+      "桌面版 Chrome 和 esptool 5.3 或更高版本"
+    ],
+    "warning": "此测试版仅适用于空白练习板。安装会清除所有数据，包括密钥。如果是 v3.x 或无法确认芯片版本，请停止操作。切勿使用真实资金。",
+    "source": "https://github.com/DIYbitcoin/kiss-signer#readme",
+    "install": "https://diybitcoin.github.io/kiss-signer/",
+    "chapters": [
+      {
+        "title": "确认芯片版本",
+        "steps": [
+          "核对开发板标签上的 3.5 英寸标识。使用标有 UART 的 USB-C 接口。",
+          "先通电检查。如果已安装 KISS，直接跳到检查游戏菜单的步骤。",
+          "只连接这一块开发板，在终端运行 esptool chip-id。",
+          "读取 ESP32-P4 的芯片修订版本。只有显示 v1.x 才能继续。"
+        ]
+      },
+      {
+        "title": "安装 KISS Signer",
+        "steps": [
+          "在 Chrome 中打开 KISS Signer 安装页。选择 Waveshare 3.5in。",
+          "阅读清空数据的警告。确认开发板上没有需要保留的内容后再勾选。",
+          "点 Connect and install，选择开发板的串口，再点 Connect。",
+          "确认 Install KISS Signer (Waveshare 3.5in)。勾选 Erase device，依次点 Next 和 Install。"
+        ]
+      },
+      {
+        "title": "打开隐藏的签名器",
+        "steps": [
+          "保持 USB 连接，直到安装程序显示 Installation complete!",
+          "拔下开发板的数据线，等三秒后重新接上。",
+          "找到 FRUIT ISLAND。停留在游戏菜单，用手指在屏幕上写出 KISS。",
+          "确认签名器已打开。停在设置界面，切勿输入真实助记词。"
+        ]
+      }
+    ],
+    "trouble": "黑屏不能说明芯片版本。请先停止操作，重新检查芯片版本、开发板型号和 UART 数据线，再决定是否重试。"
+  },
+  "kern-fw": {
+    "board": "Waveshare ESP32-P4-WIFI6-Touch-LCD-3.5 · v1.x / v3.x",
+    "parts": [
+      "带摄像头和未锁定 ESP32-P4 芯片的 3.5 英寸开发板",
+      "USB-C 数据线",
+      "桌面版 Chrome 或 Edge"
+    ],
+    "warning": "研究版仅限测试网使用。请使用空白且未锁定的开发板。刷写会替换现有固件。保持 Secure Boot 关闭，锁定后无法撤销。",
+    "source": "https://github.com/odudex/Kern#web-flasher",
+    "install": "https://odudex.github.io/Kern/flash/",
+    "chapters": [
+      {
+        "title": "选择正确的开发板",
+        "steps": [
+          "确认型号为 ESP32-P4-WIFI6-Touch-LCD-3.5，并检查摄像头是否已安装。",
+          "将数据线接到 UART。如果已运行 Kern，直接跳到菜单检查。",
+          "在桌面浏览器中打开 Kern 网页刷写工具。选择 Latest CI Build。",
+          "选择 Waveshare ESP32-P4 3.5″ (320×480 SPI)。默认选项可能是其他屏幕。"
+        ]
+      },
+      {
+        "title": "连接并刷写",
+        "steps": [
+          "点 Connect，选择新出现的串口，再在浏览器中点 Connect 确认。",
+          "在日志中找到 ESP32-P4。让工具自动匹配 v1.x 或 v3.x 芯片。",
+          "若无法确定型号或芯片版本，请停止。核对无误后点 Flash 并保持 USB 连接。",
+          "等待日志显示 Device reset. Flash successful! 后再断开连接。"
+        ]
+      },
+      {
+        "title": "确认 Kern 启动",
+        "steps": [
+          "断开连接三秒后重新接上，查看是否出现 Kern 标志。",
+          "若出现研究版提示，请仔细阅读。如果要求输入未知的 PIN 码，请停止。",
+          "确认 KERN 菜单响应触摸。不要使用真实钱包数据。",
+          "保持 Secure Boot 关闭，这样练习板还可以更换固件。"
+        ]
+      }
+    ],
+    "trouble": "找不到串口？检查 UART 接口并换一条确定可传输数据的线。关闭占用串口的其他应用。如果芯片版本不受支持，请停止。"
+  },
+  "seedsigner-p4": {
+    "board": "Waveshare ESP32-P4-WIFI6-Touch-LCD-3.5 · v1.x / v3.x",
+    "parts": [
+      "带摄像头的 3.5 英寸 ESP32-P4 开发板",
+      "USB-C 数据线",
+      "装有 Python 3 + pySerial 和 esptool 5.3 或更高版本的电脑",
+      "下载 v3.x 版 Actions 构建产物所需的 GitHub 账号"
+    ],
+    "warning": "这是实验性的 MicroPython 移植版。刷写会替换固件，还可能清除数据。请使用空白练习板和测试数据。4.3 英寸版镜像不兼容。",
+    "source": "https://github.com/kdmukai/seedsigner-micropython-builder#supported-hardware",
+    "install": "https://diybitcoin.github.io/guides/?page=signers#seedsigner",
+    "chapters": [
+      {
+        "title": "识别芯片",
+        "steps": [
+          "断开所有开发板，运行 python -m serial.tools.list_ports -v。在 Windows 上用 py 代替 python。",
+          "连接 UART 后再运行一次。用新出现的串口名替换下文的 PORT。若 SeedSigner 已运行，请跳到菜单检查。",
+          "运行 esptool -p PORT chip-id。在 Windows 上，两条 esptool 命令都用 py -m esptool 开头。",
+          "在输出中找到 ESP32-P4。记下 v1.x 或 v3.x。如果版本不同或未知，请停止。"
+        ]
+      },
+      {
+        "title": "只选择一个镜像",
+        "steps": [
+          "v1.x 请下载 DIYbitcoin 的 3.5 英寸 pre-rev3 touchfix ZIP，并核对公布的 SHA-256。",
+          "v3.x 请使用 main 分支最近一次成功构建的 flashable-dist-waveshare-esp32-p4-35。",
+          "解压匹配的文件包，在包含 flash_args 的文件夹中打开终端。再次核对 PORT。",
+          "运行 esptool --chip esp32p4 -p PORT write-flash \"@flash_args\"。在 PowerShell 中保留双引号。"
+        ]
+      },
+      {
+        "title": "测试触摸和摄像头",
+        "steps": [
+          "写入和重启期间保持开发板连接，整个过程可能需要约四分钟。",
+          "等待 SeedSigner 启动，找到 Scan、Seeds、Tools 和 Settings。",
+          "打开 Settings。滑动屏幕，确认滚动列表时不会误触按钮。",
+          "返回 Scan，拍摄无文字的物体检查实时画面。不要让钱包数据出现在镜头中。"
+        ]
+      }
+    ],
+    "trouble": "提示芯片版本错误？请停止并根据 chip-id 重新检查镜像。名称以 43 结尾的文件用于另一款屏幕。不要强制刷写。"
+  },
+  "krux-p4": {
+    "board": "Waveshare ESP32-P4-WIFI6-Touch-LCD-3.5 · v1.x",
+    "parts": [
+      "带 OV5647 的 3.5 英寸 ESP32-P4 v1.x 开发板",
+      "USB-C 数据线",
+      "装有 Git、Docker 和 uv 的 Mac"
+    ],
+    "warning": "非官方测试版。刷写会替换固件，旧数据可能仍然保留。请使用空白练习板。不要使用真实种子、真实资金或用摄像头生成的助记词。",
+    "source": "https://github.com/kkdao/krux/tree/p4/port#boards",
+    "install": "https://github.com/kkdao/krux/tree/p4/port#build",
+    "chapters": [
+      {
+        "title": "检查开发板和工具",
+        "steps": [
+          "确认是 3.5 英寸型号，将数据线接到 UART。断开其他开发板。",
+          "找到新出现的串口。用串口名替换 uvx esptool -p PORT chip-id 中的 PORT，再运行命令。",
+          "只有 ESP32-P4 v1.x 芯片才能继续。启动 Docker。",
+          "按 Build 一节的说明克隆 kkdao/krux 的 p4/port 分支及所有子模块。"
+        ]
+      },
+      {
+        "title": "编译并刷写 Krux",
+        "steps": [
+          "在 krux-p4 目录中运行 ./firmware/esp32p4/build.sh KRUX_P4_WS35，等待编译成功。",
+          "用 Flash 一节的 cd 命令进入 build-KRUX_P4_WS35 文件夹。",
+          "复制 Flash 一节中完整的 uvx esptool 命令。将 PORT 替换为已确认的串口名。",
+          "保持三个写入偏移量不变。执行一次命令，等待校验和重启。"
+        ]
+      },
+      {
+        "title": "先切换到测试网",
+        "steps": [
+          "确认 Krux 触摸菜单出现。默认网络是主网。",
+          "依次打开 Settings、Default Wallet、Network。",
+          "选择 Testnet。重新打开 Network，确认选项无误后再测试。",
+          "返回菜单。到此结束检查，无需加载钱包或生成种子。"
+        ]
+      }
+    ],
+    "trouble": "若找不到构建目录，请检查 Docker、子模块和 WS35 目标。切勿换用其他显示屏的固件。"
+  },
+  "jade": {
+    "board": "Waveshare ESP32-S3-Touch-LCD-2",
+    "parts": [
+      "已装好 OV5640 摄像头的 2 英寸 ESP32-S3-Touch-LCD-2",
+      "USB-C 数据线",
+      "装有 Git 和 Jade 所需 ESP-IDF 工具的电脑"
+    ],
+    "warning": "只使用测试数据。刷写会替换固件。请使用备用 ESP32-S3 开发板，切勿使用 ESP32-P4、3.5B 或零售版 Jade。这些 DIY 固件默认开启蓝牙。",
+    "source": "https://github.com/Blockstream/Jade/tree/master/diy/waveshare",
+    "install": "https://github.com/Blockstream/Jade#set-up-the-build-environment",
+    "chapters": [
+      {
+        "title": "准备 S3 开发板",
+        "steps": [
+          "核对 ESP32-S3-Touch-LCD-2 标签。选择已装好 OV5640 摄像头的 2 英寸套装。",
+          "保持 USB 断开，检查摄像头是否装好。无需焊接或安装电池。",
+          "递归克隆 Blockstream/Jade。按 Local build environment 一节配置 ESP-IDF。",
+          "在全新克隆的 Jade 目录下，使用下一条命令复制匹配的配置文件。此配置会开启蓝牙。"
+        ]
+      },
+      {
+        "title": "为屏幕编译固件",
+        "steps": [
+          "cp configs/sdkconfig_display_waveshares3_touch_lcd2.defaults sdkconfig.defaults",
+          "依次运行 idf.py set-target esp32s3 和 idf.py all，等待编译成功。",
+          "按住 BOOT 接入 USB-C。松开按键并找到新出现的串口。",
+          "用该串口名替换 idf.py -p PORT flash 中的 PORT。运行命令并保持 USB 连接。"
+        ]
+      },
+      {
+        "title": "检查触摸屏",
+        "steps": [
+          "写入完成后，拔下 USB 再重新接上。这次不要按 BOOT。",
+          "找到 Jade 界面，检查屏幕能否完整显示所有菜单文字。",
+          "用虚拟按键选中并打开 Options，确认屏幕响应触摸。",
+          "回到主屏幕，结束测试。无需配对蓝牙设备或加载密钥。"
+        ]
+      }
+    ],
+    "trouble": "屏幕不亮？确认型号和 lcd2 配置。使用全新的代码副本重新编译，避免沿用旧的 sdkconfig。连接失败时检查数据线，接线时按住 BOOT。"
+  },
+  "shieldsigner": {
+    "board": "Raspberry Pi Zero 1.3 + SEC1210",
+    "parts": [
+      "已焊接 40 针排针的 Pi Zero 1.3",
+      "Pi Zero 摄像头和排线",
+      "带堆叠排针的树莓派版 SEC1210 智能卡扩展板",
+      "Waveshare 1.3 英寸 LCD HAT（240 × 240）",
+      "备用 microSD 卡、读卡器和 5 V Micro-USB 电源",
+      "装有 balenaEtcher 的电脑"
+    ],
+    "warning": "所选 microSD 卡将被清空。请使用备用卡，不要使用真实密钥。检查智能卡菜单无需向 JavaCard 写入内容。",
+    "source": "https://github.com/3rdIteration/seedsigner/blob/dev/docs/hardware.md",
+    "install": "https://github.com/3rdIteration/seedsigner/releases",
+    "chapters": [
+      {
+        "title": "叠装两块扩展板",
+        "steps": [
+          "拔掉树莓派电源。轻轻拉开摄像头卡扣，将排线的金属触点背向卡扣插入。",
+          "合上卡扣，检查排线是否平直。让排线避开排针。",
+          "对齐 1 号引脚，将树莓派版 SEC1210 扩展板插到全部 40 根排针上。",
+          "把 240 × 240 屏幕装到堆叠排针上，检查是否有弯曲或外露的针脚。"
+        ]
+      },
+      {
+        "title": "写入 ShieldSigner 镜像",
+        "steps": [
+          "打开 3rdIteration 的发行页面，找到以 .pi0-smartcard.img.zip 结尾的文件。",
+          "核对发布的 ZIP 哈希值，解压出 .img 文件。不要选 pi02w 或普通 pi0 镜像。",
+          "在 Etcher 中打开镜像。选择备用 microSD 卡并确认磁盘容量再写入。",
+          "点 Flash。验证通过后弹出卡片，在树莓派断电时插入卡片。"
+        ]
+      },
+      {
+        "title": "检查智能卡支持",
+        "steps": [
+          "将 5 V 电源接到 PWR IN。等待树莓派启动并阅读启动提示。",
+          "在 Settings 中打开 Advanced，确认已启用智能卡支持。",
+          "回到主菜单。依次打开 Tools 和 Smartcard Tools。",
+          "确认出现 DIY Tools 选项。直接返回，不要选择 Install Applet。"
+        ]
+      }
+    ],
+    "trouble": "找不到 Smartcard Tools？先检查 pi0-smartcard 文件名和 Advanced 设置。重新安装扩展板前请断电。仅凭菜单无法确认读卡器能否与卡片通信。"
+  },
+  "picosigner": {
+    "board": "Waveshare RP2350-Touch-LCD-2-C",
+    "parts": [
+      "配 OV5640 摄像头的 2 英寸 RP2350 开发板",
+      "USB-C 数据线",
+      "装有 Git、Rust、picotool 和 just 的电脑"
+    ],
+    "warning": "开发中的固件，未经审计，尚未启用安全启动。只在备用开发板上刷写。切勿使用真实资金或助记词。",
+    "source": "https://github.com/musdom/picosigner#hardware",
+    "install": "https://github.com/musdom/picosigner#toolchain-setup",
+    "chapters": [
+      {
+        "title": "装好摄像头并准备工具",
+        "steps": [
+          "将 2 英寸开发板断电，先不装外壳。若 OV5640 摄像头尚未连接，向上翻开 J1 卡扣。",
+          "镜头朝上、触点朝下，从卡扣对侧插入排线。合上卡扣，撕掉镜头保护膜。",
+          "安装 Rust。在终端运行 rustup target add thumbv8m.main-none-eabihf。",
+          "安装 picotool 并运行 picotool version 检查。再运行 cargo install just。"
+        ]
+      },
+      {
+        "title": "编译并写入 PicoSigner",
+        "steps": [
+          "执行 git clone https://github.com/musdom/picosigner.git，然后运行 cd picosigner。",
+          "取下外壳，按住 BOOT 接入 USB-C。看到 RP2350 磁盘后松开。",
+          "只连接目标开发板，在项目文件夹中运行 just flash。",
+          "等待发布版编译、上传和 picotool 校验完成。保持数据线连接。"
+        ]
+      },
+      {
+        "title": "检查触摸菜单",
+        "steps": [
+          "验证完成后开发板会重启。查看 PicoSigner 主屏幕。",
+          "在加载钱包前打开 Settings。确认触摸屏响应正常。",
+          "全新安装后若显示 Enable USB，说明 USB 数据访问已关闭。保持关闭。",
+          "回到 Home。断开后重新连接，这次不要按 BOOT，检查正常启动流程。"
+        ]
+      }
+    ],
+    "trouble": "没有 RP2350 磁盘？请使用数据线，在接入前就按住 BOOT。正常运行时 PicoSigner 默认关闭 USB 数据访问。"
+  },
+  "krux": {
+    "board": "Yahboom K210 module",
+    "parts": [
+      "带摄像头和触摸屏的 Yahboom K210",
+      "Micro-USB 数据线",
+      "装有 Krux Installer 的电脑"
+    ],
+    "warning": "本教程用于在备用开发板上首次安装。刷写将替换原有固件。Wipe device 会清除保存的数据。请勿使用真实钱包数据。",
+    "source": "https://selfcustody.github.io/krux/parts/#yahboom-k210-module",
+    "install": "https://selfcustody.github.io/krux/getting-started/installing/from-gui/",
+    "chapters": [
+      {
+        "title": "准备 Krux Installer",
+        "steps": [
+          "查看标签是否标明 Yahboom K210，检查屏幕和摄像头是否已安装。",
+          "从官方项目下载适用于你操作系统的 Krux Installer。",
+          "按照安装指南的 Verify 一节，核对签名者的密钥指纹、签名和文件哈希值。",
+          "安装并打开应用。阅读免责声明并点 I understand。"
+        ]
+      },
+      {
+        "title": "刷写 K210",
+        "steps": [
+          "点「Device: select a new one」，选择 Yahboom K210。",
+          "通过 Micro-USB 连接开发板。保持供电，如有提示，请允许访问串口。",
+          "再次核对 Device 旁的型号。选择 Flash firmware。切勿点 Wipe device。",
+          "等到显示 DONE 后再断开连接。安装程序会在写入前检查内置固件。"
+        ]
+      },
+      {
+        "title": "检查 Krux 菜单",
+        "steps": [
+          "若需要，在显示 DONE 后重新通电。查看 Krux 标志。",
+          "在触摸屏上找到 Load Mnemonic、New Mnemonic、Settings 和 Tools。",
+          "点 Settings，确认可以打开。不要修改钱包设置，直接返回。",
+          "点 Tools，然后回到初始菜单。上述检查不需要钱包。"
+        ]
+      }
+    ],
+    "trouble": "灰色的设备表示当前安装程序版本不支持该型号。如果刷写卡住，先检查 Micro-USB 数据线和串口权限再重试。"
+  },
+  "satochip": {
+    "board": "J3H145 SECID JavaCard",
+    "parts": [
+      "已知管理密钥的空白 J3H145 SECID JavaCard",
+      "USB 接触式智能卡读卡器",
+      "装有 Java、GlobalPlatformPro 和 Sparrow 的电脑",
+      "SatoChip-v0.15-0.1.cap"
+    ],
+    "warning": "只使用空白测试卡。反复尝试认证可能导致永久锁卡。出现密钥错误请立即停止。安装时不要用 ACR122U。切勿使用真实资金。",
+    "source": "https://github.com/3rdIteration/Satochip-DIY#flashing-applets-to-javacards",
+    "install": "https://diybitcoin.github.io/guides/?page=javacards",
+    "chapters": [
+      {
+        "title": "检查空白卡",
+        "steps": [
+          "安装 Java，并按 JavaCards 指南为你的系统配置 gp 命令。",
+          "只连接一个 USB 接触式读卡器，将空白 J3H145 的芯片端先插入。",
+          "运行一次 gp --list。遇到认证错误请停止，不要反复尝试未知密钥。",
+          "查看 ISD 和出厂预置条目。若已有 APP，请换用空白卡。"
+        ]
+      },
+      {
+        "title": "安装小程序",
+        "steps": [
+          "从 JavaCards 指南链接的发行页面下载 SatoChip-v0.15-0.1.cap。",
+          "将 SHA-256 与公布的数值进行比较。如果不同，请停止。",
+          "在下载目录中运行 gp --install SatoChip-v0.15-0.1.cap。不要移动卡片。",
+          "安装成功后运行 gp --list。找到标有 SELECTABLE 的新 APP。"
+        ]
+      },
+      {
+        "title": "确认 Sparrow 能识别卡片",
+        "steps": [
+          "让卡片留在读卡器中。打开 Sparrow Wallet 并选择 New Wallet。",
+          "为测试钱包命名。在其设置中找到 Keystores。",
+          "选择 Connected Hardware Wallet 并点 Scan。",
+          "确认结果中有 Satochip。在 Import Keystore 之前停止，以免配置卡片。"
+        ]
+      }
+    ],
+    "trouble": "如果找不到卡片，请检查读卡器和智能卡服务。如果出现认证错误，请停止并向供应商索取管理密钥。"
+  },
+  "specter": {
+    "board": "STM32F469I-DISCO",
+    "parts": [
+      "STM32F469I-DISCO Discovery 开发板",
+      "Mini-USB 数据线",
+      "装有 GPG 的电脑",
+      "可选的 Waveshare 条码扫描器和四根连接针"
+    ],
+    "warning": "原版 Specter-DIY，适用于已有该开发板的用户。首次安装请使用空白板。刷写固件可能清除数据。请仅使用测试凭据。",
+    "source": "https://github.com/cryptoadvance/specter-diy/blob/master/docs/assembly.md",
+    "install": "https://github.com/cryptoadvance/specter-diy/blob/master/docs/quickstart.md",
+    "chapters": [
+      {
+        "title": "准备 Discovery 开发板",
+        "steps": [
+          "断开电源，核对板上的 STM32F469I-DISCO 型号。找到电源跳线。",
+          "选装扫描器时请断电，按 VCC→5V、GND→GND、TX→D0、RX→D1 接线，再次检查极性。",
+          "将电源跳线设为 STLK。用顶部的 Mini-USB 端口直接连接电脑。",
+          "确认出现名为 DIS_F469NI 的可移动磁盘。保留盘中原有文件。"
+        ]
+      },
+      {
+        "title": "安装初始固件",
+        "steps": [
+          "从同一版 Specter-DIY 下载 initial_firmware_<version>.bin 和 sha256.signed.txt。",
+          "根据该版本发布说明中的签名者密钥指纹验证 GPG 签名。",
+          "将固件的 SHA-256 与签名清单中的值核对。有任何检查失败都请停止。",
+          "仅将核验过的初始固件复制到 DIS_F469NI 根目录，等待开发板重启。"
+        ]
+      },
+      {
+        "title": "确认首次启动",
+        "steps": [
+          "引导程序会验证固件并启动 Specter-DIY。等待设置 PIN 码的界面。",
+          "在这块空白板上设置并确认新的测试 PIN 码。切勿复用真实 PIN 码。",
+          "打开 Device settings。确认标题下方的版本与下载的版本一致。",
+          "直接返回菜单，不要导入钱包。移动跳线前先断电。"
+        ]
+      }
+    ],
+    "trouble": "若引导程序提示未找到固件，按 Quickstart 中的 Upgrading firmware 操作，使用已签名的 specter_upgrade 文件和不超过 32 GB 的 FAT 格式卡。"
+  },
+  "specter-p4": {
+    "board": "Waveshare ESP32-P4-WIFI6-Touch-LCD-4.3-C",
+    "parts": [
+      "配摄像头的 Waveshare 4.3 英寸 ESP32-P4 开发板",
+      "USB-C 数据线",
+      "桌面版 Chrome、Edge 或 Brave"
+    ],
+    "warning": "仅适用于 4.3 英寸型号的非官方实验移植版。安装会清除所有数据。安全启动和闪存加密均未启用。刷写工具将 v3.x 标为未经测试。仅使用测试数据。",
+    "source": "https://github.com/sandman21vs/specter-diy/tree/esp32-p4-port#what-you-need",
+    "install": "https://sandman21vs.github.io/specter-diy/",
+    "chapters": [
+      {
+        "title": "确认 4.3 英寸型号",
+        "steps": [
+          "在 Waveshare 型号中找到 4.3-C。如果是工作坊的 3.5 英寸开发板，请停止。",
+          "确认摄像头已装好。首次启动时先不连接可选配件。",
+          "把数据线接到 UART。不要接 USB-OTG。",
+          "在电脑上打开非官方 Specter-DIY 刷写工具，选择 Latest release。"
+        ]
+      },
+      {
+        "title": "核对芯片并刷写",
+        "steps": [
+          "点 Connect，选择开发板的串口。查看检测到的芯片版本。",
+          "确认匹配 v0.x / v1.x 或 v3.x 版本。如果自动检测失败，请停止。",
+          "阅读实验版警告。确认使用空白练习板后再勾选确认，点 Flash。",
+          "保持 USB 连接，直到日志中显示 Device reset. Flash successful!"
+        ]
+      },
+      {
+        "title": "检查 Specter 界面",
+        "steps": [
+          "重启后查看 4.3 英寸屏幕上是否出现 Specter 界面。",
+          "若提示设置 PIN 码，请创建并确认新的测试 PIN 码。切勿复用真实 PIN 码。",
+          "检查触摸操作是否有效。打开 Device settings 查看版本。",
+          "返回初始菜单。不要选择任何加载密钥的选项。"
+        ]
+      }
+    ],
+    "trouble": "如果 Connect 失败，按住 BOOT，轻按 RST，松开 BOOT 后重试。切勿强制选择未知版本，也不要使用 STM32 固件。"
+  },
+  "jade-35": {
+    "board": "Waveshare ESP32-S3-Touch-LCD-3.5",
+    "parts": [
+      "已装好 OV5640 摄像头的 3.5 英寸 ESP32-S3-Touch-LCD-3.5-C",
+      "USB-C 数据线",
+      "装有 Git 和 Jade 所需 ESP-IDF 工具的电脑"
+    ],
+    "warning": "只使用测试数据。刷写会替换固件。请使用备用 ESP32-S3 开发板，切勿使用 ESP32-P4、3.5B 或零售版 Jade。这些 DIY 固件默认开启蓝牙。",
+    "source": "https://github.com/Blockstream/Jade/tree/master/diy/waveshare",
+    "install": "https://github.com/Blockstream/Jade#set-up-the-build-environment",
+    "chapters": [
+      {
+        "title": "准备 S3 开发板",
+        "steps": [
+          "确认型号为 ESP32-S3-Touch-LCD-3.5-C。3.5B 使用的屏幕控制器不兼容。",
+          "保持 USB 断开，检查摄像头是否装好。无需焊接或安装电池。",
+          "递归克隆 Blockstream/Jade。按 Local build environment 一节配置 ESP-IDF。",
+          "在全新克隆的 Jade 目录下，使用下一条命令复制匹配的配置文件。此配置会开启蓝牙。"
+        ]
+      },
+      {
+        "title": "为屏幕编译固件",
+        "steps": [
+          "cp configs/sdkconfig_display_waveshares3_touch_lcd35.defaults sdkconfig.defaults",
+          "依次运行 idf.py set-target esp32s3 和 idf.py all，等待编译成功。",
+          "按住 BOOT 接入 USB-C。松开按键并找到新出现的串口。",
+          "用该串口名替换 idf.py -p PORT flash 中的 PORT。运行命令并保持 USB 连接。"
+        ]
+      },
+      {
+        "title": "检查触摸屏",
+        "steps": [
+          "写入完成后，拔下 USB 再重新接上。这次不要按 BOOT。",
+          "找到 Jade 界面，检查屏幕能否完整显示所有菜单文字。",
+          "用虚拟按键选中并打开 Options，确认屏幕响应触摸。",
+          "回到主屏幕，结束测试。无需配对蓝牙设备或加载密钥。"
+        ]
+      }
+    ],
+    "trouble": "屏幕不亮？确认型号和 lcd35 配置。使用全新的代码副本重新编译，避免沿用旧的 sdkconfig。连接失败时检查数据线，接线时按住 BOOT。"
+  }
+}

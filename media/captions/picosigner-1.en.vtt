@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000
+With the bare 2″ board unplugged, check the OV5640. If loose, lift the J1 flap.
+
+00:00:10.000 --> 00:00:21.000
+Feed the ribbon in opposite the flap, lens up and contacts down. Close the flap. Peel off the lens film.
+
+00:00:21.000 --> 00:00:31.000
+Install Rust. Run rustup target add thumbv8m.main-none-eabihf in a terminal.
+
+00:00:31.000 --> 00:00:40.000
+Install picotool and check picotool version. Run cargo install just.

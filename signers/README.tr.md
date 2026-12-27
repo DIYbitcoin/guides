@@ -8,18 +8,17 @@ Kendin yaptığın açık kaynak bitcoin signer'ları.
 
 Her açık kaynak DIY signer ve nasıl yapılacağı.
 
-- **Jade DIY** · ESP32 ve ESP32-S3 kartları · [Bir kart seç ve yap](https://github.com/Blockstream/Jade/tree/master/diy) · [Bağlantı örneği](https://github.com/Blockstream/Jade/blob/master/diy/esp32-wrover-cam/README.md)
+- **Jade DIY** · [Waveshare ESP32-S3 2″](https://diybitcoin.github.io/guides/?page=signers#build-jade-1) · [Waveshare ESP32-S3 3.5″](https://diybitcoin.github.io/guides/?page=signers#build-jade-35-1) · [Diğer kartlar](https://diybitcoin.github.io/guides/?page=signers#t2)
 - **Specter-DIY** · Discovery kartı, artık satılmıyor · [ESP32-P4 uyarlaması](https://github.com/sandman21vs/specter-diy/tree/esp32-p4-port) *Uyarlama resmi değildir ve yalnızca test fonları içindir.*
 - **SeedSigner** · Raspberry Pi Zero · [Parça listesi ve kurulum](https://github.com/SeedSigner/seedsigner#shopping-list) · [ESP32-P4 uyarlaması](https://github.com/kdmukai/seedsigner-micropython-builder) *Uyarlama yalnızca test fonları içindir.*
 - **Krux** · K210 kartları · [Krux-Installer ile yükle](https://selfcustody.github.io/krux/getting-started/installing/from-gui/) · [ESP32-P4 uyarlaması](https://github.com/kkdao/krux/tree/p4/port) *Uyarlama resmi değildir ve yalnızca test fonları içindir.*
 - **ShieldSigner** · Raspberry Pi veya Luckfox Pico · [Montaj seçenekleri](https://github.com/3rdIteration/seedsigner/blob/dev/docs/hardware.md) · [Alışveriş listesi](https://github.com/3rdIteration/seedsigner/blob/dev/docs/shopping_list.md)
 - **Satochip-DIY** · Javacard · [Resimli rehber](../javacards/) · [Applet'i yükle](https://github.com/3rdIteration/Satochip-DIY#flashing-applets-to-javacards)
-- **Kern** · ESP32-P4 dokunmatik kartları · [Waveshare 3,5 inç kartı flaşla](#workshop) *Araştırma projesi. Yalnızca test fonları.*
-- **KISS Signer** · ESP32-P4 dokunmatik kartları · [Waveshare 3,5 inç kartı flaşla](#workshop) *Beta. Yalnızca test fonları.*
+- **Kern** · ESP32-P4 dokunmatik kartları · [Waveshare ESP32-P4 3,5 inç kartı flaşla](#workshop) *Araştırma projesi. Yalnızca test fonları.*
+- **KISS Signer** · ESP32-P4 dokunmatik kartları · [Waveshare ESP32-P4 3,5 inç kartı flaşla](#workshop) *Beta. Yalnızca test fonları.*
 - **PicoSigner** · Waveshare RP2350 2 inç dokunmatik kart · [Kaynaktan derle](https://github.com/musdom/picosigner) *Geliştirme aşamasında. Yalnızca test fonları.*
-- **Goldfish** · Waveshare RP2350 2 inç dokunmatik kart · [Parçaları al](https://goldfish.getalby.com/parts/) · [Tarayıcıda flaşla](https://goldfish.getalby.com/flasher/) *Yeni. Denetlenmedi.*
 
-### Waveshare 3,5 inç kartı flaşla
+### Waveshare ESP32-P4 3,5 inç kartı flaşla
 
 Atölye kartına Kern, KISS Signer veya SeedSigner yükle.
 
@@ -44,8 +43,7 @@ sohbeti aşağıdaki listede.
 
 ## 🎮 Satın almadan önce dene
 
-Bir kart almadan önce her signer'ın ekranlarıyla oyna. KISS Signer ve
-Goldfish tarayıcıda çalışır. Diğer simülatörler bilgisayarına kurulur
+Bir kart almadan önce her signer'ın ekranlarıyla oyna. KISS Signer tarayıcıda çalışır. Diğer simülatörler bilgisayarına kurulur
 ve bazıları derleme araçları ister.
 
 **[Canlı listeyi aç](https://diybitcoin.github.io/guides/?lang=tr&page=signers#t4)**. Simülatörlerin listesi.
@@ -60,7 +58,7 @@ denetlenmemiş olabilir.
 
 <a id="workshop"></a>
 
-## 🛠️ Atölye: Waveshare 3,5 inç kart
+## 🛠️ Atölye: Waveshare ESP32-P4 3,5 inç kart
 
 Signer (imzalayıcı), bitcoin anahtarlarını tutan ve işlemleri imzalayan
 küçük, çevrimdışı bir cihazdır; böylece anahtarların hiçbir zaman bir
@@ -85,7 +83,7 @@ Bu ekranlar uygulamayı tanımana yardımcı olur. Yazılımın gerçekliğini v
 
 ### 🧰 Neye ihtiyacın var
 
-- 📟 Waveshare 3,5 inç kart
+- 📟 Waveshare ESP32-P4 3,5 inç kart
 - 🔌 Bir USB-C veri kablosu. KISS Signer için her iki uç da USB-C olmalı.
 - 💻 Bir bilgisayar: SeedSigner için Mac, Linux ya da Windows; Kern ve KISS
   Signer için **Chrome** ya da **Brave** olan herhangi bir bilgisayar
@@ -220,7 +218,7 @@ Sonraki: [🔋 pili tak](#battery), ya da bir şey ters gittiyse
 
 ## 💻 SeedSigner 1: bilgisayarı deneysel sürüme hazırla
 
-Bu, 3,5 inç Waveshare kartı için [kdmukai’nin deneysel MicroPython uyarlamasıdır](https://github.com/kdmukai/seedsigner-micropython-builder). Yalnızca test verileri kullan. Resmî Raspberry Pi sürümü farklı bir yazılım kullanır.
+Bu, 3,5 inç Waveshare ESP32-P4 kartı için [kdmukai’nin deneysel MicroPython uyarlamasıdır](https://github.com/kdmukai/seedsigner-micropython-builder). Yalnızca test verileri kullan. Resmî Raspberry Pi sürümü farklı bir yazılım kullanır.
 
 Komutları **Terminal** içinde çip üreticisinin `esptool` aracıyla çalıştır. Her komut için **kopyala** düğmesine tıkla, komutu yapıştır ve **Enter** tuşuna bas.
 
@@ -326,8 +324,24 @@ py -m esptool version
 ```
 
 **5.3 ya da daha yeni** yazmalı. Daha eskisi yeni çipleri flaşlayamaz:
-🍎 `brew upgrade esptool`, 🐧 `pipx upgrade esptool`,
-🪟 `py -m pip install --upgrade esptool`.
+
+🍎 Mac:
+
+```bash
+brew upgrade esptool
+```
+
+🐧 Linux:
+
+```bash
+pipx upgrade esptool
+```
+
+🪟 Windows:
+
+```powershell
+py -m pip install --upgrade esptool
+```
 
 Sonraki: [SeedSigner 2: kartı tak ve çipini kontrol et](#ss-chip).
 
@@ -339,27 +353,44 @@ Kart iki çip sürümünden biriyle gelir: eski kartlarda **v1.x**, yenilerde
 **v3.x**. Her biri kendi SeedSigner derlemesini ister. Bu sayfa hangisine
 sahip olduğunu söyler.
 
-1. USB-C kabloyu kartın üzerinde **UART** yazan porta, diğer ucunu da
-   bilgisayarına tak.
-
-2. Bilgisayarına uyan satırı çalıştır:
+1. Kartı çıkar ve sistemine uygun aşağıdaki komutu çalıştır. USB-C veri kablosuyla yalnızca bu kartın **UART** portunu bağla, ardından aynı komutu yeniden çalıştır.
 
    🍎 Mac:
 
    ```bash
-   esptool -p $(ls /dev/cu.usbmodem* | head -n 1) chip-id
+   find /dev -name 'cu.*' -print
    ```
 
    🐧 Linux:
 
    ```bash
-   esptool -p $(ls /dev/ttyACM* | head -n 1) chip-id
+   find /dev -name 'ttyACM[0-9]*' -o -name 'ttyUSB[0-9]*'
    ```
 
    🪟 Windows:
 
    ```powershell
-   py -m esptool chip-id
+   [System.IO.Ports.SerialPort]::GetPortNames()
+   ```
+
+2. **Tek bir yeni port** görünüyorsa adını not et. Port yoksa veya emin değilsen dur. Aşağıdaki komutu çalıştırmadan önce `PORT` yerine portun tam adını yaz.
+
+   🍎 Mac:
+
+   ```bash
+   esptool -p PORT chip-id
+   ```
+
+   🐧 Linux:
+
+   ```bash
+   esptool -p PORT chip-id
+   ```
+
+   🪟 Windows:
+
+   ```powershell
+   py -m esptool -p PORT chip-id
    ```
 
 3. `ESP32-P4 (revision ...)` yazan satırı bul:
@@ -419,44 +450,44 @@ Sonraki: [SeedSigner 4: zip'i aç ve flaşla](#ss-flash).
 
 ## 💻 SeedSigner 4: zip'i aç ve flaşla
 
-1. Kart **UART** portuna takılı kalsın. Bilgisayarına ve çipine uyan
-   **tek** satırı çalıştır. İndirilenler klasörüne gider, derlemeyi zip'ten
-   çıkarır (tarayıcın zaten çıkardıysa o klasörü kullanır) ve flaşlar.
+1. **UART** bağlı kalsın. Doğru ZIP dosyasını yeni ve boş bir klasöre çıkar. `flash_args` dosyasının bulunduğu klasörde terminal aç. Dosya adını [SeedSigner 3](#ss-download) ile karşılaştır.
+
+   Yalnızca sistemine ve çipine uygun komutu kullan. `PORT` yerine [SeedSigner 2](#ss-chip) adımında doğruladığın portu yaz. Kartı yeniden bağladıysan önce bu kontrolü tekrarla.
 
    🍎 Mac, v1.x çip:
 
    ```bash
-   cd ~/Downloads && { [ -f seedsigner-waveshare-p4-35-pre-rev3-touchfix.zip ] && unzip -oq seedsigner-waveshare-p4-35-pre-rev3-touchfix.zip; cd seedsigner-waveshare-p4-35-pre-rev3-touchfix; } && esptool --chip esp32p4 -p $(ls /dev/cu.usbmodem* | head -n 1) write-flash @flash_args
+   esptool --chip esp32p4 -p PORT write-flash @flash_args
    ```
 
    🍎 Mac, v3.x çip:
 
    ```bash
-   cd ~/Downloads && { [ -f flashable-dist-waveshare-esp32-p4-35.zip ] && unzip -oq flashable-dist-waveshare-esp32-p4-35.zip -d flashable-dist-waveshare-esp32-p4-35; cd flashable-dist-waveshare-esp32-p4-35; } && esptool --chip esp32p4 -p $(ls /dev/cu.usbmodem* | head -n 1) write-flash @flash_args
+   esptool --chip esp32p4 -p PORT write-flash @flash_args
    ```
 
    🐧 Linux, v1.x çip:
 
    ```bash
-   cd ~/Downloads && { [ -f seedsigner-waveshare-p4-35-pre-rev3-touchfix.zip ] && unzip -oq seedsigner-waveshare-p4-35-pre-rev3-touchfix.zip; cd seedsigner-waveshare-p4-35-pre-rev3-touchfix; } && esptool --chip esp32p4 -p $(ls /dev/ttyACM* | head -n 1) write-flash @flash_args
+   esptool --chip esp32p4 -p PORT write-flash @flash_args
    ```
 
    🐧 Linux, v3.x çip:
 
    ```bash
-   cd ~/Downloads && { [ -f flashable-dist-waveshare-esp32-p4-35.zip ] && unzip -oq flashable-dist-waveshare-esp32-p4-35.zip -d flashable-dist-waveshare-esp32-p4-35; cd flashable-dist-waveshare-esp32-p4-35; } && esptool --chip esp32p4 -p $(ls /dev/ttyACM* | head -n 1) write-flash @flash_args
+   esptool --chip esp32p4 -p PORT write-flash @flash_args
    ```
 
    🪟 Windows, v1.x çip:
 
    ```powershell
-   cd ~\Downloads; Expand-Archive -Force seedsigner-waveshare-p4-35-pre-rev3-touchfix.zip .; cd seedsigner-waveshare-p4-35-pre-rev3-touchfix; py -m esptool --chip esp32p4 write-flash "@flash_args"
+   py -m esptool --chip esp32p4 -p PORT write-flash "@flash_args"
    ```
 
    🪟 Windows, v3.x çip:
 
    ```powershell
-   cd ~\Downloads; Expand-Archive -Force flashable-dist-waveshare-esp32-p4-35.zip; cd flashable-dist-waveshare-esp32-p4-35; py -m esptool --chip esp32p4 write-flash "@flash_args"
+   py -m esptool --chip esp32p4 -p PORT write-flash "@flash_args"
    ```
 
    Yaklaşık 4 dakika sürer, bu yüzden kartı çıkarma. Başta çıkan birkaç
@@ -475,7 +506,7 @@ Sonraki: [🔋 pili tak](#battery), ya da bir şey ters gittiyse
 
 ## 🔋 Pili tak
 
-Kasalı 3,5 inç Waveshare için uyumlu 3,7 V pil ve küçük bir tornavida kullan. Fotoğrafta pil soketi sağ alt köşede.
+Kasalı 3,5 inç Waveshare ESP32-P4 için uyumlu 3,7 V pil ve küçük bir tornavida kullan. Fotoğrafta pil soketi sağ alt köşede.
 
 1. Kartı kapat ve USB kablosunu çıkar. Arkadaki dört vidanın kapaklarını sök.
 2. Dört vidayı sök. Arka kapağı yavaşça kaldır. Hoparlör kablosu hâlâ bağlı.
@@ -484,7 +515,7 @@ Kasalı 3,5 inç Waveshare için uyumlu 3,7 V pil ve küçük bir tornavida kull
 5. Fişin tam oturduğundan emin ol. İki kabloyu da kasanın kenarlarından uzak tut.
 6. Kapağı ve vidaları geri tak. PWR düğmesine bas ve ekranın açıldığını kontrol et.
 
-![Kasası açık ve pili takılı Waveshare 3,5 inç kart](images/battery.jpg)
+![Kasası açık ve pili takılı Waveshare ESP32-P4 3,5 inç kart](images/battery.jpg)
 
 <a id="troubleshooting"></a>
 
@@ -494,14 +525,14 @@ Kasalı 3,5 inç Waveshare için uyumlu 3,7 V pil ve küçük bir tornavida kull
 |---|---|
 | Tarayıcı penceresinde seçilecek kart yok | **Chrome** ya da **Brave**, **UART** portu ve bir veri kablosu kullan. 🐧 [Kern](#linux-kern) ya da [KISS Signer](#linux-kiss) sayfasındaki Linux adımını yap. |
 | `port is busy` ya da `could not open port` | Web flaşlayıcı sekmesini ve kartı kullanan başka Terminal'leri kapat, sonra yeniden dene. |
-| 🍎 `no matches found: /dev/cu.usbmodem*` ya da 🐧 `No such file or directory` | Bilgisayar kartı görmüyor: **UART** portunu ve veri taşıdığını bildiğin bir kablo kullan. |
+| Yeni port yok veya birden çok yeni port var | Dur. Diğer kartları çıkar, UART veri kablosunu kontrol et ve [SeedSigner 2](#ss-chip) adımını tekrarla. |
 | 🪟 Tarayıcı penceresinde kart yok ya da esptool hiçbir kart bulamıyor | **Aygıt Yöneticisi**'ni aç ve **Bağlantı Noktaları (COM ve LPT)** altına bak. Kartı taktığında yeni bir port çıkmıyorsa WCH'nin CH343 sürücüsünü, wch-ic.com'daki `CH343SER` paketini kur. |
 | 🐧 `Permission denied`, ya da tarayıcı kartı açamıyor | Çıkış yapıp yeniden giriş yapmak dahil Linux adımını yap. |
 | `Failed to connect` | Kartı kullanan her şeyi kapat, kartı çıkar, yeniden tak ve tekrar dene. |
 | 🍎 `brew: command not found` | Homebrew kurulumu bitince yazdığı **Next steps** komutlarını çalıştır. |
 | 🐧 `esptool: command not found` | Çıkış yapıp yeniden giriş yap, sonra yeni bir Terminal aç. |
-| `requires chip revision in range` | Derleme çipine uymuyor: [SeedSigner 2](#ss-chip)'yi yeniden yap ve diğer derlemeyi indir. |
-| `cd: no such file or directory: …` or `cd: …: No such file or directory` | Derleme İndirilenler klasöründe değil ya da diğer çipin derlemesi: [SeedSigner 3](#ss-download)'ü yeniden yap. |
+| `requires chip revision in range` | Dur. [SeedSigner 2](#ss-chip) adımında port ve çip sürümünü doğrula, sonra [derlemeyi kontrol et](#ss-download). Yazmayı zorlama. |
+| `flash_args` dosyası yok | Çıkardığın klasörü ve [indirdiğin dosyayı](#ss-download) kontrol et. Eski bir klasörden yazma. |
 | Flaşladıktan sonra ekranda bir şey yok | Çıkar, 3 saniye bekle, yeniden tak. Derlemenin çipine uyduğunu kontrol et. |
 | `esptool` çipi flaşlayamıyor | 5.3 ya da daha yeni olmalı: 🍎 `brew upgrade esptool`, 🐧 `pipx upgrade esptool`, 🪟 `py -m pip install --upgrade esptool`. |
 

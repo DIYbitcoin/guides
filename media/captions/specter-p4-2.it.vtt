@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000
+Premi Connect e scegli la porta seriale della scheda. Leggi la revisione rilevata.
+
+00:00:10.000 --> 00:00:20.000
+Conferma la versione per v0.x / v1.x o v3.x. Fermati se il rilevamento automatico fallisce.
+
+00:00:20.000 --> 00:00:31.000
+Leggi l’avviso sulla versione sperimentale. Accettalo solo su una scheda di prova vuota e premi Flash.
+
+00:00:31.000 --> 00:00:41.000
+Lascia collegato il cavo USB finché nel registro appare Device reset. Flash successful!

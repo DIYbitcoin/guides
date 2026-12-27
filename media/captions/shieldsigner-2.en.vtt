@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000
+Open 3rdIteration’s releases. Find the archive ending in .pi0-smartcard.img.zip.
+
+00:00:10.000 --> 00:00:21.000
+Check the release digest for this ZIP, then extract the .img. Skip pi02w and generic pi0 images.
+
+00:00:21.000 --> 00:00:32.000
+Open the image in Etcher. Select the spare microSD and verify the drive size before flashing.
+
+00:00:32.000 --> 00:00:43.000
+Choose Flash. When validation passes, eject the card and insert it into the unpowered Pi.

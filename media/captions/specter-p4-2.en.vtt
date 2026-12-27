@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000
+Click Connect and choose the board’s serial port. Read the detected revision.
+
+00:00:10.000 --> 00:00:20.000
+Confirm the matching v0.x / v1.x or v3.x build. Stop if automatic detection fails.
+
+00:00:20.000 --> 00:00:31.000
+Read the experimental warning. Acknowledge it only on an empty practice board, then click Flash.
+
+00:00:31.000 --> 00:00:41.000
+Keep USB connected until the log reports Device reset. Flash successful!

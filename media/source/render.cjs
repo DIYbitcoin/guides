@@ -2,7 +2,7 @@
   DIYbitcoin guide media. Exports to a NEW directory, separate from the site.
   Run with Node, @napi-rs/canvas 0.1.100 and FFmpeg with libx264 and mov_text.
   The reference render uses Menlo and Avenir Next on macOS.
-  node media/source/render.cjs /path/to/new-output [battery usb nvme cables flashdrive boot kern port]
+  node media/source/render.cjs /path/to/new-output [battery usb nvme cables kern port]
   Change the optional FFMPEG environment variable to select another encoder binary.
   Each instruction in media/copy.js corresponds to one 7.5-second shot.
   The compact table selects the still-frame time within each shot.
@@ -54,8 +54,6 @@ const W = 854,
   blue = '#2789d1';
 const imgs = {},
   title = {
-    flashdrive: 'MiniBolt   /   Ubuntu Server',
-    boot: 'MiniBolt   /   USB',
     kern: 'Waveshare 3.5″   /   Kern',
     port: 'Waveshare 3.5″   /   SeedSigner',
     battery: 'Waveshare 3.5″   /   3.7 V',
@@ -463,7 +461,7 @@ function battery() {
     const f = fitPhoto('battery', 21, 10, 473, 373, 80, 70, 838);
     let [x, y] = f(500, 409);
     let [X, Yy] = f(472, 642);
-    focus(X, Yy, 27, 23, A);
+    focus(X, Yy, 27, 23, B);
     leader(
       [
         [x, y],
@@ -475,7 +473,8 @@ function battery() {
     const d = fitPhoto('battery', 540, 26, 283, 244, 296, 365, 337);
     const [u, v] = d(429, 535);
     focus(u, v, 58, 97, B);
-    tag('SPK', 680, 320, B, 24);
+    tag('SPK', 680, 307, B, 29);
+    text('≠  3.7 V', 680, 356, 24, B, 'center');
     return;
   }
   if (step === 2) {
@@ -499,8 +498,8 @@ function battery() {
     );
     fitPhoto('battery', 521, 12, 313, 157, 336, 562, 281);
     fitPhoto('battery', 521, 187, 313, 188, 581, 890, 263);
-    tag('SPK', 765, 40, B, 19);
-    tag('3.7 V', 605, 217, A, 19);
+    tag('SPK', 765, 40, B, 24);
+    tag('3.7 V', 605, 217, A, 24);
     return;
   }
   let f = fitPhoto('battery', 20, 12, 534, 363, 86, 554, 810);
@@ -1103,157 +1102,6 @@ function highlight(x, y, w, h, color = A, begin = 0.4) {
 function centered(s, y, size = 22, color = P) {
   text(s, 427, y, size, color, 'center');
 }
-function etcher(active) {
-  centered('balenaEtcher', 44, 26);
-  ['Flash from file', 'Select target', 'Flash!'].forEach((item, i) => {
-    const x = 171 + i * 256,
-      done = i < active;
-    rect(x - 113, 94, 226, 60, 10, active === i ? A : K, done ? A : M, 2);
-    text(item, x, 124, 20, active === i ? K : done ? A : G, 'center');
-    if (i < 2) arrow(x + 120, 124, x + 135, 124, done ? A : M, 2.5);
-  });
-}
-function flashdrive() {
-  if (step === 0) {
-    card(36, 41, 782, 305);
-    centered('releases.ubuntu.com/22.04.5/', 98, 23, G);
-    centered('Ubuntu Server   ·   22.04.5 LTS', 158, 31);
-    rect(85, 207, 684, 76, 8, '#fff');
-    photo('iso', 105, 214, 644, 60);
-    highlight(82, 204, 690, 82);
-    pointAt(651, 260, 280, 336);
-  } else if (step === 1) {
-    tag('Ubuntu   /   22.04.5 LTS', 427, 48);
-    card(57, 98, 740, 251);
-    photo('hash', 88, 135, 241, 64);
-    text('SHA256SUMS.gpg', 584, 168, 23, B, 'center');
-    arrow(467, 168, 353, 168, B, 3);
-    rect(91, 244, 287, 56, 8, '#17382d');
-    rect(475, 244, 287, 56, 8, '#17382d');
-    text('SHA-256  ·  ISO', 234, 272, 21, P, 'center');
-    text('SHA-256  ·  Ubuntu', 619, 272, 21, P, 'center');
-    if (time > 2) {
-      centered('=', 272, 37, A);
-      if (time > 3.8) check(427, 328, 21);
-    }
-    highlight(472, 131, 226, 72, B, 0.3);
-  } else if (step === 2) {
-    etcher(0);
-    card(59, 207, 736, 119);
-    centered('ubuntu-22.04.5-live-server-amd64.iso', 264, 27);
-    pointAt(206, 138, 728, 307, 0.2, 2.1);
-    highlight(70, 221, 714, 90, A, 2.3);
-    if (time > 4) check(427, 329);
-  } else if (step === 3) {
-    fitPhoto('usbDrive', 22, 16, 517, 356, 95, 82, 881);
-    tag('USB   ≥   4 GB', 692, 79, A, 24);
-    warn(692, 201, 54);
-    text('8 GB', 692, 316, 34, P, 'center');
-    focus(283, 209, 39, 18, B);
-  } else if (step === 4) {
-    etcher(1);
-    const p = tween(2, 4.1);
-    for (const [i, label] of ['USB  ·  8 GB', 'SSD  ·  2 TB'].entries()) {
-      let y = 230 + i * 78;
-      rect(153, y - 31, 548, 62, 7, D, M, 2);
-      circ(202, y, 12, null, G, 2);
-      text(label, 259, y, 25, P);
-      if (i) cross(650, y, 14);
-    }
-    if (p === 1) {
-      circ(202, 230, 8, A);
-      check(650, 230, 19);
-    }
-    highlight(153, 199, 548, 62, A, 2.5);
-    pointAt(206, 235, 449, 140, 1.9, 4.1);
-  } else {
-    etcher(2);
-    const p = tween(1.4, 3.7),
-      q = tween(3.8, 6.3);
-    card(71, 206, 712, 127);
-    text('USB  ·  8 GB', 102, 248, 23);
-    text(
-      q === 1 ? '✓' : p === 1 ? 'Validating…' : 'Flashing…',
-      711,
-      248,
-      21,
-      q === 1 ? A : B,
-      'right',
-    );
-    rect(104, 286, 643, 13, 6, M);
-    rect(104, 286, Math.max(1, 643 * p), 13, 6, B);
-    rect(104, 286, Math.max(1, 643 * q), 13, 6, A);
-    if (q === 1) check(720, 247, 19);
-    pointAt(718, 132, 227, 193, 0.1, 1.4);
-  }
-}
-function boot() {
-  if (step === 0) {
-    const f = fitPhoto('nucRear', 20, 13, 814, 259, 105, 323, 1170);
-    const labels = [
-      ['LAN', 618, 567, 77, 56, 289],
-      ['HDMI', 1066, 570, 54, 33, 714],
-      ['USB', 855, 583, 72, 65, 500],
-    ];
-    labels.forEach(([s, u, v, rx, ry, tx], i) => {
-      let [x, y] = f(u, v);
-      save(() => {
-        c.globalAlpha = tween(i * 1.45, i * 1.45 + 0.75);
-        focus(x, y, rx, ry);
-        leader([
-          [x, y + ry],
-          [x, 283],
-          [tx, 318],
-        ]);
-        tag(s, tx, 343);
-      });
-    });
-  } else if (step === 1 || step === 2) {
-    const f = fitPhoto('nucFront', 20, 16, 552, 358, 470, 103, 620);
-    if (step === 1) {
-      const [x, y] = f(786, 376);
-      focus(x, y, 68, 39);
-      leader([
-        [x + 68, y],
-        [565, y],
-        [646, 143],
-      ]);
-      tag('USB', 716, 143);
-      text('≥ 4 GB', 716, 217, 27, P, 'center');
-    } else {
-      const [x, y] = f(935, 365);
-      focus(x, y, 32, 34, B);
-      leader(
-        [
-          [x + 32, y],
-          [559, 185],
-          [640, 110],
-        ],
-        B,
-      );
-      power(708, 99, 1.25, B);
-      tag('F12  /  Esc', 710, 241, A, 23);
-      text('?', 710, 311, 33, G, 'center');
-    }
-  } else if (step === 3) {
-    card(85, 34, 684, 320);
-    centered('Boot Menu', 88, 30);
-    const p = tween(1.1, 2.4);
-    rect(129, 130 + 73 * p, 596, 61, 6, '#245540', A, 2);
-    ['UEFI   ·   SSD', 'UEFI   ·   USB   /   8 GB'].forEach((s, i) =>
-      text(s, 170, 161 + i * 73, 25),
-    );
-    if (time > 2.7) tag('Enter', 427, 312);
-  } else if (step === 4) {
-    photo('os01', 29, 40, 796, 212, [60, 112, 414, 110], '#000');
-    highlight(88, 133, 532, 42, A, 0.7);
-    tag('Enter', 427, 319, time > 2.7 ? A : B, 26);
-  } else {
-    photo('os02', 27, 24, 800, 277, [38, 8, 800, 277], '#000');
-    highlight(215, 155, 413, 27);
-    tag('↑   ↓   Enter', 427, 348);
-  }
-}
 function waveCover(name, desc) {
   fitPhoto('battery', 20, 11, 506, 367, 70, 538, 822);
   warn(691, 95, 52);
@@ -1293,7 +1141,7 @@ function kern() {
 function port() {
   if (step === 0) return waveCover('SeedSigner', 'MicroPython');
   if (step === 1) {
-    tag('esptool  ·  chip-id', 427, 51);
+    tag('esptool -p PORT chip-id', 427, 51);
     card(47, 113, 760, 226);
     for (let i = 0; i < 2; i++) {
       let y = 178 + i * 96;
@@ -1343,8 +1191,6 @@ function port() {
 }
 
 const compact = {
-  flashdrive: [5, 5, 5, 4, 5, 6.7],
-  boot: [5, 5, 5, 5, 5, 5],
   kern: [5, 5, 5, 5, 5, 5],
   port: [5, 5, 5, 5, 5, 5],
   battery: [3.5, 5.1, 4, 2.9, 4, 6.3],
@@ -1373,31 +1219,24 @@ function render(k, i, t, isStill = false) {
     let scale = Math.min(1, h / 390);
     c.translate((W - W * scale) / 2, (h - 390 * scale) / 2);
     c.scale(scale, scale);
-    ({ battery, usb, nvme, cables, flashdrive, boot, kern, port })[id]();
+    ({ battery, usb, nvme, cables, kern, port })[id]();
   });
   progress();
+  if (!isNode) {
+    const hints = {
+      battery: ['OFF', 'SPK', '3.7 V', '3.7 V', '3.7 V', 'PWR'],
+      kern: ['TEST', 'UART', 'CI', '4B ×', '3.5″', 'TEST'],
+      usb: ['v1.x', 'UART', 'USB-C', 'UART', 'TEST', '3.5″', 'ERASE', 'TEST'],
+      port: ['TEST', 'chip-id', 'v1.x', 'v3.x', '3.5″', 'P4'],
+    };
+    rect(466, 8, 112, 34, 7, '#19352e', '#396554');
+    text(hints[id][step], 522, 26, 20, step === 1 && id === 'battery' ? B : A, 'center');
+  }
   if (!still) {
     rect(0, 401, 854, 79, 0, '#091513');
     let w = ((step + t / 7.5) / compact[id].length) * W;
     rect(0, 401, W, 2, 0, '#31453f');
     rect(0, 401, Math.max(0.1, w), 2, 0, A);
-    if (k === 'boot' && step < 3) {
-      local(
-        18,
-        226,
-        () =>
-          text(
-            step === 0 ? 'scsibug  ·  CC BY 2.0' : 'Kent Madsen  ·  CC BY-SA 4.0',
-            0,
-            0,
-            12,
-            '#a6bfb4',
-            'center',
-            false,
-          ),
-        -Math.PI / 2,
-      );
-    }
     if (isNode) {
       local(
         18,
@@ -1423,21 +1262,16 @@ async function make(k, encode) {
   const src =
     'Photo: Hardkernel company for Odroid Wiki via Wikimedia Commons. https://commons.wikimedia.org/wiki/File:Odroid_M1_with_Samsung_970_EVO_Plus_NVME_drive.jpg — Crops, annotations, animation and video adapted under CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/';
   const meta =
-    k === 'boot'
-      ? 'IntelNUC-002 by Kent Madsen https://commons.wikimedia.org/wiki/File:IntelNUC-002.jpg (CC BY-SA 4.0). Intel NUC setup by scsibug https://commons.wikimedia.org/wiki/File:Intel_NUC_setup_-_18544295225.jpg (CC BY 2.0 https://creativecommons.org/licenses/by/2.0/). Crops, annotations and video CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/. Ubuntu installer views from MiniBolt https://github.com/minibolt-guide/minibolt. ' +
-        fs.readFileSync(path.join(__dirname, '../minibolt-LICENSE.txt'), 'utf8')
-      : k === 'flashdrive'
-        ? 'Usb flash 8gb by ゴスロリ https://commons.wikimedia.org/wiki/File:Usb_flash_8gb.jpg (CC0). Ubuntu file listings https://releases.ubuntu.com/22.04.5/. Etcher steps are diagrams.'
-        : k === 'kern'
-          ? 'DIYbitcoin workshop photo. Kern web flasher https://odudex.github.io/Kern/flash/. Screen captures with annotations. No device connected.'
-          : k === 'port'
-            ? 'DIYbitcoin workshop photo. Experimental port by kdmukai https://github.com/kdmukai/seedsigner-micropython-builder. Annotated workflow view and package diagrams.'
-            : k === 'nvme' || k === 'cables'
-              ? src
-              : 'DIYbitcoin Guides — Waveshare ESP32-P4-WIFI6-Touch-LCD-3.5. Photo: DIYbitcoin Guides.' +
-                (k === 'usb'
-                  ? ' Screen captures: https://diybitcoin.github.io/kiss-signer/ (0.1.0-beta11).'
-                  : '');
+    k === 'kern'
+      ? 'DIYbitcoin workshop photo. Kern web flasher https://odudex.github.io/Kern/flash/. Screen captures with annotations. No device connected.'
+      : k === 'port'
+        ? 'DIYbitcoin workshop photo. Experimental port by kdmukai https://github.com/kdmukai/seedsigner-micropython-builder. Annotated workflow view and package diagrams.'
+        : k === 'nvme' || k === 'cables'
+          ? src
+          : 'DIYbitcoin Guides — Waveshare ESP32-P4-WIFI6-Touch-LCD-3.5. Photo: DIYbitcoin Guides.' +
+            (k === 'usb'
+              ? ' Screen captures: https://diybitcoin.github.io/kiss-signer/ (0.1.0-beta11).'
+              : '');
   let fps = 20;
   const dest = out + '/clips/' + k + '.mp4',
     langs = ['en', 'es', 'it', 'ko', 'ms', 'tr', 'ja', 'zh'],
@@ -1525,13 +1359,6 @@ async function make(k, encode) {
     'picked.png',
     'warning.png',
     'ready.png',
-    'iso.png',
-    'hash.png',
-    'usbDrive.jpg',
-    'nucFront.jpg',
-    'nucRear.jpg',
-    'os01.png',
-    'os02.png',
     'kernStart.png',
     'kernPicked.png',
     'kernConnect.png',

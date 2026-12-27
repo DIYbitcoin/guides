@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000
+ESP32-S3-Touch-LCD-3.5-C modelini doğrula. 3.5B modelinin ekran denetleyicisi uyumsuzdur.
+
+00:00:10.000 --> 00:00:20.000
+USB takılı değilken kameranın yerine oturduğunu kontrol et. Lehim veya pil gerekmez.
+
+00:00:20.000 --> 00:00:30.000
+Blockstream/Jade deposunu alt modülleriyle klonla. ESP-IDF için Local build environment bölümünü izle.
+
+00:00:30.000 --> 00:00:41.000
+Yeni Jade klasöründe doğru profili sonraki komutla kopyala. Bu profil Bluetooth’u açar.

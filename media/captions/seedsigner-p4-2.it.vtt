@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000
+Per v1.x scarica lo ZIP pre-rev3 touchfix da 3,5″ di DIYbitcoin. Verifica lo SHA-256 pubblicato.
+
+00:00:10.000 --> 00:00:21.000
+Per v3.x usa flashable-dist-waveshare-esp32-p4-35 dell’ultima build di main riuscita.
+
+00:00:21.000 --> 00:00:31.000
+Estrai l’archivio corretto. Apri un terminale nella cartella che contiene flash_args. Ricontrolla PORT.
+
+00:00:31.000 --> 00:00:42.000
+Esegui esptool --chip esp32p4 -p PORT write-flash "@flash_args". In PowerShell mantieni le virgolette.

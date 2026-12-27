@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000
+Java’yı kur. JavaCards rehberini izleyerek sisteminde gp komutunu hazırla.
+
+00:00:10.000 --> 00:00:20.000
+Tek bir USB temaslı okuyucu bağla. Boş J3H145 kartı çipli ucu önde olacak şekilde tak.
+
+00:00:20.000 --> 00:00:30.000
+gp --list komutunu bir kez çalıştır. Kimlik doğrulama hatasında dur. Bilmediğin anahtarları tekrar deneme.
+
+00:00:30.000 --> 00:00:40.000
+ISD ve fabrika kayıtlarını kontrol et. Bir APP zaten kuruluysa bu kartı bir kenara ayır.

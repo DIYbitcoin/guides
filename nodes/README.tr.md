@@ -1,140 +1,89 @@
 # 🖥️ Kendi bitcoin düğümünü çalıştır
 
-Kendi düğümün bitcoinin her kuralını kendisi kontrol eder, böylece başka
-kimsenin sunucusuna güvenmek zorunda kalmazsın. Bu rehberler evde bir tane
-kurmana yardım eder.
+Ödemeleri kontrol etmek ve işlemleri yayınlamak için kendi düğümünü kullan. Temel bilgilerle başla veya doğrudan kuruluma geç.
 
-Seçebileceğin iki rehber var:
+<div class="node-paths">
+  <a href="#understand-node"><strong>Düğüm nasıl çalışır?</strong> <span>Doğrulama, depolama ve ilk eşitleme</span></a>
+  <a href="#node-software"><strong>Düğüm yazılımını seç</strong> <span>Dört resmî kurulum rehberini karşılaştır</span></a>
+  <a href="#odroid"><strong>ODROID-M1 ile düğüm kur</strong> <span>Debian, Bitcoin Core, Tor ve electrs</span></a>
+  <a href="#after-install"><strong>Kurulumdan sonra</strong> <span>Eşitlemeyi kontrol et ve Sparrow’u bağla</span></a>
+</div>
 
-- 🛠️ [ODROID-M1 üzerinde düğüm kur](#odroid): Debian 12, Bitcoin Core, Tor ve electrs
-  çalıştıran küçük bir ARM kart, adım adım.
-  [Satoshi Spritz](https://satoshispritz.it/) bitcoin buluşmalarının
-  düğüm sunumlarından geliyor ([Emeği geçenler](#credits) bölümüne bak).
-- 🧱 [MiniBolt](#minibolt): Intel ya da AMD işlemcili bir mini PC
-  üzerinde düğüm kur.
+<a id="understand-node"></a>
 
-Önce ikisine de uyan bir genel bakış geliyor: neden düğüm çalıştırmalı,
-düğüm yazılımı ve donanım.
-## 🤔 Neden bir bitcoin düğümü?
+## Düğüm nasıl çalışır?
 
-- Bitcoin blok zincirinin tamamını kendin doğrula
-- Cüzdanlarının bakiyesini üçüncü taraflar olmadan kontrol et
-- Kendi işlemlerini kendin yayınla
-- En yüksek gizlilik, dış hizmetlere güven yok
+Düğüm, aldığı blok ve işlemlerin Bitcoin kurallarına uyup uymadığını denetler. Cüzdanını kendi düğümüne bağlarsan adreslerini başka bir sunucuya göndermeden bakiyeni görebilirsin.
 
-## 📦 Düğüm yazılımları
+- **Arşiv düğümü** tüm blokları saklar. [electrs](https://github.com/romanz/electrs/blob/master/doc/config.md) tüm geçmişi gerektirdiğinden ODROID-M1 rehberinde bu yöntemi kullan.
+- **Budanmış düğüm** de zinciri doğrular. Diskte yer açmak için eski blokları siler. Eski bir cüzdanı kurtarırken bunları yeniden indirmen gerekebilir.
 
-Hazır çözümler:
+### İlk eşitleme
 
-| Yazılım | Fiyat | Özellikler |
-|---|---|---|
-| Umbrel | Yazılım ücretsiz, donanım 100 ile 300 € arası | En kolay kullanılan, uygulama mağazası, Apple tarzı |
-| MyNode | Ücretsiz / 79 € premium / hazır kurulu 399 ile 599 € arası | Düğüm + Lightning + Electrum + blok gezgini |
-| Start9 | Tak çalıştır 699 ile 899 € arası / DIY için yazılım ücretsiz | Açık kaynak, dahili Tor, telemetri yok |
+Düğümün diğer düğümlerden blokları indirip doğrular. Bu işlem günler sürebilir. Gücü ve ağ bağlantısını kesme. Electrum sunucusunun dizini oluşturması da zaman alabilir.
 
-Hepsinin ortak gereksinimleri:
+[Donanımını seç](#node-hardware) · [Tam düğümler hakkında](https://bitcoin.org/en/full-node)
 
-- Blok zinciri: yaklaşık 670+ GB (2025), birkaç günde bir yaklaşık 1 GB
-  büyüyor
-- En az 4 GB RAM, 1 TB SSD (2 TB önerilir)
-- İlk senkronizasyon: 2 ile 7 gün
+<a id="node-software"></a>
 
-**Hazır çözümler:** hızlı kurulum ve grafik arayüz, ama Docker, betikler
-ve güvenlik kontrolleri gözünden saklanır ve ek yazılımları takip etmek
-zordur.
+## Düğüm yazılımını seç
 
-**DIY (elle):** daha az yazılım daha az saldırı yüzeyi demektir, her
-parça üzerinde tam kontrol sağlar ve bakımını yapmayı öğrenirsin.
+Resmî yönergeler için bir proje seç. Zorluk düzeyleri tahminidir. Kurulum diski silebilir. Kalıbı yazmadan önce hedef diski yedekle.
 
-## 🔧 Donanım seçimi
+<div class="node-list">
+  <details>
+    <summary><strong>myNode</strong> <span>Mini PC · Raspberry Pi 5</span> <small>Başlangıç</small></summary>
+    <p>Bitcoin ve Lightning’i aynı panelden yönetmek için myNode OS kalıbını USB belleğe yaz ve veriler için ayrı bir SSD bağla. Rehberde Build Your Own Device seçeneğini seç.</p>
+    <div class="node-guides">
+      <a href="https://docs.mynodebtc.com/intro/getting-started">myNode kurulumu</a>
+    </div>
+  </details>
+  <details>
+    <summary><strong>RaspiBlitz</strong> <span>Raspberry Pi 4 / 5</span> <small>Orta</small></summary>
+    <p>Pi’yi Bitcoin ve Lightning’e ayırmak için SSD’yi tak. Web arayüzüyle başlamak için FATPACK kalıbını microSD karta yaz.</p>
+    <div class="node-guides">
+      <a href="https://docs.raspiblitz.org/docs/setup/get-hardware">Parçalar</a>
+      <a href="https://docs.raspiblitz.org/docs/setup/software-setup/download">Kalıbı yaz</a>
+    </div>
+  </details>
+  <details>
+    <summary><strong>Umbrel</strong> <span>Mini PC · Raspberry Pi 4 / 5</span> <small>Başlangıç</small></summary>
+    <p>Uygulama mağazalı bir ev sunucusu için donanımına uygun umbrelOS sürümünü kur. Ardından Bitcoin Node uygulamasını kurup açarak eşitlemeyi başlat.</p>
+    <div class="node-guides">
+      <a href="https://umbrel.com/downloads">umbrelOS kurulumu</a>
+      <a href="https://umbrel.com/support/bitcoin/running-a-bitcoin-node">Bitcoin Node ayarları</a>
+    </div>
+  </details>
+  <details>
+    <summary><strong>Start9</strong> <span>x86_64 · Raspberry Pi 4</span> <small>Orta</small></summary>
+    <p>Hizmetleri ve yedekleri yönetmek için PC’de USB’den StartOS’u kur veya Pi kalıbını kullan. İlk ayarları tamamla ve Marketplace’ten Bitcoin’i kur.</p>
+    <div class="node-guides">
+      <a href="https://docs.start9.com/start-os/installing-startos.html">StartOS kurulumu</a>
+      <a href="https://docs.start9.com/start-os/initial-setup.html">İlk ayarlar</a>
+      <a href="https://docs.start9.com/bitcoin-guides/">Bitcoin hizmetleri</a>
+    </div>
+  </details>
+</div>
 
-En az:
+<small class="node-check">Resmî rehberlerin kontrol tarihi · <time datetime="2026-12-23">2026-12-23</time></small>
 
-- En az 2 GB RAM (4 GB önerilir)
-- En az 1 TB disk (2 TB önerilir)
-- Çok çekirdekli CPU (yeni sayılabilecek herhangi bir CPU)
+<a id="node-hardware"></a>
 
-Seçenekler:
+## Donanımını seç
 
-- **Eski PC:** maliyeti yok; dizüstüyse pilini çıkar
-- **Raspberry Pi:** pahalı ve USB disk daha az kararlı
-- **ODROID-M1:** ARM, SSD için dahili yuvası var
-- **İnce istemci (30 ile 100 € arası):** Fujitsu Futro S920, HP t620
+Dahili SSD’li bir mini bilgisayarla başlayabilirsin. Raspberry Pi’n varsa projenin parça listesinde tam modeli, güç kaynağını ve depolama seçeneklerini kontrol et.
 
-Özel bir kurulum için Debian 13 de bir seçenek. [MiniBolt](#minibolt) için Ubuntu Server 22.04.5 LTS, [ODROID-M1](#odroid) için Debian 12 kullan.
+Tam arşiv ve dizinler için 2 TB SSD ileride de yer sağlar. Uygulamalara da alan ayır. Projenin RAM gereksinimini kontrol et ve mümkünse Ethernet kullan.
 
-Tüm paketleri güncelle, düğümü uzaktan
-yönetmek için `tor` ve `ssh` kur, bir UPS (kesintisiz güç kaynağı)
-önerilir.
-
-<a id="minibolt"></a>
-
-## 🧱 MiniBolt · Ubuntu Server kurulumu
-
-**Önceden monte edilmiş, 64 bit Intel veya AMD işlemcili bir mini PC** kullan. İçinde yalnızca düğüme ayırdığın tek bir boş SSD olsun (2 TB önerilir). Montaj gerekmez. Yalnızca Bitcoin için en az 2 GB, Lightning ve ek hizmetler içinse en az 4 GB RAM önerilir. Bir Ethernet kablosu, monitör, klavye ve içeriğini silebileceğin en az 4 GB’lık bir USB bellek hazırla. [MiniBolt’un donanım gereksinimlerini](https://github.com/minibolt-guide/minibolt/blob/main/index-1/preparations.md#hardware-requirements) kontrol et.
-
-[MiniBolt](https://minibolt.minibolt.info/) bu kurulumda **Ubuntu Server 22.04.5 LTS (amd64)** kullanır. Genel Debian talimatlarını ve ODROID-M1 adımlarını atla. Örnek ekran görüntüleri MiniBolt’un sanal makinesinden alınmıştır. Menüler ve disk adları sende farklı olabilir.
-
-### 1. Kurulum için USB belleği hazırla
-
-1. Her gün kullandığın bilgisayara [Ubuntu’dan](https://releases.ubuntu.com/22.04.5/) `ubuntu-22.04.5-live-server-amd64.iso` dosyasını indir. [Ubuntu’nun doğrulama talimatlarını](https://ubuntu.com/tutorials/how-to-verify-ubuntu) uygula. Doğrulama başarısız olursa dur.
-2. USB bellekteki verileri yedekle. [balenaEtcher’ı](https://etcher.balena.io/) aç, **Flash from file** düğmesine tıkla ve doğruladığın ISO dosyasını seç.
-3. **Select target** düğmesine tıkla. USB belleğin adını ve kapasitesini kontrol et. **Seçilen sürücüdeki tüm veriler silinir.** Doğru belleği seçtiğinden eminsen **Flash!** düğmesine tıkla. Doğrulama bitince belleği güvenle çıkar.
-
-### 2. Mini PC’yi USB bellekten başlat
-
-1. Mini PC kapalıyken klavyeyi ve monitörü bağla. Ethernet kablosuyla mini PC’yi yönlendiriciye bağla ve USB belleği tak.
-2. Mini PC’yi açıp önyükleme menüsüne gir. Tuş modele göre değişir, genellikle **F12** veya **Esc** olur. Yalnızca bu açılış için USB belleği seç.
-3. **Try or Install Ubuntu Server** seçeneğini seç ve **Enter** tuşuna bas.
-
-### 3. Ubuntu Server’ı kur
-
-1. Dili ve klavye düzenini seç. **Ubuntu Server** seçili kalsın. Ok tuşlarıyla ilerle, boşluk tuşuyla kutuları işaretle ve **Enter** ile onayla.
-2. Kablolu Ethernet bağlantısında otomatik IP ayarını (DHCP) kullan. Yönlendiricinin verdiği yerel IP adresini not et. Ağın farklı ayarlar gerektirmiyorsa vekil sunucu ve indirme sunucusu ayarlarını değiştirme.
-
-   <img loading="lazy" src="../media/extra/network.webp" width="664" height="214" alt="Ubuntu, Ethernet bağlantısı için DHCP ile atanan 192.168.1.105/24 örnek adresini gösteriyor.">
-
-3. **Önce verilerini yedekle. Kurulum SSD’nin tamamını siler.** Modeli ve kapasiteyi kontrol et. Birden fazla dahili disk görünüyorsa, SSD boş değilse veya hangi diski kullanacağından emin değilsen dur.
-4. Düğüme ayırdığın tek SSD için **Use an entire disk** seçeneğini seç. **Set up this disk as an LVM group** kutusundaki işareti kaldır. **Done** ve **Continue** ile onaylamadan önce diski tekrar kontrol et.
-
-   10 GB kapasiteli VBOX_HARDDISK yalnızca sanal makinedeki bir örnektir. Kendi SSD’nin adını ve kapasitesini kontrol et.
-
-   <img loading="lazy" src="../media/extra/storage.webp" width="664" height="330" alt="Sanal diskin tamamı seçili, LVM kutusu işaretli değil.">
-
-5. Ubuntu Pro önerilirse atla. Ad ve kullanıcı adı alanlarına `temp`, sunucu adı alanına `minibolt` yaz. Güçlü ve başka yerde kullanmadığın bir parola belirle. **Install OpenSSH server** kutusunu işaretle. Ek yazılımları atla.
-
-   <img loading="lazy" src="../media/extra/openssh.webp" width="664" height="264" alt="SSH Setup ekranında Install OpenSSH server kutusu işaretli.">
-
-6. Kurulum bitince **Reboot Now** seçeneğini seç. İstendiğinde USB belleği çıkar ve **Enter** tuşuna bas.
-
-### 4. SSH ile bağlan
-
-1. Mini PC’de `temp` kullanıcısıyla oturum aç. Güncel yerel IP adresini görmek için `hostname -I` komutunu çalıştır.
-2. Aynı ağdaki başka bir bilgisayarda terminal aç. Örnekteki IP adresini mini PC’nin adresiyle değiştirip şu komutu çalıştır:
-
-   ```bash
-   ssh temp@192.168.1.105
-   ```
-
-3. SSH bir **ED25519** parmak izi gösterirse şu komutu doğrudan mini PC’de çalıştır:
-
-   ```bash
-   ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
-   ```
-
-4. İki `SHA256:` parmak izinin tamamını karşılaştır. Eşleşmiyorlarsa veya anahtar türünü doğrulayamıyorsan dur. Yalnızca birebir eşleşirlerse diğer bilgisayarda `yes` yaz ve parolanı gir. Komut satırının başında `temp@minibolt` görmelisin.
-
-### 5. MiniBolt ile devam et
-
-Ubuntu hazır. Bitcoin düğümünü çalıştırmak için birkaç adım daha var. Kurulumu tamamlayıp eşitlemeyi başlatmak için sırasıyla MiniBolt’un [yapılandırma](https://github.com/minibolt-guide/minibolt/blob/main/index-1/configuration.md), [güvenlik](https://github.com/minibolt-guide/minibolt/blob/main/index-1/security.md) ve [Bitcoin Core](https://github.com/minibolt-guide/minibolt/blob/main/bitcoin/bitcoin/bitcoin-core.md) kılavuzlarını izle.
-
-💬 Malaga 2140 Telegram sohbetinde bulundu.
+[Düğüm yazılımını seç](#node-software) · [ODROID-M1 ile düğüm kur](#odroid)
 
 <a id="odroid"></a>
 
 # 🛠️ ODROID-M1 üzerinde düğüm kur
 
 ## 🧰 Gerekenler
+
+> Atölyedeki sürümler örnektir. Kurulumdan önce [Bitcoin Core](https://bitcoincore.org/en/download/) ve [electrs](https://github.com/romanz/electrs/releases) sürümlerini kontrol et ve dosya adlarını güncel sürüme göre değiştir.
 
 - ODROID-M1
 - NVMe SSD (en iyisi 2 TB)
@@ -808,7 +757,23 @@ yüzden cihazda Rust gerekir.
 
 # 📚 Daha fazlası
 
-## ➕ Sonraki adımlar
+<a id="after-install"></a>
+
+## Kurulumdan sonra
+
+### Eşitlemeyi kontrol et
+
+Bitcoin Core’da `bitcoin-cli getblockchaininfo` komutunu çalıştır. `initialblockdownload` değerinin `false` olduğunu ve `blocks` sayısının `headers` sayısına ulaştığını kontrol et. Hazır bir sistemde panele bak. Electrum dizininin de güncellenmesini bekle.
+
+### Sparrow’u Tor üzerinden bağla
+
+Bu ODROID-M1 kurulumunda electrs çalışmaya devam etsin. Sparrow’da **Settings → Server → Private Electrum** yolunu aç. 17. adımdaki electrs `.onion` adresini ve `50001` bağlantı noktasını gir. Bu Tor hizmeti için SSL’yi kapat. **Test Connection** seçeneğine bas. Diğer sistemlerde düğümünün belirttiği bağlantı noktasını ve SSL ayarlarını kullan.
+
+### Bir sorun çıkarsa
+
+Eşitleme durduysa boş disk alanını, eş bağlantılarını ve sistem saatini kontrol et. Sparrow bağlanmıyorsa Tor’u, onion adresini ve electrs günlüklerini incele. RPC bağlantı noktasını internete açma. Güncellemeden önce yedekleri kontrol et ve sürüm notlarını oku. Yeniden başlattıktan sonra eşitlemeyi kontrol et ve bağlantıyı tekrar dene.
+
+### Diğer hizmetler
 
 - **Core Lightning (CLN):** ödemeler için Lightning Network, kurulumu
   ayrı derslerde.

@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:11.000
+The bootloader checks the firmware and starts Specter-DIY. Wait for the PIN setup screen.
+
+00:00:11.000 --> 00:00:22.000
+For this empty test board, choose a new practice PIN and confirm it. Never reuse a real PIN.
+
+00:00:22.000 --> 00:00:32.000
+Open Device settings. Confirm the version under the title matches your release.
+
+00:00:32.000 --> 00:00:43.000
+Return to the menu without importing a wallet. Disconnect power before moving the jumper.

@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000
+3rdIteration’ın sürümlerini aç. Sonu .pi0-smartcard.img.zip olan arşivi bul.
+
+00:00:10.000 --> 00:00:21.000
+ZIP özetini sürümdeki değerle doğrula ve .img dosyasını çıkar. pi02w ve genel pi0 kalıplarını kullanma.
+
+00:00:21.000 --> 00:00:32.000
+Kalıbı Etcher’da aç. Yazmadan önce yedek microSD’yi seç ve kapasitesini doğrula.
+
+00:00:32.000 --> 00:00:43.000
+Flash’a bas. Doğrulama başarılı olunca kartı çıkarıp gücü kesilmiş Pi’ye tak.

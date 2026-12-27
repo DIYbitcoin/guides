@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:11.000
+Scollega il Pi. Apri il fermo della fotocamera e inserisci il cavo con i contatti sul lato opposto al fermo.
+
+00:00:11.000 --> 00:00:21.000
+Chiudi il fermo e controlla che il cavo sia dritto. Tienilo lontano dai pin.
+
+00:00:21.000 --> 00:00:31.000
+Allinea il pin 1 e inserisci la versione Raspberry Pi dell’HAT SEC1210 su tutti i 40 pin.
+
+00:00:31.000 --> 00:00:41.000
+Monta lo schermo da 240 × 240 sul connettore impilabile. Verifica che non ci siano pin piegati o scoperti.

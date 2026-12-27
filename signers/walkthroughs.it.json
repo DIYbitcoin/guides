@@ -1,0 +1,544 @@
+{
+  "seedsigner-pi": {
+    "board": "Raspberry Pi Zero 1.3",
+    "parts": [
+      "Pi Zero 1.3 con connettore GPIO a 40 pin già saldato",
+      "Waveshare LCD HAT da 1,3″ (240 × 240)",
+      "Fotocamera OV5647 con cavo piatto per Pi Zero",
+      "MicroSD di prova e lettore",
+      "Alimentatore micro-USB da 5 V",
+      "Computer con GPG e balenaEtcher"
+    ],
+    "warning": "La scrittura dell’immagine cancella l’unità selezionata. Usa una scheda di prova. Non usare mai parole del seed o fondi reali.",
+    "source": "https://seedsigner.com/hardware/",
+    "install": "https://github.com/SeedSigner/seedsigner#software-installation",
+    "chapters": [
+      {
+        "title": "Monta fotocamera e schermo",
+        "steps": [
+          "Scollega il Pi. Fai scorrere leggermente verso l’esterno i due lati del fermo della fotocamera.",
+          "Inserisci dritta l’estremità stretta del cavo con i contatti metallici sul lato opposto al fermo.",
+          "Tieni piatto il cavo e spingi in posizione entrambe le estremità del fermo.",
+          "Allinea i 40 pin al connettore dello schermo. Premi l’HAT in modo uniforme senza schiacciare il cavo."
+        ]
+      },
+      {
+        "title": "Scrivi la microSD",
+        "steps": [
+          "Scarica l’immagine pi0.img, l’elenco SHA-256 e il relativo file .sig. Non aprire ancora l’immagine.",
+          "Segui la verifica GPG del progetto. Controlla l’impronta del firmatario e l’hash dell’immagine.",
+          "In Etcher seleziona Flash from file, apri l’immagine verificata e scegli la microSD in base alla capacità.",
+          "Ricontrolla la destinazione. Premi Flash, attendi la convalida e poi espelli la scheda."
+        ]
+      },
+      {
+        "title": "Verifica il primo avvio",
+        "steps": [
+          "Inserisci la scheda nel Pi spento. Collega l’alimentazione da 5 V alla porta PWR IN.",
+          "Attendi circa 45 secondi per il logo di SeedSigner. Scegli la lingua se richiesto.",
+          "Cerca Scan, Seeds, Tools e Settings. Muovi il joystick per evidenziare Scan.",
+          "Premi il joystick e controlla l’anteprima della fotocamera. Torna indietro senza inquadrare dati privati."
+        ]
+      }
+    ],
+    "trouble": "Schermo nero? Scollega l’alimentazione e controlla i 40 pin e il display da 240 × 240. Se Scan non funziona, reinserisci il cavo della fotocamera a Pi spento."
+  },
+  "kiss-fw": {
+    "board": "Waveshare ESP32-P4-WIFI6-Touch-LCD-3.5 · v1.x",
+    "parts": [
+      "Scheda da 3,5″ con fotocamera e chip ESP32-P4 v1.x",
+      "Cavo dati USB-C a USB-C",
+      "Chrome per computer ed esptool 5.3 o successivo"
+    ],
+    "warning": "Beta per schede di prova vuote. L’installazione cancella tutto, comprese le chiavi. Fermati se il chip è v3.x o la revisione è sconosciuta. Non usare fondi reali.",
+    "source": "https://github.com/DIYbitcoin/kiss-signer#readme",
+    "install": "https://diybitcoin.github.io/kiss-signer/",
+    "chapters": [
+      {
+        "title": "Controlla il chip",
+        "steps": [
+          "Cerca la misura 3,5″ sull’etichetta della scheda. Usa la porta USB-C contrassegnata UART.",
+          "Accendi prima la scheda. Se KISS è già installato, passa alla verifica del menu del gioco.",
+          "Collega solo questa scheda ed esegui esptool chip-id in un terminale.",
+          "Leggi la revisione dell’ESP32-P4. Prosegui solo se indica v1.x."
+        ]
+      },
+      {
+        "title": "Installa KISS Signer",
+        "steps": [
+          "Apri l’installer di KISS Signer in Chrome. Seleziona Waveshare 3.5in.",
+          "Leggi l’avviso di cancellazione. Spunta la casella solo se non hai dati da conservare sulla scheda.",
+          "Premi Connect and install, scegli la porta seriale della scheda e premi Connect.",
+          "Conferma Install KISS Signer (Waveshare 3.5in). Spunta Erase device, poi premi Next e Install."
+        ]
+      },
+      {
+        "title": "Apri il signer nascosto",
+        "steps": [
+          "Lascia collegato il cavo USB finché compare Installation complete!",
+          "Scollega la scheda, attendi tre secondi e ricollegala.",
+          "Cerca FRUIT ISLAND. Rimani nel menu del gioco e disegna le lettere KISS sullo schermo.",
+          "Verifica che il signer si apra. Fermati alla configurazione senza inserire parole del seed reali."
+        ]
+      }
+    ],
+    "trouble": "Lo schermo nero non identifica il chip. Fermati e ricontrolla la revisione, il modello e il cavo UART prima di riprovare."
+  },
+  "kern-fw": {
+    "board": "Waveshare ESP32-P4-WIFI6-Touch-LCD-3.5 · v1.x / v3.x",
+    "parts": [
+      "Scheda da 3,5″ con fotocamera e chip ESP32-P4 non bloccato",
+      "Cavo dati USB-C",
+      "Chrome o Edge per computer"
+    ],
+    "warning": "Versione di ricerca per la sola testnet. Usa una scheda vuota e non bloccata. La scrittura sostituisce il firmware. Lascia Secure Boot disattivato. Il blocco è permanente.",
+    "source": "https://github.com/odudex/Kern#web-flasher",
+    "install": "https://odudex.github.io/Kern/flash/",
+    "chapters": [
+      {
+        "title": "Scegli la scheda corretta",
+        "steps": [
+          "Verifica che il modello sia ESP32-P4-WIFI6-Touch-LCD-3.5 e che la fotocamera sia montata.",
+          "Collega il cavo dati a UART. Se Kern è già in esecuzione, passa alla verifica del menu.",
+          "Apri l’installer web di Kern dal computer. Seleziona Latest CI Build.",
+          "Scegli Waveshare ESP32-P4 3.5″ (320×480 SPI). Il display predefinito potrebbe essere diverso."
+        ]
+      },
+      {
+        "title": "Collega e installa",
+        "steps": [
+          "Premi Connect, scegli la nuova porta seriale e conferma con Connect nel browser.",
+          "Cerca ESP32-P4 nel registro. Lascia che l’installer rilevi il chip v1.x o v3.x.",
+          "Se il modello o la revisione sono incerti, fermati. Altrimenti premi Flash e lascia collegato il cavo.",
+          "Attendi il messaggio Device reset. Flash successful! prima di scollegare."
+        ]
+      },
+      {
+        "title": "Controlla l’avvio di Kern",
+        "steps": [
+          "Scollega per tre secondi e ricollega. Cerca il logo di Kern.",
+          "Se compare l’avviso sulla versione di ricerca, leggilo. Fermati se viene richiesto un PIN sconosciuto.",
+          "Controlla che il menu KERN risponda al tocco. Non usare dati di wallet reali.",
+          "Lascia Secure Boot disattivato per poter cambiare il firmware della scheda di prova."
+        ]
+      }
+    ],
+    "trouble": "La porta non appare? Controlla UART e prova un cavo dati funzionante. Chiudi le altre app che usano la porta seriale. Fermati se la revisione non è supportata."
+  },
+  "seedsigner-p4": {
+    "board": "Waveshare ESP32-P4-WIFI6-Touch-LCD-3.5 · v1.x / v3.x",
+    "parts": [
+      "Scheda ESP32-P4 da 3,5″ con fotocamera",
+      "Cavo dati USB-C",
+      "Computer con Python 3 + pySerial ed esptool 5.3 o successivo",
+      "Account GitHub per i file di Actions per v3.x"
+    ],
+    "warning": "Porting sperimentale MicroPython. La scrittura sostituisce il firmware e può cancellare i dati. Usa una scheda vuota e dati di prova. L’immagine da 4,3″ non è compatibile.",
+    "source": "https://github.com/kdmukai/seedsigner-micropython-builder#supported-hardware",
+    "install": "https://diybitcoin.github.io/guides/?page=signers#seedsigner",
+    "chapters": [
+      {
+        "title": "Identifica il chip",
+        "steps": [
+          "Scollega le schede. Esegui python -m serial.tools.list_ports -v (su Windows usa py al posto di python).",
+          "Collega a UART e ripeti. Sostituisci PORT con la nuova porta. Se SeedSigner è già attivo, verifica il menu.",
+          "Esegui esptool -p PORT chip-id. Su Windows usa py -m esptool per entrambi i comandi esptool.",
+          "Cerca ESP32-P4 nell’output. Annota v1.x o v3.x. Fermati se la revisione è diversa o sconosciuta."
+        ]
+      },
+      {
+        "title": "Scegli una sola immagine",
+        "steps": [
+          "Per v1.x scarica lo ZIP pre-rev3 touchfix da 3,5″ di DIYbitcoin. Verifica lo SHA-256 pubblicato.",
+          "Per v3.x usa flashable-dist-waveshare-esp32-p4-35 dell’ultima build di main riuscita.",
+          "Estrai l’archivio corretto. Apri un terminale nella cartella che contiene flash_args. Ricontrolla PORT.",
+          "Esegui esptool --chip esp32p4 -p PORT write-flash \"@flash_args\". In PowerShell mantieni le virgolette."
+        ]
+      },
+      {
+        "title": "Prova il tocco e la fotocamera",
+        "steps": [
+          "Lascia la scheda collegata durante la scrittura e il riavvio. Possono servire circa quattro minuti.",
+          "Attendi la comparsa di SeedSigner e cerca Scan, Seeds, Tools e Settings.",
+          "Apri Settings. Scorri con il dito e verifica che lo scorrimento non attivi un pulsante.",
+          "Torna a Scan e inquadra un oggetto senza scritte. Tieni fuori dall’inquadratura i dati del wallet."
+        ]
+      }
+    ],
+    "trouble": "Errore di revisione? Fermati e confronta l’immagine con chip-id. I file che terminano con 43 servono per un altro schermo. Non forzare la scrittura."
+  },
+  "krux-p4": {
+    "board": "Waveshare ESP32-P4-WIFI6-Touch-LCD-3.5 · v1.x",
+    "parts": [
+      "Scheda ESP32-P4 v1.x da 3,5″ con OV5647",
+      "Cavo dati USB-C",
+      "Mac con Git, Docker e uv"
+    ],
+    "warning": "Versione di prova non ufficiale. L’installazione sostituisce il firmware e può lasciare dati precedenti. Usa una scheda vuota. Evita seed e fondi reali e parole generate con la fotocamera.",
+    "source": "https://github.com/kkdao/krux/tree/p4/port#boards",
+    "install": "https://github.com/kkdao/krux/tree/p4/port#build",
+    "chapters": [
+      {
+        "title": "Controlla scheda e strumenti",
+        "steps": [
+          "Conferma il modello da 3,5″ e collega il cavo dati a UART. Scollega tutte le altre schede.",
+          "Trova la nuova porta seriale. Sostituisci PORT in uvx esptool -p PORT chip-id ed esegui il comando.",
+          "Continua solo con un chip ESP32-P4 v1.x. Avvia Docker.",
+          "Segui la sezione Build per clonare il ramo p4/port di kkdao/krux con tutti i sottomoduli."
+        ]
+      },
+      {
+        "title": "Compila e installa Krux",
+        "steps": [
+          "Da krux-p4 esegui ./firmware/esp32p4/build.sh KRUX_P4_WS35 e attendi la fine senza errori.",
+          "Usa il comando cd della sezione Flash per entrare nella cartella build-KRUX_P4_WS35.",
+          "Copia tutto il comando uvx esptool da Flash. Sostituisci PORT con la porta seriale verificata.",
+          "Lascia invariati i tre indirizzi di scrittura. Esegui una volta e attendi la verifica e il riavvio."
+        ]
+      },
+      {
+        "title": "Seleziona prima testnet",
+        "steps": [
+          "Verifica che appaia il menu tattile di Krux. La rete predefinita è mainnet.",
+          "Apri Settings, poi Default Wallet e Network.",
+          "Scegli Testnet. Riapri Network e conferma la selezione prima di procedere.",
+          "Torna al menu. Termina la verifica senza caricare un wallet o generare un seed."
+        ]
+      }
+    ],
+    "trouble": "Se manca la cartella di compilazione, controlla Docker, i sottomoduli e il dispositivo WS35. Non usare mai firmware per un altro display."
+  },
+  "jade": {
+    "board": "Waveshare ESP32-S3-Touch-LCD-2",
+    "parts": [
+      "ESP32-S3-Touch-LCD-2 da 2″ con fotocamera OV5640 già montata",
+      "Cavo dati USB-C",
+      "Computer con Git e gli strumenti ESP-IDF di Jade"
+    ],
+    "warning": "Solo dati di prova. La scrittura sostituisce il firmware. Usa una ESP32-S3 di prova. Non usare ESP32-P4, 3.5B o un Jade commerciale. Il firmware DIY attiva il Bluetooth per impostazione predefinita.",
+    "source": "https://github.com/Blockstream/Jade/tree/master/diy/waveshare",
+    "install": "https://github.com/Blockstream/Jade#set-up-the-build-environment",
+    "chapters": [
+      {
+        "title": "Prepara la scheda S3",
+        "steps": [
+          "Controlla la sigla ESP32-S3-Touch-LCD-2. Scegli il kit da 2″ con la fotocamera OV5640 già montata.",
+          "Con USB scollegata, verifica che la fotocamera sia ben inserita. Non servono saldature né batteria.",
+          "Clona Blockstream/Jade con i sottomoduli. Segui Local build environment per configurare ESP-IDF.",
+          "Nella copia pulita di Jade, copia il profilo con il comando successivo. Il Bluetooth sarà attivo."
+        ]
+      },
+      {
+        "title": "Compila per il tuo display",
+        "steps": [
+          "cp configs/sdkconfig_display_waveshares3_touch_lcd2.defaults sdkconfig.defaults",
+          "Esegui idf.py set-target esp32s3 e poi idf.py all. Attendi la fine della compilazione senza errori.",
+          "Tieni premuto BOOT mentre colleghi USB-C. Rilascialo e individua la nuova porta seriale.",
+          "Sostituisci PORT in idf.py -p PORT flash con quella porta. Esegui il comando e lascia collegato il cavo."
+        ]
+      },
+      {
+        "title": "Verifica il touchscreen",
+        "steps": [
+          "Al termine della scrittura, scollega e ricollega il cavo USB senza premere BOOT.",
+          "Cerca l’interfaccia di Jade. Controlla che tutte le voci del menu siano visibili per intero.",
+          "Usa i tasti virtuali per selezionare e aprire Options. Verifica che lo schermo risponda al tocco.",
+          "Torna alla schermata principale. Termina la prova senza associare dispositivi Bluetooth né caricare chiavi."
+        ]
+      }
+    ],
+    "trouble": "Schermo nero? Verifica il modello e il profilo lcd2. Compila su una copia pulita per evitare un vecchio sdkconfig. Se non si connette, verifica il cavo e tieni premuto BOOT durante il collegamento."
+  },
+  "shieldsigner": {
+    "board": "Raspberry Pi Zero 1.3 + SEC1210",
+    "parts": [
+      "Pi Zero 1.3 con connettore GPIO a 40 pin già saldato",
+      "Fotocamera per Pi Zero con cavo piatto",
+      "HAT SEC1210 per Raspberry Pi con connettore impilabile",
+      "Waveshare LCD HAT da 1,3″ (240 × 240)",
+      "MicroSD di prova, lettore e alimentatore micro-USB da 5 V",
+      "Computer con balenaEtcher"
+    ],
+    "warning": "La microSD selezionata verrà cancellata. Usa una scheda di prova e nessuna chiave reale. Puoi controllare il menu delle smartcard senza scrivere su una JavaCard.",
+    "source": "https://github.com/3rdIteration/seedsigner/blob/dev/docs/hardware.md",
+    "install": "https://github.com/3rdIteration/seedsigner/releases",
+    "chapters": [
+      {
+        "title": "Sovrapponi le due schede HAT",
+        "steps": [
+          "Scollega il Pi. Apri il fermo della fotocamera e inserisci il cavo con i contatti sul lato opposto al fermo.",
+          "Chiudi il fermo e controlla che il cavo sia dritto. Tienilo lontano dai pin.",
+          "Allinea il pin 1 e inserisci la versione Raspberry Pi dell’HAT SEC1210 su tutti i 40 pin.",
+          "Monta lo schermo da 240 × 240 sul connettore impilabile. Verifica che non ci siano pin piegati o scoperti."
+        ]
+      },
+      {
+        "title": "Scrivi l’immagine ShieldSigner",
+        "steps": [
+          "Apri le release di 3rdIteration. Cerca l’archivio che termina con .pi0-smartcard.img.zip.",
+          "Verifica l’hash pubblicato per lo ZIP ed estrai il file .img. Evita pi02w e le immagini pi0 generiche.",
+          "Apri l’immagine in Etcher. Scegli la microSD di prova e verifica la capacità prima di scrivere.",
+          "Premi Flash. Dopo la convalida, espelli la scheda e inseriscila nel Pi spento."
+        ]
+      },
+      {
+        "title": "Verifica il supporto per smartcard",
+        "steps": [
+          "Collega l’alimentazione da 5 V a PWR IN e avvia il Pi. Leggi gli eventuali avvisi.",
+          "In Settings apri Advanced e verifica che il supporto per smartcard sia attivo.",
+          "Torna al menu principale. Apri Tools e poi Smartcard Tools.",
+          "Verifica che appaia DIY Tools. Torna indietro senza scegliere Install Applet."
+        ]
+      }
+    ],
+    "trouble": "Non trovi Smartcard Tools? Controlla prima il nome pi0-smartcard e le opzioni in Advanced. Spegni il Pi prima di reinserire l’HAT. Il menu da solo non conferma la comunicazione con la carta."
+  },
+  "picosigner": {
+    "board": "Waveshare RP2350-Touch-LCD-2-C",
+    "parts": [
+      "Scheda RP2350 da 2″ con fotocamera OV5640",
+      "Cavo dati USB-C",
+      "Computer con Git, Rust, picotool e just"
+    ],
+    "warning": "Firmware in sviluppo senza audit. L’avvio sicuro è disattivato. Installa solo su una scheda di prova e non usare parole del seed o fondi reali.",
+    "source": "https://github.com/musdom/picosigner#hardware",
+    "install": "https://github.com/musdom/picosigner#toolchain-setup",
+    "chapters": [
+      {
+        "title": "Monta la fotocamera e prepara gli strumenti",
+        "steps": [
+          "Con la scheda da 2″ scollegata e senza case, controlla la OV5640. Se è staccata, solleva la linguetta di J1.",
+          "Inserisci il cavo dal lato opposto, lente in alto e contatti in basso. Chiudi il fermo e scopri la lente.",
+          "Installa Rust. Esegui rustup target add thumbv8m.main-none-eabihf in un terminale.",
+          "Installa picotool e controlla picotool version. Esegui cargo install just."
+        ]
+      },
+      {
+        "title": "Compila e carica PicoSigner",
+        "steps": [
+          "Esegui git clone https://github.com/musdom/picosigner.git e poi cd picosigner.",
+          "Con la scheda fuori dal case, tieni premuto BOOT mentre colleghi USB-C. Rilascialo quando appare RP2350.",
+          "Collega solo la scheda da programmare ed esegui just flash dalla cartella del progetto.",
+          "Attendi la compilazione, il caricamento e la verifica con picotool. Non staccare il cavo."
+        ]
+      },
+      {
+        "title": "Controlla il menu tattile",
+        "steps": [
+          "La scheda si riavvia dopo la verifica. Cerca la schermata iniziale di PicoSigner.",
+          "Prima di caricare un wallet, apri Settings. Verifica che lo schermo risponda al tocco.",
+          "Su una scheda nuova, Enable USB indica che i dati USB sono disattivati. Lasciali disattivati.",
+          "Torna a Home. Scollega e ricollega il cavo senza premere BOOT per verificare l’avvio normale."
+        ]
+      }
+    ],
+    "trouble": "Non compare l’unità RP2350? Usa un cavo dati e tieni premuto BOOT prima di collegarlo. Durante l’uso PicoSigner normalmente lascia i dati USB disattivati."
+  },
+  "krux": {
+    "board": "Yahboom K210 module",
+    "parts": [
+      "Yahboom K210 con fotocamera e touchscreen",
+      "Cavo dati micro-USB",
+      "Computer con Krux Installer"
+    ],
+    "warning": "Prima installazione su una scheda di prova. La scrittura sostituisce il firmware. Wipe device elimina i dati salvati. Non usare dati di wallet reali.",
+    "source": "https://selfcustody.github.io/krux/parts/#yahboom-k210-module",
+    "install": "https://selfcustody.github.io/krux/getting-started/installing/from-gui/",
+    "chapters": [
+      {
+        "title": "Prepara Krux Installer",
+        "steps": [
+          "Cerca Yahboom K210 sull’etichetta e controlla che schermo e fotocamera siano collegati.",
+          "Scarica Krux Installer per il tuo sistema operativo dal progetto ufficiale.",
+          "Segui la sezione Verify della guida. Verifica l’impronta del firmatario, la firma e l’hash del file.",
+          "Installa e apri l’app. Leggi l’avviso e premi I understand."
+        ]
+      },
+      {
+        "title": "Installa sul K210",
+        "steps": [
+          "Premi «Device: select a new one». Scegli la voce Yahboom K210.",
+          "Collega la scheda tramite micro-USB. Tienila accesa e consenti l’accesso alla porta seriale se richiesto.",
+          "Ricontrolla il modello in Device. Scegli Flash firmware. Non selezionare Wipe device.",
+          "Attendi DONE prima di scollegare. L’installer controlla il firmware incluso prima della scrittura."
+        ]
+      },
+      {
+        "title": "Controlla il menu di Krux",
+        "steps": [
+          "Se serve, ricollega l’alimentazione dopo DONE. Cerca il logo di Krux.",
+          "Cerca Load Mnemonic, New Mnemonic, Settings e Tools sul touchscreen.",
+          "Tocca Settings e verifica che si apra. Torna indietro senza modificare le impostazioni del wallet.",
+          "Tocca Tools e torna al menu iniziale. Non serve un wallet per queste verifiche."
+        ]
+      }
+    ],
+    "trouble": "Un dispositivo in grigio non è disponibile in quella versione dell’installer. Se la scrittura si blocca, controlla il cavo dati micro-USB e i permessi della porta seriale prima di riprovare."
+  },
+  "satochip": {
+    "board": "J3H145 SECID JavaCard",
+    "parts": [
+      "JavaCard J3H145 SECID vuota con chiavi di gestione note",
+      "Lettore USB di smartcard a contatto",
+      "Computer con Java, GlobalPlatformPro e Sparrow",
+      "SatoChip-v0.15-0.1.cap"
+    ],
+    "warning": "Usa solo una carta di prova vuota. Ripetuti tentativi di autenticazione possono bloccarla per sempre. Fermati in caso di errore sulle chiavi. Evita l’ACR122U per l’installazione. Non usare fondi reali.",
+    "source": "https://github.com/3rdIteration/Satochip-DIY#flashing-applets-to-javacards",
+    "install": "https://diybitcoin.github.io/guides/?page=javacards",
+    "chapters": [
+      {
+        "title": "Verifica che la carta sia vuota",
+        "steps": [
+          "Installa Java e configura il comando gp per il tuo sistema seguendo la guida JavaCards.",
+          "Collega un solo lettore USB a contatto e inserisci la J3H145 vuota con il chip in avanti.",
+          "Esegui gp --list una sola volta. Se l’autenticazione fallisce, fermati. Non provare chiavi sconosciute.",
+          "Cerca ISD e le voci di fabbrica. Se trovi già una APP, metti da parte la carta."
+        ]
+      },
+      {
+        "title": "Installa l’applet",
+        "steps": [
+          "Scarica SatoChip-v0.15-0.1.cap dalla release indicata nella guida JavaCards.",
+          "Confronta lo SHA-256 con il valore pubblicato. Se non coincide, fermati.",
+          "Nella cartella di download esegui gp --install SatoChip-v0.15-0.1.cap. Non spostare la carta.",
+          "Dopo l’installazione riuscita, esegui gp --list. Cerca la nuova APP con la dicitura SELECTABLE."
+        ]
+      },
+      {
+        "title": "Controlla che Sparrow la rilevi",
+        "steps": [
+          "Lascia la carta nel lettore. Apri Sparrow Wallet e scegli New Wallet.",
+          "Dai un nome al wallet di prova. Cerca Keystores nelle impostazioni.",
+          "Scegli Connected Hardware Wallet e premi Scan.",
+          "Cerca Satochip tra i risultati. Fermati prima di Import Keystore per lasciare la carta da configurare."
+        ]
+      }
+    ],
+    "trouble": "Se manca la carta, controlla il lettore e il servizio smartcard. In caso di errore di autenticazione, fermati e chiedi le chiavi di gestione al fornitore."
+  },
+  "specter": {
+    "board": "STM32F469I-DISCO",
+    "parts": [
+      "Scheda Discovery STM32F469I-DISCO",
+      "Cavo dati mini-USB",
+      "Computer con GPG",
+      "Lettore di codici Waveshare e quattro pin di collegamento facoltativi"
+    ],
+    "warning": "Specter-DIY originale per chi possiede già la scheda. Usa una scheda vuota per la prima installazione. La scrittura può cancellare dati. Usa solo credenziali di prova.",
+    "source": "https://github.com/cryptoadvance/specter-diy/blob/master/docs/assembly.md",
+    "install": "https://github.com/cryptoadvance/specter-diy/blob/master/docs/quickstart.md",
+    "chapters": [
+      {
+        "title": "Prepara la scheda Discovery",
+        "steps": [
+          "Scollega l’alimentazione e verifica la sigla STM32F469I-DISCO. Individua il ponticello di alimentazione.",
+          "Lettore opzionale, a scheda spenta. Collega VCC→5V, GND→GND, TX→D0 e RX→D1. Ricontrolla la polarità.",
+          "Posiziona il ponticello su STLK. Collega la porta mini-USB superiore direttamente al computer.",
+          "Verifica che appaia l’unità rimovibile DIS_F469NI. Lascia i file al loro posto."
+        ]
+      },
+      {
+        "title": "Installa il firmware iniziale",
+        "steps": [
+          "Scarica initial_firmware_<version>.bin e sha256.signed.txt dalla stessa release di Specter-DIY.",
+          "Verifica la firma GPG usando l’impronta del firmatario indicata nelle note di quella release.",
+          "Confronta lo SHA-256 del binario con il valore firmato. Fermati se una delle verifiche fallisce.",
+          "Copia solo il firmware iniziale verificato nella radice di DIS_F469NI. Lascia che la scheda si riavvii."
+        ]
+      },
+      {
+        "title": "Verifica il primo avvio",
+        "steps": [
+          "Il bootloader verifica il firmware e avvia Specter-DIY. Attendi la schermata di impostazione del PIN.",
+          "Sulla scheda vuota, scegli e conferma un nuovo PIN di prova. Non riutilizzare mai un PIN reale.",
+          "Apri Device settings. Controlla che la versione sotto il titolo corrisponda alla release scelta.",
+          "Torna al menu senza importare un wallet. Scollega l’alimentazione prima di spostare il ponticello."
+        ]
+      }
+    ],
+    "trouble": "Se il bootloader non trova il firmware, segui Upgrading firmware nella guida Quickstart con il file firmato specter_upgrade su una scheda FAT fino a 32 GB."
+  },
+  "specter-p4": {
+    "board": "Waveshare ESP32-P4-WIFI6-Touch-LCD-4.3-C",
+    "parts": [
+      "Scheda Waveshare ESP32-P4 da 4,3″ con fotocamera",
+      "Cavo dati USB-C",
+      "Chrome, Edge o Brave per computer"
+    ],
+    "warning": "Porting sperimentale non ufficiale solo per 4,3″. L’installer cancella tutto. Secure Boot e cifratura flash sono disattivati. L’installer segnala v3.x come non testato. Solo dati di prova.",
+    "source": "https://github.com/sandman21vs/specter-diy/tree/esp32-p4-port#what-you-need",
+    "install": "https://sandman21vs.github.io/specter-diy/",
+    "chapters": [
+      {
+        "title": "Identifica il modello da 4,3″",
+        "steps": [
+          "Cerca 4.3-C nel modello Waveshare. Fermati se hai la scheda da 3,5″ del workshop.",
+          "Verifica che la fotocamera sia montata. Lascia scollegati gli accessori facoltativi al primo avvio.",
+          "Collega il cavo dati alla porta UART. Lascia libera USB-OTG.",
+          "Apri l’installer non ufficiale di Specter-DIY dal computer. Scegli Latest release."
+        ]
+      },
+      {
+        "title": "Controlla il chip e installa",
+        "steps": [
+          "Premi Connect e scegli la porta seriale della scheda. Leggi la revisione rilevata.",
+          "Conferma la versione per v0.x / v1.x o v3.x. Fermati se il rilevamento automatico fallisce.",
+          "Leggi l’avviso sulla versione sperimentale. Accettalo solo su una scheda di prova vuota e premi Flash.",
+          "Lascia collegato il cavo USB finché nel registro appare Device reset. Flash successful!"
+        ]
+      },
+      {
+        "title": "Verifica la schermata di Specter",
+        "steps": [
+          "Dopo il riavvio cerca l’interfaccia di Specter sul pannello da 4,3″.",
+          "Se richiesto, crea e conferma un nuovo PIN di prova. Non riutilizzare mai il tuo PIN reale.",
+          "Verifica che lo schermo risponda al tocco. Apri Device settings per controllare la versione.",
+          "Torna al primo menu. Non selezionare le opzioni di caricamento delle chiavi."
+        ]
+      }
+    ],
+    "trouble": "Se Connect fallisce, tieni premuto BOOT, premi RST, rilascia BOOT e riprova. Non forzare una revisione sconosciuta e non usare il firmware STM32."
+  },
+  "jade-35": {
+    "board": "Waveshare ESP32-S3-Touch-LCD-3.5",
+    "parts": [
+      "ESP32-S3-Touch-LCD-3.5-C da 3,5″ con fotocamera OV5640 già montata",
+      "Cavo dati USB-C",
+      "Computer con Git e gli strumenti ESP-IDF di Jade"
+    ],
+    "warning": "Solo dati di prova. La scrittura sostituisce il firmware. Usa una ESP32-S3 di prova. Non usare ESP32-P4, 3.5B o un Jade commerciale. Il firmware DIY attiva il Bluetooth per impostazione predefinita.",
+    "source": "https://github.com/Blockstream/Jade/tree/master/diy/waveshare",
+    "install": "https://github.com/Blockstream/Jade#set-up-the-build-environment",
+    "chapters": [
+      {
+        "title": "Prepara la scheda S3",
+        "steps": [
+          "Cerca la sigla ESP32-S3-Touch-LCD-3.5-C. Il modello 3.5B usa un controller dello schermo incompatibile.",
+          "Con USB scollegata, verifica che la fotocamera sia ben inserita. Non servono saldature né batteria.",
+          "Clona Blockstream/Jade con i sottomoduli. Segui Local build environment per configurare ESP-IDF.",
+          "Nella copia pulita di Jade, copia il profilo con il comando successivo. Il Bluetooth sarà attivo."
+        ]
+      },
+      {
+        "title": "Compila per il tuo display",
+        "steps": [
+          "cp configs/sdkconfig_display_waveshares3_touch_lcd35.defaults sdkconfig.defaults",
+          "Esegui idf.py set-target esp32s3 e poi idf.py all. Attendi la fine della compilazione senza errori.",
+          "Tieni premuto BOOT mentre colleghi USB-C. Rilascialo e individua la nuova porta seriale.",
+          "Sostituisci PORT in idf.py -p PORT flash con quella porta. Esegui il comando e lascia collegato il cavo."
+        ]
+      },
+      {
+        "title": "Verifica il touchscreen",
+        "steps": [
+          "Al termine della scrittura, scollega e ricollega il cavo USB senza premere BOOT.",
+          "Cerca l’interfaccia di Jade. Controlla che tutte le voci del menu siano visibili per intero.",
+          "Usa i tasti virtuali per selezionare e aprire Options. Verifica che lo schermo risponda al tocco.",
+          "Torna alla schermata principale. Termina la prova senza associare dispositivi Bluetooth né caricare chiavi."
+        ]
+      }
+    ],
+    "trouble": "Schermo nero? Verifica il modello e il profilo lcd35. Compila su una copia pulita per evitare un vecchio sdkconfig. Se non si connette, verifica il cavo e tieni premuto BOOT durante il collegamento."
+  }
+}

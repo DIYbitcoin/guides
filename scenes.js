@@ -22,7 +22,7 @@
 <linearGradient id="sg-scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14402a"/><stop offset="1" stop-color="#081a0e"/></linearGradient>
 <linearGradient id="sg-shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7dff9b" stop-opacity="0"/><stop offset=".5" stop-color="#e6fff0" stop-opacity=".55"/><stop offset="1" stop-color="#7dff9b" stop-opacity="0"/></linearGradient>
 </defs></svg>`;
-  document.addEventListener('DOMContentLoaded', () => document.body.appendChild(defs.firstChild));
+  document.body.appendChild(defs.firstChild);
   const css = document.createElement('style');
   css.textContent = `
 .scene{position:relative;margin:4px 0 28px;border:1px solid #1f3a26;border-radius:12px;overflow:hidden;

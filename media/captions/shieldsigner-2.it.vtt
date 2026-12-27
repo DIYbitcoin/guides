@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000
+Apri le release di 3rdIteration. Cerca l’archivio che termina con .pi0-smartcard.img.zip.
+
+00:00:10.000 --> 00:00:21.000
+Verifica l’hash pubblicato per lo ZIP ed estrai il file .img. Evita pi02w e le immagini pi0 generiche.
+
+00:00:21.000 --> 00:00:32.000
+Apri l’immagine in Etcher. Scegli la microSD di prova e verifica la capacità prima di scrivere.
+
+00:00:32.000 --> 00:00:43.000
+Premi Flash. Dopo la convalida, espelli la scheda e inseriscila nel Pi spento.

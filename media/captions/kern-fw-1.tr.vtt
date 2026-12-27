@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000
+Etikette ESP32-P4-WIFI6-Touch-LCD-3.5 yazdığını ve kameranın takılı olduğunu kontrol et.
+
+00:00:10.000 --> 00:00:20.000
+Veri kablosunu UART’a bağla. Kern zaten çalışıyorsa menü kontrolüne geç.
+
+00:00:20.000 --> 00:00:30.000
+Bilgisayarda Kern’in web yükleyicisini aç. Latest CI Build’i seç.
+
+00:00:30.000 --> 00:00:40.000
+Waveshare ESP32-P4 3.5″ (320×480 SPI) seçeneğini seç. Varsayılan ekran farklı olabilir.

@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000
+La scheda si riavvia dopo la verifica. Cerca la schermata iniziale di PicoSigner.
+
+00:00:10.000 --> 00:00:20.000
+Prima di caricare un wallet, apri Settings. Verifica che lo schermo risponda al tocco.
+
+00:00:20.000 --> 00:00:30.000
+Su una scheda nuova, Enable USB indica che i dati USB sono disattivati. Lasciali disattivati.
+
+00:00:30.000 --> 00:00:40.000
+Torna a Home. Scollega e ricollega il cavo senza premere BOOT per verificare l’avvio normale.

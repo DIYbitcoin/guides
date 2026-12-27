@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:11.000
+Aynı Specter-DIY sürümünden initial_firmware_&lt;version>.bin ve sha256.signed.txt dosyalarını indir.
+
+00:00:11.000 --> 00:00:22.000
+Sürüm notlarında belirtilen imza anahtarı parmak iziyle GPG imzasını doğrula.
+
+00:00:22.000 --> 00:00:32.000
+Yazılımın SHA-256 özetini imzalı kaydıyla karşılaştır. İki kontrolden biri başarısız olursa dur.
+
+00:00:32.000 --> 00:00:43.000
+Yalnızca doğruladığın ilk yazılım dosyasını DIS_F469NI kök dizinine kopyala. Kartın sıfırlanmasını bekle.

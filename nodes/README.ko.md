@@ -1,135 +1,89 @@
 # 🖥️ 내 비트코인 노드 직접 운영하기
 
-내 노드는 모든 비트코인 규칙을 스스로 확인해요. 그래서 다른 누구의 서버도
-믿을 필요가 없어요. 이 가이드들이 집에서 노드를 설치하도록 도와줘요.
+내 노드로 입금을 확인하고 거래를 전파하세요. 원리부터 살펴보거나 바로 조립을 시작할 수 있어요.
 
-두 가지 가이드 중에서 고를 수 있어요.
+<div class="node-paths">
+  <a href="#understand-node"><strong>노드 작동 원리</strong> <span>검증, 저장 방식과 첫 동기화</span></a>
+  <a href="#node-software"><strong>노드 소프트웨어 선택</strong> <span>공식 설치 가이드 4개 비교</span></a>
+  <a href="#odroid"><strong>ODROID-M1으로 노드 만들기</strong> <span>Debian, Bitcoin Core, Tor, electrs</span></a>
+  <a href="#after-install"><strong>설치 후 할 일</strong> <span>동기화 확인 및 Sparrow 연결</span></a>
+</div>
 
-- 🛠️ [ODROID-M1으로 노드 만들기](#odroid): 작은 ARM 보드에 Debian 12, Bitcoin Core, Tor,
-  electrs를 단계별로 설치해요. [Satoshi Spritz](https://satoshispritz.it/)
-  비트코인 밋업의 노드 발표에서 가져왔어요([출처](#credits) 참고).
-- 🧱 [MiniBolt](#minibolt): Intel이나 AMD 프로세서가 달린 미니 PC로
-  노드를 만들어요.
+<a id="understand-node"></a>
 
-먼저 두 가이드 모두에 맞는 개요가 나와요: 왜 노드를 운영하는지, 노드
-소프트웨어, 하드웨어.
-## 🤔 왜 비트코인 노드를 운영할까요?
+## 노드 작동 원리
 
-- 비트코인 블록체인 전체를 직접 검증해요
-- 제3자 없이 지갑 잔액을 확인해요
-- 내 거래를 직접 전송해요
-- 최고의 프라이버시, 외부 서비스를 믿을 필요가 없어요
+노드는 수신한 블록과 거래가 비트코인 규칙을 지키는지 검증해요. 지갑을 내 노드에 연결하면 다른 사람의 서버에 주소를 보내지 않고도 잔액을 확인할 수 있어요.
 
-## 📦 노드 소프트웨어
+- **아카이브 노드**는 모든 블록을 저장해요. [electrs](https://github.com/romanz/electrs/blob/master/doc/config.md)에 전체 기록이 필요하므로 이 ODROID-M1 가이드에서는 이 방식을 사용해요.
+- **프루닝 노드**도 블록체인을 검증해요. 공간을 절약하려고 오래된 블록을 삭제하므로 예전 지갑을 복구할 때 블록을 다시 내려받아야 할 수 있어요.
 
-완성형 솔루션:
+### 첫 동기화
 
-| 소프트웨어 | 가격 | 특징 |
-|---|---|---|
-| Umbrel | 소프트웨어 무료, 하드웨어 100~300 € | 가장 쓰기 쉬움, 앱 마켓, Apple 스타일 |
-| MyNode | 무료 / 79 € 프리미엄 / 완제품 399~599 € | 노드 + Lightning + Electrum + 블록 탐색기 |
-| Start9 | 완제품 699~899 € / DIY는 소프트웨어 무료 | 오픈 소스, Tor 내장, 텔레메트리 없음 |
+다른 노드에서 블록을 받아 검증해요. 며칠이 걸릴 수 있으니 전원과 네트워크를 계속 연결해 두세요. Electrum 서버가 색인을 만드는 데 시간이 더 걸릴 수 있어요.
 
-공통 요구 사항:
+[하드웨어 선택](#node-hardware) · [풀 노드 더 알아보기](https://bitcoin.org/en/full-node)
 
-- 블록체인: 약 670GB 이상(2025년), 며칠마다 약 1GB씩 늘어나요
-- 최소 4GB RAM, 1TB SSD(2TB 권장)
-- 첫 동기화: 2~7일
+<a id="node-software"></a>
 
-**완성형:** 설치가 빠르고 그래픽 화면이 있지만, Docker, 스크립트, 보안
-점검이 가려져 있고 추가 소프트웨어는 살펴보기 어려워요.
+## 노드 소프트웨어 선택
 
-**DIY(수동):** 소프트웨어가 적을수록 공격 표면이 줄고, 모든 부분을 직접
-제어하며, 관리하는 법을 배워요.
+프로젝트를 펼치면 공식 안내가 나와요. 난이도는 참고용이에요. 설치 중 데이터가 삭제될 수 있으니 이미지를 쓰기 전에 대상 드라이브를 백업하세요.
 
-## 🔧 하드웨어 고르기
+<div class="node-list">
+  <details>
+    <summary><strong>myNode</strong> <span>미니 PC · Raspberry Pi 5</span> <small>초급</small></summary>
+    <p>비트코인과 라이트닝을 한 화면에서 관리할 수 있어요. myNode OS 이미지를 USB 메모리에 쓰고 데이터용 SSD를 따로 연결하세요. 가이드에서 Build Your Own Device를 선택하세요.</p>
+    <div class="node-guides">
+      <a href="https://docs.mynodebtc.com/intro/getting-started">myNode 만들기</a>
+    </div>
+  </details>
+  <details>
+    <summary><strong>RaspiBlitz</strong> <span>Raspberry Pi 4 / 5</span> <small>중급</small></summary>
+    <p>비트코인과 라이트닝 전용 노드를 만들려면 Pi에 SSD를 연결하세요. FATPACK 이미지를 microSD 카드에 쓰면 웹 화면에서 설정을 시작할 수 있어요.</p>
+    <div class="node-guides">
+      <a href="https://docs.raspiblitz.org/docs/setup/get-hardware">부품 목록</a>
+      <a href="https://docs.raspiblitz.org/docs/setup/software-setup/download">이미지 쓰기</a>
+    </div>
+  </details>
+  <details>
+    <summary><strong>Umbrel</strong> <span>미니 PC · Raspberry Pi 4 / 5</span> <small>초급</small></summary>
+    <p>앱 스토어가 있는 홈 서버를 만들려면 기기에 맞는 umbrelOS를 설치하세요. 그런 다음 Bitcoin Node 앱을 설치하고 열어 동기화를 시작하세요.</p>
+    <div class="node-guides">
+      <a href="https://umbrel.com/downloads">umbrelOS 설치</a>
+      <a href="https://umbrel.com/support/bitcoin/running-a-bitcoin-node">Bitcoin Node 설정</a>
+    </div>
+  </details>
+  <details>
+    <summary><strong>Start9</strong> <span>x86_64 · Raspberry Pi 4</span> <small>중급</small></summary>
+    <p>서비스와 백업을 관리할 수 있어요. PC에는 USB로 StartOS를 설치하고 Pi에는 전용 이미지를 사용하세요. 초기 설정을 마친 다음 Marketplace에서 Bitcoin을 설치하세요.</p>
+    <div class="node-guides">
+      <a href="https://docs.start9.com/start-os/installing-startos.html">StartOS 설치</a>
+      <a href="https://docs.start9.com/start-os/initial-setup.html">초기 설정</a>
+      <a href="https://docs.start9.com/bitcoin-guides/">비트코인 서비스</a>
+    </div>
+  </details>
+</div>
 
-최소 사양:
+<small class="node-check">공식 가이드 확인일 · <time datetime="2026-12-23">2026-12-23</time></small>
 
-- 최소 2GB RAM(4GB 권장)
-- 최소 1TB 디스크(2TB 권장)
-- 멀티코어 CPU(최근 CPU라면 무엇이든)
+<a id="node-hardware"></a>
 
-선택지:
+## 하드웨어 선택
 
-- **오래된 PC:** 비용이 들지 않아요. 노트북이면 배터리를 빼요
-- **Raspberry Pi:** 비싸고, USB 디스크는 덜 안정적이에요
-- **ODROID-M1:** ARM, SSD용 내부 슬롯이 있어요
-- **씬 클라이언트(30~100 €):** Fujitsu Futro S920, HP t620
+처음에는 SSD를 내장한 미니 PC가 편리해요. Raspberry Pi가 있다면 프로젝트의 부품 목록에서 정확한 모델과 전원 어댑터, 저장 장치를 확인하세요.
 
-직접 구성한다면 Debian 13도 선택할 수 있어요. [MiniBolt](#minibolt)는 Ubuntu Server 22.04.5 LTS를, [ODROID-M1](#odroid)은 Debian 12를 사용해요.
+전체 블록과 색인을 저장하려면 2 TB SSD로 여유 공간을 확보하세요. 앱에 필요한 용량도 고려하세요. 프로젝트에서 요구하는 RAM을 확인하고 가능하면 유선 인터넷을 사용하세요.
 
-모든
-패키지를 업데이트하고, 원격 관리를 위해 `tor`와 `ssh`를 설치하고, UPS(무정전
-전원 장치)를 권장해요.
-
-<a id="minibolt"></a>
-
-## 🧱 MiniBolt · Ubuntu Server 설치
-
-[MiniBolt](https://minibolt.minibolt.info/)는 완제품 64비트 Intel 또는 AMD 미니 PC로 시작할 수 있어요. 따로 조립할 필요가 없어요. 앞에서 소개한 Debian과 달리 여기서는 MiniBolt가 테스트한 **Ubuntu Server 22.04.5 LTS(amd64)**를 사용해요.
-
-[준비물](https://github.com/minibolt-guide/minibolt/blob/main/index-1/preparations.md#hardware-requirements)은 노드 전용으로 쓸 빈 내장 SSD 한 개(2TB 이상 권장), 유선 LAN, 키보드, 모니터, 지워도 되는 4GB 이상 USB 메모리예요. RAM은 비트코인만 쓰면 최소 2GB, 라이트닝도 쓰면 4GB 이상을 권장해요. 평소 쓰는 컴퓨터로 설치 USB를 만들고 원격 접속할 거예요.
-
-### 1. 설치 USB 만들기
-
-1. 평소 쓰는 컴퓨터에서 [Ubuntu 배포 페이지](https://releases.ubuntu.com/22.04.5/)를 열고 `ubuntu-22.04.5-live-server-amd64.iso`를 내려받아요. [Ubuntu 검증 안내](https://ubuntu.com/tutorials/how-to-verify-ubuntu)에 따라 서명과 ISO 체크섬을 확인하세요. 검증에 실패하면 멈추세요.
-2. USB 메모리를 꽂고 [balenaEtcher](https://etcher.balena.io/)에서 **Flash from file**을 눌러 내려받은 ISO 파일을 선택해요.
-3. **Select target**에서 USB 메모리 이름과 용량을 확인하세요. **선택한 드라이브의 데이터가 모두 지워져요.** 맞으면 **Flash!**를 누르고 쓰기와 검증이 끝난 뒤 USB 메모리를 안전하게 꺼내세요.
-
-### 2. 이번 한 번만 USB로 부팅하기
-
-1. 미니 PC에 USB 메모리, 키보드, 모니터, 랜선을 연결해요. 전원을 켜자마자 부팅 메뉴 키를 누르세요. 기종에 따라 **F12**나 **Esc** 등으로 달라요.
-2. 일회성 부팅 메뉴에서 USB 메모리를 고른 뒤 **Try or Install Ubuntu Server**를 선택하고 **Enter**를 누르세요.
-
-### 3. Ubuntu Server 설치하기
-
-예시 화면은 MiniBolt의 가상 머신에서 캡처했어요. 실제 메뉴나 디스크 이름은 다를 수 있어요.
-
-1. 언어와 키보드 배열을 고르고 **Ubuntu Server**를 선택해요. 화살표 키로 이동하고 **Space**로 체크한 뒤 **Enter**로 확인하세요.
-2. 유선 네트워크는 자동 설정(DHCP)으로 두고 표시된 내부 IP 주소를 적어 두세요. 보통 프록시 칸은 비워 두고 미러는 기본값을 써요.
-
-   <img loading="lazy" src="../media/extra/network.webp" width="664" height="214" alt="Ubuntu 유선 네트워크 설정 화면에서 DHCP로 할당받은 예시 주소는 192.168.1.105/24예요.">
-
-3. **SSD에 저장된 데이터가 모두 지워져요.** 필요한 자료는 먼저 백업하고 SSD 모델명과 용량을 확인하세요. 내장 디스크가 여러 개이거나 어느 디스크인지 확실하지 않으면 멈추세요.
-4. 빈 전용 SSD가 하나일 때만 **Use an entire disk**를 고르고 **Set up this disk as an LVM group**의 체크를 해제하세요. 변경 내용을 확인한 뒤 **Done**, **Continue**를 차례로 선택해요.
-
-   화면의 10GB VBOX_HARDDISK는 가상 머신의 예시예요. 실제로 사용할 SSD의 이름과 용량을 확인하세요.
-
-   <img loading="lazy" src="../media/extra/storage.webp" width="664" height="330" alt="가상 디스크 전체가 선택되어 있고 LVM은 체크가 해제돼 있어요.">
-
-5. Ubuntu Pro가 나오면 건너뛰세요. 이름과 사용자 이름은 `temp`, 서버 이름은 `minibolt`로 설정해요. 다른 곳에서 쓰지 않는 강력한 비밀번호를 정하고 **Install OpenSSH server**에 체크하세요. 추가 소프트웨어는 건너뛰세요.
-
-   <img loading="lazy" src="../media/extra/openssh.webp" width="664" height="264" alt="SSH Setup 화면에서 Install OpenSSH server가 체크돼 있어요.">
-
-6. 설치가 끝나면 **Reboot Now**를 선택해요. 안내가 나오면 USB 메모리를 뽑고 **Enter**를 눌러요.
-
-### 4. 같은 네트워크에서 처음으로 SSH 접속하기
-
-1. 미니 PC에서 `temp`로 로그인하고 `hostname -I`로 현재 내부 IP 주소를 확인해요. 모니터는 아직 연결해 두세요.
-2. 같은 네트워크에 있는 평소 쓰는 컴퓨터에서 터미널을 여세요. 아래 예시의 `192.168.1.105`을 실제 내부 IP 주소로 바꿔 입력하세요.
-
-   ```bash
-   ssh temp@192.168.1.105
-   ```
-
-3. 접속할 때 표시된 호스트 키가 **ED25519**라면 미니 PC에서 직접 아래 명령을 실행해요. 두 화면에 표시된 `SHA256:`으로 시작하는 키 지문을 비교하세요.
-
-   ```bash
-   ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
-   ```
-
-4. 지문이 일치할 때만 `yes`를 입력한 뒤 `temp`의 비밀번호를 입력하세요. 지문이 다르거나 키 종류를 확인할 수 없으면 접속을 중단하세요.
-
-### 5. 비트코인 노드 실행하기
-
-여기까지는 Ubuntu Server만 설치한 상태예요. MiniBolt의 [시스템 설정](https://github.com/minibolt-guide/minibolt/blob/main/index-1/configuration.md), [보안 설정](https://github.com/minibolt-guide/minibolt/blob/main/index-1/security.md), [Bitcoin Core 설치 및 동기화](https://github.com/minibolt-guide/minibolt/blob/main/bitcoin/bitcoin/bitcoin-core.md)를 순서대로 따라 하세요.
+[노드 소프트웨어 선택](#node-software) · [ODROID-M1으로 노드 만들기](#odroid)
 
 <a id="odroid"></a>
 
 # 🛠️ ODROID-M1으로 노드 만들기
 
 ## 🧰 준비물
+
+> 워크숍 명령어의 버전은 예시예요. 설치하기 전에 [Bitcoin Core](https://bitcoincore.org/en/download/)와 [electrs](https://github.com/romanz/electrs/releases)의 현재 버전을 확인하고 파일 이름을 맞춰 주세요.
 
 - ODROID-M1
 - NVMe SSD(2TB가 가장 좋아요)
@@ -783,7 +737,23 @@ electrs는 Rust 프로그래밍 언어로 만든 Electrum 서버라서 기기에
 
 # 📚 더 보기
 
-## ➕ 다음 단계
+<a id="after-install"></a>
+
+## 설치 후 할 일
+
+### 동기화 확인
+
+Bitcoin Core에서 `bitcoin-cli getblockchaininfo`를 실행하세요. `initialblockdownload` 값이 `false`이고 `blocks`가 `headers`를 따라잡았는지 확인하세요. 패키지형 노드는 대시보드에서 확인하세요. Electrum 색인도 최신 상태가 될 때까지 기다리세요.
+
+### Tor로 Sparrow 연결
+
+이 ODROID-M1에서는 electrs를 계속 실행해 두세요. Sparrow에서 **Settings → Server → Private Electrum**을 열고 17단계에서 확인한 electrs의 `.onion` 주소와 포트 `50001`을 입력하세요. 이 Tor 서비스에서는 SSL을 끄고 **Test Connection**을 누르세요. 다른 시스템에서는 노드가 안내하는 포트와 SSL 설정을 따르세요.
+
+### 문제 해결과 유지 관리
+
+동기화가 멈추면 남은 디스크 공간과 피어 연결, 시스템 시계를 확인하세요. Sparrow 연결에 실패하면 Tor와 onion 주소, electrs 로그를 확인하세요. RPC 포트를 인터넷에 노출하지 마세요. 업데이트 전에는 백업과 릴리스 노트를 확인하고 재시작 후에는 동기화와 연결을 다시 확인하세요.
+
+### 기타 서비스
 
 - **Core Lightning (CLN):** 결제를 위한 라이트닝 네트워크, 설정은 별도
   강의에서 다뤄요.

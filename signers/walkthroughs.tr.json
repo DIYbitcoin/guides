@@ -1,0 +1,544 @@
+{
+  "seedsigner-pi": {
+    "board": "Raspberry Pi Zero 1.3",
+    "parts": [
+      "40 pimli başlığı takılı Pi Zero 1.3",
+      "Waveshare 1,3″ LCD HAT (240 × 240)",
+      "Pi Zero şerit kablolu OV5647 kamera",
+      "Yedek microSD kart ve kart okuyucu",
+      "5 V mikro USB güç kaynağı",
+      "GPG ve balenaEtcher kurulu bilgisayar"
+    ],
+    "warning": "Kalıbı yazmak seçilen sürücüyü siler. Yedek bir kart kullan. Bu denemede gerçek kurtarma kelimeleri veya para kullanma.",
+    "source": "https://seedsigner.com/hardware/",
+    "install": "https://github.com/SeedSigner/seedsigner#software-installation",
+    "chapters": [
+      {
+        "title": "Kamerayı ve ekranı tak",
+        "steps": [
+          "Pi’nin güç kablosunu çıkar. Kamera kilidinin iki ucunu hafifçe dışarı kaydır.",
+          "Şerit kablonun dar ucunu düz olarak tak. Metal temas yüzeyleri kilidin ters yönüne baksın.",
+          "Şeridi düz tutup kilidin iki ucunu yerine bastır.",
+          "40 pimi LCD soketiyle hizala. Şeridi sıkıştırmadan HAT’ın iki yanına eşitçe bastır."
+        ]
+      },
+      {
+        "title": "microSD karta yaz",
+        "steps": [
+          "Sürümden pi0.img dosyasını, SHA-256 listesini ve ilgili .sig dosyasını indir. Kalıbı açma.",
+          "Projenin GPG doğrulama adımlarını izle. İmza anahtarının parmak izini ve kalıbın özetini doğrula.",
+          "Etcher’da Flash from file ile doğrulanmış kalıbı aç. Yedek microSD kartı kapasitesine göre seç.",
+          "Hedefi yeniden kontrol et. Flash’a bas. Doğrulama başarılı olunca kartı güvenle çıkar."
+        ]
+      },
+      {
+        "title": "İlk açılışı kontrol et",
+        "steps": [
+          "Pi kapalıyken kartı tak. 5 V güç kaynağını PWR IN girişine bağla.",
+          "SeedSigner logosu için yaklaşık 45 saniye bekle. Dil sorulursa seç.",
+          "Scan, Seeds, Tools ve Settings seçeneklerini bul. Kumanda koluyla Scan’e gel.",
+          "Kola bas. Canlı kamera görüntüsünü kontrol et ve gizli bilgi taramadan geri dön."
+        ]
+      }
+    ],
+    "trouble": "Ekran boşsa gücü kesip 40 pimi ve 240 × 240 HAT’ı kontrol et. Scan çalışmazsa güç kapalıyken kamera şeridini yeniden tak."
+  },
+  "kiss-fw": {
+    "board": "Waveshare ESP32-P4-WIFI6-Touch-LCD-3.5 · v1.x",
+    "parts": [
+      "Kameralı, ESP32-P4 v1.x çipli 3,5″ kart",
+      "İki ucu USB-C veri kablosu",
+      "Masaüstü Chrome ve esptool 5.3+"
+    ],
+    "warning": "Bu beta sürümü boş deneme kartları içindir. Kurulum anahtarlar dahil her şeyi siler. Çip bilinmiyorsa veya v3.x ise dur. Gerçek para kullanma.",
+    "source": "https://github.com/DIYbitcoin/kiss-signer#readme",
+    "install": "https://diybitcoin.github.io/kiss-signer/",
+    "chapters": [
+      {
+        "title": "Çipi doğrula",
+        "steps": [
+          "Kartın etiketinde 3,5″ yazdığını kontrol et. UART yazılı USB-C girişini kullan.",
+          "Önce kartı aç. KISS zaten kuruluysa yazma adımlarını atla ve oyun menüsünü kontrol et.",
+          "Yalnızca bu kart bağlıyken terminalde esptool chip-id komutunu çalıştır.",
+          "ESP32-P4 revizyonunu oku. Yalnızca v1.x yazıyorsa devam et."
+        ]
+      },
+      {
+        "title": "KISS Signer’ı kur",
+        "steps": [
+          "Chrome’da KISS Signer kurulum sayfasını aç. Waveshare 3.5in seçeneğini seç.",
+          "Silme uyarısını oku. Yalnızca kartta kaybetmek istemediğin veri yoksa kutuyu işaretle.",
+          "Connect and install’a tıkla. Kartın seri bağlantı noktasını seç ve Connect’e bas.",
+          "Install KISS Signer (Waveshare 3.5in) yazısını doğrula. Erase device’ı işaretle. Next ve Install’a bas."
+        ]
+      },
+      {
+        "title": "İmzalama ekranını aç",
+        "steps": [
+          "Kurulum ekranında Installation complete! yazana kadar USB’yi çıkarma.",
+          "Kartın kablosunu çıkar, üç saniye bekle ve yeniden tak.",
+          "FRUIT ISLAND’ı bul. Oyun menüsünden çıkmadan ekrana KISS harflerini çiz.",
+          "İmzalama ekranının açıldığını kontrol et. Gerçek kurtarma kelimeleri girmeden kurulum ekranında dur."
+        ]
+      }
+    ],
+    "trouble": "Siyah ekran çipin türünü göstermez. Yeniden kurmadan önce dur ve revizyonu, kart modelini ve UART kablosunu kontrol et."
+  },
+  "kern-fw": {
+    "board": "Waveshare ESP32-P4-WIFI6-Touch-LCD-3.5 · v1.x / v3.x",
+    "parts": [
+      "Kameralı, kilitsiz ESP32-P4 çipli 3,5″ kart",
+      "USB-C veri kablosu",
+      "Masaüstü Chrome veya Edge"
+    ],
+    "warning": "Yalnızca testnet için araştırma sürümü. Boş, kilitsiz kart kullan. Yazma işlemi aygıt yazılımını değiştirir. Secure Boot kapalı kalsın. Kilitleme kalıcıdır.",
+    "source": "https://github.com/odudex/Kern#web-flasher",
+    "install": "https://odudex.github.io/Kern/flash/",
+    "chapters": [
+      {
+        "title": "Doğru kartı bul",
+        "steps": [
+          "Etikette ESP32-P4-WIFI6-Touch-LCD-3.5 yazdığını ve kameranın takılı olduğunu kontrol et.",
+          "Veri kablosunu UART’a bağla. Kern zaten çalışıyorsa menü kontrolüne geç.",
+          "Bilgisayarda Kern’in web yükleyicisini aç. Latest CI Build’i seç.",
+          "Waveshare ESP32-P4 3.5″ (320×480 SPI) seçeneğini seç. Varsayılan ekran farklı olabilir."
+        ]
+      },
+      {
+        "title": "Bağlan ve yaz",
+        "steps": [
+          "Connect’e bas, yeni seri bağlantı noktasını seç ve tarayıcıda Connect ile onayla.",
+          "Günlükte ESP32-P4’ü bul. Yükleyicinin v1.x veya v3.x çipini algılamasını bekle.",
+          "Model veya revizyon belirsizse dur. Aksi halde Flash’a bas ve USB’yi bağlı tut.",
+          "Bağlantıyı kesmeden önce Device reset. Flash successful! mesajını bekle."
+        ]
+      },
+      {
+        "title": "Kern’in açıldığını doğrula",
+        "steps": [
+          "Kabloyu çıkar, üç saniye bekle ve yeniden bağla. Kern logosunu bekle.",
+          "Araştırma uyarısı çıkarsa oku. Tanımadığın bir PIN istenirse dur.",
+          "KERN menüsünün dokunmaya yanıt verdiğini kontrol et. Gerçek cüzdan verisi kullanma.",
+          "Deneme kartına başka yazılım da kurabilmek için Secure Boot kapalı kalsın."
+        ]
+      }
+    ],
+    "trouble": "Bağlantı noktası yoksa UART’ı kontrol et ve çalışan bir veri kablosu dene. Seri bağlantıyı kullanan diğer uygulamaları kapat. Revizyon desteklenmiyorsa dur."
+  },
+  "seedsigner-p4": {
+    "board": "Waveshare ESP32-P4-WIFI6-Touch-LCD-3.5 · v1.x / v3.x",
+    "parts": [
+      "Kameralı 3,5″ ESP32-P4 kart",
+      "USB-C veri kablosu",
+      "Python 3 + pySerial ve esptool 5.3+ kurulu bilgisayar",
+      "v3.x Actions çıktıları için GitHub hesabı"
+    ],
+    "warning": "Deneysel MicroPython uyarlaması. Yazma işlemi aygıt yazılımını değiştirir ve verileri silebilir. Yalnızca boş deneme kartı ve test verileri kullan. 4,3″ kalıbı uyumsuzdur.",
+    "source": "https://github.com/kdmukai/seedsigner-micropython-builder#supported-hardware",
+    "install": "https://diybitcoin.github.io/guides/?page=signers#seedsigner",
+    "chapters": [
+      {
+        "title": "Çipi belirle",
+        "steps": [
+          "Tüm kartları çıkar. python -m serial.tools.list_ports -v komutunu çalıştır. Windows’ta python yerine py kullan.",
+          "UART’a bağlayıp tekrarla. PORT yerine yeni bağlantı noktasını yaz. SeedSigner çalışıyorsa menü kontrolüne geç.",
+          "esptool -p PORT chip-id komutunu çalıştır. Windows’ta iki esptool komutunda da py -m esptool kullan.",
+          "Çıktıda ESP32-P4’ü bul. v1.x veya v3.x değerini not et. Başka bir revizyonda veya emin değilsen dur."
+        ]
+      },
+      {
+        "title": "Tek bir kalıp seç",
+        "steps": [
+          "v1.x için DIYbitcoin 3.5″ pre-rev3 touchfix ZIP dosyasını indir. SHA-256 özetini yayımlanan değerle karşılaştır.",
+          "v3.x için main dalındaki son başarılı derlemenin flashable-dist-waveshare-esp32-p4-35 çıktısını al.",
+          "Eşleşen dosyayı çıkar. flash_args dosyasının bulunduğu klasörde terminal aç. PORT değerini tekrar kontrol et.",
+          "esptool --chip esp32p4 -p PORT write-flash \"@flash_args\" komutunu çalıştır. PowerShell’de tırnakları koru."
+        ]
+      },
+      {
+        "title": "Dokunmayı ve kamerayı dene",
+        "steps": [
+          "Yazma ve sıfırlama bitene kadar kartı bağlı tut. Bu yaklaşık dört dakika sürebilir.",
+          "SeedSigner açılınca Scan, Seeds, Tools ve Settings seçeneklerini bul.",
+          "Settings’i aç. Kaydırırken herhangi bir düğmenin tetiklenmediğini kontrol et.",
+          "Scan’e dön. Boş bir yüzeye tutarak canlı görüntüyü kontrol et. Cüzdan verileri görüntüye girmesin."
+        ]
+      }
+    ],
+    "trouble": "Revizyon hatasında dur ve kalıbı chip-id sonucuyla karşılaştır. Sonu 43 olan dosya başka bir ekran içindir. Yazmayı zorlama."
+  },
+  "krux-p4": {
+    "board": "Waveshare ESP32-P4-WIFI6-Touch-LCD-3.5 · v1.x",
+    "parts": [
+      "OV5647 kameralı 3,5″ ESP32-P4 v1.x kart",
+      "USB-C veri kablosu",
+      "Git, Docker ve uv kurulu Mac"
+    ],
+    "warning": "Resmî olmayan test sürümü. Yazma işlemi aygıt yazılımını değiştirir ama eski veriler kalabilir. Boş kart kullan. Gerçek kurtarma kelimeleri, para veya kamerayla üretilen kelimeler kullanma.",
+    "source": "https://github.com/kkdao/krux/tree/p4/port#boards",
+    "install": "https://github.com/kkdao/krux/tree/p4/port#build",
+    "chapters": [
+      {
+        "title": "Kartı ve araçları kontrol et",
+        "steps": [
+          "3,5″ modeli doğrula. USB veri kablosunu UART’a tak ve diğer kartları çıkar.",
+          "Yeni seri bağlantı noktasını bul. uvx esptool -p PORT chip-id komutundaki PORT’u bununla değiştirip çalıştır.",
+          "Yalnızca ESP32-P4 v1.x çiple devam et. Docker’ı başlat.",
+          "Build bölümünü izleyerek kkdao/krux deposunun p4/port dalını tüm alt modülleriyle klonla."
+        ]
+      },
+      {
+        "title": "Krux’u derle ve yaz",
+        "steps": [
+          "krux-p4 içinde ./firmware/esp32p4/build.sh KRUX_P4_WS35 komutunu çalıştır ve başarıyla bitmesini bekle.",
+          "Flash bölümündeki cd komutuyla build-KRUX_P4_WS35 klasörüne gir.",
+          "Flash bölümündeki uvx esptool komutunun tamamını kopyala. PORT yerine doğruladığın seri bağlantı noktasını yaz.",
+          "Üç dosyanın yazma adreslerini değiştirme. Komutu bir kez çalıştır. Doğrulama ve sıfırlamayı bekle."
+        ]
+      },
+      {
+        "title": "Önce testnet’i seç",
+        "steps": [
+          "Krux dokunmatik menüsünün açıldığını kontrol et. Varsayılan ağ mainnet’tir.",
+          "Settings’i, ardından Default Wallet ve Network’ü aç.",
+          "Testnet’i seç. Teste başlamadan önce Network’ü tekrar aç ve seçimi doğrula.",
+          "Menüye dön. Cüzdan yüklemeden veya kurtarma kelimeleri üretmeden kontrolü bitir."
+        ]
+      }
+    ],
+    "trouble": "Derleme klasörü yoksa Docker’ı, alt modülleri ve WS35 hedefini kontrol et. Başka ekrana ait yazılımı asla kullanma."
+  },
+  "jade": {
+    "board": "Waveshare ESP32-S3-Touch-LCD-2",
+    "parts": [
+      "OV5640 kamerası takılı 2″ ESP32-S3-Touch-LCD-2",
+      "USB-C veri kablosu",
+      "Git ve Jade için ESP-IDF araçları kurulu bilgisayar"
+    ],
+    "warning": "Yalnızca deneme verisi kullan. Yükleme mevcut aygıt yazılımını değiştirir. Yedek bir ESP32-S3 kullan. ESP32-P4, 3.5B veya hazır Jade cihazına yükleme. Bu DIY sürümlerinde Bluetooth varsayılan olarak açıktır.",
+    "source": "https://github.com/Blockstream/Jade/tree/master/diy/waveshare",
+    "install": "https://github.com/Blockstream/Jade#set-up-the-build-environment",
+    "chapters": [
+      {
+        "title": "S3 kartını hazırla",
+        "steps": [
+          "ESP32-S3-Touch-LCD-2 etiketini kontrol et. OV5640 kamerası takılı 2″ seti seç.",
+          "USB takılı değilken kameranın yerine oturduğunu kontrol et. Lehim veya pil gerekmez.",
+          "Blockstream/Jade deposunu alt modülleriyle klonla. ESP-IDF için Local build environment bölümünü izle.",
+          "Yeni Jade klasöründe doğru profili sonraki komutla kopyala. Bu profil Bluetooth’u açar."
+        ]
+      },
+      {
+        "title": "Ekrana uygun sürümü derle",
+        "steps": [
+          "cp configs/sdkconfig_display_waveshares3_touch_lcd2.defaults sdkconfig.defaults",
+          "Önce idf.py set-target esp32s3 sonra idf.py all çalıştır. Derlemenin başarıyla bitmesini bekle.",
+          "USB-C kablosunu takarken BOOT düğmesine basılı tut. Bırak ve yeni seri bağlantı noktasını bul.",
+          "idf.py -p PORT flash komutunda PORT yerine bu bağlantı noktasını yaz. Komutu çalıştır, kabloyu çıkarma."
+        ]
+      },
+      {
+        "title": "Dokunmatik ekranı dene",
+        "steps": [
+          "Yazma bitince USB kablosunu çıkar ve BOOT düğmesine basmadan yeniden tak.",
+          "Jade arayüzünü bul. Tüm menü başlıklarının ekrana sığdığını kontrol et.",
+          "Sanal düğmelerle Options seçeneğini seçip aç. Ekranın dokunmaya tepki verdiğini doğrula.",
+          "Ana ekrana dön. Bluetooth eşleştirmesi yapmadan ve anahtar yüklemeden testi bitir."
+        ]
+      }
+    ],
+    "trouble": "Ekran boş mu? Modeli ve lcd2 profilini kontrol et. Eski sdkconfig kullanılmasın diye temiz bir kopyada derle. Bağlantı sorunu varsa veri kablosunu kontrol et ve takarken BOOT düğmesine basılı tut."
+  },
+  "shieldsigner": {
+    "board": "Raspberry Pi Zero 1.3 + SEC1210",
+    "parts": [
+      "40 pimli başlığı takılı Pi Zero 1.3",
+      "Şerit kablolu Pi Zero kamera",
+      "Üst üste takılabilir başlıklı Raspberry Pi SEC1210 akıllı kart HAT’ı",
+      "Waveshare 1,3″ LCD HAT (240 × 240)",
+      "Yedek microSD, kart okuyucu ve 5 V mikro USB güç kaynağı",
+      "balenaEtcher kurulu bilgisayar"
+    ],
+    "warning": "Seçilen microSD silinecek. Yedek bir kart kullan. Gerçek anahtar kullanma. JavaCard’a yazmadan akıllı kart menüsünü kontrol edebilirsin.",
+    "source": "https://github.com/3rdIteration/seedsigner/blob/dev/docs/hardware.md",
+    "install": "https://github.com/3rdIteration/seedsigner/releases",
+    "chapters": [
+      {
+        "title": "İki HAT’ı üst üste tak",
+        "steps": [
+          "Pi’nin fişini çek. Kamera kilidini yavaşça aç. Şeridi metal temas yüzeyleri kilidin tersine bakacak şekilde tak.",
+          "Kilidi kapat. Şeridin düz durduğunu ve pimlere değmediğini kontrol et.",
+          "1 numaralı pimi hizala. SEC1210 HAT’ın Raspberry Pi sürümünü 40 pimin tümüne oturt.",
+          "240 × 240 LCD’yi üstteki başlığa tak. Eğri veya açıkta kalan pim var mı kontrol et."
+        ]
+      },
+      {
+        "title": "ShieldSigner kalıbını yaz",
+        "steps": [
+          "3rdIteration’ın sürümlerini aç. Sonu .pi0-smartcard.img.zip olan arşivi bul.",
+          "ZIP özetini sürümdeki değerle doğrula ve .img dosyasını çıkar. pi02w ve genel pi0 kalıplarını kullanma.",
+          "Kalıbı Etcher’da aç. Yazmadan önce yedek microSD’yi seç ve kapasitesini doğrula.",
+          "Flash’a bas. Doğrulama başarılı olunca kartı çıkarıp gücü kesilmiş Pi’ye tak."
+        ]
+      },
+      {
+        "title": "Akıllı kart desteğini kontrol et",
+        "steps": [
+          "PWR IN’e 5 V bağla ve Pi’nin açılmasını bekle. Başlangıç uyarılarını oku.",
+          "Settings içinde Advanced’i aç. Akıllı kart desteğinin açık olduğunu doğrula.",
+          "Ana menüye dön. Tools’u, sonra Smartcard Tools’u aç.",
+          "DIY Tools seçeneğini gör. Install Applet’i seçmeden geri dön."
+        ]
+      }
+    ],
+    "trouble": "Smartcard Tools yoksa önce pi0-smartcard dosya adını ve Advanced ayarlarını kontrol et. HAT’ı yeniden takmadan önce gücü kes. Menü tek başına kartla iletişimi doğrulamaz."
+  },
+  "picosigner": {
+    "board": "Waveshare RP2350-Touch-LCD-2-C",
+    "parts": [
+      "OV5640 kameralı 2″ RP2350 kart",
+      "USB-C veri kablosu",
+      "Git, Rust, picotool ve just kurulu bilgisayar"
+    ],
+    "warning": "Denetimden geçmemiş geliştirme sürümü. Güvenli önyükleme kapalı. Yalnızca yedek kart kullan. Gerçek para veya kurtarma kelimeleri kullanma.",
+    "source": "https://github.com/musdom/picosigner#hardware",
+    "install": "https://github.com/musdom/picosigner#toolchain-setup",
+    "chapters": [
+      {
+        "title": "Kamerayı ve araçları hazırla",
+        "steps": [
+          "Kılıfsız 2″ kartın gücünü kes. OV5640 bağlı değilse J1 mandalını yukarı kaldır.",
+          "Şeridi mandalın karşısından lens yukarı, kontaklar aşağı bakacak şekilde tak. Kapat, lens filmini çıkar.",
+          "Rust’ı kur. Terminalde rustup target add thumbv8m.main-none-eabihf komutunu çalıştır.",
+          "picotool’u kur ve picotool version ile kontrol et. cargo install just komutunu çalıştır."
+        ]
+      },
+      {
+        "title": "PicoSigner’ı derle ve yükle",
+        "steps": [
+          "Önce git clone https://github.com/musdom/picosigner.git ardından cd picosigner komutunu çalıştır.",
+          "Kasasız kartta BOOT’a basılı tutarak USB-C’yi tak. RP2350 sürücüsü görününce bırak.",
+          "Yalnızca hedef kart bağlıyken proje klasöründen just flash komutunu çalıştır.",
+          "Sürümün derlenmesini, yüklenmesini ve picotool ile doğrulanmasını bekle. Kabloyu çıkarma."
+        ]
+      },
+      {
+        "title": "Dokunmatik menüyü dene",
+        "steps": [
+          "Kart doğrulamadan sonra yeniden başlar. PicoSigner ana ekranını bekle.",
+          "Cüzdan yüklemeden önce Settings’i aç. Dokunmatik ekranın tepki verdiğini doğrula.",
+          "Yeni kurulumda Enable USB yazısı veri erişiminin kapalı olduğunu gösterir. Kapalı bırak.",
+          "Home’a dön. Normal açılışı kontrol etmek için BOOT’a basmadan kabloyu çıkarıp tak."
+        ]
+      }
+    ],
+    "trouble": "RP2350 sürücüsü görünmüyorsa veri kablosu kullan ve bağlamadan önce BOOT’a basılı tut. Çalışan PicoSigner normalde USB veri erişimini kapalı tutar."
+  },
+  "krux": {
+    "board": "Yahboom K210 module",
+    "parts": [
+      "Kameralı, dokunmatik ekranlı Yahboom K210",
+      "Mikro USB veri kablosu",
+      "Krux Installer kurulu bilgisayar"
+    ],
+    "warning": "Yedek karta ilk kurulum yapıyoruz. Yazma işlemi aygıt yazılımını değiştirir. Wipe device kayıtlı verileri siler. Gerçek cüzdan verileri kullanma.",
+    "source": "https://selfcustody.github.io/krux/parts/#yahboom-k210-module",
+    "install": "https://selfcustody.github.io/krux/getting-started/installing/from-gui/",
+    "chapters": [
+      {
+        "title": "Krux Installer’ı hazırla",
+        "steps": [
+          "Etikette Yahboom K210 yazdığını, ekranın ve kameranın takılı olduğunu kontrol et.",
+          "İşletim sistemine uygun Krux Installer’ı projenin resmî kaynağından indir.",
+          "Kurulum rehberindeki Verify bölümünü izle. İmza anahtarının parmak izini, imzayı ve dosya özetini kontrol et.",
+          "Uygulamayı kur ve aç. Uyarıyı okuyup I understand’ı seç."
+        ]
+      },
+      {
+        "title": "K210’a yaz",
+        "steps": [
+          "Device: select a new one seçeneğine tıkla. Yahboom K210’u seç.",
+          "Kartı mikro USB ile bağla. Gücü kesme. İstenirse seri bağlantıya erişim izni ver.",
+          "Device altında seçilen kartı yeniden kontrol et. Flash firmware’i seç. Wipe device’a dokunma.",
+          "Bağlantıyı kesmeden önce DONE yazısını bekle. Yükleyici beraberindeki aygıt yazılımını yazmadan önce doğrular."
+        ]
+      },
+      {
+        "title": "Krux menüsünü kontrol et",
+        "steps": [
+          "DONE’dan sonra gerekirse gücü yeniden bağla. Krux logosunu bekle.",
+          "Dokunmatik ekranda Load Mnemonic, New Mnemonic, Settings ve Tools seçeneklerini bul.",
+          "Settings’e dokun ve açıldığını kontrol et. Cüzdan ayarlarını değiştirmeden geri dön.",
+          "Tools’a dokun, sonra açılış menüsüne dön. Bu kontroller için cüzdan gerekmez."
+        ]
+      }
+    ],
+    "trouble": "Soluk görünen cihaz bu yükleyici sürümünde kullanılamaz. Yazma takılırsa tekrar denemeden önce mikro USB veri kablosunu ve seri bağlantı izinlerini kontrol et."
+  },
+  "satochip": {
+    "board": "J3H145 SECID JavaCard",
+    "parts": [
+      "Yönetim anahtarları bilinen boş J3H145 SECID kart",
+      "USB temaslı akıllı kart okuyucu",
+      "Java, GlobalPlatformPro ve Sparrow kurulu bilgisayar",
+      "SatoChip-v0.15-0.1.cap"
+    ],
+    "warning": "Yalnızca boş test kartı kullan. Tekrarlanan kimlik doğrulama denemeleri kartı kalıcı olarak kilitleyebilir. Anahtar hatasında dur. Kurulumda ACR122U veya gerçek para kullanma.",
+    "source": "https://github.com/3rdIteration/Satochip-DIY#flashing-applets-to-javacards",
+    "install": "https://diybitcoin.github.io/guides/?page=javacards",
+    "chapters": [
+      {
+        "title": "Boş kartı kontrol et",
+        "steps": [
+          "Java’yı kur. JavaCards rehberini izleyerek sisteminde gp komutunu hazırla.",
+          "Tek bir USB temaslı okuyucu bağla. Boş J3H145 kartı çipli ucu önde olacak şekilde tak.",
+          "gp --list komutunu bir kez çalıştır. Kimlik doğrulama hatasında dur. Bilmediğin anahtarları tekrar deneme.",
+          "ISD ve fabrika kayıtlarını kontrol et. Bir APP zaten kuruluysa bu kartı bir kenara ayır."
+        ]
+      },
+      {
+        "title": "Uygulamayı kur",
+        "steps": [
+          "JavaCards rehberinde bağlantısı verilen sürümden SatoChip-v0.15-0.1.cap dosyasını indir.",
+          "SHA-256 özetini yayımlanan değerle karşılaştır. Uyuşmuyorsa dur.",
+          "İndirme klasöründe gp --install SatoChip-v0.15-0.1.cap komutunu çalıştır. Kartı oynatma.",
+          "Kurulum başarılı olunca gp --list komutunu çalıştır. SELECTABLE işaretli yeni APP kaydını bul."
+        ]
+      },
+      {
+        "title": "Sparrow’un kartı gördüğünü doğrula",
+        "steps": [
+          "Kartı takılı bırak. Sparrow Wallet’ı aç ve New Wallet’ı seç.",
+          "Deneme cüzdanına ad ver. Ayarlarda Keystores bölümünü bul.",
+          "Connected Hardware Wallet’ı seç ve Scan’e bas.",
+          "Sonuçlarda Satochip’i bul. Kartı yapılandırmadan bırakmak için Import Keystore’dan önce dur."
+        ]
+      }
+    ],
+    "trouble": "Kart görünmüyorsa okuyucuyu ve akıllı kart hizmetini kontrol et. Kimlik doğrulama hatasında dur ve yönetim anahtarları için satıcıya başvur."
+  },
+  "specter": {
+    "board": "STM32F469I-DISCO",
+    "parts": [
+      "STM32F469I-DISCO Discovery kart",
+      "Mini USB veri kablosu",
+      "GPG kurulu bilgisayar",
+      "İsteğe bağlı Waveshare barkod tarayıcı ve dört bağlantı pimi"
+    ],
+    "warning": "Elinde bu kart olanlar için özgün Specter-DIY. İlk kurulumda boş kart kullan. Aygıt yazılımının yazılması verileri silebilir. Yalnızca test bilgileri kullan.",
+    "source": "https://github.com/cryptoadvance/specter-diy/blob/master/docs/assembly.md",
+    "install": "https://github.com/cryptoadvance/specter-diy/blob/master/docs/quickstart.md",
+    "chapters": [
+      {
+        "title": "Discovery kartı hazırla",
+        "steps": [
+          "Gücü kes ve kartta STM32F469I-DISCO yazdığını doğrula. Güç köprüsünü bul.",
+          "İsteğe bağlı tarayıcıyı güç kesikken bağla. VCC→5V, GND→GND, TX→D0 ve RX→D1. Kutupları tekrar kontrol et.",
+          "Güç köprüsünü STLK’ye al. Üstteki Mini USB girişini doğrudan bilgisayara bağla.",
+          "DIS_F469NI çıkarılabilir sürücüsünün göründüğünü kontrol et. İçindeki dosyalara dokunma."
+        ]
+      },
+      {
+        "title": "İlk aygıt yazılımını kur",
+        "steps": [
+          "Aynı Specter-DIY sürümünden initial_firmware_<version>.bin ve sha256.signed.txt dosyalarını indir.",
+          "Sürüm notlarında belirtilen imza anahtarı parmak iziyle GPG imzasını doğrula.",
+          "Yazılımın SHA-256 özetini imzalı kaydıyla karşılaştır. İki kontrolden biri başarısız olursa dur.",
+          "Yalnızca doğruladığın ilk yazılım dosyasını DIS_F469NI kök dizinine kopyala. Kartın sıfırlanmasını bekle."
+        ]
+      },
+      {
+        "title": "İlk açılışı doğrula",
+        "steps": [
+          "Önyükleyici yazılımı denetler ve Specter-DIY’ı başlatır. PIN ayar ekranını bekle.",
+          "Bu boş kart için yeni bir deneme PIN’i seç ve doğrula. Gerçek PIN’ini asla kullanma.",
+          "Device settings’i aç. Başlığın altındaki sürümü seçtiğin sürümle karşılaştır.",
+          "Cüzdan içe aktarmadan menüye dön. Güç köprüsünü oynatmadan önce gücü kes."
+        ]
+      }
+    ],
+    "trouble": "Önyükleyici yazılım bulamazsa Quickstart içindeki Upgrading firmware adımlarını izle. En çok 32 GB’lık FAT kartta imzalı specter_upgrade dosyasını kullan."
+  },
+  "specter-p4": {
+    "board": "Waveshare ESP32-P4-WIFI6-Touch-LCD-4.3-C",
+    "parts": [
+      "Kameralı Waveshare 4,3″ ESP32-P4 kart",
+      "USB-C veri kablosu",
+      "Masaüstü Chrome, Edge veya Brave"
+    ],
+    "warning": "Yalnızca 4,3″ için resmî olmayan deneysel uyarlama. Yükleyici her şeyi siler. Secure Boot ve flash şifreleme kapalıdır. Yükleyiciye göre v3.x denenmemiştir. Yalnızca test verileri kullan.",
+    "source": "https://github.com/sandman21vs/specter-diy/tree/esp32-p4-port#what-you-need",
+    "install": "https://sandman21vs.github.io/specter-diy/",
+    "chapters": [
+      {
+        "title": "4,3″ modeli belirle",
+        "steps": [
+          "Waveshare modelinde 4.3-C yazdığını kontrol et. Elinde 3,5″ atölye kartı varsa dur.",
+          "Kameranın takılı olduğunu doğrula. İlk açılışta isteğe bağlı ek parçaları bağlama.",
+          "Veri kablosunu UART’a tak. USB-OTG boş kalsın.",
+          "Bilgisayarda resmî olmayan Specter-DIY yükleyicisini aç. Latest release’i seç."
+        ]
+      },
+      {
+        "title": "Çipi eşleştir ve yaz",
+        "steps": [
+          "Connect’e bas ve kartın seri bağlantı noktasını seç. Algılanan revizyonu oku.",
+          "Eşleşen v0.x / v1.x veya v3.x sürümünü doğrula. Otomatik algılama başarısızsa dur.",
+          "Deneysel sürüm uyarısını oku. Yalnızca boş deneme kartı kullanıyorsan onayla ve Flash’a bas.",
+          "Günlükte Device reset. Flash successful! yazana kadar USB’yi çıkarma."
+        ]
+      },
+      {
+        "title": "Specter ekranını kontrol et",
+        "steps": [
+          "Sıfırlama sonrasında 4,3″ ekranda Specter arayüzünü bekle.",
+          "İstenirse yeni bir deneme PIN’i oluştur ve doğrula. Gerçek PIN’ini asla kullanma.",
+          "Dokunmatik ekranın tepki verdiğini kontrol et. Sürümü görmek için Device settings’i aç.",
+          "İlk menüye dön. Anahtar yükleme seçeneklerine dokunma."
+        ]
+      }
+    ],
+    "trouble": "Connect başarısızsa BOOT’a basılı tut, RST’ye dokun, BOOT’u bırak ve tekrar dene. Bilinmeyen revizyonda devam etme veya STM32 yazılımını kullanma."
+  },
+  "jade-35": {
+    "board": "Waveshare ESP32-S3-Touch-LCD-3.5",
+    "parts": [
+      "OV5640 kamerası takılı 3,5″ ESP32-S3-Touch-LCD-3.5-C",
+      "USB-C veri kablosu",
+      "Git ve Jade için ESP-IDF araçları kurulu bilgisayar"
+    ],
+    "warning": "Yalnızca deneme verisi kullan. Yükleme mevcut aygıt yazılımını değiştirir. Yedek bir ESP32-S3 kullan. ESP32-P4, 3.5B veya hazır Jade cihazına yükleme. Bu DIY sürümlerinde Bluetooth varsayılan olarak açıktır.",
+    "source": "https://github.com/Blockstream/Jade/tree/master/diy/waveshare",
+    "install": "https://github.com/Blockstream/Jade#set-up-the-build-environment",
+    "chapters": [
+      {
+        "title": "S3 kartını hazırla",
+        "steps": [
+          "ESP32-S3-Touch-LCD-3.5-C modelini doğrula. 3.5B modelinin ekran denetleyicisi uyumsuzdur.",
+          "USB takılı değilken kameranın yerine oturduğunu kontrol et. Lehim veya pil gerekmez.",
+          "Blockstream/Jade deposunu alt modülleriyle klonla. ESP-IDF için Local build environment bölümünü izle.",
+          "Yeni Jade klasöründe doğru profili sonraki komutla kopyala. Bu profil Bluetooth’u açar."
+        ]
+      },
+      {
+        "title": "Ekrana uygun sürümü derle",
+        "steps": [
+          "cp configs/sdkconfig_display_waveshares3_touch_lcd35.defaults sdkconfig.defaults",
+          "Önce idf.py set-target esp32s3 sonra idf.py all çalıştır. Derlemenin başarıyla bitmesini bekle.",
+          "USB-C kablosunu takarken BOOT düğmesine basılı tut. Bırak ve yeni seri bağlantı noktasını bul.",
+          "idf.py -p PORT flash komutunda PORT yerine bu bağlantı noktasını yaz. Komutu çalıştır, kabloyu çıkarma."
+        ]
+      },
+      {
+        "title": "Dokunmatik ekranı dene",
+        "steps": [
+          "Yazma bitince USB kablosunu çıkar ve BOOT düğmesine basmadan yeniden tak.",
+          "Jade arayüzünü bul. Tüm menü başlıklarının ekrana sığdığını kontrol et.",
+          "Sanal düğmelerle Options seçeneğini seçip aç. Ekranın dokunmaya tepki verdiğini doğrula.",
+          "Ana ekrana dön. Bluetooth eşleştirmesi yapmadan ve anahtar yüklemeden testi bitir."
+        ]
+      }
+    ],
+    "trouble": "Ekran boş mu? Modeli ve lcd35 profilini kontrol et. Eski sdkconfig kullanılmasın diye temiz bir kopyada derle. Bağlantı sorunu varsa veri kablosunu kontrol et ve takarken BOOT düğmesine basılı tut."
+  }
+}

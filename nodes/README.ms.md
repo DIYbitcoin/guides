@@ -1,139 +1,89 @@
 # 🖥️ Jalankan nod bitcoin anda sendiri
 
-Nod anda sendiri menyemak setiap peraturan bitcoin dengan sendirinya, jadi
-anda tidak perlu mempercayai pelayan orang lain. Panduan ini membantu anda
-menyediakannya di rumah.
+Gunakan nod sendiri untuk menyemak bayaran dan menyiarkan transaksi. Pelajari asasnya atau terus ke pemasangan.
 
-Ada dua panduan untuk dipilih:
+<div class="node-paths">
+  <a href="#understand-node"><strong>Cara nod berfungsi</strong> <span>Pengesahan, storan dan penyegerakan pertama</span></a>
+  <a href="#node-software"><strong>Pilih perisian nod</strong> <span>Bandingkan empat panduan pemasangan rasmi</span></a>
+  <a href="#odroid"><strong>Bina nod ODROID-M1</strong> <span>Debian, Bitcoin Core, Tor dan electrs</span></a>
+  <a href="#after-install"><strong>Selepas pemasangan</strong> <span>Semak penyegerakan dan sambungkan Sparrow</span></a>
+</div>
 
-- 🛠️ [Bina nod pada ODROID-M1](#odroid): papan ARM kecil yang menjalankan Debian 12,
-  Bitcoin Core, Tor dan electrs, langkah demi langkah. Ia datang daripada
-  ceramah tentang nod di meetup bitcoin
-  [Satoshi Spritz](https://satoshispritz.it/) (lihat [Kredit](#credits)).
-- 🧱 [MiniBolt](#minibolt): bina nod pada PC mini dengan pemproses Intel
-  atau AMD.
+<a id="understand-node"></a>
 
-Mula-mula ada gambaran keseluruhan yang sesuai untuk kedua-duanya:
-kenapa menjalankan nod, perisian nod dan perkakasan.
-## 🤔 Kenapa jalankan nod bitcoin?
+## Cara nod berfungsi
 
-- Semak sendiri seluruh blockchain bitcoin
-- Semak baki dompet anda tanpa pihak ketiga
-- Siarkan transaksi anda sendiri
-- Privasi paling tinggi, tiada kepercayaan pada perkhidmatan luar
+Nod menyemak sama ada blok dan transaksi yang diterimanya mematuhi peraturan Bitcoin. Sambungkan dompet ke nod anda untuk menyemak baki tanpa menghantar alamat ke pelayan orang lain.
 
-## 📦 Perisian nod
+- **Nod arkib** menyimpan semua blok. Gunakan mod ini untuk ODROID-M1 kerana [electrs](https://github.com/romanz/electrs/blob/master/doc/config.md) memerlukan sejarah lengkap.
+- **Nod dipangkas** tetap mengesahkan rantaian. Nod ini memadamkan blok lama untuk menjimatkan ruang. Anda mungkin perlu memuat turun blok itu semula untuk memulihkan dompet lama.
 
-Pilihan siap pakai:
+### Penyegerakan pertama
 
-| Perisian | Harga | Ciri |
-|---|---|---|
-| Umbrel | Perisian percuma, perkakasan 100 hingga 300 € | Paling mudah digunakan, pasaran aplikasi, gaya Apple |
-| MyNode | Percuma / 79 € premium / 399 hingga 599 € siap pasang | Nod + Lightning + Electrum + penjelajah blok |
-| Start9 | 699 hingga 899 € siap guna / perisian percuma untuk DIY | Sumber terbuka, Tor terbina dalam, tiada telemetri |
+Nod anda memuat turun blok daripada nod lain dan mengesahkannya. Proses ini boleh mengambil masa beberapa hari. Pastikan bekalan kuasa dan sambungan rangkaian kekal aktif. Pelayan Electrum mungkin memerlukan masa tambahan untuk membina indeks.
 
-Keperluan biasa:
+[Pilih perkakasan](#node-hardware) · [Tentang nod penuh](https://bitcoin.org/en/full-node)
 
-- Blockchain: kira-kira 670+ GB (2025), bertambah kira-kira 1 GB setiap
-  beberapa hari
-- Sekurang-kurangnya 4 GB RAM, SSD 1 TB (2 TB disyorkan)
-- Penyegerakan pertama: 2 hingga 7 hari
+<a id="node-software"></a>
 
-**Siap pakai:** cepat dipasang dan ada antara muka grafik, tetapi Docker,
-skrip dan semakan keselamatan tersembunyi daripada anda, dan perisian
-tambahan sukar dipantau.
+## Pilih perisian nod
 
-**DIY (manual):** kurang perisian bermakna kurang permukaan serangan,
-kawalan penuh atas setiap bahagian, dan anda belajar menjaganya.
+Buka projek untuk melihat arahan rasmi. Tahap kesukaran ialah anggaran kami. Buat sandaran pemacu sasaran sebelum menulis imej. Pemasangan boleh memadamkan kandungannya.
 
-## 🔧 Memilih perkakasan
+<div class="node-list">
+  <details>
+    <summary><strong>myNode</strong> <span>PC mini · Raspberry Pi 5</span> <small>Asas</small></summary>
+    <p>Untuk mengurus Bitcoin dan Lightning pada satu papan pemuka, tulis imej myNode OS ke pemacu USB dan sambungkan SSD berasingan untuk data. Pilih Build Your Own Device dalam panduan.</p>
+    <div class="node-guides">
+      <a href="https://docs.mynodebtc.com/intro/getting-started">Pasang myNode</a>
+    </div>
+  </details>
+  <details>
+    <summary><strong>RaspiBlitz</strong> <span>Raspberry Pi 4 / 5</span> <small>Sederhana</small></summary>
+    <p>Untuk menggunakan Pi khusus bagi Bitcoin dan Lightning, pasangkan SSD. Tulis imej FATPACK ke kad microSD untuk bermula dengan antara muka web.</p>
+    <div class="node-guides">
+      <a href="https://docs.raspiblitz.org/docs/setup/get-hardware">Komponen</a>
+      <a href="https://docs.raspiblitz.org/docs/setup/software-setup/download">Tulis imej</a>
+    </div>
+  </details>
+  <details>
+    <summary><strong>Umbrel</strong> <span>PC mini · Raspberry Pi 4 / 5</span> <small>Asas</small></summary>
+    <p>Untuk pelayan rumah dengan gedung aplikasi, pasang umbrelOS yang sesuai dengan perkakasan anda. Kemudian pasang dan buka Bitcoin Node untuk memulakan penyegerakan.</p>
+    <div class="node-guides">
+      <a href="https://umbrel.com/downloads">Pasang umbrelOS</a>
+      <a href="https://umbrel.com/support/bitcoin/running-a-bitcoin-node">Sediakan Bitcoin Node</a>
+    </div>
+  </details>
+  <details>
+    <summary><strong>Start9</strong> <span>x86_64 · Raspberry Pi 4</span> <small>Sederhana</small></summary>
+    <p>Untuk mengurus perkhidmatan dan sandaran, pasang StartOS pada PC melalui USB atau gunakan imej Pi. Lengkapkan persediaan dan pasang Bitcoin daripada Marketplace.</p>
+    <div class="node-guides">
+      <a href="https://docs.start9.com/start-os/installing-startos.html">Pasang StartOS</a>
+      <a href="https://docs.start9.com/start-os/initial-setup.html">Persediaan awal</a>
+      <a href="https://docs.start9.com/bitcoin-guides/">Perkhidmatan Bitcoin</a>
+    </div>
+  </details>
+</div>
 
-Minimum:
+<small class="node-check">Panduan rasmi disemak · <time datetime="2026-12-23">2026-12-23</time></small>
 
-- Sekurang-kurangnya 2 GB RAM (4 GB disyorkan)
-- Cakera sekurang-kurangnya 1 TB (2 TB disyorkan)
-- CPU berbilang teras (mana-mana CPU baharu)
+<a id="node-hardware"></a>
 
-Pilihan:
+## Pilih perkakasan
 
-- **PC lama:** tiada kos; keluarkan bateri jika ia komputer riba
-- **Raspberry Pi:** mahal, dan cakera USB kurang stabil
-- **ODROID-M1:** ARM, dengan slot dalaman untuk SSD
-- **Thin client (30 hingga 100 €):** Fujitsu Futro S920, HP t620
+PC mini dengan SSD dalaman ialah pilihan yang baik untuk bermula. Jika sudah ada Raspberry Pi, semak model, bekalan kuasa dan pilihan storan dalam senarai komponen projek.
 
-Untuk persediaan tersuai, Debian 13 ialah satu pilihan. Gunakan Ubuntu Server 22.04.5 LTS untuk [MiniBolt](#minibolt) dan Debian 12 untuk [ODROID-M1](#odroid).
+SSD 2 TB menyediakan ruang tambahan untuk arkib penuh dan indeks yang semakin besar. Peruntukkan ruang untuk aplikasi juga. Semak keperluan RAM projek dan gunakan Ethernet jika boleh.
 
-Kemas kini semua pakej, pasang
-`tor` dan `ssh` untuk menjaga nod dari jauh, dan UPS (bateri sandaran)
-disyorkan.
-
-<a id="minibolt"></a>
-
-## 🧱 MiniBolt · Pasang Ubuntu Server
-
-Dengan [MiniBolt](https://minibolt.minibolt.info/), anda boleh menggunakan PC mini Intel atau AMD 64 bit yang siap dipasang. Anda tidak perlu memasang komponen sendiri. Bahagian sebelum ini membincangkan Debian. Untuk MiniBolt, gunakan **Ubuntu Server 22.04.5 LTS (amd64)**, versi yang diuji oleh projek MiniBolt.
-
-[Sediakan](https://github.com/minibolt-guide/minibolt/blob/main/index-1/preparations.md#hardware-requirements) satu SSD dalaman kosong khas untuk nod (2 TB atau lebih disyorkan), sambungan Ethernet, papan kekunci, monitor dan pemacu USB sekurang-kurangnya 4 GB yang boleh dipadamkan. Bitcoin sahaja memerlukan sekurang-kurangnya 2 GB RAM. Untuk Lightning juga, 4 GB atau lebih disyorkan. Gunakan komputer harian anda untuk menyediakan USB dan menyambung ke PC mini dari jauh.
-
-### 1. Sediakan USB pemasangan
-
-1. Pada komputer harian anda, muat turun `ubuntu-22.04.5-live-server-amd64.iso` daripada [laman Ubuntu](https://releases.ubuntu.com/22.04.5/). Ikut [arahan Ubuntu](https://ubuntu.com/tutorials/how-to-verify-ubuntu) untuk menyemak tandatangan dan nilai semak ISO. Berhenti jika pengesahan gagal.
-2. Sambungkan pemacu USB. Dalam [balenaEtcher](https://etcher.balena.io/), klik **Flash from file** dan pilih ISO tadi.
-3. Klik **Select target** dan semak nama serta kapasiti pemacu USB. **Semua data pada pemacu yang dipilih akan dipadamkan.** Jika betul, klik **Flash!**. Tunggu sehingga penulisan dan pengesahan selesai sebelum mengeluarkan USB dengan selamat.
-
-### 2. But sekali daripada USB
-
-1. Sambungkan pemacu USB, papan kekunci, monitor dan kabel Ethernet ke PC mini. Sebaik sahaja anda menghidupkannya, tekan kekunci menu but. Kekunci ini berbeza mengikut model, contohnya **F12** atau **Esc**.
-2. Pilih pemacu USB untuk but kali ini sahaja. Pilih **Try or Install Ubuntu Server** dan tekan **Enter**.
-
-### 3. Pasang Ubuntu Server
-
-Contoh skrin diambil daripada mesin maya MiniBolt. Menu dan nama cakera pada PC anda mungkin berbeza.
-
-1. Pilih bahasa, susun atur papan kekunci dan **Ubuntu Server**. Gunakan kekunci anak panah untuk bergerak, **Space** untuk menandakan kotak dan **Enter** untuk mengesahkan.
-2. Gunakan tetapan automatik (DHCP) untuk Ethernet dan catat alamat IP tempatan yang tertera. Biasanya anda boleh membiarkan ruang proksi kosong dan menggunakan pelayan cermin lalai.
-
-   <img loading="lazy" src="../media/extra/network.webp" width="664" height="214" alt="Ubuntu memaparkan sambungan Ethernet dengan contoh alamat 192.168.1.105/24 yang diberikan oleh DHCP.">
-
-3. **Semua data pada SSD akan dipadamkan.** Sandarkan data penting dahulu. Semak model dan kapasiti SSD. Jika terdapat lebih daripada satu cakera dalaman atau anda tidak pasti cakera yang mana, berhenti di sini.
-4. Hanya jika ada satu SSD kosong khas untuk nod, pilih **Use an entire disk** dan buang tanda pada **Set up this disk as an LVM group**. Semak perubahan sebelum memilih **Done** dan kemudian **Continue**.
-
-   VBOX_HARDDISK berkapasiti 10 GB hanyalah contoh daripada mesin maya. Semak nama dan kapasiti SSD anda sendiri.
-
-   <img loading="lazy" src="../media/extra/storage.webp" width="664" height="330" alt="Seluruh cakera maya dipilih dan kotak LVM tidak ditandakan.">
-
-5. Langkau Ubuntu Pro jika ditawarkan. Masukkan `temp` sebagai nama dan nama pengguna, serta `minibolt` sebagai nama pelayan. Tetapkan kata laluan kukuh yang tidak digunakan di tempat lain. Tandakan **Install OpenSSH server**. Langkau perisian tambahan.
-
-   <img loading="lazy" src="../media/extra/openssh.webp" width="664" height="264" alt="Kotak Install OpenSSH server ditandakan pada skrin SSH Setup.">
-
-6. Apabila pemasangan selesai, pilih **Reboot Now**. Cabut USB apabila diminta dan tekan **Enter**.
-
-### 4. Sambung melalui SSH buat kali pertama
-
-1. Log masuk sebagai `temp` pada PC mini. Jalankan `hostname -I` untuk melihat alamat IP tempatan semasa. Biarkan monitor tersambung.
-2. Buka Terminal pada komputer harian anda yang berada dalam rangkaian yang sama. Gantikan `192.168.1.105` dalam contoh ini dengan alamat IP sebenar PC mini.
-
-   ```bash
-   ssh temp@192.168.1.105
-   ```
-
-3. Jika SSH memaparkan kunci hos **ED25519**, jalankan arahan berikut pada PC mini itu sendiri. Bandingkan cap jari kunci yang bermula dengan `SHA256:` pada kedua-dua skrin.
-
-   ```bash
-   ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
-   ```
-
-4. Hanya jika kedua-duanya sepadan, taip `yes` dan masukkan kata laluan `temp`. Jika cap jari berbeza atau jenis kunci tidak dapat disahkan, batalkan sambungan.
-
-### 5. Jalankan nod Bitcoin
-
-Setakat ini, hanya Ubuntu Server yang berjalan. Ikut panduan MiniBolt untuk [mengkonfigurasi sistem](https://github.com/minibolt-guide/minibolt/blob/main/index-1/configuration.md), [menetapkan keselamatan](https://github.com/minibolt-guide/minibolt/blob/main/index-1/security.md), kemudian [memasang dan menyegerakkan Bitcoin Core](https://github.com/minibolt-guide/minibolt/blob/main/bitcoin/bitcoin/bitcoin-core.md).
+[Pilih perisian nod](#node-software) · [Bina nod ODROID-M1](#odroid)
 
 <a id="odroid"></a>
 
 # 🛠️ Bina nod pada ODROID-M1
 
 ## 🧰 Apa yang anda perlukan
+
+> Versi dalam arahan bengkel ialah contoh. Semak keluaran terkini [Bitcoin Core](https://bitcoincore.org/en/download/) dan [electrs](https://github.com/romanz/electrs/releases) serta sesuaikan nama fail sebelum memasang.
 
 - ODROID-M1
 - SSD NVMe (2 TB paling baik)
@@ -815,7 +765,23 @@ Rust, jadi anda perlukan Rust pada peranti.
 
 # 📚 Lagi
 
-## ➕ Langkah seterusnya
+<a id="after-install"></a>
+
+## Selepas pemasangan
+
+### Semak penyegerakan
+
+Dalam Bitcoin Core, jalankan `bitcoin-cli getblockchaininfo`. Pastikan nilai `initialblockdownload` ialah `false` dan `blocks` sudah menyamai `headers`. Jika nod mempunyai papan pemuka, semak status di situ. Tunggu sehingga indeks Electrum juga terkini.
+
+### Sambungkan Sparrow melalui Tor
+
+Untuk ODROID-M1 ini, biarkan electrs berjalan. Dalam Sparrow, buka **Settings → Server → Private Electrum**. Masukkan alamat `.onion` electrs daripada langkah 17 dan port `50001`. Matikan SSL untuk perkhidmatan Tor ini. Pilih **Test Connection**. Bagi sistem lain, gunakan port dan tetapan SSL yang ditunjukkan oleh nod anda.
+
+### Jika ada masalah
+
+Jika penyegerakan terhenti, semak ruang kosong, sambungan nod lain dan jam sistem. Jika Sparrow gagal disambungkan, semak Tor, alamat onion dan log electrs. Jangan dedahkan port RPC ke internet. Sebelum mengemas kini, semak sandaran dan baca nota keluaran. Selepas memulakan semula nod, semak penyegerakan dan uji sambungan lagi.
+
+### Perkhidmatan lain
 
 - **Core Lightning (CLN):** Lightning Network untuk pembayaran, disediakan
   dalam pelajaran berasingan.

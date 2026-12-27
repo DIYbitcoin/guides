@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:11.000
+ESP32-S3-Touch-LCD-2 etiketini kontrol et. OV5640 kamerası takılı 2″ seti seç.
+
+00:00:11.000 --> 00:00:21.000
+USB takılı değilken kameranın yerine oturduğunu kontrol et. Lehim veya pil gerekmez.
+
+00:00:21.000 --> 00:00:31.000
+Blockstream/Jade deposunu alt modülleriyle klonla. ESP-IDF için Local build environment bölümünü izle.
+
+00:00:31.000 --> 00:00:42.000
+Yeni Jade klasöründe doğru profili sonraki komutla kopyala. Bu profil Bluetooth’u açar.

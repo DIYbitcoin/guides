@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:11.000
+Scarica l’immagine pi0.img, l’elenco SHA-256 e il relativo file .sig. Non aprire ancora l’immagine.
+
+00:00:11.000 --> 00:00:22.000
+Segui la verifica GPG del progetto. Controlla l’impronta del firmatario e l’hash dell’immagine.
+
+00:00:22.000 --> 00:00:33.000
+In Etcher seleziona Flash from file, apri l’immagine verificata e scegli la microSD in base alla capacità.
+
+00:00:33.000 --> 00:00:43.000
+Ricontrolla la destinazione. Premi Flash, attendi la convalida e poi espelli la scheda.

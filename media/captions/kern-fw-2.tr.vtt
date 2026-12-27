@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000
+Connect’e bas, yeni seri bağlantı noktasını seç ve tarayıcıda Connect ile onayla.
+
+00:00:10.000 --> 00:00:20.000
+Günlükte ESP32-P4’ü bul. Yükleyicinin v1.x veya v3.x çipini algılamasını bekle.
+
+00:00:20.000 --> 00:00:30.000
+Model veya revizyon belirsizse dur. Aksi halde Flash’a bas ve USB’yi bağlı tut.
+
+00:00:30.000 --> 00:00:39.000
+Bağlantıyı kesmeden önce Device reset. Flash successful! mesajını bekle.

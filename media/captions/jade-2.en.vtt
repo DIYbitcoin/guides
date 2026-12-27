@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000
+cp configs/sdkconfig_display_waveshares3_touch_lcd2.defaults sdkconfig.defaults
+
+00:00:10.000 --> 00:00:20.000
+Run idf.py set-target esp32s3, then idf.py all. Wait for the build to succeed.
+
+00:00:20.000 --> 00:00:30.000
+Hold BOOT while plugging in USB-C. Release it and find the new serial port.
+
+00:00:30.000 --> 00:00:41.000
+Replace PORT in idf.py -p PORT flash with that port. Run the command and keep USB connected.

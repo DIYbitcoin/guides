@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000
+Con la scheda da 2″ scollegata e senza case, controlla la OV5640. Se è staccata, solleva la linguetta di J1.
+
+00:00:10.000 --> 00:00:21.000
+Inserisci il cavo dal lato opposto, lente in alto e contatti in basso. Chiudi il fermo e scopri la lente.
+
+00:00:21.000 --> 00:00:31.000
+Installa Rust. Esegui rustup target add thumbv8m.main-none-eabihf in un terminale.
+
+00:00:31.000 --> 00:00:40.000
+Installa picotool e controlla picotool version. Esegui cargo install just.

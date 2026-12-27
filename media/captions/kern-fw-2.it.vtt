@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000
+Premi Connect, scegli la nuova porta seriale e conferma con Connect nel browser.
+
+00:00:10.000 --> 00:00:20.000
+Cerca ESP32-P4 nel registro. Lascia che l’installer rilevi il chip v1.x o v3.x.
+
+00:00:20.000 --> 00:00:30.000
+Se il modello o la revisione sono incerti, fermati. Altrimenti premi Flash e lascia collegato il cavo.
+
+00:00:30.000 --> 00:00:39.000
+Attendi il messaggio Device reset. Flash successful! prima di scollegare.

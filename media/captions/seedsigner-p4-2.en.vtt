@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000
+For v1.x, get the DIYbitcoin 3.5″ pre-rev3 touchfix ZIP. Match its published SHA-256.
+
+00:00:10.000 --> 00:00:21.000
+For v3.x, use the latest successful main build’s flashable-dist-waveshare-esp32-p4-35 artifact.
+
+00:00:21.000 --> 00:00:31.000
+Unzip the matching file. Open a terminal in the flash_args folder. Check PORT again.
+
+00:00:31.000 --> 00:00:42.000
+Run esptool --chip esp32p4 -p PORT write-flash "@flash_args". Keep the quotes in PowerShell.
