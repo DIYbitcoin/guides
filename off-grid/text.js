@@ -8,6 +8,7 @@
   const LIST = 'https://meshtastic.org/docs/hardware/devices/';
   const FLASH = 'https://flasher.meshtastic.org', REPO = 'https://github.com/kkdao/btc-offgrid';
   const a = (u, t) => `<a href="${u}">${t}</a>`;
+  const CHAT = 'https://t.me/DIYbitcoin', TW = 'https://x.com/DIYbitcoin';
   const M = a('https://github.com/jvsena42/mandacaru', 'Mandacaru'), F = a('https://github.com/vinteumorg/Floresta', 'Floresta'),
     U = a('https://dci.mit.edu/utreexo', 'Utreexo'), MESH = a('https://meshtastic.org', 'Meshtastic');
   const TX = window.OffgridText = {};
@@ -18,6 +19,7 @@
     lead: `btc-offgrid is an Android app that sends a signed bitcoin transaction from a phone with no internet, over a small Meshtastic radio, to a phone that has internet, which broadcasts it.`,
     dl: `Download the beta APK`, src: `Source on GitHub`,
     note: `Android 10 or newer.`,
+    social: `Questions? Ask in the ${a(CHAT, 'DIYbitcoin chat')} on Telegram, or follow ${a(TW, '@DIYbitcoin')} on Twitter.`,
     warnB: `Beta.`, warn: `Do not use it with real money. Try it on signet, where coins have no value.`,
     scene: `A signing device shows a QR code, a phone with no internet scans it and passes it by Bluetooth to a radio, the radio sends it to a second radio, whose phone has internet and passes it to the bitcoin network; the transaction id comes back and the first phone shows a check.`,
     steps: [
@@ -89,6 +91,7 @@
     dl: `Descargar el APK beta`,
     src: `Código en GitHub`,
     note: `Android 10 o superior.`,
+    social: `¿Dudas? Pregunta en el ${a(CHAT, 'chat de DIYbitcoin')} en Telegram, o sigue a ${a(TW, '@DIYbitcoin')} en Twitter.`,
     warnB: `Beta.`,
     warn: `No la uses con dinero real. Pruébala en signet, donde las monedas no tienen valor.`,
     scene: `Un dispositivo de firma muestra un código QR, un teléfono sin internet lo escanea y lo pasa por Bluetooth a una radio, la radio lo envía a una segunda radio, cuyo teléfono tiene internet y lo pasa a la red de bitcoin; el id de la transacción vuelve y el primer teléfono muestra una marca de verificación.`,
@@ -161,6 +164,7 @@
     dl: `Scarica l’APK beta`,
     src: `Codice su GitHub`,
     note: `Android 10 o successivo.`,
+    social: `Domande? Chiedi nella ${a(CHAT, 'chat di DIYbitcoin')} su Telegram, o segui ${a(TW, '@DIYbitcoin')} su Twitter.`,
     warnB: `Beta.`,
     warn: `Non usarla con denaro vero. Provala su signet, dove le monete non hanno valore.`,
     scene: `Un dispositivo di firma mostra un codice QR, un telefono senza internet lo scansiona e lo passa via Bluetooth a una radio, la radio lo invia a una seconda radio, il cui telefono ha internet e lo passa alla rete bitcoin; l’id della transazione torna indietro e il primo telefono mostra una spunta.`,
@@ -233,6 +237,7 @@
     dl: `베타 APK 받기`,
     src: `GitHub에서 코드 보기`,
     note: `안드로이드 10 이상.`,
+    social: `궁금한 게 있나요? 텔레그램의 ${a(CHAT, 'DIYbitcoin 채팅방')}에서 물어보거나, 트위터에서 ${a(TW, '@DIYbitcoin')}을 팔로우해요.`,
     warnB: `베타예요.`,
     warn: `실제 돈으로 쓰지 마세요. 코인에 가치가 없는 signet에서 써 보세요.`,
     scene: `서명 장치가 QR 코드를 보여 주면, 인터넷이 없는 폰이 그것을 스캔해 블루투스로 무전기에 넘기고, 무전기는 두 번째 무전기로 보내요. 그 무전기의 폰은 인터넷이 되어 비트코인 네트워크로 넘기고, 거래 ID가 돌아오면 첫 번째 폰에 체크 표시가 떠요.`,
@@ -305,6 +310,7 @@
     dl: `Muat turun APK beta`,
     src: `Kod di GitHub`,
     note: `Android 10 atau lebih baharu.`,
+    social: `Ada soalan? Tanya dalam ${a(CHAT, 'sembang DIYbitcoin')} di Telegram, atau ikuti ${a(TW, '@DIYbitcoin')} di Twitter.`,
     warnB: `Beta.`,
     warn: `Jangan gunakannya dengan wang sebenar. Cuba pada signet, di mana syiling tiada nilai.`,
     scene: `Peranti tandatangan menunjukkan kod QR, telefon tanpa internet mengimbasnya dan menghantarnya melalui Bluetooth ke radio, radio itu menghantarnya ke radio kedua, yang telefonnya ada internet dan menghantarnya ke rangkaian bitcoin; id transaksi kembali dan telefon pertama menunjukkan tanda semak.`,
@@ -377,6 +383,7 @@
     dl: `Beta APK’sını indir`,
     src: `GitHub’da kaynak kod`,
     note: `Android 10 veya üstü.`,
+    social: `Sorun olursa Telegram’daki ${a(CHAT, 'DIYbitcoin sohbetinde')} sor, ya da Twitter’da ${a(TW, '@DIYbitcoin')} hesabını takip et.`,
     warnB: `Beta.`,
     warn: `Gerçek parayla kullanma. Coinlerin değeri olmayan signet’te dene.`,
     scene: `Bir imzalama cihazı QR kod gösterir, interneti olmayan bir telefon onu tarar ve Bluetooth ile bir telsize verir, telsiz onu ikinci bir telsize gönderir, onun telefonunun interneti vardır ve işlemi bitcoin ağına iletir; işlem kimliği geri gelir ve ilk telefonda bir onay işareti çıkar.`,
@@ -449,6 +456,7 @@
     dl: `ベータ版 APK をダウンロード`,
     src: `GitHub でソースを見る`,
     note: `Android 10 以降。`,
+    social: `質問は Telegram の ${a(CHAT, 'DIYbitcoin チャット')}へ。Twitter では ${a(TW, '@DIYbitcoin')} をフォロー。`,
     warnB: `ベータ版です。`,
     warn: `本物のお金では使わないでください。コインに価値のない signet で試してください。`,
     scene: `署名デバイスが QR コードを表示し、インターネットのないスマホがそれを読み取って Bluetooth で無線機に渡し、無線機は二台目の無線機へ送ります。そのスマホはインターネットにつながっていてビットコインネットワークへ渡し、取引 ID が戻ってくると最初のスマホにチェックマークが出ます。`,
@@ -521,6 +529,7 @@
     dl: `下载 Beta 版 APK`,
     src: `在 GitHub 上看源码`,
     note: `Android 10 或更高。`,
+    social: `有问题？到 Telegram 上的 ${a(CHAT, 'DIYbitcoin 群')}里问，或在 Twitter 上关注 ${a(TW, '@DIYbitcoin')}。`,
     warnB: `Beta 版。`,
     warn: `不要用真钱。请在 signet 上试，那里的币没有价值。`,
     scene: `签名器显示一个二维码，没有网络的手机扫描它，通过蓝牙交给一台无线电，无线电再发给第二台无线电；那台无线电的手机有网络，把交易传到比特币网络。交易 ID 传回来，第一部手机显示一个对勾。`,

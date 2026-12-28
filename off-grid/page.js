@@ -108,6 +108,7 @@ main.og{max-width:1120px}
     <a class="og-btn ghost" href="${REPO}">${ico('gh')}<span>${X.src}</span></a>
   </div>
   <p class="og-note">${X.note}</p>
+  ${X.social ? `<p class="og-note">${X.social}</p>` : ''}
 </div>
 <div class="scene hero" role="img" aria-label="${X.scene}"></div>
 <ol class="og-steps" id="how">${X.steps.map(([h, p], k) => `<li data-step="${k + 1}" tabindex="0"><p class="n">${ico(STEP_ICONS[k])}0${k + 1}</p><h3>${h}</h3><p>${p}</p></li>`).join('')}</ol>
