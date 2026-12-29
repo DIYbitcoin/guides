@@ -406,7 +406,7 @@ function render() {
   }
   /* Off-grid is a page of moving pictures, not a README (off-grid/page.js). */
   if (page === 'off-grid') {
-    const ready = window.Offgrid ? Promise.resolve() : load('off-grid/text.js?v=11').then(() => load('off-grid/page.js?v=8'));
+    const ready = window.Offgrid ? Promise.resolve() : load('off-grid/text.js?v=12').then(() => load('off-grid/page.js?v=8'));
     return ready.then(() => { if (epoch !== Learn.epoch) return; Offgrid.render(out, lang); Learn.tools(out); window.scrollTo(0, 0); });
   }
   const get = f => fetch(`${page}/${f}`, {cache: 'no-cache'}).then(r => { if (!r.ok) throw r.status; return r.text(); });
