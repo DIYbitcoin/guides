@@ -141,3 +141,36 @@ against fire, rust and crushing, and graded each one.
 **Why it helps:** paper burns and gets wet. This shows which metal
 backups survive, and cheap DIY kits score well: SAFU Ninja DIY (A-,
 about $15) and Steel Wallet DIY (A, about $20).
+
+## 🕵️ Privacy tools
+
+### 🔎 See what a transaction gives away
+
+🌐 [am-i.exposed](https://am-i.exposed/),
+code at [Copexit/am-i-exposed](https://github.com/Copexit/am-i-exposed)
+
+**What it is:** a privacy scanner. Paste a transaction, an address or an
+unsigned transaction from Sparrow, and it gives a score from 0 to 100
+with what someone watching the blockchain can learn from it: which
+output is probably your change, which coins look like they belong to
+the same person, round amounts that give the payment away, and more.
+
+**Why it helps:** you can catch a privacy mistake before you sign, while
+it can still be fixed, for example by picking other coins in Sparrow.
+
+**How to use it:**
+
+1. In Sparrow, after **Finalize Transaction for Signing**, click
+   **File > Save PSBT > To Clipboard > As Base64**
+2. Open [am-i.exposed](https://am-i.exposed/), paste it into the box
+   and read the findings
+3. Fix what you can in Sparrow, then sign with your signer as usual
+
+🔒 **Privacy:** pasting an unsigned transaction this way does not send
+it anywhere, your browser does the check. Don't press **Look up on
+mempool.space** on the results page. That tells mempool.space which
+coins you are about to spend and where they go.
+
+Looking up an address or a transaction ID always asks mempool.space,
+which then sees your IP address next to what you looked up. Use Tor
+Browser for those.

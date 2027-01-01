@@ -146,3 +146,38 @@ contro fuoco, ruggine e schiacciamento, e ha dato un voto a ciascuno.
 **Perché è utile:** la carta brucia e si bagna. Qui vedi quali backup in
 metallo sopravvivono, e i kit DIY economici prendono buoni voti: SAFU
 Ninja DIY (A-, circa 15 $) e Steel Wallet DIY (A, circa 20 $).
+
+## 🕵️ Strumenti per la privacy
+
+### 🔎 Scopri cosa rivela una transazione
+
+🌐 [am-i.exposed](https://am-i.exposed/),
+codice su [Copexit/am-i-exposed](https://github.com/Copexit/am-i-exposed)
+
+**Cos'è:** uno scanner per la privacy. Incolli una transazione, un
+indirizzo o una transazione non firmata da Sparrow, e ti dà un punteggio
+da 0 a 100 con ciò che può capire chi osserva la blockchain: quale output
+è probabilmente il tuo resto, quali monete sembrano della stessa persona,
+importi tondi che tradiscono il pagamento, e altro.
+
+**Perché è utile:** puoi scoprire un errore di privacy prima di firmare,
+quando si può ancora correggere, per esempio scegliendo altre monete in
+Sparrow.
+
+**Come si usa:**
+
+1. In Sparrow, dopo **Finalize Transaction for Signing**, clicca
+   **File > Save PSBT > To Clipboard > As Base64**
+2. Apri [am-i.exposed](https://am-i.exposed/), incollala nel riquadro e
+   leggi i risultati
+3. Correggi quello che puoi in Sparrow, poi firma con il tuo signer come
+   al solito
+
+🔒 **Privacy:** incollare così una transazione non firmata non la invia da
+nessuna parte, il controllo lo fa il tuo browser. Non premere **Look up on
+mempool.space** nella pagina dei risultati. Direbbe a mempool.space quali
+monete stai per spendere e dove vanno.
+
+Cercare un indirizzo o l'ID di una transazione interroga sempre
+mempool.space, che così vede il tuo indirizzo IP accanto a ciò che hai
+cercato. Per queste ricerche usa Tor Browser.

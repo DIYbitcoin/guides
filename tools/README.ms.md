@@ -148,3 +148,40 @@ setiap satu.
 sandaran logam mana yang bertahan, dan kit DIY yang murah mendapat skor
 yang baik: SAFU Ninja DIY (A-, kira-kira $15) dan Steel Wallet DIY (A,
 kira-kira $20).
+
+## 🕵️ Alat privasi
+
+### 🔎 Lihat apa yang didedahkan oleh transaksi
+
+🌐 [am-i.exposed](https://am-i.exposed/),
+kod di [Copexit/am-i-exposed](https://github.com/Copexit/am-i-exposed)
+
+**Apa itu:** pengimbas privasi. Tampal transaksi, alamat atau transaksi
+yang belum ditandatangani daripada Sparrow, dan ia memberi skor dari 0
+hingga 100 serta apa yang boleh diketahui oleh orang yang memerhatikan
+blockchain: output mana yang mungkin baki anda, syiling mana yang nampak
+seperti milik orang yang sama, jumlah bulat yang mendedahkan bayaran, dan
+banyak lagi.
+
+**Kenapa ia membantu:** anda boleh mengesan kesilapan privasi sebelum
+menandatangani, semasa ia masih boleh dibaiki, contohnya dengan memilih
+syiling lain dalam Sparrow.
+
+**Cara menggunakannya:**
+
+1. Dalam Sparrow, selepas **Finalize Transaction for Signing**, klik
+   **File > Save PSBT > To Clipboard > As Base64**
+2. Buka [am-i.exposed](https://am-i.exposed/), tampal ke dalam kotak dan
+   baca hasilnya
+3. Baiki apa yang boleh dalam Sparrow, kemudian tandatangani dengan
+   signer anda seperti biasa
+
+🔒 **Privasi:** menampal transaksi yang belum ditandatangani dengan cara
+ini tidak menghantarnya ke mana-mana, pelayar anda yang membuat semakan.
+Jangan tekan **Look up on mempool.space** pada halaman hasil. Itu
+memberitahu mempool.space syiling mana yang akan anda belanjakan dan ke
+mana ia pergi.
+
+Mencari alamat atau ID transaksi sentiasa bertanya kepada mempool.space,
+yang kemudian nampak alamat IP anda bersama apa yang anda cari. Gunakan
+Tor Browser untuk carian itu.

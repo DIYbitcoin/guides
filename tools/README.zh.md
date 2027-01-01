@@ -125,3 +125,30 @@ Signet 是一个练习用的比特币网络：上面的币是免费的，一文�
 
 **为什么有用：** 纸会烧掉，也会受潮。这里能看出哪些金属备份经得住考验，而且便宜的 DIY
 套件得分也不错：SAFU Ninja DIY（A-，约 15 美元）和 Steel Wallet DIY（A，约 20 美元）。
+
+## 🕵️ 隐私工具
+
+### 🔎 看看一笔交易会暴露什么
+
+🌐 [am-i.exposed](https://am-i.exposed/)，
+代码在 [Copexit/am-i-exposed](https://github.com/Copexit/am-i-exposed)
+
+**它是什么：** 一个隐私扫描工具。粘贴一笔交易、一个地址，或者 Sparrow 里一笔未签名的交易，
+它会给出 0 到 100 的分数，并说明观察区块链的人能从中看出什么：哪个输出很可能是你的找零，
+哪些币看起来属于同一个人，哪些整数金额会暴露付款，等等。
+
+**为什么有用：** 你可以在签名之前发现隐私问题，这时还来得及改，比如在 Sparrow 里换用别的币。
+
+**怎么用：**
+
+1. 在 Sparrow 里点 **Finalize Transaction for Signing** 之后，点
+   **File > Save PSBT > To Clipboard > As Base64**
+2. 打开 [am-i.exposed](https://am-i.exposed/)，粘贴到输入框里，然后看结果
+3. 能改的先在 Sparrow 里改好，再像平常一样用签名器签名
+
+🔒 **隐私：** 这样粘贴未签名的交易，不会把它发送到任何地方，检查在你的浏览器里完成。
+不要点结果页面上的 **Look up on mempool.space**。点了就等于告诉 mempool.space
+你准备花哪些币、要花到哪里。
+
+查询地址或交易 ID 时，总会去问 mempool.space，它就会同时看到你的 IP 地址和你查询的内容。
+这类查询请用 Tor Browser。

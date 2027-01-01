@@ -144,3 +144,37 @@ paslanmaya ve ezilmeye karşı test etti ve her birine bir not verdi.
 **Neden işe yarar:** kağıt yanar ve ıslanır. Bu sayfa hangi metal
 yedeklerin dayandığını gösterir ve ucuz DIY kitleri iyi not alır: SAFU
 Ninja DIY (A-, yaklaşık 15 $) ve Steel Wallet DIY (A, yaklaşık 20 $).
+
+## 🕵️ Gizlilik araçları
+
+### 🔎 Bir işlemin neleri açığa çıkardığını gör
+
+🌐 [am-i.exposed](https://am-i.exposed/),
+kodu [Copexit/am-i-exposed](https://github.com/Copexit/am-i-exposed) adresinde
+
+**Ne olduğu:** bir gizlilik tarayıcısı. Bir işlemi, bir adresi ya da
+Sparrow'dan imzasız bir işlemi yapıştır; 0 ile 100 arasında bir puan verir
+ve blok zincirini izleyen birinin neler öğrenebileceğini gösterir: hangi
+çıktının büyük ihtimalle para üstün olduğu, hangi coin'lerin aynı kişiye
+ait göründüğü, ödemeyi ele veren yuvarlak miktarlar ve daha fazlası.
+
+**Neden işe yarar:** bir gizlilik hatasını imzalamadan önce, hâlâ
+düzeltilebilirken yakalarsın, örneğin Sparrow'da başka coin'ler seçerek.
+
+**Nasıl kullanılır:**
+
+1. Sparrow'da **Finalize Transaction for Signing** adımından sonra
+   **File > Save PSBT > To Clipboard > As Base64** seçeneğine tıkla
+2. [am-i.exposed](https://am-i.exposed/) sayfasını aç, kutuya yapıştır ve
+   sonuçları oku
+3. Düzeltebildiğini Sparrow'da düzelt, sonra her zamanki gibi signer'ınla
+   imzala
+
+🔒 **Gizlilik:** imzasız bir işlemi bu şekilde yapıştırmak onu hiçbir yere
+göndermez, kontrolü tarayıcın yapar. Sonuç sayfasındaki **Look up on
+mempool.space** düğmesine basma. Bu, mempool.space'e hangi coin'leri
+harcamak üzere olduğunu ve nereye gittiklerini söyler.
+
+Bir adresi ya da işlem kimliğini aramak her zaman mempool.space'e sorar,
+o da aradığın şeyle birlikte IP adresini görür. Bunlar için Tor Browser
+kullan.

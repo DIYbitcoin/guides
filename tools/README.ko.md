@@ -139,3 +139,36 @@
 **왜 도움이 되나요:** 종이는 타고 젖어요. 어떤 금속 백업이 살아남는지
 보여 주는데, 저렴한 DIY 키트도 점수가 좋아요: SAFU Ninja DIY(A-, 약
 $15)와 Steel Wallet DIY(A, 약 $20).
+
+## 🕵️ 프라이버시 도구
+
+### 🔎 거래에서 무엇이 드러나는지 보기
+
+🌐 [am-i.exposed](https://am-i.exposed/),
+코드는 [Copexit/am-i-exposed](https://github.com/Copexit/am-i-exposed)에 있어요
+
+**무엇인가요:** 프라이버시 검사 도구예요. 거래나 주소, 또는 Sparrow에서
+만든 서명 전 거래를 붙여 넣으면 0점에서 100점까지 점수를 매기고,
+블록체인을 지켜보는 사람이 무엇을 알아낼 수 있는지 보여 줘요: 어느 출력이
+내 거스름돈일 가능성이 큰지, 어떤 코인들이 같은 사람 것으로 보이는지,
+결제 금액임을 드러내는 딱 떨어지는 금액 같은 것들이에요.
+
+**왜 도움이 되나요:** 아직 고칠 수 있는 서명 전에 프라이버시 실수를 찾을
+수 있어요. 예를 들어 Sparrow에서 다른 코인을 고르면 돼요.
+
+**사용 방법:**
+
+1. Sparrow에서 **Finalize Transaction for Signing**을 누른 다음,
+   **File > Save PSBT > To Clipboard > As Base64**를 클릭해요
+2. [am-i.exposed](https://am-i.exposed/)를 열고 입력란에 붙여 넣은 뒤
+   결과를 읽어요
+3. 고칠 수 있는 것은 Sparrow에서 고치고, 평소처럼 서명 장치로 서명해요
+
+🔒 **프라이버시:** 이렇게 서명 전 거래를 붙여 넣으면 거래가 어디로도
+전송되지 않고, 검사는 브라우저 안에서 이루어져요. 결과 페이지에 있는
+**Look up on mempool.space**는 누르지 마세요. 누르면 곧 쓰려는 코인과 그
+코인이 가는 곳을 mempool.space가 알게 돼요.
+
+주소나 거래 ID를 조회하면 항상 mempool.space에 물어보기 때문에,
+mempool.space가 조회한 내용과 함께 내 IP 주소를 보게 돼요. 그럴 때는
+Tor Browser를 쓰세요.
